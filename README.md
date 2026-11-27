@@ -1,1 +1,157 @@
-# componentsreact
+# Cairn
+
+Cairn is an original React component library of dashboard instruments: token budgets, gauges, knobs, empty states, and team activity. The shapes are familiar. The drawings, names, and styling are not taken from any commercial kit.
+
+The gallery is a Next.js App Router app. Every instrument is one self-contained file under `components/<category>/`, styled with Tailwind utility classes (including `dark:`) and no component-library dependency.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Gallery with live previews |
+| `npm run build` | Production build |
+| `npm run lint` | ESLint (`next lint`) |
+| `npm run typecheck` | `tsc --noEmit` |
+
+Use the category chips to filter the shelf, the search field to match a name, and the round button in the header to switch light and dark. The choice is stored in `localStorage` under `cairn.theme.v1`.
+
+## Copy a component into another app
+
+1. Copy one file, for example `components/ai/TokenBudget.tsx`, into your project.
+2. The file imports only React. It does not import other Cairn files.
+3. The host app needs Tailwind CSS. Class names are built-in utilities plus arbitrary colors such as `bg-[#fffcf6]`, so you do not need a custom theme.
+4. Dark mode is class-based. Put `class="dark"` on `<html>` (Cairn toggles it for you in this repo).
+
+   Tailwind v4:
+
+   ```css
+   @import "tailwindcss";
+   @custom-variant dark (&:where(.dark, .dark *));
+   ```
+
+   Tailwind v3:
+
+   ```js
+   // tailwind.config.js
+   darkMode: "class",
+   ```
+
+5. Render it. Every component ships demo defaults, so `<TokenBudget />` is enough. Pass props to replace the sample data.
+6. Optional type: this gallery sets `--font-serif` to [Fraunces](https://fonts.google.com/specimen/Fraunces) and the UI to [Outfit](https://fonts.google.com/specimen/Outfit). Without those fonts, numbers fall back to Georgia and the UI to the system sans.
+
+Example:
+
+```tsx
+import { TokenBudget } from "./TokenBudget";
+
+export function Panel() {
+  return <TokenBudget prompt={1200} completion={800} system={100} limit={4000} />;
+}
+```
+
+Open any instrument in the gallery and use **Copy code** to put the full file on the clipboard.
+
+## Layout
+
+```
+app/                     gallery routes
+components/ai/           AI & developer
+components/analytics/    analytics
+components/charts/       charts & progress
+components/controls/     interactive controls
+components/states/       notifications & states
+components/social/       social & activity
+components/gallery/      gallery chrome (not part of the copy-paste set)
+lib/catalog.ts           names, slugs, and file paths
+```
+
+## Instruments
+
+### AI & Developer
+
+| Component | File |
+| --- | --- |
+| Token budget | `components/ai/TokenBudget.tsx` |
+| Endpoint pulse | `components/ai/EndpointPulse.tsx` |
+| Log ribbon | `components/ai/LogRibbon.tsx` |
+| Shell pane | `components/ai/ShellPane.tsx` |
+| Release track | `components/ai/ReleaseTrack.tsx` |
+| Prompt bench | `components/ai/PromptBench.tsx` |
+| Throttle dial | `components/ai/ThrottleDial.tsx` |
+| Latency spread | `components/ai/LatencySpread.tsx` |
+
+### Analytics
+
+| Component | File |
+| --- | --- |
+| Revenue spark | `components/analytics/RevenueSpark.tsx` |
+| Visitor pulse | `components/analytics/VisitorPulse.tsx` |
+| Funnel steps | `components/analytics/FunnelSteps.tsx` |
+| Goal rings | `components/analytics/GoalRings.tsx` |
+| Retention grid | `components/analytics/RetentionGrid.tsx` |
+| Source split | `components/analytics/SourceSplit.tsx` |
+| Page rank | `components/analytics/PageRank.tsx` |
+| NPS arc | `components/analytics/NpsArc.tsx` |
+
+### Charts & Progress
+
+| Component | File |
+| --- | --- |
+| Usage stack | `components/charts/UsageStack.tsx` |
+| Petal chart | `components/charts/PetalChart.tsx` |
+| Liquid gauge | `components/charts/LiquidGauge.tsx` |
+| Countdown block | `components/charts/CountdownBlock.tsx` |
+| Day ring | `components/charts/DayRing.tsx` |
+| Cell battery | `components/charts/CellBattery.tsx` |
+| Milestone rail | `components/charts/MilestoneRail.tsx` |
+| Tick gauge | `components/charts/TickGauge.tsx` |
+
+### Interactive Controls
+
+| Component | File |
+| --- | --- |
+| Field sliders | `components/controls/FieldSliders.tsx` |
+| Rotation dial | `components/controls/RotationDial.tsx` |
+| Ratio frame | `components/controls/RatioFrame.tsx` |
+| Pill switch | `components/controls/PillSwitch.tsx` |
+| Dual range | `components/controls/DualRange.tsx` |
+| Climate knob | `components/controls/ClimateKnob.tsx` |
+| Segmented bar | `components/controls/SegmentedBar.tsx` |
+| Swatch picker | `components/controls/SwatchPicker.tsx` |
+
+### Notifications & States
+
+| Component | File |
+| --- | --- |
+| Notice stack | `components/states/NoticeStack.tsx` |
+| Status toast | `components/states/StatusToast.tsx` |
+| Promo banner | `components/states/PromoBanner.tsx` |
+| Upload queue | `components/states/UploadQueue.tsx` |
+| Payment seal | `components/states/PaymentSeal.tsx` |
+| Retry panel | `components/states/RetryPanel.tsx` |
+| Empty inbox | `components/states/EmptyInbox.tsx` |
+| Delete dialog | `components/states/DeleteDialog.tsx` |
+
+### Social & Activity
+
+| Component | File |
+| --- | --- |
+| Rank board | `components/social/RankBoard.tsx` |
+| Request list | `components/social/RequestList.tsx` |
+| Profile plaque | `components/social/ProfilePlaque.tsx` |
+| Points rail | `components/social/PointsRail.tsx` |
+| Activity feed | `components/social/ActivityFeed.tsx` |
+| Streak calendar | `components/social/StreakCalendar.tsx` |
+| Presence row | `components/social/PresenceRow.tsx` |
+| Reaction strip | `components/social/ReactionStrip.tsx` |
+
+## Visual language
+
+Warm paper (`#f3efe6`) and ink (`#1d1a16`) in the light theme. A near-black field and bone text in the dark theme. Copper marks emphasis. Moss marks health. Figures use a serif; labels use a plain sans. Corners are soft, motion is short, and status is never color alone: every dot has a word next to it.
