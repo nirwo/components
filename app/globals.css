@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+html {
+  background: #f3efe6;
+  color: #1d1a16;
+  color-scheme: light;
+}
+
+html.dark {
+  background: #12110e;
+  color: #f4efe6;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  background-image: radial-gradient(ellipse at top, rgba(181, 82, 42, 0.09), transparent 52%);
+}
+
+html.dark body {
+  background-image: radial-gradient(ellipse at top, rgba(231, 163, 111, 0.09), transparent 48%);
+}
+
+::selection {
+  background: #e7c2ae;
+  color: #1d1a16;
+}
+
+html.dark ::selection {
+  background: #5a3a28;
+  color: #f4efe6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
