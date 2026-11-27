@@ -1,0 +1,79 @@
+.pz-meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pz-meter__value {
+  font: 600 14px/1 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--pz-ink-soft);
+}
+.pz-meter__bar {
+  margin-block-start: 8px;
+  block-size: 12px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-sunken);
+  overflow: hidden;
+}
+.pz-meter__fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--pz-primary);
+  transition: inline-size 0.6s var(--pz-spring);
+}
+.pz-meter[data-state="high"] .pz-meter__fill {
+  background: var(--pz-danger);
+}
+.pz-meter[data-state="high"] .pz-meter__value {
+  color: var(--pz-danger);
+}
+
+.pz-dialog {
+  /* CSS resets (Tailwind preflight) zero the margin that centres a modal. */
+  margin: auto;
+  inline-size: min(440px, calc(100vw - 32px));
+  padding: 28px;
+  border: 0;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-surface);
+  color: var(--pz-ink);
+  font-family: var(--pz-font-body);
+  box-shadow: var(--pz-shadow);
+  opacity: 0;
+  scale: 0.94;
+  transition: opacity 0.2s, scale 0.4s var(--pz-spring), display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+.pz-dialog[open] {
+  opacity: 1;
+  scale: 1;
+}
+@starting-style {
+  .pz-dialog[open] {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+.pz-dialog::backdrop {
+  background: oklch(18% 0.05 265 / 0.55);
+  backdrop-filter: blur(6px);
+}
+.pz-dialog__title {
+  margin: 0;
+  font: 700 22px/1.15 var(--pz-font-display);
+  letter-spacing: -0.02em;
+}
+.pz-dialog__body {
+  margin-block-start: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--pz-ink-soft);
+}
+.pz-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-block-start: 24px;
+}

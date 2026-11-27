@@ -1,0 +1,120 @@
+.pz-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pz-spotlight {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pz-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle 240px at var(--pz-mx, 50%) var(--pz-my, 50%),
+    color-mix(in oklch, var(--pz-spark) 55%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.pz-spotlight:hover::after {
+  opacity: 1;
+}
+
+.pz-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--pz-radius-container);
+  background: color-mix(in oklch, var(--pz-surface) 80%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line), var(--pz-shadow);
+  backdrop-filter: blur(12px);
+}
+.pz-dock__item {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-sunken);
+  color: var(--pz-ink);
+  cursor: pointer;
+  scale: var(--pz-scale, 1);
+  transform-origin: bottom center;
+  transition: scale 0.18s ease-out, background 0.15s;
+}
+.pz-dock__item[aria-current="true"] {
+  background: var(--pz-spark);
+  color: var(--pz-on-spark);
+}
+.pz-dock__tip {
+  position: absolute;
+  inset-block-end: calc(100% + 8px);
+  padding: 5px 9px;
+  border-radius: 9px;
+  background: var(--pz-ink);
+  color: var(--pz-surface);
+  font: 600 12px/1 var(--pz-font-body);
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 4px;
+  pointer-events: none;
+  transition: opacity 0.15s, translate 0.15s;
+}
+.pz-dock__item:hover .pz-dock__tip,
+.pz-dock__item:focus-visible .pz-dock__tip {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.pz-prompt {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 10px 10px 18px;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line), var(--pz-shadow);
+}
+.pz-prompt:focus-within {
+  box-shadow: inset 0 0 0 2px var(--pz-primary), var(--pz-shadow);
+}
+.pz-prompt textarea {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  max-block-size: 180px;
+  box-sizing: border-box;
+  padding: 11px 0;
+  border: 0;
+  outline: 0;
+  resize: none;
+  field-sizing: content;
+  background: transparent;
+  color: var(--pz-ink);
+  font: 400 16px/1.4 var(--pz-font-body);
+}
+.pz-prompt textarea:focus-visible {
+  box-shadow: none;
+}
+.pz-prompt textarea::placeholder {
+  color: var(--pz-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-dock__item {
+    scale: 1;
+  }
+}

@@ -155,3 +155,28 @@ lib/catalog.ts           names, slugs, and file paths
 ## Visual language
 
 Warm paper (`#f3efe6`) and ink (`#1d1a16`) in the light theme. A near-black field and bone text in the dark theme. Copper marks emphasis. Moss marks health. Figures use a serif; labels use a plain sans. Corners are soft, motion is short, and status is never color alone: every dot has a word next to it.
+
+## Prism kit
+
+Prism is a second, separate component set that lives in `packages/`. It does not use Tailwind and does not share styles with Cairn. Every colour derives from one hue through OKLCH, so `--pz-hue` (or the `hue` prop) re-themes everything inside a scope. Light and dark follow the page's `color-scheme`.
+
+See it at [http://localhost:3000/prism](http://localhost:3000/prism).
+
+| Package | Contents |
+| --- | --- |
+| `@prism/tokens` | `tokens.css`: colours, radii, shadows, motion, scoped to `.pz` |
+| `@prism/react` | `PrismScope`, `Surface`, `SpotlightSurface`, `Button`, `Badge`, `Field`, `Switch`, `Checkbox`, `Segmented`, `Slider`, `Meter`, `Dialog`, `Dock`, `PromptBox` |
+
+```tsx
+import "@prism/tokens/tokens.css";
+import "@prism/react/styles.css";
+import { Button, PrismScope } from "@prism/react";
+
+<PrismScope hue={265}>
+  <Button>Publish</Button>
+</PrismScope>;
+```
+
+Both packages are npm workspaces that export TypeScript source, so the host bundler must transpile them (`transpilePackages` in `next.config.ts`). They have no build step and are not published. Set `--pz-font-display` and `--pz-font-body` on the scope to use your own fonts.
+
+Prism needs a browser with `light-dark()`, `oklch()` and `color-mix()` (2024 and later).

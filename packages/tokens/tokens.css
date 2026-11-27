@@ -1,0 +1,35 @@
+/* Prism tokens. Set --pz-hue (0-360) on any .pz element to re-theme everything inside it.
+   Light and dark follow the nearest `color-scheme`. */
+.pz {
+  --pz-hue: 265;
+  --pz-spark-hue: calc(var(--pz-hue) + 180);
+
+  --pz-ground: light-dark(oklch(96.5% 0.014 var(--pz-hue)), oklch(17% 0.03 var(--pz-hue)));
+  --pz-surface: light-dark(oklch(99.3% 0.005 var(--pz-hue)), oklch(22% 0.035 var(--pz-hue)));
+  --pz-sunken: light-dark(oklch(92.5% 0.022 var(--pz-hue)), oklch(13.5% 0.03 var(--pz-hue)));
+  --pz-line: light-dark(oklch(85% 0.035 var(--pz-hue)), oklch(33% 0.045 var(--pz-hue)));
+  --pz-ink: light-dark(oklch(22% 0.06 var(--pz-hue)), oklch(95% 0.015 var(--pz-hue)));
+  --pz-ink-soft: light-dark(oklch(44% 0.05 var(--pz-hue)), oklch(76% 0.04 var(--pz-hue)));
+
+  --pz-primary: light-dark(oklch(50% 0.21 var(--pz-hue)), oklch(74% 0.15 var(--pz-hue)));
+  --pz-on-primary: light-dark(oklch(99% 0.01 var(--pz-hue)), oklch(17% 0.05 var(--pz-hue)));
+  --pz-spark: oklch(88% 0.18 var(--pz-spark-hue));
+  --pz-on-spark: oklch(24% 0.07 var(--pz-spark-hue));
+  --pz-danger: light-dark(oklch(51% 0.2 25), oklch(74% 0.16 25));
+  --pz-on-danger: light-dark(oklch(99% 0.01 25), oklch(17% 0.05 25));
+
+  --pz-radius-container: 22px;
+  --pz-radius-control: 14px;
+  --pz-radius-pill: 999px;
+
+  --pz-shadow-sm: 0 6px 14px -8px oklch(35% 0.18 var(--pz-hue) / 0.5);
+  --pz-shadow: 0 1px 0 var(--pz-line), 0 28px 48px -30px oklch(35% 0.18 var(--pz-hue) / 0.6);
+
+  --pz-font-display: ui-sans-serif, system-ui, sans-serif;
+  --pz-font-body: ui-sans-serif, system-ui, sans-serif;
+
+  --pz-spring: linear(0, 0.36 9%, 0.83 19%, 1.05 28%, 1.1 35%, 1.04 48%, 0.99 62%, 1);
+
+  color: var(--pz-ink);
+  font-family: var(--pz-font-body);
+}

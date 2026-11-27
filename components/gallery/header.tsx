@@ -49,7 +49,15 @@ export function SiteHeader() {
             </span>
           </span>
         </Link>
-        <ThemeToggle />
+        <div className="flex items-center gap-3">
+          <Link
+            href="/prism"
+            className="inline-flex h-10 items-center rounded-full px-3 text-sm font-medium text-[#1d1a16] underline-offset-4 hover:underline dark:text-[#f4efe6]"
+          >
+            Prism kit
+          </Link>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
