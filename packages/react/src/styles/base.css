@@ -108,3 +108,11 @@
     animation-duration: 0.01ms !important;
   }
 }
+
+.pz-btn[data-variant="glass"] {
+  --pz-btn-bg: color-mix(in oklch, var(--pz-surface) 45%, transparent);
+  --pz-btn-fg: var(--pz-ink);
+  backdrop-filter: blur(10px) saturate(1.8);
+  box-shadow: inset 0 1.5px 0 oklch(100% 0 0 / 0.55), inset 0 0 0 1.5px color-mix(in oklch, var(--pz-line) 70%, transparent),
+    var(--pz-shadow-sm);
+}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useId, useRef } from "react";
 import type { ReactNode } from "react";
 
 import { cx } from "./cx";
+import { useModal } from "./useModal";
 
 export type DialogProps = {
   open: boolean;
@@ -20,12 +21,7 @@ export function Dialog({ open, onClose, title, children, actions, className }: D
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
+  useModal(ref, open);
 
   return (
     <dialog ref={ref} className={cx("pz-dialog", className)} aria-labelledby={titleId} onClose={onClose}>

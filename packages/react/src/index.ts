@@ -26,3 +26,19 @@ export { SpotlightSurface } from "./SpotlightSurface";
 
 export type { DockItem, DockProps } from "./Dock";
 export type { PromptBoxProps } from "./PromptBox";
+
+export { AvatarStack } from "./AvatarStack";
+export { Bento, BentoCell } from "./Bento";
+export { CommandPalette } from "./CommandPalette";
+export { Marquee } from "./Marquee";
+export { OrbitTimeline } from "./OrbitTimeline";
+export { Sparkline } from "./Sparkline";
+export { Spinner } from "./Spinner";
+
+export type { AvatarStackProps, Person } from "./AvatarStack";
+export type { BentoCellProps, BentoProps } from "./Bento";
+export type { Command, CommandPaletteProps } from "./CommandPalette";
+export type { MarqueeProps } from "./Marquee";
+export type { OrbitStep, OrbitTimelineProps } from "./OrbitTimeline";
+export type { SparklineProps } from "./Sparkline";
+export type { SpinnerProps } from "./Spinner";
