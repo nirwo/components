@@ -165,7 +165,7 @@ See it at [http://localhost:3000/prism](http://localhost:3000/prism).
 | Package | Contents |
 | --- | --- |
 | `@prism/tokens` | `tokens.css`: colours, radii, shadows, motion, scoped to `.pz` |
-| `@prism/react` | `PrismScope`, `Surface`, `SpotlightSurface`, `Button`, `Badge`, `Field`, `Switch`, `Checkbox`, `Segmented`, `Slider`, `Meter`, `Dialog`, `Dock`, `PromptBox` |
+| `@prism/react` | `PrismScope`, `Surface`, `SpotlightSurface`, `Button`, `Badge`, `Field`, `Switch`, `Checkbox`, `Segmented`, `Slider`, `Meter`, `Dialog`, `Dock`, `PromptBox`, `CommandPalette`, `OrbitTimeline`, `Marquee`, `Bento`, `AvatarStack`, `Spinner`, `Sparkline` |
 
 ```tsx
 import "@prism/tokens/tokens.css";
