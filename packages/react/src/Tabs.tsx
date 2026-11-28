@@ -41,7 +41,7 @@ function targetIndex(event: KeyboardEvent<HTMLElement>, items: ReadonlyArray<Tab
 }
 
 /** Follows the selected tab's position so the indicator can slide to it. */
-function useIndicator(selectedId: string | undefined) {
+function useIndicator(selectedId: string | undefined, layoutKey: string) {
   const listRef = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState<IndicatorBox | null>(null);
 
@@ -56,7 +56,7 @@ function useIndicator(selectedId: string | undefined) {
     const observer = new ResizeObserver(measure);
     observer.observe(list);
     return () => observer.disconnect();
-  }, [selectedId]);
+  }, [selectedId, layoutKey]);
 
   return { listRef, box };
 }
@@ -64,9 +64,14 @@ function useIndicator(selectedId: string | undefined) {
 /** Switch between sibling panels of content. Arrow keys, Home and End move between tabs. */
 export function Tabs({ label, items, value, defaultValue, onValueChange, className }: TabsProps) {
   const baseId = useId();
-  const [inner, setInner] = useState(defaultValue ?? items.find((item) => !item.isDisabled)?.id);
-  const selectedId = value ?? inner;
-  const { listRef, box } = useIndicator(selectedId);
+  const [inner, setInner] = useState(defaultValue);
+  const chosenId = value ?? inner;
+  const isSelectable = items.some((item) => item.id === chosenId && !item.isDisabled);
+  // Falls back to the first enabled tab when the chosen one is missing, removed or disabled.
+  const selectedId = isSelectable ? chosenId : items.find((item) => !item.isDisabled)?.id;
+  // Changes whenever a tab is added, removed or relabelled, all of which can move the indicator.
+  const layoutKey = items.map((item) => `${item.id}:${item.label}`).join("\n");
+  const { listRef, box } = useIndicator(selectedId, layoutKey);
   const indicatorVars = box ? ({ "--pz-x": `${box.offset}px`, "--pz-w": `${box.size}px` } as CSSProperties) : undefined;
 
   const select = (id: string) => {

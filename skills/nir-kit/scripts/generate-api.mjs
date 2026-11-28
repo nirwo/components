@@ -12,7 +12,7 @@ if (!sourceDir) {
 }
 
 const outputDir = join(dirname(fileURLToPath(import.meta.url)), "..", "references");
-const PRIVATE_FILES = new Set(["OverlayParts"]);
+const PRIVATE_FILES = new Set(["OverlayParts", "CarouselControls"]);
 const CORE_GROUP = "core";
 
 /** Returns the text of one declaration: from `start` to the first `;` outside any bracket. */

@@ -18,7 +18,7 @@ export type HeatmapDay = {
 
 export type HeatmapProps = {
   title: string;
-  /** One entry per day, consecutive, oldest first. Reads best with up to about 26 weeks. */
+  /** One entry per day, consecutive, oldest first. Reads best with up to about 26 weeks. Unreadable dates are skipped. */
   days: ReadonlyArray<HeatmapDay>;
   /** What a value counts, e.g. "listens". */
   unit: string;
@@ -36,6 +36,8 @@ export type HeatmapProps = {
 type Week = Array<HeatmapDay | null>;
 
 const toDate = (date: string) => new Date(`${date}T00:00:00Z`);
+/** False for a day whose `date` is not a readable calendar date; such days are left out of the grid. */
+const hasValidDate = (day: HeatmapDay) => !Number.isNaN(toDate(day.date).getTime());
 const busiestOf = (days: ReadonlyArray<HeatmapDay>) => days.reduce((best, day) => (day.value > best.value ? day : best));
 const totalOf = (days: ReadonlyArray<HeatmapDay>) => days.reduce((sum, day) => sum + day.value, 0);
 
@@ -133,7 +135,7 @@ function Grid({ weeks, steps, labels, wording }: { weeks: Week[]; steps: number;
 /** Calendar grid of daily values, weeks as columns, with a per-week table for screen readers. */
 export function Heatmap({
   title,
-  days,
+  days: allDays,
   unit,
   steps = 5,
   weekStartsOn = 1,
@@ -144,6 +146,7 @@ export function Heatmap({
   className,
 }: HeatmapProps) {
   const titleId = useId();
+  const days = allDays.filter(hasValidDate);
   const Heading = `h${headingLevel}` as const;
   const dayLabel = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   const wording = { unit, format, dayLabel };

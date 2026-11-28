@@ -7,6 +7,8 @@ import { Surface } from "./Surface";
 const INITIALS_LENGTH = 2;
 const DEEPEST_HEADING = 6;
 const NAME_HUE_SPREAD = 7;
+/** Sorts events whose date cannot be read after every real date. */
+const UNDATED_TIME = Number.MIN_SAFE_INTEGER;
 
 export type ActivityEvent = {
   id: string;
@@ -28,10 +30,16 @@ export type ActivityFeedProps = {
   timeZone?: string;
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   emptyText?: string;
+  /** Heading for events whose `at` is not a readable date. */
+  undatedLabel?: string;
   className?: string;
 };
 
 type Day = { key: string; label: string; events: ActivityEvent[] };
+type DayWording = { locale: string; timeZone: string; undatedLabel: string };
+
+const isDated = (event: ActivityEvent) => !Number.isNaN(Date.parse(event.at));
+const sortTime = (event: ActivityEvent) => (isDated(event) ? Date.parse(event.at) : UNDATED_TIME);
 
 function initialsOf(name: string): string {
   return name
@@ -42,13 +50,13 @@ function initialsOf(name: string): string {
     .join("");
 }
 
-/** Newest first, split wherever the calendar day changes in the given zone. */
-function groupByDay(events: ReadonlyArray<ActivityEvent>, locale: string, timeZone: string): Day[] {
+/** Newest first, split wherever the calendar day changes in the given zone. Undated events come last. */
+function groupByDay(events: ReadonlyArray<ActivityEvent>, { locale, timeZone, undatedLabel }: DayWording): Day[] {
   const dayLabel = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone });
-  const sorted = [...events].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  const sorted = [...events].sort((a, b) => sortTime(b) - sortTime(a));
   const days: Day[] = [];
   for (const event of sorted) {
-    const label = dayLabel.format(new Date(event.at));
+    const label = isDated(event) ? dayLabel.format(new Date(event.at)) : undatedLabel;
     const current = days[days.length - 1];
     if (current?.label === label) current.events.push(event);
     else days.push({ key: event.id, label, events: [event] });
@@ -64,6 +72,7 @@ export function ActivityFeed({
   timeZone = "UTC",
   headingLevel = 3,
   emptyText = "Nothing has happened here yet.",
+  undatedLabel = "Date unknown",
   className,
 }: ActivityFeedProps) {
   const titleId = useId();
@@ -77,7 +86,7 @@ export function ActivityFeed({
         {title}
       </Heading>
       {events.length === 0 ? <p className="pz-widget__empty">{emptyText}</p> : null}
-      {groupByDay(events, locale, timeZone).map((day) => (
+      {groupByDay(events, { locale, timeZone, undatedLabel }).map((day) => (
         <section key={day.key} className="pz-feed__day">
           <DayHeading className="pz-feed__date">{day.label}</DayHeading>
           <ol className="pz-feed__list">
@@ -94,9 +103,13 @@ export function ActivityFeed({
                   <strong>{event.actor}</strong> {event.action}
                   {event.target ? <em className="pz-feed__target"> {event.target}</em> : null}
                 </p>
-                <time className="pz-feed__time" dateTime={event.at}>
-                  {clock.format(new Date(event.at))}
-                </time>
+                {isDated(event) ? (
+                  <time className="pz-feed__time" dateTime={event.at}>
+                    {clock.format(new Date(event.at))}
+                  </time>
+                ) : (
+                  <span className="pz-feed__time">{event.at}</span>
+                )}
               </li>
             ))}
           </ol>

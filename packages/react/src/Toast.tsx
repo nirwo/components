@@ -175,7 +175,8 @@ export function ToastProvider({
   const show = useCallback<ShowToast>(
     (options) => {
       nextId.current += 1;
-      const record = { duration, ...options, id: nextId.current, isLeaving: false };
+      // An option passed as undefined must not erase the default.
+      const record = { ...options, duration: options.duration ?? duration, id: nextId.current, isLeaving: false };
       setToasts((current) => [...current, record]);
     },
     [duration],

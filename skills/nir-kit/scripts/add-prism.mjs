@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Copies Prism into a project so it deploys anywhere, with no link back to this repo.
-// Usage: node add-prism.mjs <target-dir> [--html | --elements | --astro] [--update]
+// Usage: node add-prism.mjs <target-dir> [--html | --elements | --astro | --vue] [--update]
 //   <target-dir>  e.g. /path/to/site/src/prism (created if missing)
 //   --html        framework-free build: one flattened prism.css plus the behaviour modules
 //   --elements    custom elements build: prism.css plus the <pz-*> element modules
 //   --astro       Astro build: prism.css plus the .astro components and their behaviours
+//   --vue         Vue 3 build: prism.css plus the single-file components
 //   --update      overwrite an existing copy with the current kit
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -15,20 +16,22 @@ const targetArg = args.find((arg) => !arg.startsWith("--"));
 const isHtml = args.includes("--html");
 const isElements = args.includes("--elements");
 const isAstro = args.includes("--astro");
+const isVue = args.includes("--vue");
 const isUpdate = args.includes("--update");
-const buildCount = [isHtml, isElements, isAstro].filter(Boolean).length;
+const buildCount = [isHtml, isElements, isAstro, isVue].filter(Boolean).length;
 if (!targetArg || buildCount > 1) {
-  console.error("Usage: node add-prism.mjs <target-dir> [--html | --elements | --astro] [--update]");
+  console.error("Usage: node add-prism.mjs <target-dir> [--html | --elements | --astro | --vue] [--update]");
   process.exit(1);
 }
 
-// This file lives at <repo>/skills/prism-kit/scripts, also when the skill is reached through a symlink.
+// This file lives at <repo>/skills/nir-kit/scripts, also when the skill is reached through a symlink.
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const componentSource = join(repoRoot, "packages", "react", "src");
 const tokensFile = join(repoRoot, "packages", "tokens", "tokens.css");
 const htmlPackage = join(repoRoot, "packages", "html");
 const elementsPackage = join(repoRoot, "packages", "elements");
 const astroPackage = join(repoRoot, "packages", "astro");
+const vuePackage = join(repoRoot, "packages", "vue");
 const target = resolve(targetArg);
 
 if (!existsSync(componentSource) || !existsSync(tokensFile) || !existsSync(htmlPackage)) {
@@ -50,7 +53,15 @@ function flattenCss(file) {
 
 mkdirSync(target, { recursive: true });
 
-if (isAstro) {
+if (isVue) {
+  writeFileSync(join(target, "prism.css"), flattenCss(join(htmlPackage, "prism.css")));
+  cpSync(join(vuePackage, "src"), join(target, "vue"), { recursive: true });
+  console.log(`Prism for Vue copied to ${target}`);
+  console.log("Once, in the app's entry file:");
+  console.log(`  import "<path>/prism.css";`);
+  console.log("Then in any component:");
+  console.log(`  import { PrismScope, Button } from "<path>/vue";`);
+} else if (isAstro) {
   // The components import the behaviours by relative path, so both keep their folder layout.
   writeFileSync(join(target, "prism.css"), flattenCss(join(htmlPackage, "prism.css")));
   cpSync(join(htmlPackage, "src"), join(target, "html", "src"), { recursive: true });

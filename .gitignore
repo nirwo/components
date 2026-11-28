@@ -9,3 +9,6 @@ tsconfig.tsbuildinfo
 # Astro demo site
 packages/astro/demo/dist
 packages/astro/demo/.astro
+
+# Vue demo app
+packages/vue/demo/dist

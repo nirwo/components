@@ -1,28 +1,30 @@
 ---
-name: prism-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React, as Astro components, as custom elements for Vue, Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+name: nir-kit
+description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
-# Prism kit
+# nir-kit
 
-Prism is a React 19 component kit written by the user. One number, the hue, sets every colour. The
+nir-kit is the skill for Prism, a component kit written by the user, with React as its reference build. One number, the hue, sets every colour. The
 source lives in the `componentsreact` repository, three folders above this file
-(`packages/react/src`, `packages/tokens/tokens.css`, `packages/astro`, `packages/elements` and `packages/html`). It is not published
+(`packages/react/src`, `packages/tokens/tokens.css`, `packages/vue`, `packages/astro`, `packages/elements` and `packages/html`). It is not published
 to npm.
 
-**Pick the build first.** There are four, with the same components and the same stylesheet:
+**Pick the build first.** There are five, with the same components and the same stylesheet:
 
 - **React** (Next.js, Vite + React): the components described below.
 - **Astro** (`.astro` components, server-rendered, no script for static ones): for Astro sites.
   Read `references/astro.md`.
-- **Custom elements** (`<pz-tabs>`, `<pz-hero>`): for Vue, Svelte, Angular, htmx, server
+- **Vue** (single-file components with `v-model`, emits and slots): for Vue 3 and Nuxt. Read
+  `references/vue.md`.
+- **Custom elements** (`<pz-tabs>`, `<pz-hero>`): for Svelte, Angular, htmx, server
   templates or hand-written pages. Read `references/elements.md`.
 - **Plain HTML**: markup recipes plus a small script, for pages that must render before any
   script runs or where custom tags are not wanted. Read `references/html.md`.
 
-For the last three, read the reference for setup, then come back here for sections 2 to 4, which
-apply to every build. There are no native Vue or Svelte components; use the custom elements there
-and say so.
+For the last four, read the reference for setup, then come back here for sections 2 to 4, which
+apply to every build. There are no native Svelte components; use the custom elements there and
+say so.
 
 Reach for a Prism component before writing markup by hand. The kit already handles keyboard
 support, focus, reduced motion, dark mode and narrow layouts, so hand-rolled equivalents are
@@ -226,5 +228,6 @@ node <this-skill>/scripts/generate-api.mjs <repo>/packages/react/src
 ```
 
 New components also need a line in the table in section 4. The custom element reference is
-written by hand in `packages/elements/docs/<group>.md`, and the Astro one in
-`packages/astro/docs/<group>.md`; update the matching entries there too.
+written by hand in `packages/elements/docs/<group>.md`, and the Astro and Vue ones in
+`packages/astro/docs/<group>.md` and `packages/vue/docs/<group>.md`; update the matching entries
+there too.

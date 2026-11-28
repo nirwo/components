@@ -72,6 +72,12 @@ export function LiveCounter({
   const [inner, setInner] = useState(defaultIsPaused);
   const [frozen, setFrozen] = useState<number | null>(null);
   const isHeld = isPaused ?? inner;
+  const [wasHeld, setWasHeld] = useState(isHeld);
+  // Freezes the figure at the moment of pausing, whether the button or the `isPaused` prop paused it.
+  if (wasHeld !== isHeld) {
+    setWasHeld(isHeld);
+    setFrozen(isHeld ? value : null);
+  }
   const snapshot = useSnapshot(value, isHeld, announceEveryMs);
   const shown = isHeld ? (frozen ?? snapshot.now) : value;
   const change = describeChange(shown - snapshot.before, format);
@@ -79,7 +85,6 @@ export function LiveCounter({
 
   const toggle = () => {
     const next = !isHeld;
-    setFrozen(next ? value : null);
     setInner(next);
     onPausedChange?.(next);
   };
