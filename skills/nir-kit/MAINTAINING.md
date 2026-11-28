@@ -25,7 +25,9 @@ HTML, custom element, Astro and Vue projects. Regenerate it after any change und
 node tools/build-css.mjs
 ```
 
-`node tools/build-css.mjs --check` exits with an error when the committed file is stale.
+`node tools/build-css.mjs --check` exits with an error when the committed file is stale. A pre-commit hook
+in `.githooks` runs that check and stops the commit; `npm install` switches it on (it sets
+`core.hooksPath`), or run `git config core.hooksPath .githooks` once.
 
 ## Plugin folder
 
@@ -35,6 +37,9 @@ after editing `SKILL.md` or anything in `references/`:
 ```bash
 node tools/build-plugin.mjs
 ```
+
+The same pre-commit hook runs `node tools/build-plugin.mjs --check` and stops the commit when the
+plugin copy is stale.
 
 `skills/nir-kit/scripts/add-prism.mjs` does the same copies as the commands in the skill, plus
 safety checks, for use from a terminal in this repository.

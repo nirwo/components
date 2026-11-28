@@ -1,0 +1,23 @@
+#!/bin/sh
+# Stops a commit when a generated copy no longer matches its source:
+#   prebuilt/prism.css   built from the component styles; the plugin copies it into projects
+#   plugins/nir-kit      built from skills/nir-kit; the folder submitted to the plugin directory
+# Enabled by `npm install` (the "prepare" script) or: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+# $1 build script, $2 generated path
+check_generated() {
+  if ! node "$1" --check; then
+    echo "Commit stopped. Run: node $1 && git add $2" >&2
+    exit 1
+  fi
+  # The check reads the working folder, so also make sure the rebuilt copy is part of this commit.
+  if ! git diff --quiet -- "$2" || [ -n "$(git ls-files --others --exclude-standard -- "$2")" ]; then
+    echo "Commit stopped: $2 was rebuilt but is not staged. Run: git add $2" >&2
+    exit 1
+  fi
+}
+
+check_generated tools/build-css.mjs prebuilt/prism.css
+check_generated tools/build-plugin.mjs plugins/nir-kit
