@@ -76,7 +76,7 @@ The docs name paths inside the kit's repository (`<kit>/packages/vue/src/Tabs.vu
 - **Props** have the React names, defaults and shapes; in templates write them in kebab-case
   (`heading-level`) or camelCase. There is no `className`: `class`, `style`, native attributes and
   listeners fall through to the root element.
-- **Form fields pass attributes to the real control.** On fields whose root is a wrapper, `class`
+- **Form fields forward attributes to the real control.** On fields whose root is a wrapper, `class`
   and `style` stay on the wrapper and everything else (`name`, `required`, `placeholder`,
   `@blur`) goes to the native input, so fields submit with a plain `<form>`.
 - **State is `v-model`.** React's `value` + `onValueChange` is `v-model`; every stateful component
