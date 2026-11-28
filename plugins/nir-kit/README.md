@@ -25,9 +25,9 @@ the [install and onboarding guide](https://github.com/nirwo/components/blob/main
 
 Instructions and reference pages only. The components themselves live in the public repository
 <https://github.com/nirwo/components>. Each plugin version is pinned to one commit of that
-repository and the SHA-256 checksum of its archive; this version pins commit `a53bf09`. The first
+repository and the SHA-256 checksum of its archive; this version pins commit `348d3ba`. The first
 time the skill is used in a project, Claude tells you it will download that commit's archive into
-`~/.cache/nir-kit/a53bf09`, checks it against the checksum, and stops if it does not match. It then
+`~/.cache/nir-kit/348d3ba`, checks it against the checksum, and stops if it does not match. It then
 copies the build your project needs into the project. Nothing from the repository is run and
 nothing is installed from npm; the skill only copies files. The copies have no link back to the
 cache, so the project deploys anywhere.
