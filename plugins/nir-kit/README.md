@@ -17,6 +17,9 @@ In Claude Code, add the marketplace, then install the plugin from it:
 /plugin install nir-kit@nir-kit
 ```
 
+For the Claude desktop app, claude.ai, offline installs and a tour of what the skill can do, see
+the [install and onboarding guide](https://github.com/nirwo/components/blob/main/docs/install.md).
+
 ## What the plugin contains
 
 Instructions and reference pages only. The components themselves live in the public repository
