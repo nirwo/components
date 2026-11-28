@@ -1,0 +1,30 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * A modal on the native `<dialog>`: focus trap, Escape and focus return come from the browser.
+ * The default slot is the body and the `actions` slot the buttons. It starts closed: any element
+ * with `data-pz-dialog-open="<id>"` opens it, any element inside it with `data-pz-dialog-close`
+ * closes it (or call `dialog.showModal()` / `dialog.close()`). There is no `open` / `onClose`
+ * as in React: listen for the native `close` event, which also fires for Escape.
+ */
+interface Props {
+  /** The id that `data-pz-dialog-open` points at. Generated when left out. */
+  id?: string;
+  title: string;
+  class?: string;
+}
+
+const { id = uid("pz-dialog"), title, class: className } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog id={id} class:list={["pz-dialog", className]} aria-labelledby={titleId}>
+  <h2 id={titleId} class="pz-dialog__title">{title}</h2>
+  {Astro.slots.has("default") && <div class="pz-dialog__body"><slot /></div>}
+  {Astro.slots.has("actions") && <div class="pz-dialog__actions"><slot name="actions" /></div>}
+</dialog>
+
+<script>
+  import "./behaviour/core";
+</script>

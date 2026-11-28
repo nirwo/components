@@ -1,0 +1,26 @@
+{
+  "name": "@prism/vue",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prism as Vue 3 components: single-file components with v-model, emits and slots.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*.vue": "./src/*.vue"
+  },
+  "scripts": {
+    "dev": "vite demo --port 3240 --strictPort",
+    "build": "vite build demo",
+    "check": "vue-tsc --noEmit -p demo/tsconfig.json",
+    "ssr": "node demo/ssr-check.mjs"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "vite": "8.4.0",
+    "vue": "3.5.46",
+    "vue-tsc": "3.3.14"
+  }
+}

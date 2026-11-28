@@ -1,0 +1,20 @@
+---
+/**
+ * Optional home for toasts. Toasts are shown from a page script with `toast({ title, ... })`
+ * from "@prism/html", which creates this region by itself inside the first `.pz` element.
+ * Render `<ToastRegion />` once per page only to choose where the region lives, to name it on
+ * the server, or to give it a class. Static: no script. `configureToasts({ dismissLabel,
+ * duration })` sets the other defaults that `ToastProvider` took as props in React.
+ */
+interface Props {
+  /** Accessible name of the toast region. */
+  label?: string;
+  class?: string;
+}
+
+const { label = "Notifications", class: className } = Astro.props;
+---
+
+<section popover="manual" class:list={["pz-toasts", className]} aria-label={label}>
+  <ol class="pz-toasts__list" aria-live="polite" aria-relevant="additions text"></ol>
+</section>

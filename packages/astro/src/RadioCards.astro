@@ -1,0 +1,63 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Pick one option when each needs a title and a sentence of explanation. Arrow keys move the
+ * selection. Fires `pz:valuechange` with `{ value }` on the root.
+ */
+export interface RadioCardOption {
+  value: string;
+  title: string;
+  description?: string;
+  /** Short extra fact shown beside the title, e.g. a price. */
+  meta?: string;
+  isDisabled?: boolean;
+}
+
+interface Props {
+  label: string;
+  options: ReadonlyArray<RadioCardOption>;
+  /** Value of the option selected at first. */
+  defaultValue?: string;
+  hint?: string;
+  /** Form field name. Generated when omitted. */
+  name?: string;
+  class?: string;
+}
+
+const { label, options, defaultValue, hint, name, class: className } = Astro.props;
+const baseId = uid("pz-radio-cards");
+const groupName = name ?? baseId;
+const hintId = hint ? `${baseId}-hint` : undefined;
+---
+
+<fieldset class:list={["pz-radio-cards", className]} aria-describedby={hintId}>
+  <legend class="pz-label">{label}</legend>
+  <div class="pz-radio-cards__grid">
+    {
+      options.map((option) => (
+        <label class="pz-radio-cards__card">
+          <input
+            type="radio"
+            class="pz-radio-cards__input"
+            name={groupName}
+            value={option.value}
+            checked={option.value === defaultValue}
+            disabled={option.isDisabled}
+          />
+          <span class="pz-radio-cards__mark" aria-hidden="true" />
+          <span class="pz-radio-cards__text">
+            <span class="pz-radio-cards__title" dir="auto">{option.title}</span>
+            {option.description && <span class="pz-radio-cards__description" dir="auto">{option.description}</span>}
+          </span>
+          {option.meta && <span class="pz-radio-cards__meta">{option.meta}</span>}
+        </label>
+      ))
+    }
+  </div>
+  {hint && <p id={hintId} class="pz-hint">{hint}</p>}
+</fieldset>
+
+<script>
+  import "./behaviour/forms";
+</script>

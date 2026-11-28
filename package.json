@@ -11,6 +11,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@prism/react": "*",
+    "@prism/tokens": "*",
     "next": "^15.5.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
@@ -25,5 +27,8 @@
     "eslint-config-next": "^15.5.6",
     "tailwindcss": "^4.1.16",
     "typescript": "^5.9.3"
-  }
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

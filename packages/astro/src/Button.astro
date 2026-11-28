@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** A button. For navigation use a link with the same look: pass `href`. */
+interface Props extends Omit<HTMLAttributes<"button">, "class"> {
+  variant?: "primary" | "spark" | "quiet" | "glass" | "danger";
+  size?: "md" | "sm";
+  /** Renders a link styled as a button. Must be http, https, mailto, tel or relative. */
+  href?: string;
+  class?: string;
+}
+
+import { safeHref } from "./lib/url";
+
+// `slot` places the button in a parent component's slot; it must not reach the rendered element.
+const { variant = "primary", size = "md", href, type = "button", class: className, slot: _slot, ...rest } = Astro.props;
+---
+
+{
+  href === undefined ? (
+    <button type={type} class:list={["pz-btn", className]} data-variant={variant} data-size={size} {...rest}>
+      <slot />
+    </button>
+  ) : (
+    <a href={safeHref(href)} class:list={["pz-btn", className]} data-variant={variant} data-size={size}>
+      <slot />
+    </a>
+  )
+}

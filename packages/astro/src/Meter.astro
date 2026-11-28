@@ -1,0 +1,45 @@
+---
+import { finite } from "./lib/guard";
+import { uid } from "./lib/uid";
+
+/**
+ * A reading against a known limit; turns to the danger colour at 90% or more. No events.
+ * Update it at runtime with `setMeter(meter, { value, max, valueText })` from `@prism/html`.
+ */
+interface Props {
+  label: string;
+  value: number;
+  max?: number;
+  /** Text for the reading, e.g. "412 of 500 MB". Defaults to a percentage. */
+  valueText?: string;
+  class?: string;
+}
+
+const HIGH_RATIO = 0.9;
+const PERCENT = 100;
+const DEFAULT_MAX = 100;
+const { label, value, max = DEFAULT_MAX, valueText, class: className } = Astro.props;
+const id = uid("pz-meter");
+const safeMax = max > 0 ? max : 1;
+const ratio = Math.min(1, Math.max(0, finite("Meter value", value) / safeMax));
+const isHigh = ratio >= HIGH_RATIO;
+const reading = valueText ?? `${Math.round(ratio * PERCENT)}%`;
+---
+
+<div class:list={["pz-meter", className]} data-state={isHigh ? "high" : "ok"}>
+  <div class="pz-meter__head">
+    <span class="pz-label" id={id}>{label}</span>
+    <span class="pz-meter__value">{isHigh ? `${reading}, nearly full` : reading}</span>
+  </div>
+  <div
+    class="pz-meter__bar"
+    role="meter"
+    aria-labelledby={id}
+    aria-valuemin="0"
+    aria-valuemax={safeMax}
+    aria-valuenow={Math.min(safeMax, Math.max(0, value))}
+    aria-valuetext={reading}
+  >
+    <div class="pz-meter__fill" style={`inline-size: ${ratio * PERCENT}%`}></div>
+  </div>
+</div>

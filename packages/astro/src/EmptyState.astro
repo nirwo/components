@@ -1,0 +1,28 @@
+---
+import { headingTag } from "./lib/heading";
+
+/**
+ * Fills a view that has no content yet and points at the one thing to do about it. Static: no script.
+ * Slots: default (one sentence that says what to do next; it is wrapped in a <p>, so pass text
+ * and inline markup only), `illustration` (decorative picture or icon, hidden from assistive
+ * tech), `action` (the single main action, usually a Button).
+ */
+interface Props {
+  title: string;
+  /** Heading level for the title, to fit the page outline. */
+  headingLevel?: 2 | 3 | 4;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 3;
+
+const { title, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const Heading = headingTag(headingLevel);
+---
+
+<div class:list={["pz-empty", className]}>
+  {Astro.slots.has("illustration") && <div class="pz-empty__art" aria-hidden="true"><slot name="illustration" /></div>}
+  <Heading class="pz-empty__title" dir="auto">{title}</Heading>
+  {Astro.slots.has("default") && <p class="pz-empty__copy"><slot /></p>}
+  {Astro.slots.has("action") && <div class="pz-empty__action"><slot name="action" /></div>}
+</div>

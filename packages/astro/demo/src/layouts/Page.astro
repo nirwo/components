@@ -1,0 +1,36 @@
+---
+import "../../../../html/prism.css";
+import PrismScope from "../../../src/PrismScope.astro";
+
+interface Props {
+  title: string;
+  hue?: number;
+}
+
+const { title, hue } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`Prism for Astro: ${title}`}</title>
+  </head>
+  <body style="margin: 0">
+    <PrismScope hue={hue} style="background: var(--pz-ground); min-block-size: 100dvh">
+      <main class="demo-page">
+        <h1>{title}</h1>
+        <slot />
+      </main>
+    </PrismScope>
+  </body>
+</html>
+
+<style is:global>
+  /* Page layout for the demos only; none of it is part of Prism. */
+  .demo-page { display: grid; gap: 48px; max-inline-size: 1120px; margin-inline: auto; padding: 32px clamp(16px, 4vw, 40px) 64px; }
+  .demo-page > section { display: grid; gap: 16px; min-inline-size: 0; }
+  .demo-page > section > * { min-inline-size: 0; }
+  .demo-page h1, .demo-page > section > h2 { margin: 0; color: var(--pz-ink); font-family: var(--pz-font-display); }
+</style>

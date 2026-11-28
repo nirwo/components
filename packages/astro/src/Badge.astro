@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** A short status label. */
+interface Props extends Omit<HTMLAttributes<"span">, "class"> {
+  tone?: "neutral" | "primary" | "spark" | "danger";
+  class?: string;
+}
+
+const { tone = "neutral", class: className, ...rest } = Astro.props;
+---
+
+<span class:list={["pz-badge", className]} data-tone={tone} {...rest}><slot /></span>

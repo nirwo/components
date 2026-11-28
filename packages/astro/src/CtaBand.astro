@@ -1,0 +1,34 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Closing call to action on a band of the primary colour. Use once, near the end of a page.
+ * The `actions` slot takes one or two `<Button>`s; they recolour themselves to read on the band.
+ * Static: no script, no events.
+ */
+interface Props {
+  headline: string;
+  /** One sentence that removes the last doubt. For markup use the `body` slot instead. */
+  body?: string;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const { headline, body, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const titleId = uid("pz-cta-title");
+const Title = headingTag(headingLevel);
+const hasBody = Boolean(body) || Astro.slots.has("body");
+---
+
+<section class:list={["pz-section", "pz-cta", className]} aria-labelledby={titleId}>
+  <div class="pz-cta__inner">
+    <div>
+      <Title id={titleId} class="pz-section__title">{headline}</Title>
+      {hasBody && <p class="pz-section__lede"><slot name="body">{body}</slot></p>}
+    </div>
+    <div class="pz-cta__actions"><slot name="actions" /></div>
+  </div>
+</section>

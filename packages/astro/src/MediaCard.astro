@@ -1,0 +1,50 @@
+---
+import { headingTag } from "./lib/heading";
+import { safeHref } from "./lib/url";
+
+/**
+ * Card for a piece of content. The whole card opens it, and one extra action can sit on top. Static.
+ * Slots: `media` (artwork, treated as decoration: the title names the card), `meta` (in place of the
+ * `meta` prop when the line needs markup) and `action` (one separate control, such as a save button;
+ * it sits above the card link, never inside it).
+ */
+interface Props {
+  title: string;
+  /** Where the card goes. The title is the link and its hit area covers the whole card. */
+  href: string;
+  description?: string;
+  /** One short line such as a date or a duration. */
+  meta?: string;
+  headingLevel?: 2 | 3 | 4;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 3;
+
+const { title, href, description, meta, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const Heading = headingTag(headingLevel);
+const hasMeta = Astro.slots.has("meta") || Boolean(meta);
+const hasAction = Astro.slots.has("action");
+---
+
+<article class:list={["pz-media", className]}>
+  {
+    Astro.slots.has("media") && (
+      <div class="pz-media__slot">
+        <slot name="media" />
+      </div>
+    )
+  }
+  <div class="pz-media__body">
+    <Heading class="pz-media__title"><a class="pz-media__link" href={safeHref(href)} dir="auto">{title}</a></Heading>
+    {description && <p class="pz-media__description" dir="auto">{description}</p>}
+    {
+      (hasMeta || hasAction) && (
+        <div class="pz-media__foot">
+          {hasMeta && <p class="pz-media__meta"><slot name="meta">{meta}</slot></p>}
+          {hasAction && <div class="pz-media__action"><slot name="action" /></div>}
+        </div>
+      )
+    }
+  </div>
+</article>

@@ -1,0 +1,39 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * A "used by" row: a caption and an evenly spaced list of names or logos. An item is a name, or
+ * `{ id, name }` whose logo is the slot named after `id` (an img with alt text, or an svg with a
+ * label); the name is shown when that slot is empty. Static: no script, no events.
+ */
+export interface LogoItem {
+  /** Names this item's logo slot. */
+  id: string;
+  /** Shown when no logo is slotted in. */
+  name: string;
+}
+
+interface Props {
+  /** Visible caption, e.g. who these names are. It also names the list. */
+  caption: string;
+  /** Names as text, or `{ id, name }` for a logo passed as a slot. */
+  items: ReadonlyArray<string | LogoItem>;
+  class?: string;
+}
+
+const { caption, items, class: className } = Astro.props;
+const captionId = uid("pz-logos-caption");
+---
+
+<div class:list={["pz-section", "pz-logos", className]}>
+  <div class="pz-logos__layout">
+    <p id={captionId} class="pz-logos__caption">{caption}</p>
+    <ul class="pz-logos__list" aria-labelledby={captionId}>
+      {
+        items.map((item) => (
+          <li class="pz-logos__item">{typeof item === "string" ? item : <slot name={item.id}>{item.name}</slot>}</li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+---
+/**
+ * Small chip for something the user has applied and can take away again, such as a topic or a filter.
+ * A removable tag fires `pz:remove` with `{ label }` just before the behaviour takes it off the page.
+ */
+interface Props {
+  label: string;
+  /** Shows a small dot before the label. */
+  hasDot?: boolean;
+  /** Gives the tag a remove button. */
+  isRemovable?: boolean;
+  /** Verb used to name the remove button, followed by the label. */
+  removeLabel?: string;
+  class?: string;
+}
+
+const { label, hasDot = false, isRemovable = false, removeLabel = "Remove", class: className } = Astro.props;
+---
+
+<span class:list={["pz-tag", className]} data-removable={isRemovable ? "" : undefined}>
+  {hasDot && <span class="pz-tag__dot" aria-hidden="true" />}
+  <span class="pz-tag__label" dir="auto">{label}</span>
+  {
+    isRemovable && (
+      <button type="button" class="pz-tag__remove" aria-label={`${removeLabel} ${label}`}>
+        <svg class="pz-tag__cross" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" />
+        </svg>
+      </button>
+    )
+  }
+  {/* Astro prints this script next to the first Tag on a page. Inside the tag it is removed with it; beside it, it would stop the behaviour from taking an emptied li away. */}
+  <script>
+    import "./behaviour/display";
+  </script>
+</span>

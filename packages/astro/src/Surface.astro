@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** A panel. Put anything inside. */
+interface Props extends Omit<HTMLAttributes<"div">, "class"> {
+  tone?: "raised" | "sunken";
+  class?: string;
+}
+
+const { tone = "raised", class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["pz-surface", className]} data-tone={tone} {...rest}><slot /></div>

@@ -1,0 +1,608 @@
+<!-- pz:UptimeBars
+Status history. No JS. Ids must be unique per page (the title id is referenced by aria-labelledby).
+Change: the title, the figure (uptime to two decimals), the note, and one <li> per service. Each
+service has one .pz-uptime__bar per day, oldest first, with data-state="ok" | "degraded" | "down".
+Write the summary beside the name to match the bars: "No incidents in 30 days", or the counts, down
+first: "1 down, 2 degraded in 30 days". The bars are aria-hidden, so that sentence is what screen
+readers get. No services: put <p class="pz-widget__empty">No services are being monitored yet.</p>
+before the empty <ul class="pz-uptime__rows"> and leave the legend out.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="status-title">
+  <h3 id="status-title" class="pz-widget__title">Tideline status</h3>
+  <div>
+    <p class="pz-widget__figure">99.82%</p>
+    <p class="pz-widget__note">uptime over the last 30 days</p>
+  </div>
+  <ul class="pz-uptime__rows">
+    <li>
+      <div class="pz-uptime__meta">
+        <span class="pz-uptime__name">Episode player</span>
+        <span class="pz-widget__note">No incidents in 30 days</span>
+      </div>
+      <div class="pz-uptime__bars" aria-hidden="true">
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+      </div>
+    </li>
+    <li>
+      <div class="pz-uptime__meta">
+        <span class="pz-uptime__name">Audio uploads</span>
+        <span class="pz-widget__note">1 down, 2 degraded in 30 days</span>
+      </div>
+      <div class="pz-uptime__bars" aria-hidden="true">
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="degraded"></span><span class="pz-uptime__bar" data-state="down"></span><span class="pz-uptime__bar" data-state="degraded"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+      </div>
+    </li>
+    <li>
+      <div class="pz-uptime__meta">
+        <span class="pz-uptime__name">Podcast feeds</span>
+        <span class="pz-widget__note">1 degraded in 30 days</span>
+      </div>
+      <div class="pz-uptime__bars" aria-hidden="true">
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="degraded"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+      </div>
+    </li>
+    <li>
+      <div class="pz-uptime__meta">
+        <span class="pz-uptime__name">Transcripts</span>
+        <span class="pz-widget__note">1 down, 2 degraded in 30 days</span>
+      </div>
+      <div class="pz-uptime__bars" aria-hidden="true">
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="down"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+        <span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="degraded"></span>
+        <span class="pz-uptime__bar" data-state="degraded"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span><span class="pz-uptime__bar" data-state="ok"></span>
+      </div>
+    </li>
+  </ul>
+  <ul class="pz-uptime__legend">
+    <li><span class="pz-uptime__bar" data-state="ok" aria-hidden="true"></span>Fine</li>
+    <li><span class="pz-uptime__bar" data-state="degraded" aria-hidden="true"></span>Degraded</li>
+    <li><span class="pz-uptime__bar" data-state="down" aria-hidden="true"></span>Down</li>
+  </ul>
+</div>
+<!-- /pz:UptimeBars -->
+
+<!-- pz:LiveCounter
+A live number with a pause button. Ids must be unique per page.
+State: data-pz-value (required, the raw number) on the widget; aria-live on the .pz-sr line is
+"polite" while live and "off" while paused; the badge is data-tone="primary" with class
+pz-live__badge while live, data-tone="neutral" without it while paused. To start paused, write the
+markup that way: aria-live="off", badge "Paused" (neutral, no pz-live__badge), button "Resume updates".
+Optional: data-pz-locale and data-pz-number-format (JSON options for Intl.NumberFormat) decide how
+numbers are printed; data-pz-announce-ms (default 10000) is how often screen readers hear the value.
+JS: init() wires the button. Feed readings with setLiveCounterValue(widget, number); it rewrites the
+figure, the "Up 7 from a moment ago" line and, on the slow clock, the screen-reader line. While
+paused the figure holds still and nothing is announced. setLiveCounterPaused(widget, boolean) pauses
+from code. Event: pz:pausedchange on the widget, detail { isPaused }, when the button is used.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="listeners-title"
+     data-pz-value="1284"
+     data-pz-locale="en-US">
+  <div class="pz-widget__head">
+    <h3 id="listeners-title" class="pz-widget__title">Listening right now</h3>
+    <span class="pz-badge pz-live__badge" data-tone="primary">Live</span>
+  </div>
+  <div>
+    <p class="pz-widget__figure">1,284</p>
+    <p class="pz-widget__note">people across all episodes</p>
+  </div>
+  <p class="pz-trend" data-direction="flat">No change from a moment ago</p>
+  <p class="pz-sr" aria-live="polite" aria-atomic="true">1,284 people across all episodes</p>
+  <button type="button" class="pz-btn pz-widget__action" data-variant="quiet" data-size="md">Pause updates</button>
+</div>
+<!-- /pz:LiveCounter -->
+
+<!-- pz:PlanUsage
+Usage against plan limits. No JS. Ids must be unique per page: the title, and one per meter label
+(each is referenced by that meter's aria-labelledby).
+Per line change: the label, aria-valuemax (the limit), aria-valuenow (used, clamped to 0..limit),
+aria-valuetext ("46.8 of 50 GB") and the fill width, inline-size = used / limit * 100%. At 90% or
+more set data-state="high" on .pz-meter and add ", nearly full" to the visible .pz-meter__value;
+otherwise data-state="ok". Write the summary sentence to match: none near the limit, "Everything is
+well within your plan."; one, "Audio storage is close to its limit."; more, "2 of 4 are close to
+their limits: Audio storage, Transcript minutes." The plan badge and the .pz-widget__action block
+are optional. To change a meter later, setMeter() from the core module does the arithmetic.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="plan-title">
+  <div class="pz-widget__head">
+    <h3 id="plan-title" class="pz-widget__title">This month on your plan</h3>
+    <span class="pz-badge" data-tone="primary">Studio plan</span>
+  </div>
+  <p class="pz-widget__note">2 of 4 are close to their limits: Audio storage, Transcript minutes.</p>
+  <ul class="pz-plan__lines">
+    <li>
+      <div class="pz-meter" data-state="high">
+        <div class="pz-meter__head">
+          <span class="pz-label" id="plan-storage-label">Audio storage</span>
+          <span class="pz-meter__value">46.8 of 50 GB, nearly full</span>
+        </div>
+        <div class="pz-meter__bar" role="meter" aria-labelledby="plan-storage-label" aria-valuemin="0" aria-valuemax="50" aria-valuenow="46.8" aria-valuetext="46.8 of 50 GB">
+          <div class="pz-meter__fill" style="inline-size:93.6%"></div>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="pz-meter" data-state="ok">
+        <div class="pz-meter__head">
+          <span class="pz-label" id="plan-episodes-label">Episodes published this month</span>
+          <span class="pz-meter__value">6 of 12</span>
+        </div>
+        <div class="pz-meter__bar" role="meter" aria-labelledby="plan-episodes-label" aria-valuemin="0" aria-valuemax="12" aria-valuenow="6" aria-valuetext="6 of 12">
+          <div class="pz-meter__fill" style="inline-size:50%"></div>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="pz-meter" data-state="high">
+        <div class="pz-meter__head">
+          <span class="pz-label" id="plan-transcripts-label">Transcript minutes</span>
+          <span class="pz-meter__value">568 of 600, nearly full</span>
+        </div>
+        <div class="pz-meter__bar" role="meter" aria-labelledby="plan-transcripts-label" aria-valuemin="0" aria-valuemax="600" aria-valuenow="568" aria-valuetext="568 of 600">
+          <div class="pz-meter__fill" style="inline-size:94.66666666666667%"></div>
+        </div>
+      </div>
+    </li>
+    <li>
+      <div class="pz-meter" data-state="ok">
+        <div class="pz-meter__head">
+          <span class="pz-label" id="plan-seats-label">Team seats</span>
+          <span class="pz-meter__value">3 of 5</span>
+        </div>
+        <div class="pz-meter__bar" role="meter" aria-labelledby="plan-seats-label" aria-valuemin="0" aria-valuemax="5" aria-valuenow="3" aria-valuetext="3 of 5">
+          <div class="pz-meter__fill" style="inline-size:60%"></div>
+        </div>
+      </div>
+    </li>
+  </ul>
+  <div class="pz-widget__action">
+    <button type="button" class="pz-btn" data-variant="primary" data-size="md">Move to the Network plan</button>
+  </div>
+</div>
+<!-- /pz:PlanUsage -->
+
+<!-- pz:NotificationStack
+Notifications with unread markers, a count, per-item dismiss and "Mark all read". Ids must be unique.
+State: data-unread on a .pz-notes__item marks it unread; an unread title also starts with
+<span class="pz-sr">Unread: </span>. The badge reads "2 unread" (data-tone="primary") or "None
+unread" (data-tone="neutral"). "Mark all read" is aria-disabled="true" when nothing is unread. The
+title keeps tabindex="-1": focus lands there when the last item is dismissed. Each dismiss button
+needs aria-label="Dismiss: " plus the title. The body paragraph and datetime are optional.
+Optional: data-pz-id on an item (reported in the dismiss event); data-pz-empty-text on the widget.
+JS: init() wires it. Dismiss removes the item, moves focus to the next item's button (else the
+previous, else the title) and updates the badge. When the list empties, <p class="pz-widget__empty">
+You are all caught up.</p> appears before the list and "Mark all read" is removed.
+pushNotification(widget, { id, title, body, time, dateTime, isUnread }) adds one at the top.
+Events on the widget: pz:dismiss, detail { id, item }; pz:markallread, detail { count }.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="inbox-title">
+  <div class="pz-widget__head">
+    <h3 id="inbox-title" tabindex="-1" class="pz-widget__title">Studio inbox</h3>
+    <span class="pz-badge" data-tone="primary" aria-live="polite">2 unread</span>
+  </div>
+  <ul class="pz-notes__list">
+    <li class="pz-notes__item" data-pz-id="n1" data-unread>
+      <span class="pz-notes__mark" aria-hidden="true"></span>
+      <div>
+        <p class="pz-notes__title" dir="auto"><span class="pz-sr">Unread: </span>Mei Tanaka approved her episode</p>
+        <p class="pz-widget__note" dir="auto">Episode 48 is cleared to publish on Thursday.</p>
+        <time class="pz-notes__time" datetime="2026-11-27T09:48:00Z">12 minutes ago</time>
+      </div>
+      <button type="button" class="pz-notes__dismiss" aria-label="Dismiss: Mei Tanaka approved her episode"></button>
+    </li>
+    <li class="pz-notes__item" data-pz-id="n2" data-unread>
+      <span class="pz-notes__mark" aria-hidden="true"></span>
+      <div>
+        <p class="pz-notes__title" dir="auto"><span class="pz-sr">Unread: </span>Audio storage is 94% full</p>
+        <p class="pz-widget__note" dir="auto">Remove old raw recordings or move to a larger plan.</p>
+        <time class="pz-notes__time" datetime="2026-11-27T09:00:00Z">1 hour ago</time>
+      </div>
+      <button type="button" class="pz-notes__dismiss" aria-label="Dismiss: Audio storage is 94% full"></button>
+    </li>
+    <li class="pz-notes__item" data-pz-id="n3">
+      <span class="pz-notes__mark" aria-hidden="true"></span>
+      <div>
+        <p class="pz-notes__title" dir="auto">Transcript ready for episode 47</p>
+        <time class="pz-notes__time" datetime="2026-11-26T16:20:00Z">Yesterday at 16:20</time>
+      </div>
+      <button type="button" class="pz-notes__dismiss" aria-label="Dismiss: Transcript ready for episode 47"></button>
+    </li>
+    <li class="pz-notes__item" data-pz-id="n4">
+      <span class="pz-notes__mark" aria-hidden="true"></span>
+      <div>
+        <p class="pz-notes__title" dir="auto">Rafael Souza accepted your guest invitation</p>
+        <p class="pz-widget__note" dir="auto">He suggested recording on 3 December.</p>
+        <time class="pz-notes__time" datetime="2026-11-24T11:05:00Z">Tuesday at 11:05</time>
+      </div>
+      <button type="button" class="pz-notes__dismiss" aria-label="Dismiss: Rafael Souza accepted your guest invitation"></button>
+    </li>
+  </ul>
+  <button type="button" class="pz-btn pz-widget__action" data-variant="quiet" data-size="md" aria-disabled="false">Mark all read</button>
+</div>
+<!-- /pz:NotificationStack -->
+
+<!-- pz:Leaderboard
+Ranked list, best first. No JS. Ids must be unique per page.
+Per row change: the rank, the initials (first letters of the first two words of the name, upper
+case), --pz-turn (set it to the rank; it picks the initials colour), the name, the score, and the
+movement. Movement is a .pz-trend with data-direction="up" | "down" | "flat"; the visible span holds
+the number of places (empty when flat) and the .pz-sr span says it in words: "up 2 places",
+"down 1 place", "no change". Mark the viewer's own row with aria-current="true" and add " (you)"
+after the name. No entries: put <p class="pz-widget__empty">No rankings yet.</p> before the empty
+<ol class="pz-board__list">.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="hosts-title">
+  <div class="pz-widget__head">
+    <h3 id="hosts-title" class="pz-widget__title">Hosts this season</h3>
+    <span class="pz-widget__note">Ranked by listens</span>
+  </div>
+  <ol class="pz-board__list">
+    <li class="pz-board__row">
+      <span class="pz-board__rank">1</span>
+      <span class="pz-initials" aria-hidden="true" style="--pz-turn:1">AO</span>
+      <span class="pz-board__name" dir="auto">Amara Okafor</span>
+      <span class="pz-trend" data-direction="up"><span aria-hidden="true">1</span><span class="pz-sr">up 1 place</span></span>
+      <span class="pz-board__score">61,200</span>
+    </li>
+    <li class="pz-board__row">
+      <span class="pz-board__rank">2</span>
+      <span class="pz-initials" aria-hidden="true" style="--pz-turn:2">JL</span>
+      <span class="pz-board__name" dir="auto">Jonas Lindqvist</span>
+      <span class="pz-trend" data-direction="down"><span aria-hidden="true">1</span><span class="pz-sr">down 1 place</span></span>
+      <span class="pz-board__score">58,940</span>
+    </li>
+    <li class="pz-board__row" aria-current="true">
+      <span class="pz-board__rank">3</span>
+      <span class="pz-initials" aria-hidden="true" style="--pz-turn:3">PN</span>
+      <span class="pz-board__name" dir="auto">Priya Nair (you)</span>
+      <span class="pz-trend" data-direction="up"><span aria-hidden="true">2</span><span class="pz-sr">up 2 places</span></span>
+      <span class="pz-board__score">44,310</span>
+    </li>
+    <li class="pz-board__row">
+      <span class="pz-board__rank">4</span>
+      <span class="pz-initials" aria-hidden="true" style="--pz-turn:4">TB</span>
+      <span class="pz-board__name" dir="auto">Tom Becker</span>
+      <span class="pz-trend" data-direction="flat"><span aria-hidden="true"></span><span class="pz-sr">no change</span></span>
+      <span class="pz-board__score">39,875</span>
+    </li>
+    <li class="pz-board__row">
+      <span class="pz-board__rank">5</span>
+      <span class="pz-initials" aria-hidden="true" style="--pz-turn:5">MT</span>
+      <span class="pz-board__name" dir="auto">Mei Tanaka</span>
+      <span class="pz-trend" data-direction="down"><span aria-hidden="true">2</span><span class="pz-sr">down 2 places</span></span>
+      <span class="pz-board__score">31,020</span>
+    </li>
+  </ol>
+</div>
+<!-- /pz:Leaderboard -->
+
+<!-- pz:RevenueCard
+Headline amount, change on the previous period, an area chart and a range switch (a Segmented from
+the core recipes; its radios share one name, unique per page, as is the title id).
+Static use: no JS, write the numbers in. Trend: (amount - previous) / previous * 100, one decimal,
+"Up 13.6% on the previous 30 days" with data-direction="up" | "down" | "flat" ("Level with the
+previous 30 days" at zero; "Nothing to compare from the previous 30 days" when previous is 0).
+Chart geometry, in a 100 by 40 box: point i of n sits at x = i * 100 / (n - 1) and
+y = 37 - (reading - lowest) / (highest - lowest) * 34, both to two decimals (3 units of padding top
+and bottom; a flat series sits at y = 37). The line path is "M" then "L" points; the area path is
+the same plus " L100 40 L0 40 Z". areaChartPaths(series) returns { line, area, low, high, viewBox }.
+Fewer than two readings: replace the <figure> with <p class="pz-widget__empty">No figures for this
+period yet.</p>. Also update the role="img" label and the Lowest / Highest caption.
+Switching ranges: put data-pz-ranges on the widget, a JSON array of { value, label, amount,
+previousAmount, series } whose value matches a radio. init() then redraws the amount, the trend and
+the chart when a range is picked. data-pz-locale and data-pz-number-format (JSON options for
+Intl.NumberFormat) format the amounts; data-pz-empty-text is optional.
+Event: pz:rangechange on the widget, detail { value, range }. selectRevenueRange(widget, value)
+picks a range from code, and redraws after you replace data-pz-ranges with new figures.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="revenue-title"
+     data-pz-locale="en-US"
+     data-pz-number-format='{"style":"currency","currency":"USD","maximumFractionDigits":0}'
+     data-pz-ranges='[
+       {"value": "7", "label": "7 days", "amount": 1284, "previousAmount": 1190, "series": [162, 171, 158, 190, 204, 187, 212]},
+       {"value": "30", "label": "30 days", "amount": 5236, "previousAmount": 4610, "series": [140, 152, 149, 161, 158, 170, 166, 181, 175, 169, 184, 190, 178, 186, 199, 162, 171, 158, 190, 204, 187, 212]},
+       {"value": "90", "label": "90 days", "amount": 13870, "previousAmount": 14420, "series": [1210, 1180, 1250, 1140, 1090, 1020, 980, 1040, 1010, 1120, 1190, 1284]}
+     ]'>
+  <h3 id="revenue-title" class="pz-widget__title">Supporter revenue</h3>
+  <div aria-live="polite">
+    <p class="pz-widget__figure">$5,236</p>
+    <p class="pz-trend" data-direction="up">Up 13.6% on the previous 30 days</p>
+  </div>
+  <figure class="pz-revenue__chart">
+    <div role="img" aria-label="Supporter revenue across the last 30 days. Lowest $140, highest $212.">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <path class="pz-revenue__area" d="M0.00 37.00 L4.76 31.33 L9.52 32.75 L14.29 27.08 L19.05 28.50 L23.81 22.83 L28.57 24.72 L33.33 17.64 L38.10 20.47 L42.86 23.31 L47.62 16.22 L52.38 13.39 L57.14 19.06 L61.90 15.28 L66.67 9.14 L71.43 26.61 L76.19 22.36 L80.95 28.50 L85.71 13.39 L90.48 6.78 L95.24 14.81 L100.00 3.00 L100 40 L0 40 Z"></path>
+        <path class="pz-revenue__line" d="M0.00 37.00 L4.76 31.33 L9.52 32.75 L14.29 27.08 L19.05 28.50 L23.81 22.83 L28.57 24.72 L33.33 17.64 L38.10 20.47 L42.86 23.31 L47.62 16.22 L52.38 13.39 L57.14 19.06 L61.90 15.28 L66.67 9.14 L71.43 26.61 L76.19 22.36 L80.95 28.50 L85.71 13.39 L90.48 6.78 L95.24 14.81 L100.00 3.00"></path>
+      </svg>
+    </div>
+    <figcaption class="pz-revenue__scale" aria-hidden="true"><span>Lowest $140</span><span>Highest $212</span></figcaption>
+  </figure>
+  <fieldset class="pz-seg">
+    <legend class="pz-label">Period</legend>
+    <div class="pz-seg__track" style="--pz-n:3;--pz-i:1">
+      <span class="pz-seg__thumb" aria-hidden="true"></span>
+      <label class="pz-seg__option"><input type="radio" name="revenue-period" value="7">7 days</label>
+      <label class="pz-seg__option"><input type="radio" name="revenue-period" checked value="30">30 days</label>
+      <label class="pz-seg__option"><input type="radio" name="revenue-period" value="90">90 days</label>
+    </div>
+  </fieldset>
+</div>
+<!-- /pz:RevenueCard -->
+
+<!-- pz:ActivityFeed
+Who did what and when, newest first, one <section class="pz-feed__day"> per calendar day. No JS.
+Ids must be unique per page. The day heading is one level below the title (h3 title, h4 days).
+Per event change: the initials (first letters of the first two words of the name), --pz-turn (the
+number of characters in the name, modulo 7: "Priya Nair" is 10 characters, so 3), the name in
+<strong>, the action, the target in <em class="pz-feed__target"> starting with a space (optional),
+and the time: datetime is the ISO timestamp, the text is HH:MM in 24-hour form in one fixed time
+zone. No events: <p class="pz-widget__empty">Nothing has happened here yet.</p> and no sections.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="activity-title">
+  <h3 id="activity-title" class="pz-widget__title">Studio activity</h3>
+  <section class="pz-feed__day">
+    <h4 class="pz-feed__date">Friday 27 November</h4>
+    <ol class="pz-feed__list">
+      <li class="pz-feed__event">
+        <span class="pz-initials" aria-hidden="true" style="--pz-turn:3">PN</span>
+        <p class="pz-feed__text" dir="auto"><strong>Priya Nair</strong> scheduled<em class="pz-feed__target"> Episode 48 for Thursday 07:00</em></p>
+        <time class="pz-feed__time" datetime="2026-11-27T09:52:00Z">09:52</time>
+      </li>
+      <li class="pz-feed__event">
+        <span class="pz-initials" aria-hidden="true" style="--pz-turn:3">MT</span>
+        <p class="pz-feed__text" dir="auto"><strong>Mei Tanaka</strong> approved the final cut of<em class="pz-feed__target"> Episode 48</em></p>
+        <time class="pz-feed__time" datetime="2026-11-27T09:48:00Z">09:48</time>
+      </li>
+      <li class="pz-feed__event">
+        <span class="pz-initials" aria-hidden="true" style="--pz-turn:1">JL</span>
+        <p class="pz-feed__text" dir="auto"><strong>Jonas Lindqvist</strong> left 4 comments on the show notes for<em class="pz-feed__target"> Episode 48</em></p>
+        <time class="pz-feed__time" datetime="2026-11-27T08:15:00Z">08:15</time>
+      </li>
+    </ol>
+  </section>
+  <section class="pz-feed__day">
+    <h4 class="pz-feed__date">Thursday 26 November</h4>
+    <ol class="pz-feed__list">
+      <li class="pz-feed__event">
+        <span class="pz-initials" aria-hidden="true" style="--pz-turn:5">AO</span>
+        <p class="pz-feed__text" dir="auto"><strong>Amara Okafor</strong> uploaded the raw recording for<em class="pz-feed__target"> Episode 49</em></p>
+        <time class="pz-feed__time" datetime="2026-11-26T17:31:00Z">17:31</time>
+      </li>
+      <li class="pz-feed__event">
+        <span class="pz-initials" aria-hidden="true" style="--pz-turn:3">TB</span>
+        <p class="pz-feed__text" dir="auto"><strong>Tom Becker</strong> invited<em class="pz-feed__target"> Rafael Souza as a guest</em></p>
+        <time class="pz-feed__time" datetime="2026-11-26T10:04:00Z">10:04</time>
+      </li>
+    </ol>
+  </section>
+  <section class="pz-feed__day">
+    <h4 class="pz-feed__date">Tuesday 24 November</h4>
+    <ol class="pz-feed__list">
+      <li class="pz-feed__event">
+        <span class="pz-initials" aria-hidden="true" style="--pz-turn:3">PN</span>
+        <p class="pz-feed__text" dir="auto"><strong>Priya Nair</strong> published<em class="pz-feed__target"> Episode 47</em></p>
+        <time class="pz-feed__time" datetime="2026-11-24T07:00:00Z">07:00</time>
+      </li>
+    </ol>
+  </section>
+</div>
+<!-- /pz:ActivityFeed -->
+
+<!-- pz:GoalRings
+Two or three goals as concentric rings with a legend. No JS. Ids must be unique per page.
+Per goal there is one <g> in the plot and one <li> in the legend, in the same order, and both carry
+the same --pz-turn (0, 1, 2), which sets the colour. Ring geometry in the 120 by 120 box: centre
+60, 60; radius r = 52 - 15 * index, so 52, 37, 22, written on both the track and the arc.
+percent = round(value / target * 100). The arc has pathLength="100" and stroke-dasharray="P 100",
+where P is the percent clamped to 0..100; at 0 leave the arc <circle> out altogether. The legend
+shows the unclamped percent, "value of target unit", and ", reached" once value >= target.
+goalRingGeometry(goals) returns { radius, percent, dasharray, isReached } per ring.
+No goals: replace .pz-rings__body with <p class="pz-widget__empty">No goals set yet.</p>.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="goals-title">
+  <h3 id="goals-title" class="pz-widget__title">November goals</h3>
+  <div class="pz-rings__body">
+    <svg class="pz-rings__plot" viewBox="0 0 120 120" aria-hidden="true">
+      <g style="--pz-turn:0">
+        <circle class="pz-rings__track" cx="60" cy="60" r="52"></circle>
+        <circle class="pz-rings__arc" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="84 100" transform="rotate(-90 60 60)"></circle>
+      </g>
+      <g style="--pz-turn:1">
+        <circle class="pz-rings__track" cx="60" cy="60" r="37"></circle>
+        <circle class="pz-rings__arc" cx="60" cy="60" r="37" pathLength="100" stroke-dasharray="75 100" transform="rotate(-90 60 60)"></circle>
+      </g>
+      <g style="--pz-turn:2">
+        <circle class="pz-rings__track" cx="60" cy="60" r="22"></circle>
+        <circle class="pz-rings__arc" cx="60" cy="60" r="22" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90 60 60)"></circle>
+      </g>
+    </svg>
+    <ul class="pz-rings__legend">
+      <li style="--pz-turn:0">
+        <span class="pz-rings__key" aria-hidden="true"></span>
+        <span class="pz-rings__label">Listens this month</span>
+        <span class="pz-rings__percent">84%</span>
+        <span class="pz-widget__note">41,800 of 50,000</span>
+      </li>
+      <li style="--pz-turn:1">
+        <span class="pz-rings__key" aria-hidden="true"></span>
+        <span class="pz-rings__label">Episodes published</span>
+        <span class="pz-rings__percent">75%</span>
+        <span class="pz-widget__note">3 of 4 episodes</span>
+      </li>
+      <li style="--pz-turn:2">
+        <span class="pz-rings__key" aria-hidden="true"></span>
+        <span class="pz-rings__label">Guests booked</span>
+        <span class="pz-rings__percent">100%</span>
+        <span class="pz-widget__note">5 of 5 guests, reached</span>
+      </li>
+    </ul>
+  </div>
+</div>
+<!-- /pz:GoalRings -->
+
+<!-- pz:Heatmap
+One square per day, weeks as columns, plus a per-week table for screen readers. No JS (hover text is
+the native title attribute). Ids must be unique per page. Reads best with up to about 26 weeks.
+Grid order: seven .pz-heat__weekday labels first (every second one filled, starting from the
+weekday the weeks start on), then the cells week by week, seven per week, top to bottom. Set
+--pz-weeks to the number of weeks. If the first day is not the first weekday, lead with blank
+cells: <span class="pz-heat__cell" data-blank style="--pz-mix:0%"></span>, one per missing day.
+Cell shade: with 5 steps, level = 0 for a value of 0, otherwise ceil(value / busiest * 4) with a
+minimum of 1, and --pz-mix = level / 4 * 100%, so 0%, 25%, 50%, 75% or 100% (with 4 steps divide by
+3). The legend has one cell per step. Each cell title is "Mon 31 Aug: 180 listens".
+The .pz-sr table has one row per week: its first day, the week's total, and its busiest day.
+Above the grid: the total, and "listens in 89 days. Busiest: Thu 26 Nov with 683."
+heatmapLayout(days, { steps, weekStartsOn }) returns { weekCount, cells: [{ date, value, mix,
+isBlank }], legend, total, busiest, weeks: [{ start, total, busiest }] } in markup order.
+No days: only the title and <p class="pz-widget__empty">No daily figures yet.</p>.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="listens-title">
+  <h3 id="listens-title" class="pz-widget__title">Daily listens</h3>
+  <div>
+    <p class="pz-widget__figure">25,048</p>
+    <p class="pz-widget__note">listens in 89 days. Busiest: Thu 26 Nov with 683.</p>
+  </div>
+  <div aria-hidden="true">
+    <div class="pz-heat__grid" style="--pz-weeks:13">
+      <span class="pz-heat__weekday">Mon</span><span class="pz-heat__weekday"></span><span class="pz-heat__weekday">Wed</span><span class="pz-heat__weekday"></span><span class="pz-heat__weekday">Fri</span><span class="pz-heat__weekday"></span><span class="pz-heat__weekday">Sun</span>
+      <span class="pz-heat__cell" title="Mon 31 Aug: 180 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 1 Sept: 219 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 2 Sept: 258 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 3 Sept: 467 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Fri 4 Sept: 246 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Sat 5 Sept: 65 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 6 Sept: 78 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 7 Sept: 273 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 8 Sept: 222 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 9 Sept: 261 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 10 Sept: 470 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Fri 11 Sept: 249 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Sat 12 Sept: 96 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 13 Sept: 0 listens" style="--pz-mix:0%"></span>
+      <span class="pz-heat__cell" title="Mon 14 Sept: 276 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 15 Sept: 225 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 16 Sept: 264 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 17 Sept: 563 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 18 Sept: 252 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Sat 19 Sept: 97 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 20 Sept: 80 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 21 Sept: 279 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 22 Sept: 228 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 23 Sept: 267 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 24 Sept: 566 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 25 Sept: 255 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Sat 26 Sept: 98 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 27 Sept: 81 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 28 Sept: 282 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 29 Sept: 321 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 30 Sept: 270 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 1 Oct: 569 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 2 Oct: 258 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Sat 3 Oct: 99 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 4 Oct: 112 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 5 Oct: 285 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 6 Oct: 0 listens" style="--pz-mix:0%"></span><span class="pz-heat__cell" title="Wed 7 Oct: 273 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 8 Oct: 572 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 9 Oct: 261 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Sat 10 Oct: 100 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 11 Oct: 113 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 12 Oct: 288 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 13 Oct: 327 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 14 Oct: 276 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Thu 15 Oct: 575 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 16 Oct: 354 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Sat 17 Oct: 101 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 18 Oct: 114 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 19 Oct: 291 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 20 Oct: 330 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 21 Oct: 369 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Thu 22 Oct: 578 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 23 Oct: 357 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Sat 24 Oct: 102 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 25 Oct: 115 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 26 Oct: 294 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Tue 27 Oct: 333 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 28 Oct: 372 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Thu 29 Oct: 0 listens" style="--pz-mix:0%"></span><span class="pz-heat__cell" title="Fri 30 Oct: 360 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Sat 31 Oct: 103 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 1 Nov: 116 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 2 Nov: 387 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Tue 3 Nov: 336 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 4 Nov: 375 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Thu 5 Nov: 584 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 6 Nov: 363 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Sat 7 Nov: 134 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 8 Nov: 117 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 9 Nov: 390 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Tue 10 Nov: 339 listens" style="--pz-mix:50%"></span><span class="pz-heat__cell" title="Wed 11 Nov: 378 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Thu 12 Nov: 587 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 13 Nov: 366 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Sat 14 Nov: 135 listens" style="--pz-mix:25%"></span><span class="pz-heat__cell" title="Sun 15 Nov: 118 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 16 Nov: 393 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Tue 17 Nov: 342 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Wed 18 Nov: 381 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Thu 19 Nov: 680 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 20 Nov: 369 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Sat 21 Nov: 0 listens" style="--pz-mix:0%"></span><span class="pz-heat__cell" title="Sun 22 Nov: 119 listens" style="--pz-mix:25%"></span>
+      <span class="pz-heat__cell" title="Mon 23 Nov: 396 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Tue 24 Nov: 435 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Wed 25 Nov: 384 listens" style="--pz-mix:75%"></span><span class="pz-heat__cell" title="Thu 26 Nov: 683 listens" style="--pz-mix:100%"></span><span class="pz-heat__cell" title="Fri 27 Nov: 372 listens" style="--pz-mix:75%"></span>
+    </div>
+    <div class="pz-heat__legend">Less<span class="pz-heat__cell" style="--pz-mix:0%"></span><span class="pz-heat__cell" style="--pz-mix:25%"></span><span class="pz-heat__cell" style="--pz-mix:50%"></span><span class="pz-heat__cell" style="--pz-mix:75%"></span><span class="pz-heat__cell" style="--pz-mix:100%"></span>More</div>
+  </div>
+  <div class="pz-sr"><table>
+    <caption>Daily listens, week by week</caption>
+    <thead>
+      <tr>
+        <th scope="col">Week starting</th>
+        <th scope="col">Total listens</th>
+        <th scope="col">Busiest day</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Mon 31 Aug</th>
+        <td>1,513</td>
+        <td>Thu 3 Sept, 467</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 7 Sept</th>
+        <td>1,571</td>
+        <td>Thu 10 Sept, 470</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 14 Sept</th>
+        <td>1,757</td>
+        <td>Thu 17 Sept, 563</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 21 Sept</th>
+        <td>1,774</td>
+        <td>Thu 24 Sept, 566</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 28 Sept</th>
+        <td>1,911</td>
+        <td>Thu 1 Oct, 569</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 5 Oct</th>
+        <td>1,604</td>
+        <td>Thu 8 Oct, 572</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 12 Oct</th>
+        <td>2,035</td>
+        <td>Thu 15 Oct, 575</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 19 Oct</th>
+        <td>2,142</td>
+        <td>Thu 22 Oct, 578</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 26 Oct</th>
+        <td>1,578</td>
+        <td>Wed 28 Oct, 372</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 2 Nov</th>
+        <td>2,296</td>
+        <td>Thu 5 Nov, 584</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 9 Nov</th>
+        <td>2,313</td>
+        <td>Thu 12 Nov, 587</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 16 Nov</th>
+        <td>2,284</td>
+        <td>Thu 19 Nov, 680</td>
+      </tr>
+      <tr>
+        <th scope="row">Mon 23 Nov</th>
+        <td>2,270</td>
+        <td>Thu 26 Nov, 683</td>
+      </tr>
+    </tbody>
+  </table></div>
+</div>
+<!-- /pz:Heatmap -->
+
+<!-- pz:ChatThread
+Conversation with an assistant: a scrolling live log and a composer slot (here a PromptBox from the
+core recipes; .pz-chat__composer is optional). Ids must be unique per page; the title id is used by
+aria-labelledby on both the widget and the log.
+State: data-role="user" | "assistant" on each .pz-chat__message. The time span is optional. Empty
+log: <p class="pz-widget__empty">Ask a question to start the conversation.</p> inside the log.
+Optional: data-pz-assistant-name (default "Assistant") and data-pz-user-name (default "You") name
+the authors of messages added from code; data-pz-empty-text.
+JS: init() keeps the log scrolled to its newest message whenever its content changes.
+appendChatMessage(widget, { role, text, time }) adds a message, which the live region reads out.
+setChatWriting(widget, "partial reply") shows or updates the assistant's writing placeholder (a
+blinking caret; screen readers hear only "Tideline assistant is writing", not the partial text),
+and setChatWriting(widget, null) removes it. The placeholder it renders is:
+<div class="pz-chat__message" data-role="assistant"><p class="pz-chat__author">Tideline assistant</p>
+<p class="pz-chat__bubble"><span class="pz-sr">Tideline assistant is writing</span><span
+aria-hidden="true" dir="auto">partial reply<span class="pz-chat__caret"></span></span></p></div>
+No events of its own; the PromptBox composer fires pz:send, detail { text }.
+-->
+<div class="pz-surface pz-widget" data-tone="raised" role="group" aria-labelledby="assistant-title"
+     data-pz-assistant-name="Tideline assistant">
+  <h3 id="assistant-title" class="pz-widget__title">Ask about your show</h3>
+  <div class="pz-chat__log" role="log" aria-live="polite" aria-labelledby="assistant-title" tabindex="0">
+    <div class="pz-chat__message" data-role="user">
+      <p class="pz-chat__author">You<span class="pz-chat__time"> at 10:02</span></p>
+      <p class="pz-chat__bubble" dir="auto">Which episode brought in the most new listeners this month?</p>
+    </div>
+    <div class="pz-chat__message" data-role="assistant">
+      <p class="pz-chat__author">Tideline assistant<span class="pz-chat__time"> at 10:02</span></p>
+      <p class="pz-chat__bubble" dir="auto">Episode 47, Small teams, loud rooms. It brought in 2,140 first-time listeners, about a third of the month's total, and most of them arrived in the two days after release.</p>
+    </div>
+  </div>
+  <div class="pz-chat__composer">
+    <div class="pz-prompt">
+      <label class="pz-sr" for="assistant-message">Message the assistant</label>
+      <textarea id="assistant-message" rows="1" placeholder="Try: draft show notes for episode 48"></textarea>
+      <button type="button" class="pz-btn" data-variant="spark" data-size="md" disabled>Send</button>
+    </div>
+  </div>
+</div>
+<!-- /pz:ChatThread -->

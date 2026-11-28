@@ -1,0 +1,18 @@
+.pzd-widgets__stack {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.pzd-widgets__stack > .pz-widget {
+  justify-self: stretch;
+}
+.pzd-widgets__reset {
+  min-block-size: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--pz-primary);
+  font: 600 14px/1 var(--pz-font-body);
+  text-decoration: underline;
+  cursor: pointer;
+}

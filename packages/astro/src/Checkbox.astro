@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * A choice that is submitted with a form. `checked`, `disabled`, `name` and other input
+ * attributes pass through. Listen for the native `change` event.
+ */
+interface Props extends Omit<HTMLAttributes<"input">, "class" | "type"> {
+  label: string;
+  /** Goes on the wrapping label, not the input. */
+  class?: string;
+}
+
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class:list={["pz-check", className]}><input type="checkbox" {...rest} />{label}</label>

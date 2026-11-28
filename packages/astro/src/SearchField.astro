@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { uid } from "./lib/uid";
+
+/**
+ * A search box with a clear button once there is something to clear. Native attributes (`name`,
+ * `placeholder`, `required`, `disabled`, `autocomplete`...) go to the `<input>`. The `shortcut`
+ * slot shows the keys that focus this field, while it is empty; focusing on that key is up to
+ * the page. Fires `pz:valuechange` with `{ value }` on the root, on typing and on clear.
+ */
+interface Props extends Omit<HTMLAttributes<"input">, "class" | "value" | "type"> {
+  label: string;
+  /** Keep the label for screen readers only, when the icon and placeholder make the purpose plain. */
+  isLabelHidden?: boolean;
+  /** Text in the box at first. */
+  defaultValue?: string;
+  class?: string;
+}
+
+const { label, isLabelHidden = false, defaultValue, id, class: className, ...rest } = Astro.props;
+const inputId = id ?? uid("pz-search");
+---
+
+<div class:list={["pz-search", className]}>
+  <label class={isLabelHidden ? "pz-sr" : "pz-label"} for={inputId}>{label}</label>
+  <div class="pz-search__wrap" data-bare={isLabelHidden ? "" : undefined}>
+    <svg class="pz-search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zm4.7-1.8L20 20"></path></svg>
+    <input id={inputId} class="pz-search__input" type="search" dir="auto" enterkeyhint="search" value={defaultValue} {...rest} />
+    {Astro.slots.has("shortcut") && <kbd class="pz-search__shortcut"><slot name="shortcut" /></kbd>}
+  </div>
+</div>
+
+<script>
+  import "./behaviour/forms";
+</script>

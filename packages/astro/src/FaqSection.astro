@@ -1,0 +1,62 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { subheadingTag } from "./lib/sections-heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Common questions with answers that open in place. Built on details and summary, so it works
+ * without script. Give an item an `answer` string, or an `id` and put the answer's markup in the
+ * slot of that name: `<FaqSection items={[{ id: "move", question: "..." }]}><p slot="move">Yes, <a href="/import">import it</a>.</p></FaqSection>`.
+ * Static: no script; listen for the native `toggle` event on the details elements if you need one.
+ */
+export interface FaqItem {
+  /** Names this item's answer slot. Needed only for an answer with markup. */
+  id?: string;
+  question: string;
+  /** Plain-text answer. The slot named after `id` wins when both are given. */
+  answer?: string;
+}
+
+interface Props {
+  heading: string;
+  /** Sentence under the heading. For markup use the `lede` slot instead. */
+  lede?: string;
+  items: ReadonlyArray<FaqItem>;
+  /** Close the open answer when another question is opened. */
+  isExclusive?: boolean;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const { heading, lede, items, isExclusive = false, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const titleId = uid("pz-faq-title");
+const groupName = isExclusive ? uid("pz-faq-group") : undefined;
+const Title = headingTag(headingLevel);
+const Question = subheadingTag(headingLevel);
+const hasLede = Boolean(lede) || Astro.slots.has("lede");
+const hasAnswerSlot = (item: FaqItem) => item.id !== undefined && Astro.slots.has(item.id);
+---
+
+<section class:list={["pz-section", "pz-faq", className]} aria-labelledby={titleId}>
+  <div class="pz-faq__layout">
+    <div>
+      <Title id={titleId} class="pz-section__title">{heading}</Title>
+      {hasLede && <p class="pz-section__lede"><slot name="lede">{lede}</slot></p>}
+    </div>
+    <div class="pz-faq__list">
+      {
+        items.map((item) => (
+          <details class="pz-faq__item" name={groupName}>
+            <summary class="pz-faq__question">
+              <Question class="pz-faq__heading" dir="auto">{item.question}</Question>
+              <span class="pz-faq__sign" aria-hidden="true" />
+            </summary>
+            <div class="pz-faq__answer" dir="auto">{hasAnswerSlot(item) ? <slot name={item.id} /> : item.answer}</div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

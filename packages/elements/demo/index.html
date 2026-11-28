@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: a page built from every group</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/index.js"></script>
+<style>
+  body { margin: 0; }
+  .page { display: grid; gap: clamp(56px, 9vw, 112px); max-inline-size: 1120px; margin-inline: auto; padding: 24px clamp(16px, 4vw, 40px) 64px; }
+</style></head>
+<body>
+<pz-scope hue="200" style="background: var(--pz-ground); min-block-size: 100dvh">
+<main class="page">
+  <pz-hero heading-level="1" headline="Edit a podcast in the time it takes to listen to it" lede="Tideline cuts silences, levels voices and writes the show notes.">
+    <pz-button slot="primary-action" id="start">Start a free show</pz-button>
+    <pz-button slot="secondary-action" variant="quiet">Hear a sample</pz-button>
+  </pz-hero>
+
+  <pz-tabs label="Episode 48" value="notes" id="tabs">
+    <pz-tab value="notes" label="Show notes">Amara explains how a four-person studio ships a weekly show.</pz-tab>
+    <pz-tab value="stats" label="Listeners">
+      <pz-stat-card label="Listens this week" value="14,720" change='{"direction":"up","amount":"12%","comparison":"on last week"}'></pz-stat-card>
+    </pz-tab>
+  </pz-tabs>
+
+  <form id="signup" style="display: grid; gap: 16px; max-inline-size: 420px">
+    <pz-field label="Show name" name="show" required></pz-field>
+    <pz-otp-input label="Invite code" name="code" length="4" value="12"></pz-otp-input>
+    <pz-tag-input label="Topics" name="topics" value='["audio","editing"]'></pz-tag-input>
+    <pz-number-stepper label="Guest seats" name="seats" value="2" min="1" max="8"></pz-number-stepper>
+    <pz-button type="submit">Create show</pz-button>
+  </form>
+  <p id="note" aria-live="polite"></p>
+</main>
+</pz-scope>
+<script type="module">
+  import { toast } from "../src/index.js";
+  const note = document.querySelector("#note");
+  document.querySelector("#start").addEventListener("click", () => toast({ title: "Show started", tone: "success" }));
+  document.querySelector("#tabs").addEventListener("pz:valuechange", (event) => { note.textContent = `Tab: ${event.detail.value}`; });
+  document.querySelector("#signup").addEventListener("submit", (event) => {
+    event.preventDefault();
+    note.textContent = JSON.stringify(Object.fromEntries(new FormData(event.target)));
+  });
+</script>
+</body>
+</html>

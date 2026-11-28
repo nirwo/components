@@ -1,0 +1,58 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { subheadingTag } from "./lib/sections-heading";
+import { uid } from "./lib/uid";
+
+/**
+ * What the product does: one leading feature set large, the rest as a quiet ruled list beside it.
+ * A feature's icon is the slot named after its `id`:
+ * `<FeatureGrid features={[{ id: "record", title: "...", body: "..." }]}><svg slot="record" aria-hidden="true" /></FeatureGrid>`.
+ * Static: no script, no events.
+ */
+export interface FeatureItem {
+  /** Names this feature's icon slot. Leave out when the feature has no icon. */
+  id?: string;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  heading: string;
+  /** Sentence under the heading. For markup use the `lede` slot instead. */
+  lede?: string;
+  /** Three to six features. The first one is shown larger, so put the most important first. */
+  features: ReadonlyArray<FeatureItem>;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const WIDE_COLUMNS = 2;
+const { heading, lede, features, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const titleId = uid("pz-features-title");
+const Title = headingTag(headingLevel);
+const Name = subheadingTag(headingLevel);
+const rest = Math.max(1, features.length - 1);
+const listStyle = `--pz-rest:${rest};--pz-rest-half:${Math.ceil(rest / WIDE_COLUMNS)}`;
+const hasLede = Boolean(lede) || Astro.slots.has("lede");
+const hasIcon = (feature: FeatureItem) => feature.id !== undefined && Astro.slots.has(feature.id);
+---
+
+<section class:list={["pz-section", "pz-features", className]} aria-labelledby={titleId}>
+  <Title id={titleId} class="pz-section__title">{heading}</Title>
+  {hasLede && <p class="pz-section__lede"><slot name="lede">{lede}</slot></p>}
+  <ul class="pz-features__list" style={listStyle}>
+    {
+      features.map((feature, index) => (
+        <li class="pz-features__item" data-lead={index === 0 ? "" : undefined}>
+          {hasIcon(feature) && <span class="pz-features__icon"><slot name={feature.id} /></span>}
+          <div class="pz-features__text">
+            <Name class="pz-features__name">{feature.title}</Name>
+            <p class="pz-features__body">{feature.body}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

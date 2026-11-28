@@ -1,0 +1,81 @@
+---
+import { computeDonutArcs } from "../../html/src/display-2.js";
+
+/** Parts of a whole as a ring, with the total in the centre and every value written in the legend. Static. */
+export interface DonutSegment {
+  label: string;
+  value: number;
+}
+
+interface Props {
+  /** Names the chart, e.g. "Listens by app". */
+  label: string;
+  /** Two to five segments. Any beyond the fifth are added together into one "other" segment. */
+  segments: ReadonlyArray<DonutSegment>;
+  /** Short caption under the total in the centre. */
+  totalLabel?: string;
+  /** Turns a value into the text shown. Runs on the server. */
+  format?: (value: number) => string;
+  otherLabel?: string;
+  emptyMessage?: string;
+  class?: string;
+}
+
+const VIEW_SIZE = 100;
+const RADIUS = 40;
+const PATH_LENGTH = 100;
+
+const {
+  label,
+  segments,
+  totalLabel = "Total",
+  format = String,
+  otherLabel = "Other",
+  emptyMessage = "No data yet.",
+  class: className,
+} = Astro.props;
+
+// computeDonutArcs is plain arithmetic: display-2.js touches neither document nor window.
+const { total, arcs } = computeDonutArcs(segments, otherLabel);
+---
+
+<figure class:list={["pz-donut", className]}>
+  <figcaption class="pz-label">{label}</figcaption>
+  {arcs.length === 0 && <p class="pz-hint">{emptyMessage}</p>}
+  {
+    arcs.length > 0 && (
+      <div class="pz-donut__body">
+        <div class="pz-donut__ring">
+          <svg class="pz-donut__svg" viewBox={`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`} aria-hidden="true">
+            {arcs.map((arc) => (
+              <circle
+                class="pz-donut__arc"
+                cx={VIEW_SIZE / 2}
+                cy={VIEW_SIZE / 2}
+                r={RADIUS}
+                pathLength={PATH_LENGTH}
+                stroke-dasharray={`${arc.length} ${PATH_LENGTH - arc.length}`}
+                stroke-dashoffset={arc.offset}
+                style={`--pz-i:${arc.index}`}
+              />
+            ))}
+          </svg>
+          <p class="pz-donut__centre">
+            <span class="pz-donut__total">{format(total)}</span>
+            <span class="pz-donut__total-label">{totalLabel}</span>
+          </p>
+        </div>
+        <ul class="pz-donut__legend">
+          {arcs.map((arc) => (
+            <li class="pz-donut__item">
+              <span class="pz-donut__swatch" style={`--pz-i:${arc.index}`} aria-hidden="true" />
+              <span class="pz-donut__name">{arc.label}</span>
+              <span class="pz-donut__value">{format(arc.value)}</span>
+              <span class="pz-donut__share">{arc.percent}%</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</figure>

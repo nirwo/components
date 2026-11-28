@@ -1,0 +1,56 @@
+---
+/**
+ * One headline number with how it moved against the previous period. Static.
+ * The default slot is room for a small chart, such as a Sparkline.
+ */
+export type StatChangeDirection = "up" | "down" | "flat";
+
+export interface StatChange {
+  direction: StatChangeDirection;
+  /** The size of the change as shown, e.g. "12%" or "340 listens". */
+  amount: string;
+  /** What it is compared with, e.g. "than last week". */
+  comparison?: string;
+}
+
+interface Props {
+  label: string;
+  /** The number as shown, e.g. "14,720". The `value` slot replaces it when the value needs markup. */
+  value?: string | number;
+  change?: StatChange;
+  /** Words read before the amount for each direction. */
+  directionLabels?: Record<StatChangeDirection, string>;
+  class?: string;
+}
+
+const DEFAULT_DIRECTION_LABELS: Record<StatChangeDirection, string> = { up: "Up", down: "Down", flat: "No change" };
+
+const ARROW_PATHS: Record<StatChangeDirection, string> = {
+  up: "M8 2.5 14 11H2Z",
+  down: "M8 13.5 2 5h12Z",
+  flat: "M2 6.5h12v3H2Z",
+};
+
+const { label, value, change, directionLabels = DEFAULT_DIRECTION_LABELS, class: className } = Astro.props;
+const directionText = change && (change.direction === "flat" ? directionLabels.flat : `${directionLabels[change.direction]} ${change.amount}`);
+---
+
+<div class:list={["pz-surface", "pz-stat", className]} data-tone="raised">
+  <p class="pz-stat__label">{label}</p>
+  <p class="pz-stat__value"><slot name="value">{value}</slot></p>
+  {
+    change && (
+      <p class="pz-stat__change">
+        <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d={ARROW_PATHS[change.direction]} /></svg>{directionText}</span>
+        {change.comparison && <span>{change.comparison}</span>}
+      </p>
+    )
+  }
+  {
+    Astro.slots.has("default") && (
+      <div class="pz-stat__chart">
+        <slot />
+      </div>
+    )
+  }
+</div>

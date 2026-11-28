@@ -1,0 +1,331 @@
+/* forms group, shared rules first (so later rules can refine them), then rating, file drop, search, password */
+
+/* Text-like controls share the Field look: 48px tall, 1.5px line, control radius. */
+.pz-select__input,
+.pz-textarea__input,
+.pz-search__input,
+.pz-password__input {
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  block-size: 48px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1.5px solid var(--pz-line);
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-surface);
+  color: var(--pz-ink);
+  font: 400 16px/1 var(--pz-font-body);
+  appearance: none;
+}
+.pz-textarea__input::placeholder,
+.pz-search__input::placeholder,
+.pz-password__input::placeholder,
+.pz-tags__input::placeholder {
+  color: var(--pz-ink-soft);
+}
+.pz-select__input:focus-visible,
+.pz-textarea__input:focus-visible,
+.pz-search__input:focus-visible,
+.pz-password__input:focus-visible,
+.pz-otp__box:focus-visible {
+  border-color: var(--pz-primary);
+}
+.pz-select__input[aria-invalid="true"],
+.pz-textarea__input[aria-invalid="true"],
+.pz-password__input[aria-invalid="true"],
+.pz-otp__box[aria-invalid="true"] {
+  border-color: var(--pz-danger);
+}
+.pz-select__input:disabled,
+.pz-textarea__input:disabled,
+.pz-search__input:disabled,
+.pz-password__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Fieldset-based groups drop the browser frame. */
+.pz-radio-cards,
+.pz-otp,
+.pz-rating {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pz-radio-cards legend,
+.pz-otp legend,
+.pz-rating legend {
+  padding: 0;
+  margin-block-end: 8px;
+}
+
+.pz-rating__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pz-rating__star {
+  --pz-star-fill: transparent;
+  --pz-star-line: var(--pz-ink-soft);
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: scale 0.3s var(--pz-spring);
+}
+.pz-rating__star:hover {
+  scale: 1.12;
+}
+.pz-rating__star[data-filled] {
+  --pz-star-fill: var(--pz-spark);
+  --pz-star-line: var(--pz-ink);
+}
+.pz-rating__star:has(:focus-visible) {
+  outline: 2px solid var(--pz-ink);
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px color-mix(in oklch, var(--pz-spark) 75%, transparent);
+}
+.pz-rating__input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pz-rating__icon {
+  flex: none;
+  inline-size: var(--pz-star-size, 30px);
+  block-size: var(--pz-star-size, 30px);
+  fill: var(--pz-star-fill);
+  stroke: var(--pz-star-line);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: fill 0.15s;
+}
+.pz-rating__value {
+  margin-inline-start: 10px;
+  font: 600 14px/1 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--pz-ink-soft);
+}
+.pz-rating[data-readonly] {
+  display: inline-flex;
+  align-items: center;
+}
+.pz-rating__stars {
+  --pz-star-size: 20px;
+  --pz-star-fill: transparent;
+  --pz-star-line: var(--pz-ink-soft);
+  position: relative;
+  display: inline-flex;
+}
+.pz-rating__fill {
+  --pz-star-fill: var(--pz-spark);
+  --pz-star-line: var(--pz-ink);
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  inline-size: var(--pz-rating-fill, 0%);
+  overflow: hidden;
+}
+
+.pz-filedrop__zone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 28px 20px;
+  border: 1.5px dashed var(--pz-ink-soft);
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-sunken);
+  color: var(--pz-ink);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, scale 0.3s var(--pz-spring);
+}
+.pz-filedrop__zone:hover {
+  background: color-mix(in oklch, var(--pz-primary) 8%, var(--pz-sunken));
+}
+.pz-filedrop__zone:has(:focus-visible) {
+  outline: 2px solid var(--pz-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px color-mix(in oklch, var(--pz-spark) 75%, transparent);
+}
+.pz-filedrop__zone[data-dragging] {
+  border-style: solid;
+  border-color: var(--pz-ink);
+  background: color-mix(in oklch, var(--pz-spark) 30%, var(--pz-surface));
+  scale: 1.01;
+}
+.pz-filedrop__zone[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pz-filedrop__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pz-filedrop__icon {
+  inline-size: 28px;
+  block-size: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pz-filedrop__title {
+  font: 600 15px/1.3 var(--pz-font-body);
+}
+.pz-filedrop__hint {
+  max-inline-size: 44ch;
+  font: 400 13px/1.45 var(--pz-font-body);
+  color: var(--pz-ink-soft);
+}
+.pz-filedrop__files {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-filedrop__file {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+}
+.pz-filedrop__name {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 14px/1.4 var(--pz-font-body);
+}
+.pz-filedrop__size {
+  flex: none;
+  font: 400 13px/1.4 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--pz-ink-soft);
+}
+
+.pz-search__wrap,
+.pz-password__wrap {
+  position: relative;
+  margin-block-start: 8px;
+}
+.pz-search__wrap[data-bare] {
+  margin-block-start: 0;
+}
+.pz-search__icon {
+  position: absolute;
+  inset-block-start: calc(50% - 10px);
+  inset-inline-start: 14px;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: var(--pz-ink-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.pz-search__input {
+  padding-inline: 44px 52px;
+}
+.pz-search__input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.pz-password__input {
+  padding-inline-end: 52px;
+}
+.pz-search__clear,
+.pz-password__toggle {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 2px;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--pz-ink-soft);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.pz-search__clear:hover,
+.pz-password__toggle:hover {
+  color: var(--pz-ink);
+}
+.pz-password__toggle[aria-pressed="true"] {
+  background: var(--pz-spark);
+  color: var(--pz-on-spark);
+}
+.pz-search__shortcut {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 12px;
+  translate: 0 -50%;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--pz-sunken);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  color: var(--pz-ink-soft);
+  font: 600 12px/1 var(--pz-font-body);
+  pointer-events: none;
+}
+.pz-password__icon {
+  inline-size: 22px;
+  block-size: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pz-password__strength {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 0;
+}
+.pz-password__bars {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  max-inline-size: 160px;
+}
+.pz-password__bar {
+  flex: 1;
+  block-size: 6px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-sunken);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
+  transition: background 0.15s;
+}
+.pz-password__bar[data-on] {
+  background: var(--pz-primary);
+  box-shadow: none;
+}
+.pz-password__level {
+  font: 600 13px/1.4 var(--pz-font-body);
+  color: var(--pz-ink);
+}

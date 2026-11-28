@@ -1,0 +1,162 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { subheadingTag } from "./lib/sections-heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Plans side by side with a monthly or yearly billing choice. The recommended plan carries the
+ * spark colour. A plan's call to action is the slot named after its `id`:
+ * `<PricingTable plans={[{ id: "solo", ... }]}><Button slot="solo">Choose Solo</Button></PricingTable>`.
+ * Choosing a period fires `pz:billingchange` on the section with `{ value }` (there is no
+ * `onValueChange`); to switch from script, check the other radio and dispatch `change` on it.
+ */
+export type PricingBilling = "monthly" | "yearly";
+
+export interface PricingFeature {
+  label: string;
+  isIncluded: boolean;
+}
+
+export interface PricingPlan {
+  /** Names this plan's action slot. */
+  id: string;
+  name: string;
+  description?: string;
+  /** Formatted prices, e.g. { monthly: "$15", yearly: "$12" }. */
+  price: Record<PricingBilling, string>;
+  features: ReadonlyArray<PricingFeature>;
+  /** Mark one plan only. */
+  isRecommended?: boolean;
+}
+
+interface Props {
+  heading: string;
+  /** Sentence under the heading. For markup use the `lede` slot instead. */
+  lede?: string;
+  /** Two to four plans, cheapest first. */
+  plans: ReadonlyArray<PricingPlan>;
+  /** Billing period shown at first. */
+  defaultValue?: PricingBilling;
+  billingLabel?: string;
+  monthlyLabel?: string;
+  yearlyLabel?: string;
+  /** Short line under the billing choice, e.g. what yearly billing saves. */
+  yearlyNote?: string;
+  /** Text after each price, per billing period. */
+  periodLabels?: Record<PricingBilling, string>;
+  recommendedLabel?: string;
+  includedLabel?: string;
+  notIncludedLabel?: string;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const DEFAULT_PERIOD_LABELS: Record<PricingBilling, string> = { monthly: "per month", yearly: "per month, billed yearly" };
+
+const {
+  heading,
+  lede,
+  plans,
+  defaultValue = "monthly",
+  billingLabel = "Billing",
+  monthlyLabel = "Monthly",
+  yearlyLabel = "Yearly",
+  yearlyNote,
+  periodLabels,
+  recommendedLabel = "Recommended",
+  includedLabel = "Included",
+  notIncludedLabel = "Not included",
+  headingLevel = DEFAULT_HEADING_LEVEL,
+  class: className,
+} = Astro.props;
+
+const titleId = uid("pz-pricing-title");
+const radioName = uid("pz-pricing-billing");
+const Title = headingTag(headingLevel);
+const Name = subheadingTag(headingLevel);
+const options: ReadonlyArray<{ value: PricingBilling; label: string }> = [
+  { value: "monthly", label: monthlyLabel },
+  { value: "yearly", label: yearlyLabel },
+];
+const selectedIndex = options.findIndex((option) => option.value === defaultValue);
+const period = (periodLabels ?? DEFAULT_PERIOD_LABELS)[defaultValue];
+const hasLede = Boolean(lede) || Astro.slots.has("lede");
+---
+
+<section
+  class:list={["pz-section", "pz-pricing", className]}
+  aria-labelledby={titleId}
+  data-pz-period-monthly={periodLabels?.monthly}
+  data-pz-period-yearly={periodLabels?.yearly}
+>
+  <div class="pz-pricing__head">
+    <div>
+      <Title id={titleId} class="pz-section__title">{heading}</Title>
+      {hasLede && <p class="pz-section__lede"><slot name="lede">{lede}</slot></p>}
+    </div>
+    <div class="pz-pricing__billing">
+      <fieldset class="pz-seg">
+        <legend class="pz-label">{billingLabel}</legend>
+        <div class="pz-seg__track" style={`--pz-n:${options.length};--pz-i:${selectedIndex}`}>
+          <span class="pz-seg__thumb" aria-hidden="true"></span>
+          {
+            options.map((option) => (
+              <label class="pz-seg__option">
+                <input type="radio" name={radioName} value={option.value} checked={option.value === defaultValue} />
+                {option.label}
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+      {yearlyNote && <p class="pz-pricing__saving">{yearlyNote}</p>}
+    </div>
+  </div>
+  <ul class="pz-pricing__plans" style={`--pz-n:${plans.length}`}>
+    {
+      plans.map((plan, index) => (
+        <li
+          class="pz-pricing__plan"
+          data-recommended={plan.isRecommended ? "" : undefined}
+          data-flush={plans[index - 1]?.isRecommended ? "" : undefined}
+        >
+          <div>
+            <div class="pz-pricing__top">
+              <Name class="pz-pricing__name">{plan.name}</Name>
+              {plan.isRecommended && <span class="pz-badge" data-tone="spark">{recommendedLabel}</span>}
+            </div>
+            {plan.description && <p class="pz-pricing__about">{plan.description}</p>}
+          </div>
+          <p class="pz-pricing__price">
+            <span class="pz-pricing__amount" data-pz-price-monthly={plan.price.monthly} data-pz-price-yearly={plan.price.yearly}>
+              {plan.price[defaultValue]}
+            </span>
+            <span class="pz-pricing__period">{period}</span>
+          </p>
+          <ul class="pz-pricing__features">
+            {
+              plan.features.map((feature) => (
+                <li class="pz-pricing__feature" data-included={String(feature.isIncluded)}>
+                  <span class="pz-mark" data-included={String(feature.isIncluded)} aria-hidden="true" />
+                  <span>
+                    <span class="pz-sr">{`${feature.isIncluded ? includedLabel : notIncludedLabel}: `}</span>
+                    {feature.label}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="pz-pricing__action">
+            <slot name={plan.id} />
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  import "./behaviour/sections";
+</script>

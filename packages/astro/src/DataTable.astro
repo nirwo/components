@@ -1,0 +1,104 @@
+---
+import { sortRows, sortValueAttribute } from "./lib/display-table";
+import { uid } from "./lib/uid";
+
+import type { DataTableColumn, DataTableSort } from "./lib/display-table";
+
+export type { DataTableColumn, DataTableSort, DataTableSortDirection } from "./lib/display-table";
+
+/**
+ * Table of records with typed columns, optional sorting, and its own scroll area on narrow screens.
+ * `cell` and `sortValue` run on the server. Clicking a sortable header sorts in the browser and
+ * fires `pz:sortchange` with `{ columnId, direction }`; sort from script with `sortDataTable`.
+ */
+interface Props<Row> {
+  /** Names the table. Always read by screen readers; shown above the table unless hidden. */
+  caption: string;
+  isCaptionHidden?: boolean;
+  columns: ReadonlyArray<DataTableColumn<Row>>;
+  rows: ReadonlyArray<Row>;
+  /** The sort of the first render. The column must have a `sortValue`. */
+  defaultSort?: DataTableSort | null;
+  /** Shown in place of rows when there are none. */
+  emptyMessage?: string;
+  class?: string;
+}
+
+const {
+  caption,
+  isCaptionHidden = false,
+  columns,
+  rows,
+  defaultSort = null,
+  emptyMessage = "Nothing to show yet.",
+  class: className,
+} = Astro.props;
+
+const captionId = uid("pz-table-caption");
+const sorted = sortRows(rows, columns, defaultSort);
+const directionOf = (columnId: string) => (defaultSort?.columnId === columnId ? defaultSort.direction : "none");
+---
+
+<div class:list={["pz-table", className]} role="region" aria-labelledby={captionId} tabindex="0">
+  <table class="pz-table__grid">
+    <caption id={captionId} class={isCaptionHidden ? "pz-sr" : "pz-table__caption"}>{caption}</caption>
+    <thead>
+      <tr>
+        {
+          columns.map((column) =>
+            column.sortValue ? (
+              <th scope="col" class="pz-table__head" data-numeric={column.isNumeric ? "" : undefined} aria-sort={directionOf(column.id)} data-pz-column={column.id}>
+                <button type="button" class="pz-table__sort">
+                  {column.header}
+                  <svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true">
+                    <path class="pz-table__arrow" data-active={directionOf(column.id) === "ascending" ? "" : undefined} d="M5 1 9 6H1Z" />
+                    <path class="pz-table__arrow" data-active={directionOf(column.id) === "descending" ? "" : undefined} d="M5 15 1 10h8Z" />
+                  </svg>
+                </button>
+              </th>
+            ) : (
+              <th scope="col" class="pz-table__head" data-numeric={column.isNumeric ? "" : undefined}>
+                {column.header}
+              </th>
+            ),
+          )
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        sorted.map((row) => (
+          <tr class="pz-table__row">
+            {columns.map((column) => {
+              const Cell = column.isRowHeader ? "th" : "td";
+              return (
+                <Cell
+                  scope={column.isRowHeader ? "row" : undefined}
+                  class="pz-table__cell"
+                  data-numeric={column.isNumeric ? "" : undefined}
+                  data-row-header={column.isRowHeader ? "" : undefined}
+                  data-pz-sort-value={sortValueAttribute(column, row)}
+                >
+                  {column.cell(row)}
+                </Cell>
+              );
+            })}
+          </tr>
+        ))
+      }
+      {
+        sorted.length === 0 && (
+          <tr>
+            <td class="pz-table__empty" colspan={columns.length}>
+              {emptyMessage}
+            </td>
+          </tr>
+        )
+      }
+    </tbody>
+  </table>
+</div>
+
+<script>
+  import "./behaviour/display";
+</script>

@@ -1,0 +1,198 @@
+.pz-skel {
+  display: block;
+  inline-size: var(--pz-skel-w, 100%);
+}
+.pz-skel[data-variant="text"] {
+  display: grid;
+  gap: 10px;
+}
+.pz-skel[data-variant="circle"] {
+  flex: none;
+  inline-size: var(--pz-skel-w, 44px);
+}
+.pz-skel__bone {
+  position: relative;
+  display: block;
+  block-size: var(--pz-skel-h, 12px);
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-sunken);
+  overflow: hidden;
+}
+.pz-skel__bone:last-child:not(:first-child) {
+  inline-size: 62%;
+}
+.pz-skel[data-variant="block"] .pz-skel__bone {
+  block-size: var(--pz-skel-h, 120px);
+  border-radius: var(--pz-radius-control);
+}
+.pz-skel[data-variant="circle"] .pz-skel__bone {
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.pz-skel__bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--pz-surface) 75%, transparent),
+    transparent
+  );
+  translate: -100% 0;
+  animation: pz-skel-shimmer 1.6s ease-in-out infinite;
+}
+@keyframes pz-skel-shimmer {
+  to {
+    translate: 100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pz-skel__bone::after {
+    animation: none;
+  }
+}
+
+.pz-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--pz-size);
+  block-size: var(--pz-size);
+}
+.pz-ring__svg {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  rotate: -90deg;
+}
+.pz-ring__track,
+.pz-ring__fill {
+  fill: none;
+  stroke: var(--pz-sunken);
+  stroke-width: 10;
+}
+.pz-ring__fill {
+  stroke: var(--pz-primary);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.6s var(--pz-spring);
+}
+/* A zero-length dash with round caps would still paint a dot. */
+.pz-ring[aria-valuenow="0"] .pz-ring__fill {
+  opacity: 0;
+}
+.pz-ring__value {
+  grid-area: 1 / 1;
+  font: 700 calc(var(--pz-size) * 0.22) / 1 var(--pz-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.pz-empty {
+  display: grid;
+  justify-items: center;
+  padding: 40px 24px;
+  border: 1.5px dashed var(--pz-line);
+  border-radius: var(--pz-radius-container);
+  text-align: center;
+}
+.pz-empty__art {
+  display: grid;
+  place-items: center;
+  inline-size: 72px;
+  block-size: 72px;
+  margin-block-end: 16px;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--pz-primary) 12%, var(--pz-surface));
+  color: var(--pz-primary);
+}
+.pz-empty__title {
+  margin: 0;
+  font: 700 20px/1.2 var(--pz-font-display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.pz-empty__copy {
+  max-inline-size: 40ch;
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--pz-ink-soft);
+  text-wrap: balance;
+}
+.pz-empty__action {
+  margin-block-start: 20px;
+}
+
+.pz-kbd {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 26px;
+  block-size: 26px;
+  padding: 0 7px 2px;
+  border-radius: 8px;
+  background: var(--pz-surface);
+  color: var(--pz-ink);
+  font: 600 12px/1 var(--pz-font-body);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line), inset 0 -3px 0 var(--pz-line);
+}
+.pz-kbd-combo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+}
+.pz-kbd-combo__join {
+  color: var(--pz-ink-soft);
+  font: 600 12px/1 var(--pz-font-body);
+}
+
+.pz-copy {
+  position: relative;
+  display: inline-flex;
+}
+.pz-copy__icon {
+  color: var(--pz-ink-soft);
+}
+.pz-copy[data-state="copied"] .pz-copy__icon {
+  color: var(--pz-primary);
+}
+.pz-copy[data-state="failed"] .pz-copy__icon {
+  color: var(--pz-danger);
+}
+
+.pz-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  padding-block: 4px;
+  padding-inline: 20px 6px;
+  border-radius: var(--pz-radius-control);
+  background: color-mix(in oklch, var(--pz-primary) 14%, var(--pz-surface));
+  color: var(--pz-ink);
+  font: 500 15px/1.45 var(--pz-font-body);
+}
+.pz-banner__message {
+  flex: 1 1 24ch;
+  min-inline-size: 0;
+  padding-block: 10px;
+  overflow-wrap: anywhere;
+}
+.pz-banner__action {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 600;
+}
+.pz-banner__action :where(a) {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.pz-banner__close {
+  margin-inline-start: auto;
+}

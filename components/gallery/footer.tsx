@@ -1,14 +1,37 @@
-import { catalog } from "@/lib/catalog";
+import { SiteFooter as PrismFooter } from "@prism/react";
+
+import { CairnMark } from "@/components/gallery/header";
+import { catalog, categories } from "@/lib/catalog";
+
+const columns = [
+  {
+    heading: "Instruments",
+    links: categories.map((item) => ({ label: item.label, href: `/?category=${item.id}` })),
+  },
+  {
+    heading: "Kits",
+    links: [
+      { label: "Cairn gallery", href: "/" },
+      { label: "Prism showcase", href: "/prism" },
+      { label: "Prism website sections", href: "/prism#sections" },
+    ],
+  },
+];
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e4dcd0] px-4 py-8 text-sm text-[#4f4940] dark:border-[#34302a] dark:text-[#c4baad]">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          {catalog.length} self-contained instruments. Copy a file, keep the Tailwind classes.
-        </p>
-        <p className="font-serif italic text-[#1d1a16] dark:text-[#f4efe6]">Cairn</p>
-      </div>
-    </footer>
+    <div className="cs-footer">
+      <PrismFooter
+        brand={
+          <span className="cs-brand">
+            <CairnMark />
+            Cairn
+          </span>
+        }
+        description={`${catalog.length} self-contained instruments. Copy a file, keep the Tailwind classes.`}
+        columns={columns}
+        legal="Cairn and Prism are original work. Every component ships as one readable file."
+      />
+    </div>
   );
 }

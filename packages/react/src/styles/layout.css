@@ -1,0 +1,127 @@
+.pz-bento {
+  container-type: inline-size;
+}
+.pz-bento__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--pz-cols, 6), minmax(0, 1fr));
+  gap: var(--pz-gap, 20px);
+}
+.pz-bento__cell {
+  display: grid;
+  min-inline-size: 0;
+  grid-column: span var(--pz-span, 2);
+}
+/* Lets a cell's content shrink to the cell, so wide content scrolls or wraps inside it. */
+.pz-bento__cell > * {
+  min-inline-size: 0;
+}
+@container (max-width: 640px) {
+  .pz-bento__cell {
+    grid-column: 1 / -1;
+  }
+}
+
+.pz-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.pz-marquee__track {
+  display: flex;
+  inline-size: max-content;
+  animation: pz-marquee var(--pz-duration, 30s) linear infinite;
+}
+.pz-marquee:hover .pz-marquee__track,
+.pz-marquee:focus-within .pz-marquee__track {
+  animation-play-state: paused;
+}
+.pz-marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--pz-gap, 12px);
+  padding-inline-end: var(--pz-gap, 12px);
+}
+@keyframes pz-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+.pz-orbit {
+  --pz-node: 44px;
+  position: relative;
+  inline-size: var(--pz-size, 300px);
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+}
+.pz-orbit__ring {
+  position: absolute;
+  inset: calc(var(--pz-node) / 2);
+  border-radius: 50%;
+  background: conic-gradient(var(--pz-primary) calc(var(--pz-i) / var(--pz-n) * 1turn), var(--pz-line) 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+.pz-orbit__node {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--pz-node);
+  block-size: var(--pz-node);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pz-surface);
+  color: var(--pz-ink);
+  font: 700 15px/1 var(--pz-font-body);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--pz-line);
+  translate: -50% -50%;
+  transform: rotate(var(--pz-a)) translateY(calc((var(--pz-size, 300px) - var(--pz-node)) / -2))
+    rotate(calc(var(--pz-a) * -1));
+  transition: background 0.15s, scale 0.4s var(--pz-spring);
+}
+.pz-orbit__node[data-done] {
+  background: var(--pz-primary);
+  color: var(--pz-on-primary);
+  box-shadow: none;
+}
+.pz-orbit__node[aria-pressed="true"] {
+  background: var(--pz-spark);
+  color: var(--pz-on-spark);
+  box-shadow: var(--pz-shadow-sm);
+  scale: 1.18;
+}
+.pz-orbit__centre {
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  text-align: center;
+}
+.pz-orbit__title {
+  margin: 0;
+  font: 700 1.375rem/1.1 var(--pz-font-display);
+  letter-spacing: -0.02em;
+}
+.pz-orbit__detail {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pz-ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .pz-marquee__track {
+    animation: none;
+  }
+  .pz-marquee__group[aria-hidden="true"] {
+    display: none;
+  }
+}

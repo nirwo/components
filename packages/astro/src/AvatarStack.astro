@@ -1,0 +1,52 @@
+---
+/** Overlapping faces. People without a photo get initials on a colour derived from the hue. */
+export interface Person {
+  name: string;
+  /** Photo URL. Initials are shown without it. */
+  src?: string;
+}
+
+interface Props {
+  /** Accessible name for the group, e.g. "Guests". */
+  label: string;
+  people: ReadonlyArray<Person>;
+  /** Show at most this many faces, then a "+N" count. */
+  max?: number;
+  class?: string;
+}
+
+const INITIALS_LENGTH = 2;
+const DEFAULT_MAX = 4;
+
+function initialsOf(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, INITIALS_LENGTH)
+    .map((word) => word[0]?.toUpperCase())
+    .join("");
+}
+
+const { label, people, max = DEFAULT_MAX, class: className } = Astro.props;
+const shown = people.slice(0, max);
+const hiddenCount = people.length - shown.length;
+---
+
+<ul class:list={["pz-avatars", className]} aria-label={label}>
+  {
+    shown.map((person, index) => (
+      <li title={person.name} style={`--pz-turn: ${index}`}>
+        {person.src ? <img src={person.src} alt="" /> : <span aria-hidden="true">{initialsOf(person.name)}</span>}
+        <span class="pz-sr">{person.name}</span>
+      </li>
+    ))
+  }
+  {
+    hiddenCount > 0 && (
+      <li data-more="">
+        <span aria-hidden="true">{`+${hiddenCount}`}</span>
+        <span class="pz-sr">{`and ${hiddenCount} more`}</span>
+      </li>
+    )
+  }
+</ul>

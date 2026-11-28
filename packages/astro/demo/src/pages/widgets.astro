@@ -1,0 +1,213 @@
+---
+import ActivityFeed from "../../../src/ActivityFeed.astro";
+import Button from "../../../src/Button.astro";
+import ChatThread from "../../../src/ChatThread.astro";
+import GoalRings from "../../../src/GoalRings.astro";
+import Heatmap from "../../../src/Heatmap.astro";
+import Leaderboard from "../../../src/Leaderboard.astro";
+import LiveCounter from "../../../src/LiveCounter.astro";
+import NotificationStack from "../../../src/NotificationStack.astro";
+import PlanUsage from "../../../src/PlanUsage.astro";
+import PromptBox from "../../../src/PromptBox.astro";
+import RevenueCard from "../../../src/RevenueCard.astro";
+import UptimeBars from "../../../src/UptimeBars.astro";
+import type { UptimeDayState } from "../../../src/UptimeBars.astro";
+import Page from "../layouts/Page.astro";
+
+const DAYS_TRACKED = 30;
+const MS_PER_DAY = 86_400_000;
+const FIRST_HEATMAP_DAY = Date.UTC(2026, 7, 31);
+const ISO_DATE_LENGTH = 10;
+const DAILY_LISTENS = [
+  180, 219, 258, 467, 246, 65, 78, 273, 222, 261, 470, 249, 96, 0, 276, 225, 264, 563, 252, 97, 80, 279, 228, 267, 566, 255, 98, 81,
+  282, 321, 270, 569, 258, 99, 112, 285, 0, 273, 572, 261, 100, 113, 288, 327, 276, 575, 354, 101, 114, 291, 330, 369, 578, 357, 102,
+  115, 294, 333, 372, 0, 360, 103, 116, 387, 336, 375, 584, 363, 134, 117, 390, 339, 378, 587, 366, 135, 118, 393, 342, 381, 680, 369,
+  0, 119, 396, 435, 384, 683, 372,
+];
+
+/** Thirty fine days, except the 1-based day numbers listed as degraded or down. */
+function history(incidents: Record<number, UptimeDayState> = {}): UptimeDayState[] {
+  return Array.from({ length: DAYS_TRACKED }, (_, index) => incidents[index + 1] ?? "ok");
+}
+
+const wholeNumber = new Intl.NumberFormat("en-US");
+const formatNumber = (value: number) => wholeNumber.format(value);
+
+const services = [
+  { id: "player", name: "Episode player", days: history() },
+  { id: "uploads", name: "Audio uploads", days: history({ 12: "degraded", 13: "down", 14: "degraded" }) },
+  { id: "feeds", name: "Podcast feeds", days: history({ 25: "degraded" }) },
+  { id: "transcripts", name: "Transcripts", days: history({ 5: "down", 20: "degraded", 21: "degraded" }) },
+];
+const planLines = [
+  { id: "storage", label: "Audio storage", used: 46.8, limit: 50, unit: "GB" },
+  { id: "episodes", label: "Episodes published this month", used: 6, limit: 12 },
+  { id: "transcripts", label: "Transcript minutes", used: 568, limit: 600 },
+  { id: "seats", label: "Team seats", used: 3, limit: 5 },
+];
+const notifications = [
+  { id: "n1", title: "Mei Tanaka approved her episode", body: "Episode 48 is cleared to publish on Thursday.", time: "12 minutes ago", dateTime: "2026-11-27T09:48:00Z", isUnread: true },
+  { id: "n2", title: "Audio storage is 94% full", body: "Remove old raw recordings or move to a larger plan.", time: "1 hour ago", dateTime: "2026-11-27T09:00:00Z", isUnread: true },
+  { id: "n3", title: "Transcript ready for episode 47", time: "Yesterday at 16:20", dateTime: "2026-11-26T16:20:00Z", isUnread: false },
+  { id: "n4", title: "Rafael Souza accepted your guest invitation", body: "He suggested recording on 3 December.", time: "Tuesday at 11:05", dateTime: "2026-11-24T11:05:00Z", isUnread: false },
+];
+const hosts = [
+  { id: "amara", name: "Amara Okafor", score: 61200, movement: 1 },
+  { id: "jonas", name: "Jonas Lindqvist", score: 58940, movement: -1 },
+  { id: "priya", name: "Priya Nair", score: 44310, movement: 2, isViewer: true },
+  { id: "tom", name: "Tom Becker", score: 39875, movement: 0 },
+  { id: "mei", name: "Mei Tanaka", score: 31020, movement: -2 },
+];
+const revenueRanges = [
+  { value: "7", label: "7 days", amount: 1284, previousAmount: 1190, series: [162, 171, 158, 190, 204, 187, 212] },
+  { value: "30", label: "30 days", amount: 5236, previousAmount: 4610, series: [140, 152, 149, 161, 158, 170, 166, 181, 175, 169, 184, 190, 178, 186, 199, 162, 171, 158, 190, 204, 187, 212] },
+  { value: "90", label: "90 days", amount: 13870, previousAmount: 14420, series: [1210, 1180, 1250, 1140, 1090, 1020, 980, 1040, 1010, 1120, 1190, 1284] },
+];
+const activity = [
+  { id: "e1", actor: "Priya Nair", action: "scheduled", target: "Episode 48 for Thursday 07:00", at: "2026-11-27T09:52:00Z" },
+  { id: "e2", actor: "Mei Tanaka", action: "approved the final cut of", target: "Episode 48", at: "2026-11-27T09:48:00Z" },
+  { id: "e3", actor: "Jonas Lindqvist", action: "left 4 comments on the show notes for", target: "Episode 48", at: "2026-11-27T08:15:00Z" },
+  { id: "e4", actor: "Amara Okafor", action: "uploaded the raw recording for", target: "Episode 49", at: "2026-11-26T17:31:00Z" },
+  { id: "e5", actor: "Tom Becker", action: "invited", target: "Rafael Souza as a guest", at: "2026-11-26T10:04:00Z" },
+  { id: "e6", actor: "Priya Nair", action: "published", target: "Episode 47", at: "2026-11-24T07:00:00Z" },
+];
+const goals = [
+  { id: "listens", label: "Listens this month", value: 41800, target: 50000 },
+  { id: "episodes", label: "Episodes published", value: 3, target: 4, unit: "episodes" },
+  { id: "guests", label: "Guests booked", value: 5, target: 5, unit: "guests" },
+];
+const listens = DAILY_LISTENS.map((value, index) => ({
+  date: new Date(FIRST_HEATMAP_DAY + index * MS_PER_DAY).toISOString().slice(0, ISO_DATE_LENGTH),
+  value,
+}));
+const messages = [
+  { id: "m1", role: "user" as const, text: "Which episode brought in the most new listeners this month?", time: "10:02" },
+  {
+    id: "m2",
+    role: "assistant" as const,
+    text: "Episode 47, Small teams, loud rooms. It brought in 2,140 first-time listeners, about a third of the month's total, and most of them arrived in the two days after release.",
+    time: "10:02",
+  },
+];
+---
+
+<Page title="Widgets">
+  <section>
+    <h2>Last event</h2>
+    <p id="event-log">Pause the counter, dismiss a notification or switch the revenue period to see the event it fires.</p>
+  </section>
+  <section>
+    <h2>UptimeBars</h2>
+    <UptimeBars title="Tideline status" uptimePercent={99.82} periodText="over the last 30 days" services={services} />
+  </section>
+  <section id="demo-live">
+    <h2>LiveCounter</h2>
+    <LiveCounter title="Listening right now" value={1284} unit="people across all episodes" locale="en-US" />
+  </section>
+  <section>
+    <h2>PlanUsage</h2>
+    <PlanUsage title="This month on your plan" planName="Studio plan" lines={planLines}>
+      <Fragment slot="action"><Button>Move to the Network plan</Button></Fragment>
+    </PlanUsage>
+  </section>
+  <section id="demo-inbox">
+    <h2>NotificationStack</h2>
+    <NotificationStack title="Studio inbox" items={notifications} />
+  </section>
+  <section>
+    <h2>Leaderboard</h2>
+    <Leaderboard title="Hosts this season" entries={hosts} scoreUnit="listens" formatScore={formatNumber} />
+  </section>
+  <section>
+    <h2>RevenueCard</h2>
+    <RevenueCard
+      title="Supporter revenue"
+      ranges={revenueRanges}
+      defaultValue="30"
+      locale="en-US"
+      numberFormat={{ style: "currency", currency: "USD", maximumFractionDigits: 0 }}
+    />
+  </section>
+  <section>
+    <h2>ActivityFeed</h2>
+    <ActivityFeed title="Studio activity" events={activity} locale="en-GB" />
+  </section>
+  <section>
+    <h2>GoalRings</h2>
+    <GoalRings title="November goals" goals={goals} format={formatNumber} />
+  </section>
+  <section>
+    <h2>Heatmap</h2>
+    <Heatmap title="Daily listens" days={listens} unit="listens" format={formatNumber} locale="en-GB" />
+  </section>
+  <section id="demo-chat">
+    <h2>ChatThread</h2>
+    <ChatThread title="Ask about your show" messages={messages} assistantName="Tideline assistant">
+      <PromptBox slot="composer" label="Message the assistant" placeholder="Try: draft show notes for episode 48" />
+    </ChatThread>
+  </section>
+</Page>
+
+<style>
+  section { max-inline-size: 460px; }
+  #event-log { margin: 0; font: 13px/1.5 ui-monospace, monospace; color: var(--pz-ink-soft); overflow-wrap: anywhere; }
+</style>
+
+<script>
+  import { appendChatMessage, setChatWriting, setLiveCounterValue } from "../../../../html/src/widgets.js";
+
+  const TICK_MS = 2_000;
+  const DRIFT = [7, -3, 12, 4, -9, 6, -2, 15, -11, 3];
+  const WORD_MS = 90;
+  const WIDGET_EVENTS = ["pz:pausedchange", "pz:dismiss", "pz:markallread", "pz:rangechange", "pz:send"];
+  const CANNED_REPLY =
+    "Here is a first pass: three chapters at 00:00, 12:40 and 31:15, a two-sentence summary, and links for everything the guest mentioned. Tell me which part to tighten.";
+
+  function widgetIn(sectionId: string): HTMLElement {
+    const widget = document.querySelector<HTMLElement>(`#${sectionId} .pz-widget`);
+    if (!widget) throw new Error(`Demo: no widget inside #${sectionId}`);
+    return widget;
+  }
+
+  const eventLog = document.getElementById("event-log");
+  for (const name of WIDGET_EVENTS) {
+    document.addEventListener(name, (event) => {
+      const { item, ...detail } = (event as CustomEvent<Record<string, unknown>>).detail;
+      if (eventLog) eventLog.textContent = `${name} ${JSON.stringify(detail)}`;
+    });
+  }
+
+  // A repeating drift so the number moves without a server.
+  const counter = widgetIn("demo-live");
+  let listeners = Number(counter.dataset.pzValue);
+  let step = 0;
+  setInterval(() => {
+    step += 1;
+    listeners += DRIFT[step % DRIFT.length] ?? 0;
+    setLiveCounterValue(counter, listeners);
+  }, TICK_MS);
+
+  // The canned reply is written out word by word, then lands as a real message.
+  const thread = widgetIn("demo-chat");
+  let replyTimer: ReturnType<typeof setInterval> | undefined;
+  function writeReply(): void {
+    const words = CANNED_REPLY.split(" ");
+    let written = 0;
+    clearInterval(replyTimer);
+    setChatWriting(thread, "");
+    replyTimer = setInterval(() => {
+      written += 1;
+      if (written <= words.length) {
+        setChatWriting(thread, words.slice(0, written).join(" "));
+        return;
+      }
+      clearInterval(replyTimer);
+      setChatWriting(thread, null);
+      appendChatMessage(thread, { role: "assistant", text: CANNED_REPLY });
+    }, WORD_MS);
+  }
+  thread.addEventListener("pz:send", (event) => {
+    appendChatMessage(thread, { role: "user", text: (event as CustomEvent<{ text: string }>).detail.text });
+    writeReply();
+  });
+</script>

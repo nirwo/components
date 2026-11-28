@@ -1,0 +1,64 @@
+---
+/**
+ * Ordered steps on a ring, clockwise from the top. The arc fills up to the chosen step, whose
+ * detail shows in the centre. Clicking a step fires `pz:valuechange` on the root with `{ value }`
+ * (the step's id).
+ */
+export interface OrbitStep {
+  id: string;
+  label: string;
+  detail?: string;
+}
+
+interface Props {
+  /** Accessible name for the group, e.g. "Episode pipeline". */
+  label: string;
+  /** Steps in order. Works best with 3 to 8. */
+  steps: ReadonlyArray<OrbitStep>;
+  /** Id of the step selected at first. Defaults to the first one. */
+  defaultValue?: string;
+  /** Diameter in pixels. */
+  size?: number;
+  class?: string;
+}
+
+const DEFAULT_SIZE_PX = 300;
+const FULL_TURN_DEG = 360;
+const { label, steps, defaultValue, size = DEFAULT_SIZE_PX, class: className } = Astro.props;
+const selectedIndex = Math.max(0, steps.findIndex((step) => step.id === defaultValue));
+const selected = steps[selectedIndex];
+const rootStyle = `--pz-size: ${Number(size)}px; --pz-n: ${steps.length}; --pz-i: ${selectedIndex}`;
+---
+
+<div role="group" aria-label={label} class:list={["pz-orbit", className]} style={rootStyle}>
+  <div class="pz-orbit__ring" aria-hidden="true"></div>
+  {
+    steps.map((step, index) => (
+      <button
+        type="button"
+        class="pz-orbit__node"
+        aria-pressed={index === selectedIndex ? "true" : "false"}
+        aria-label={`Step ${index + 1}: ${step.label}`}
+        data-done={index < selectedIndex ? "" : undefined}
+        style={`--pz-a: ${(index / steps.length) * FULL_TURN_DEG}deg`}
+        data-pz-id={step.id}
+        data-pz-label={step.label}
+        data-pz-detail={step.detail}
+      >
+        {index + 1}
+      </button>
+    ))
+  }
+  {
+    selected && (
+      <div class="pz-orbit__centre" aria-live="polite">
+        <p class="pz-orbit__title">{selected.label}</p>
+        {selected.detail && <p class="pz-orbit__detail">{selected.detail}</p>}
+      </div>
+    )
+  }
+</div>
+
+<script>
+  import "./behaviour/core";
+</script>

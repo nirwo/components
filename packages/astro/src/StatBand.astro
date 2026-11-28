@@ -1,0 +1,29 @@
+---
+/** A few key numbers in a ruled row. Each number is read with its label. Static: no script, no events. */
+export interface Stat {
+  /** Already formatted, e.g. "99.98%". */
+  value: string;
+  label: string;
+}
+
+interface Props {
+  /** Three or four numbers, already formatted. */
+  stats: ReadonlyArray<Stat>;
+  class?: string;
+}
+
+const { stats, class: className } = Astro.props;
+---
+
+<div class:list={["pz-section", "pz-stats", className]}>
+  <dl class="pz-stats__list" style={`--pz-n:${stats.length}`}>
+    {
+      stats.map((stat) => (
+        <div class="pz-stats__item">
+          <dt class="pz-stats__label">{stat.label}</dt>
+          <dd class="pz-stats__value">{stat.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

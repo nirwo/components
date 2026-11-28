@@ -1,0 +1,211 @@
+---
+import Alert from "../../../src/Alert.astro";
+import Banner from "../../../src/Banner.astro";
+import Button from "../../../src/Button.astro";
+import CopyButton from "../../../src/CopyButton.astro";
+import Drawer from "../../../src/Drawer.astro";
+import EmptyState from "../../../src/EmptyState.astro";
+import Kbd from "../../../src/Kbd.astro";
+import Popover from "../../../src/Popover.astro";
+import ProgressRing from "../../../src/ProgressRing.astro";
+import Skeleton from "../../../src/Skeleton.astro";
+import ToastRegion from "../../../src/ToastRegion.astro";
+import Page from "../layouts/Page.astro";
+
+const FEED_URL = "https://tideline.example/feeds/small-hours.xml";
+const UPLOAD_TOTAL_MB = 86;
+const UPLOADED_MB = 43;
+---
+
+<Page title="Overlays" hue={265}>
+  <section>
+    <h2>Banner</h2>
+    <div id="banner-slot">
+      <Banner label="Tideline announcement">
+        Uploads pause for maintenance this Sunday morning. Episodes already scheduled will still go out on time.
+        <a slot="action" href="/status">See the maintenance window</a>
+      </Banner>
+    </div>
+    <p class="demo-note" id="banner-status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Toast</h2>
+    <div class="demo-row">
+      <Button id="toast-publish">Publish episode</Button>
+      <Button id="toast-delete" variant="quiet">Delete draft</Button>
+      <Button id="toast-interrupt" variant="quiet">Interrupt upload</Button>
+    </div>
+    <p class="demo-note" id="toast-status" aria-live="polite">Hover or focus a toast to keep it on screen.</p>
+    <ToastRegion label="Tideline notifications" />
+  </section>
+
+  <section>
+    <h2>Alert</h2>
+    <div class="demo-stack">
+      <Alert title="Transcripts take about ten minutes">You can keep editing while we work on this one.</Alert>
+      <Alert tone="primary" title="Guest release form signed">Mei Tanaka approved the final cut, so the episode is clear to publish.</Alert>
+      <Alert tone="danger" title="Audio is clipping on track 2">
+        Peaks reach 0 dB between 14:32 and 15:10. Lower the gain or re-record that section.
+        <Fragment slot="actions">
+          <Button variant="danger" size="sm">Lower the gain</Button>
+          <Button variant="quiet" size="sm">Listen at 14:32</Button>
+        </Fragment>
+      </Alert>
+    </div>
+  </section>
+
+  <section>
+    <h2>Drawer</h2>
+    <div><Button data-pz-drawer-open="episode-details">Edit episode details</Button></div>
+    <Drawer id="episode-details" title="Episode details" closeLabel="Close episode details">
+      <div class="demo-stack">
+        <div class="pz-field"><label class="pz-label" for="episode-title">Title</label><input id="episode-title" class="pz-field__input" dir="auto" value="The small hours" /></div>
+        <div class="pz-field"><label class="pz-label" for="episode-guest">Guest</label><input id="episode-guest" class="pz-field__input" dir="auto" value="Mei Tanaka" /></div>
+      </div>
+      <Fragment slot="footer">
+        <Button variant="quiet" data-pz-drawer-close>Cancel</Button>
+        <Button data-pz-drawer-close>Save details</Button>
+      </Fragment>
+    </Drawer>
+    <p class="demo-note" id="drawer-status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Popover</h2>
+    <div class="demo-row">
+      <Popover label="Who can listen">
+        <div class="demo-popover">
+          <p>Episode 48 is open to everyone. Supporters hear new episodes two days early.</p>
+          <Button size="sm">Change access</Button>
+        </div>
+      </Popover>
+      <Popover align="end">
+        <Fragment slot="label">Share <em>(aligned to the end)</em></Fragment>
+        <div class="demo-popover">
+          <p>Anyone with the link can hear episode 48. The link stops working if you unpublish.</p>
+          <Button size="sm">Create a link</Button>
+        </div>
+      </Popover>
+    </div>
+  </section>
+
+  <section>
+    <h2>Skeleton</h2>
+    <div class="demo-guest" aria-busy="true">
+      <Skeleton variant="circle" width={52} />
+      <Skeleton lines={2} />
+    </div>
+    <Skeleton variant="block" height={72} />
+  </section>
+
+  <section>
+    <h2>ProgressRing</h2>
+    <div class="demo-row">
+      <ProgressRing id="upload-ring" label="Upload progress for episode 49" value={UPLOADED_MB} max={UPLOAD_TOTAL_MB} size={112} />
+      <div>
+        <p class="demo-note" id="upload-status" aria-live="polite">Uploading episode 49: 43 of 86 MB</p>
+        <Button id="upload-next" variant="quiet" size="sm">Upload the next part</Button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>EmptyState</h2>
+    <EmptyState title="No episodes yet">
+      <svg slot="illustration" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg>
+      Record or upload your first episode and it will appear here.
+      <Fragment slot="action"><Button>Record an episode</Button></Fragment>
+    </EmptyState>
+  </section>
+
+  <section>
+    <h2>Kbd</h2>
+    <dl class="demo-keys">
+      <div><dt>Close the drawer</dt><dd><Kbd>Esc</Kbd></dd></div>
+      <div><dt>Open commands</dt><dd><Kbd keys={["Ctrl", "K"]} /></dd></div>
+      <div><dt>Publish now</dt><dd><Kbd keys={["Ctrl", "Shift", "P"]} /></dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>CopyButton</h2>
+    <div class="demo-row">
+      <code class="demo-url" dir="ltr">{FEED_URL}</code>
+      <CopyButton value={FEED_URL} label="Copy feed link" />
+    </div>
+  </section>
+</Page>
+
+<style>
+  /* Page layout for this demo only; not part of Prism. */
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .demo-stack { display: grid; gap: 12px; }
+  .demo-note { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--pz-ink-soft); }
+  .demo-popover { display: grid; gap: 12px; justify-items: start; }
+  .demo-popover p { margin: 0; }
+  .demo-guest { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-block-size: 64px; }
+  .demo-keys { display: grid; gap: 4px; margin: 0; color: var(--pz-ink); }
+  .demo-keys div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 40px; }
+  .demo-keys dd { margin: 0; }
+  .demo-url { flex: 1 1 20ch; min-inline-size: 0; padding: 12px 14px; border-radius: var(--pz-radius-control); background: var(--pz-sunken); color: var(--pz-ink); font: 500 0.875rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+</style>
+
+<script>
+  // Page glue for this demo: what a site would write itself around the components.
+  import { setProgress, toast } from "../../../../html/src/overlays.js";
+
+  const UPLOAD_TOTAL_MB = 86;
+  const UPLOAD_STEP_MB = 21.5;
+  const INITIAL_PARTS = 2;
+
+  function byId(id: string): HTMLElement {
+    const element = document.getElementById(id);
+    if (!element) throw new Error(`Overlays demo: #${id} is missing.`);
+    return element;
+  }
+
+  byId("banner-slot").addEventListener("pz:dismiss", () => {
+    byId("banner-status").textContent = "pz:dismiss received. Reload the page to see the announcement again.";
+  });
+
+  let restoredCount = 0;
+  byId("toast-publish").addEventListener("click", () =>
+    toast({ tone: "success", title: "Episode 48 is live", description: "It reaches podcast apps within the hour." }),
+  );
+  byId("toast-delete").addEventListener("click", () =>
+    toast({
+      title: "Draft moved to the bin",
+      action: {
+        label: "Undo",
+        onSelect: () => {
+          restoredCount += 1;
+          byId("toast-status").textContent = `Drafts restored with Undo: ${restoredCount}.`;
+        },
+      },
+    }),
+  );
+  byId("toast-interrupt").addEventListener("click", () =>
+    toast({
+      tone: "danger",
+      title: "Upload stopped at 61%",
+      description: "The connection dropped. Your recording is safe on this device.",
+      duration: 0,
+    }),
+  );
+
+  byId("episode-details").addEventListener("pz:close", () => {
+    byId("drawer-status").textContent = "pz:close received from the drawer.";
+  });
+
+  let uploaded = UPLOAD_STEP_MB * INITIAL_PARTS;
+  byId("upload-next").addEventListener("click", (event) => {
+    uploaded = uploaded >= UPLOAD_TOTAL_MB ? 0 : Math.min(UPLOAD_TOTAL_MB, uploaded + UPLOAD_STEP_MB);
+    const isDone = uploaded >= UPLOAD_TOTAL_MB;
+    setProgress(byId("upload-ring"), uploaded);
+    byId("upload-status").textContent = isDone
+      ? "Episode 49 is uploaded"
+      : `Uploading episode 49: ${Math.round(uploaded)} of ${UPLOAD_TOTAL_MB} MB`;
+    (event.currentTarget as HTMLElement).textContent = isDone ? "Start again" : "Upload the next part";
+  });
+</script>

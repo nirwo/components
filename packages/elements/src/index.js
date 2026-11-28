@@ -1,0 +1,11 @@
+// Registers every <pz-*> element. Import a single group file instead to load less.
+import "./core.js";
+import "./display.js";
+import "./forms.js";
+import "./navigation.js";
+import "./overlays.js";
+import "./sections.js";
+import "./widgets.js";
+
+export { PrismElement, contentOf, define, el, svg, uid } from "./base.js";
+export * from "../../html/src/index.js";

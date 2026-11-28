@@ -1,0 +1,43 @@
+---
+import { GLYPH_PATHS } from "../../html/src/overlays-3.js";
+import { uid } from "./lib/uid";
+
+/**
+ * Side sheet on the native <dialog> for a task that should keep the page in view behind it.
+ * Slots: default (the body), `footer` (actions pinned to the bottom edge).
+ * Open it from any button with `data-pz-drawer-open="<id>"`, or with `openDrawer(dialog)` from
+ * "@prism/html". It closes on its close button, Escape, a backdrop click, any element inside it
+ * with `data-pz-drawer-close`, or `closeDrawer(dialog)`. There is no `onClose`: every close fires
+ * the bubbling `pz:close` event on the dialog (no detail).
+ */
+interface Props {
+  /** Id of the dialog, for `data-pz-drawer-open` triggers. Generated when left out. */
+  id?: string;
+  /** Opens the drawer as soon as the page's script runs, as a modal with backdrop and focus trap. */
+  open?: boolean;
+  title: string;
+  /** Accessible name of the close button. */
+  closeLabel?: string;
+  class?: string;
+}
+
+const { id = uid("pz-drawer"), open = false, title, closeLabel = "Close", class: className } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog id={id} class:list={["pz-drawer", className]} aria-labelledby={titleId} data-pz-open={open ? "" : undefined}>
+  <div class="pz-drawer__panel">
+    <header class="pz-drawer__head">
+      <h2 id={titleId} class="pz-drawer__title" dir="auto">{title}</h2>
+      <button type="button" class="pz-close" aria-label={closeLabel}>
+        <svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={GLYPH_PATHS.close}></path></svg>
+      </button>
+    </header>
+    <div class="pz-drawer__body"><slot /></div>
+    {Astro.slots.has("footer") && <footer class="pz-drawer__foot"><slot name="footer" /></footer>}
+  </div>
+</dialog>
+
+<script>
+  import "./behaviour/overlays";
+</script>

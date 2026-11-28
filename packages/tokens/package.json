@@ -1,0 +1,8 @@
+{
+  "name": "@prism/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prism design tokens: one hue drives the whole palette.",
+  "exports": { "./tokens.css": "./tokens.css" },
+  "sideEffects": ["*.css"]
+}

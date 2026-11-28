@@ -1,0 +1,184 @@
+---
+import Accordion from "../../../src/Accordion.astro";
+import Breadcrumbs from "../../../src/Breadcrumbs.astro";
+import Button from "../../../src/Button.astro";
+import Menu from "../../../src/Menu.astro";
+import Pagination from "../../../src/Pagination.astro";
+import SiteNav from "../../../src/SiteNav.astro";
+import Stepper from "../../../src/Stepper.astro";
+import Tabs from "../../../src/Tabs.astro";
+import Tooltip from "../../../src/Tooltip.astro";
+import Page from "../layouts/Page.astro";
+
+const EPISODE_PAGE_COUNT = 24;
+const FIRST_SHOWN_PAGE = 7;
+---
+
+<Page title="Navigation">
+  <section>
+    <h2>SiteNav</h2>
+    <SiteNav
+      links={[
+        { label: "Episodes", href: "#episodes", isCurrent: true },
+        { label: "Guests", href: "#guests" },
+        { label: "Listeners", href: "#listeners" },
+        { label: "Plans", href: "#plans" },
+      ]}
+    >
+      <Fragment slot="brand">Tideline</Fragment>
+      <Fragment slot="actions">
+        <Button variant="quiet">Sign in</Button>
+        <Button>Start a show</Button>
+      </Fragment>
+    </SiteNav>
+  </section>
+  <section>
+    <h2>Tabs</h2>
+    <Tabs
+      label="Episode 48"
+      items={[
+        { id: "notes", label: "Show notes" },
+        { id: "guests", label: "Guests" },
+        { id: "transcript", label: "Transcript" },
+        { id: "clips", label: "Clips", isDisabled: true },
+      ]}
+    >
+      <Fragment slot="notes">Amara explains how a four-person studio ships a weekly show without anyone working weekends.</Fragment>
+      <ul slot="guests">
+        <li>Amara Okafor, producer</li>
+        <li>Jonas Lindqvist, sound engineer</li>
+      </ul>
+      <Fragment slot="transcript">The transcript is ready. 6,412 words, 41 minutes of audio.</Fragment>
+      <Fragment slot="clips">Clips unlock on the Studio plan.</Fragment>
+    </Tabs>
+    <p id="tabs-note" class="demo-note" aria-live="polite">Showing: notes.</p>
+  </section>
+  <section>
+    <h2>Accordion</h2>
+    <Accordion
+      isSingleOpen
+      items={[
+        { id: "hours", title: "How many hours can I upload each month?", isDefaultOpen: true },
+        { id: "guests", title: "Do guests need their own account?" },
+        { id: "cancel", title: "What happens to my episodes if I cancel?" },
+      ]}
+    >
+      <Fragment slot="hours">Starter includes 10 hours. Studio includes 40, and unused hours roll over for one month.</Fragment>
+      <Fragment slot="guests">No. Send a guest link and they join the recording from their browser.</Fragment>
+      <Fragment slot="cancel">Published episodes stay online for 90 days, and you can export everything at any time.</Fragment>
+    </Accordion>
+  </section>
+  <section>
+    <h2>Breadcrumbs</h2>
+    <Breadcrumbs
+      items={[
+        { label: "Shows", href: "#shows" },
+        { label: "Low Tide Talks", href: "#low-tide-talks" },
+        { label: "Season 3", href: "#season-3" },
+        { label: "Episode 48: Small teams" },
+      ]}
+    />
+  </section>
+  <section>
+    <h2>Pagination</h2>
+    <Pagination label="Episode pages" count={EPISODE_PAGE_COUNT} defaultValue={FIRST_SHOWN_PAGE} />
+    <p id="pagination-note" class="demo-note" aria-live="polite">Showing episodes 61 to 70 of 240.</p>
+  </section>
+  <section>
+    <h2>Stepper</h2>
+    <Stepper
+      label="Publish an episode"
+      value="notes"
+      steps={[
+        { id: "record", label: "Record", description: "Two tracks" },
+        { id: "edit", label: "Edit", description: "Cut and level" },
+        { id: "notes", label: "Show notes", description: "Summary and links" },
+        { id: "schedule", label: "Schedule", description: "Pick a release time" },
+      ]}
+    />
+    <div>
+      <Button id="stepper-back" variant="quiet" size="sm">Back</Button>
+      <Button id="stepper-continue" size="sm">Continue</Button>
+    </div>
+    <Stepper
+      label="Set up a show"
+      value="artwork"
+      isSelectable
+      steps={[
+        { id: "name", label: "Name" },
+        { id: "artwork", label: "Artwork" },
+        { id: "hosts", label: "Hosts" },
+      ]}
+    />
+  </section>
+  <section>
+    <h2>Menu</h2>
+    <Menu
+      label="Episode actions"
+      items={[
+        { id: "rename", label: "Rename episode" },
+        { id: "duplicate", label: "Duplicate as draft" },
+        { id: "transcript", label: "Download transcript" },
+        { id: "unpublish", label: "Unpublish", isDisabled: true },
+        { id: "delete", label: "Delete episode", isDanger: true },
+      ]}
+    />
+    <p id="menu-note" class="demo-note" aria-live="polite">Nothing chosen yet.</p>
+  </section>
+  <section>
+    <h2>Tooltip</h2>
+    <div>
+      <Tooltip content="Listeners can hear this episode from Thursday 07:00.">
+        <Button variant="quiet">Scheduled</Button>
+      </Tooltip>
+      <Tooltip side="bottom" content="Copies a private link that works for 7 days.">
+        <Button variant="quiet">Share preview</Button>
+      </Tooltip>
+    </div>
+  </section>
+</Page>
+
+<style is:global>
+  .demo-note { margin: 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body); }
+</style>
+
+<script>
+  import { setStep } from "../../../../html/src/navigation.js";
+
+  const EPISODES_PER_PAGE = 10;
+  const PUBLISH_STEPS = ["record", "edit", "notes", "schedule"];
+  const [publishStepper, setupStepper] = document.querySelectorAll<HTMLElement>(".pz-stepper");
+  const backButton = document.querySelector<HTMLButtonElement>("#stepper-back");
+  const continueButton = document.querySelector<HTMLButtonElement>("#stepper-continue");
+  let stepIndex = PUBLISH_STEPS.indexOf("notes");
+
+  function showStep(index: number): void {
+    const step = PUBLISH_STEPS[index];
+    if (!publishStepper || !backButton || !continueButton || step === undefined) return;
+    stepIndex = index;
+    setStep(publishStepper, step);
+    backButton.disabled = stepIndex === 0;
+    continueButton.disabled = stepIndex === PUBLISH_STEPS.length - 1;
+  }
+
+  function note(id: string, text: string): void {
+    const element = document.getElementById(id);
+    if (element) element.textContent = text;
+  }
+
+  backButton?.addEventListener("click", () => showStep(stepIndex - 1));
+  continueButton?.addEventListener("click", () => showStep(stepIndex + 1));
+  setupStepper?.addEventListener("pz:select", (event) => {
+    setStep(setupStepper, (event as CustomEvent<{ value: string }>).detail.value);
+  });
+  document.querySelector(".pz-tabs")?.addEventListener("pz:valuechange", (event) => {
+    note("tabs-note", `Showing: ${(event as CustomEvent<{ value: string }>).detail.value}.`);
+  });
+  document.querySelector(".pz-pagination")?.addEventListener("pz:valuechange", (event) => {
+    const firstEpisode = ((event as CustomEvent<{ value: number }>).detail.value - 1) * EPISODES_PER_PAGE + 1;
+    note("pagination-note", `Showing episodes ${firstEpisode} to ${firstEpisode + EPISODES_PER_PAGE - 1} of 240.`);
+  });
+  document.querySelector(".pz-menu")?.addEventListener("pz:select", (event) => {
+    note("menu-note", `You chose: ${(event as CustomEvent<{ value: string }>).detail.value}.`);
+  });
+</script>

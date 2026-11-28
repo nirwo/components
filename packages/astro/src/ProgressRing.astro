@@ -1,0 +1,47 @@
+---
+import { measureRing, RING_CIRCLE, RING_VIEW_BOX } from "./lib/overlays-ring";
+import type { RingFormat } from "./lib/overlays-ring";
+
+/**
+ * Circular progress for work with a known amount, such as an upload or an export.
+ * Static: no script. To move it later call `setProgress(ring, value, { max?, format? })` from
+ * "@prism/html" in a page script. No events.
+ */
+interface Props {
+  /** Optional id, so a page script can find the ring for `setProgress`. */
+  id?: string;
+  /** Accessible name, e.g. "Upload progress". */
+  label: string;
+  value: number;
+  max?: number;
+  /** Diameter in pixels. */
+  size?: number;
+  /** Text for the centre and for assistive tech. Runs on the server. Defaults to a whole percentage. */
+  format?: RingFormat;
+  class?: string;
+}
+
+const DEFAULT_MAX = 100;
+const DEFAULT_SIZE = 96;
+
+const { id, label, value, max = DEFAULT_MAX, size = DEFAULT_SIZE, format, class: className } = Astro.props;
+const ring = measureRing(value, max, format);
+---
+
+<div
+  id={id}
+  role="progressbar"
+  aria-label={label}
+  aria-valuemin="0"
+  aria-valuemax={ring.max}
+  aria-valuenow={ring.value}
+  aria-valuetext={ring.text}
+  class:list={["pz-ring", className]}
+  style={`--pz-size:${Number(size)}px`}
+>
+  <svg class="pz-ring__svg" viewBox={RING_VIEW_BOX} aria-hidden="true" focusable="false">
+    <circle class="pz-ring__track" {...RING_CIRCLE}></circle>
+    <circle class="pz-ring__fill" {...RING_CIRCLE} stroke-dasharray={ring.dashArray}></circle>
+  </svg>
+  <span class="pz-ring__value" aria-hidden="true">{ring.text}</span>
+</div>

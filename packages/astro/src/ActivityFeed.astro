@@ -1,0 +1,90 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { uid } from "./lib/uid";
+import { initialsOf } from "./lib/widgets-initials";
+
+/** Who did what and when, newest first and grouped under a heading per day. Static. */
+export interface ActivityEvent {
+  id: string;
+  /** Who did it. */
+  actor: string;
+  /** What they did, written to follow the name, e.g. "uploaded the raw recording for". */
+  action: string;
+  /** The thing it was done to, e.g. "Episode 48". */
+  target?: string;
+  /** ISO 8601 timestamp. */
+  at: string;
+}
+
+interface Props {
+  title: string;
+  events: ReadonlyArray<ActivityEvent>;
+  locale?: string;
+  /** Days and times are shown in this zone. Default "UTC". */
+  timeZone?: string;
+  /** Day headings sit one level below this. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  emptyText?: string;
+  class?: string;
+}
+
+interface Day {
+  label: string;
+  events: ActivityEvent[];
+}
+
+const DEEPEST_HEADING = 6;
+const NAME_HUE_SPREAD = 7;
+
+const {
+  title,
+  events,
+  locale = "en-US",
+  timeZone = "UTC",
+  headingLevel = 3,
+  emptyText = "Nothing has happened here yet.",
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-feed-title");
+const Heading = headingTag(headingLevel);
+const DayHeading = headingTag(Math.min(DEEPEST_HEADING, headingLevel + 1) as HeadingLevel);
+const clock = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone });
+
+/** Newest first, split wherever the calendar day changes in the given zone. */
+function groupByDay(): Day[] {
+  const dayLabel = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", timeZone });
+  const sorted = [...events].sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+  const days: Day[] = [];
+  for (const event of sorted) {
+    const label = dayLabel.format(new Date(event.at));
+    const current = days[days.length - 1];
+    if (current?.label === label) current.events.push(event);
+    else days.push({ label, events: [event] });
+  }
+  return days;
+}
+---
+
+<div class:list={["pz-surface", "pz-widget", className]} data-tone="raised" role="group" aria-labelledby={titleId}>
+  <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+  {events.length === 0 ? <p class="pz-widget__empty">{emptyText}</p> : null}
+  {
+    groupByDay().map((day) => (
+      <section class="pz-feed__day">
+        <DayHeading class="pz-feed__date">{day.label}</DayHeading>
+        <ol class="pz-feed__list">
+          {
+            day.events.map((event) => (
+              <li class="pz-feed__event">
+                <span class="pz-initials" aria-hidden="true" style={`--pz-turn:${event.actor.length % NAME_HUE_SPREAD}`}>{initialsOf(event.actor)}</span>
+                <p class="pz-feed__text" dir="auto"><strong>{event.actor}</strong>{` ${event.action}`}{event.target ? <em class="pz-feed__target">{` ${event.target}`}</em> : null}</p>
+                <time class="pz-feed__time" datetime={event.at}>{clock.format(new Date(event.at))}</time>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    ))
+  }
+</div>

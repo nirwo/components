@@ -1,0 +1,41 @@
+---
+import { safeHref } from "./lib/url";
+
+/** Shows where the current page sits in the hierarchy, with links back up. Static: no script. */
+export interface BreadcrumbItem {
+  label: string;
+  /** Left out, the item is plain text. Ignored on the last item, which is the current page. */
+  href?: string;
+}
+
+interface Props {
+  /** Trail from the top level down. The last item is the current page. */
+  items: ReadonlyArray<BreadcrumbItem>;
+  /** Accessible name for the landmark. */
+  label?: string;
+  class?: string;
+}
+
+const { items, label = "Breadcrumb", class: className } = Astro.props;
+const lastIndex = items.length - 1;
+---
+
+<nav aria-label={label} class:list={["pz-crumbs", className]}>
+  <ol class="pz-crumbs__list">
+    {
+      items.map((item, index) => (
+        <li class="pz-crumbs__item">
+          {index < lastIndex && item.href ? (
+            <a class="pz-crumbs__link" href={safeHref(item.href)} dir="auto">
+              {item.label}
+            </a>
+          ) : (
+            <span class="pz-crumbs__text" aria-current={index === lastIndex ? "page" : undefined} dir="auto">
+              {item.label}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>

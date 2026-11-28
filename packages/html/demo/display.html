@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism HTML: display</title>
+<link rel="stylesheet" href="../prism.css">
+<script type="module" src="../src/index.js"></script>
+<style>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  main { display: grid; gap: 40px; max-inline-size: 960px; margin-inline: auto; }
+  section { display: grid; gap: 16px; min-inline-size: 0; }
+  h1, h2 { margin: 0; color: var(--pz-ink); font-family: var(--pz-font-display); }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; align-items: start; }
+  .demo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .demo-cover { display: grid; place-items: center; background: color-mix(in oklch, var(--pz-primary) 18%, var(--pz-sunken)); color: var(--pz-ink); font: 700 2.5rem/1 var(--pz-font-display); }
+  .demo-log { margin: 0; min-block-size: 1.5em; color: var(--pz-ink-soft); font: 13px/1.5 ui-monospace, monospace; }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main>
+  <h1>Prism HTML: display</h1>
+  <p id="event-log" class="demo-log" role="status">Events fired by the components on this page show up here.</p>
+
+  <section>
+    <h2>DataTable</h2>
+    <div class="pz-table" role="region" aria-labelledby="recent-episodes-caption" tabindex="0">
+      <table class="pz-table__grid">
+        <caption id="recent-episodes-caption" class="pz-table__caption">Recent episodes of The Long Edit</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="pz-table__head" data-numeric="" aria-sort="none" data-pz-column="number">
+              <button type="button" class="pz-table__sort">No.<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+            </th>
+            <th scope="col" class="pz-table__head" aria-sort="none" data-pz-column="title">
+              <button type="button" class="pz-table__sort">Episode<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+            </th>
+            <th scope="col" class="pz-table__head">Guest</th>
+            <th scope="col" class="pz-table__head" aria-sort="none" data-pz-column="published">
+              <button type="button" class="pz-table__sort">Published<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+            </th>
+            <th scope="col" class="pz-table__head" data-numeric="" aria-sort="descending" data-pz-column="listens">
+              <button type="button" class="pz-table__sort">Listens<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" data-active="" d="M5 15 1 10h8Z"></path></svg></button>
+            </th>
+            <th scope="col" class="pz-table__head" data-numeric="" aria-sort="none" data-pz-column="completion">
+              <button type="button" class="pz-table__sort">Finished<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="pz-table__row">
+            <td class="pz-table__cell" data-numeric="">46</td>
+            <th scope="row" class="pz-table__cell" data-row-header="">Cold opens that earn the next minute</th>
+            <td class="pz-table__cell">Mei Tanaka</td>
+            <td class="pz-table__cell" data-pz-sort-value="2026-11-05"><time datetime="2026-11-05">5 Nov</time></td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="9340">9,340</td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="78">78%</td>
+          </tr>
+          <tr class="pz-table__row">
+            <td class="pz-table__cell" data-numeric="">44</td>
+            <th scope="row" class="pz-table__cell" data-row-header="">Listener mail, the long edition</th>
+            <td class="pz-table__cell">Priya Nair</td>
+            <td class="pz-table__cell" data-pz-sort-value="2026-10-22"><time datetime="2026-10-22">22 Oct</time></td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="7760">7,760</td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="82">82%</td>
+          </tr>
+          <tr class="pz-table__row">
+            <td class="pz-table__cell" data-numeric="">47</td>
+            <th scope="row" class="pz-table__cell" data-row-header="">What a two-person edit really costs</th>
+            <td class="pz-table__cell">Jonas Lindqvist</td>
+            <td class="pz-table__cell" data-pz-sort-value="2026-11-12"><time datetime="2026-11-12">12 Nov</time></td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="6890">6,890</td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="64">64%</td>
+          </tr>
+          <tr class="pz-table__row">
+            <td class="pz-table__cell" data-numeric="">45</td>
+            <th scope="row" class="pz-table__cell" data-row-header="">Recording in a room that fights back</th>
+            <td class="pz-table__cell">Rafael Souza</td>
+            <td class="pz-table__cell" data-pz-sort-value="2026-10-29"><time datetime="2026-10-29">29 Oct</time></td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="5120">5,120</td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="58">58%</td>
+          </tr>
+          <tr class="pz-table__row">
+            <td class="pz-table__cell" data-numeric="">48</td>
+            <th scope="row" class="pz-table__cell" data-row-header="">Pricing a show nobody asked for</th>
+            <td class="pz-table__cell">Amara Okafor</td>
+            <td class="pz-table__cell" data-pz-sort-value="2026-11-19"><time datetime="2026-11-19">19 Nov</time></td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="4210">4,210</td>
+            <td class="pz-table__cell" data-numeric="" data-pz-sort-value="71">71%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pz-table" role="region" aria-labelledby="drafts-caption" tabindex="0">
+      <table class="pz-table__grid">
+        <caption id="drafts-caption" class="pz-sr">Drafts waiting for a guest</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="pz-table__head">Episode</th>
+            <th scope="col" class="pz-table__head">Guest</th>
+            <th scope="col" class="pz-table__head" data-numeric="">Length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="pz-table__empty" colspan="3">No drafts are waiting for a guest.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>BarChart</h2>
+    <figure class="pz-bars">
+      <figcaption class="pz-label">Listens this week</figcaption>
+      <div class="pz-bars__plot" style="--pz-n:7" aria-hidden="true">
+        <div class="pz-bars__col"><span class="pz-bars__value">1,840</span><span class="pz-bars__bar" style="--pz-v:0.538"></span></div>
+        <div class="pz-bars__col"><span class="pz-bars__value">2,310</span><span class="pz-bars__bar" style="--pz-v:0.675"></span></div>
+        <div class="pz-bars__col"><span class="pz-bars__value">1,990</span><span class="pz-bars__bar" style="--pz-v:0.582"></span></div>
+        <div class="pz-bars__col"><span class="pz-bars__value">3,420</span><span class="pz-bars__bar" style="--pz-v:1"></span></div>
+        <div class="pz-bars__col"><span class="pz-bars__value">2,760</span><span class="pz-bars__bar" style="--pz-v:0.807"></span></div>
+        <div class="pz-bars__col"><span class="pz-bars__value">1,480</span><span class="pz-bars__bar" style="--pz-v:0.433"></span></div>
+        <div class="pz-bars__col"><span class="pz-bars__value">920</span><span class="pz-bars__bar" data-current="" style="--pz-v:0.269"></span></div>
+      </div>
+      <div class="pz-bars__axis" style="--pz-n:7" aria-hidden="true">
+        <span class="pz-bars__tick">Mon</span>
+        <span class="pz-bars__tick">Tue</span>
+        <span class="pz-bars__tick">Wed</span>
+        <span class="pz-bars__tick">Thu</span>
+        <span class="pz-bars__tick">Fri</span>
+        <span class="pz-bars__tick">Sat</span>
+        <span class="pz-bars__tick" data-current="">Sun</span>
+      </div>
+      <div class="pz-sr"><table>
+        <caption>Listens this week</caption>
+        <thead>
+          <tr><th scope="col">Day</th><th scope="col">Listens</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Mon</th><td>1,840</td></tr>
+          <tr><th scope="row">Tue</th><td>2,310</td></tr>
+          <tr><th scope="row">Wed</th><td>1,990</td></tr>
+          <tr><th scope="row">Thu</th><td>3,420</td></tr>
+          <tr><th scope="row">Fri</th><td>2,760</td></tr>
+          <tr><th scope="row">Sat</th><td>1,480</td></tr>
+          <tr><th scope="row">Sun (today, so far)</th><td>920</td></tr>
+        </tbody>
+      </table></div>
+    </figure>
+  </section>
+
+  <section>
+    <h2>DonutChart</h2>
+    <figure class="pz-donut">
+      <figcaption class="pz-label">Listens by app, November</figcaption>
+      <div class="pz-donut__body">
+        <div class="pz-donut__ring">
+          <svg class="pz-donut__svg" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="41.093 58.907" stroke-dashoffset="-0.75" style="--pz-i:0"></circle>
+            <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="32.991 67.009" stroke-dashoffset="-43.343" style="--pz-i:1"></circle>
+            <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="12.852 87.148" stroke-dashoffset="-77.833" style="--pz-i:2"></circle>
+            <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="7.065 92.935" stroke-dashoffset="-92.185" style="--pz-i:3"></circle>
+          </svg>
+          <p class="pz-donut__centre">
+            <span class="pz-donut__total">43,200</span>
+            <span class="pz-donut__total-label">listens</span>
+          </p>
+        </div>
+        <ul class="pz-donut__legend">
+          <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:0" aria-hidden="true"></span><span class="pz-donut__name">Tideline player</span><span class="pz-donut__value">18,400</span><span class="pz-donut__share">43%</span></li>
+          <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:1" aria-hidden="true"></span><span class="pz-donut__name">Phone podcast apps</span><span class="pz-donut__value">14,900</span><span class="pz-donut__share">34%</span></li>
+          <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:2" aria-hidden="true"></span><span class="pz-donut__name">Smart speakers</span><span class="pz-donut__value">6,200</span><span class="pz-donut__share">14%</span></li>
+          <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:3" aria-hidden="true"></span><span class="pz-donut__name">Web embeds</span><span class="pz-donut__value">3,700</span><span class="pz-donut__share">9%</span></li>
+        </ul>
+      </div>
+    </figure>
+  </section>
+
+  <section>
+    <h2>StatCard</h2>
+    <div class="demo-grid">
+    <div class="pz-surface pz-stat" data-tone="raised">
+      <p class="pz-stat__label">Listens this week</p>
+      <p class="pz-stat__value">14,720</p>
+      <p class="pz-stat__change">
+        <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 11H2Z"></path></svg>Up 12%</span>
+        <span>on last week</span>
+      </p>
+      <div class="pz-stat__chart">
+        <figure class="pz-spark-chart" style="margin:0"><figcaption class="pz-spark-chart__head"><span class="pz-label">Daily listens, last 14 days</span><span class="pz-spark-chart__latest">1,840</span></figcaption><div class="pz-spark-chart__plot" role="img" aria-label="Daily listens, last 14 days: latest 1,840, low 820, high 1,840"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="daily-listens-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pz-primary);stop-opacity:0.35"></stop><stop offset="1" style="stop-color:var(--pz-primary);stop-opacity:0"></stop></linearGradient></defs><path d="M0.00 29.00 L7.69 26.71 L15.38 27.47 L23.08 23.39 L30.77 24.16 L38.46 19.57 L46.15 20.59 L53.85 16.25 L61.54 17.27 L69.23 12.69 L76.92 14.47 L84.62 9.63 L92.31 6.31 L100.00 3.00 L100 32 L0 32 Z" fill="url(#daily-listens-fill)"></path><path d="M0.00 29.00 L7.69 26.71 L15.38 27.47 L23.08 23.39 L30.77 24.16 L38.46 19.57 L46.15 20.59 L53.85 16.25 L61.54 17.27 L69.23 12.69 L76.92 14.47 L84.62 9.63 L92.31 6.31 L100.00 3.00" class="pz-spark-chart__line"></path></svg><span class="pz-spark-chart__dot" style="inset-inline-start:100%;inset-block-start:9.375%"></span></div></figure>
+      </div>
+    </div>
+
+    <div class="pz-surface pz-stat" data-tone="raised">
+      <p class="pz-stat__label">Average time listened</p>
+      <p class="pz-stat__value">27 min</p>
+      <p class="pz-stat__change">
+        <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5 2 5h12Z"></path></svg>Down 2 min</span>
+        <span>on last week</span>
+      </p>
+    </div>
+
+    <div class="pz-surface pz-stat" data-tone="raised">
+      <p class="pz-stat__label">Paying subscribers</p>
+      <p class="pz-stat__value">318</p>
+      <p class="pz-stat__change">
+        <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5h12v3H2Z"></path></svg>No change</span>
+        <span>since last week</span>
+      </p>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>MediaCard</h2>
+    <div class="demo-grid">
+    <article class="pz-media">
+      <div class="pz-media__slot"><span class="demo-cover">48</span></div>
+      <div class="pz-media__body">
+        <h3 class="pz-media__title"><a class="pz-media__link" href="#episode-48" dir="auto">Pricing a show nobody asked for</a></h3>
+        <p class="pz-media__description" dir="auto">Amara Okafor on charging for a podcast before it has an audience, and the three numbers she watched instead of downloads.</p>
+        <div class="pz-media__foot">
+          <p class="pz-media__meta">41 minutes, out 19 November</p>
+          <div class="pz-media__action"><button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-pressed="false">Save for later</button></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="pz-media">
+      <div class="pz-media__slot"><span class="demo-cover">47</span></div>
+      <div class="pz-media__body">
+        <h3 class="pz-media__title"><a class="pz-media__link" href="#episode-47" dir="auto">What a two-person edit really costs</a></h3>
+        <p class="pz-media__description" dir="auto">Jonas Lindqvist adds up the hours behind one finished episode.</p>
+        <div class="pz-media__foot">
+          <p class="pz-media__meta">36 minutes, out 12 November</p>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>CompareSlider</h2>
+    <div class="pz-compare" style="--pz-pos:45%">
+      <div class="pz-compare__after">
+        <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-surface)">
+          <path d="M5 13v18M15 11v22M25 8v28M35 12v20M45 14v16M55 9v26M65 8v28M75 13v18M85 14v16M95 11v22M105 8v28M115 13v18" style="fill:none;stroke:var(--pz-primary);stroke-width:5;stroke-linecap:round"></path>
+        </svg>
+      </div>
+      <div class="pz-compare__clip">
+        <div class="pz-compare__before">
+          <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-sunken)">
+            <path d="M5 20v4M15 16v12M25 5v34M35 18v8M45 21v2M55 12v20M65 4v36M75 19v6M85 21v2M95 17v10M105 6v32M115 20v4" style="fill:none;stroke:var(--pz-ink-soft);stroke-width:5;stroke-linecap:round"></path>
+          </svg>
+        </div>
+      </div>
+      <span class="pz-compare__tag" data-side="before" aria-hidden="true">Raw</span>
+      <span class="pz-compare__tag" data-side="after" aria-hidden="true">Mastered</span>
+      <span class="pz-compare__divider" aria-hidden="true"><span class="pz-compare__handle"></span></span>
+      <input type="range" class="pz-compare__range" min="0" max="100" value="45" aria-label="Compare the raw recording with the mastered version" aria-valuetext="45% Raw, 55% Mastered">
+    </div>
+  </section>
+
+  <section>
+    <h2>Timeline</h2>
+    <ol class="pz-timeline" aria-label="Episode 48 history">
+      <li class="pz-timeline__item" aria-current="true">
+        <span class="pz-timeline__dot" data-current="" aria-hidden="true"></span>
+        <p class="pz-timeline__when"><time datetime="2026-11-27T09:12">Today, 09:12</time><span class="pz-badge" data-tone="spark">Now</span></p>
+        <p class="pz-timeline__title" dir="auto">Sent to the guest for review</p>
+        <div class="pz-timeline__description">Amara has until Monday to ask for changes.</div>
+      </li>
+      <li class="pz-timeline__item">
+        <span class="pz-timeline__dot" aria-hidden="true"></span>
+        <p class="pz-timeline__when"><time datetime="2026-11-25">25 November</time></p>
+        <p class="pz-timeline__title" dir="auto">Mastered and levelled</p>
+        <div class="pz-timeline__description">Loudness set to match the rest of the season.</div>
+      </li>
+      <li class="pz-timeline__item">
+        <span class="pz-timeline__dot" aria-hidden="true"></span>
+        <p class="pz-timeline__when"><time datetime="2026-11-24">24 November</time></p>
+        <p class="pz-timeline__title" dir="auto">Edit finished at 41 minutes</p>
+      </li>
+      <li class="pz-timeline__item">
+        <span class="pz-timeline__dot" aria-hidden="true"></span>
+        <p class="pz-timeline__when"><time datetime="2026-11-20">20 November</time></p>
+        <p class="pz-timeline__title" dir="auto">Recorded with two tracks</p>
+        <div class="pz-timeline__description">54 minutes of tape, one retake of the intro.</div>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Tag</h2>
+    <ul class="demo-tags" aria-label="Topics on episode 48">
+    <li>
+    <span class="pz-tag" data-removable="">
+      <span class="pz-tag__dot" aria-hidden="true"></span>
+      <span class="pz-tag__label" dir="auto">Pricing</span>
+      <button type="button" class="pz-tag__remove" aria-label="Remove Pricing"><svg class="pz-tag__cross" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg></button>
+    </span>
+    </li>
+    <li>
+    <span class="pz-tag" data-removable="">
+      <span class="pz-tag__label" dir="auto">Small teams</span>
+      <button type="button" class="pz-tag__remove" aria-label="Remove Small teams"><svg class="pz-tag__cross" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg></button>
+    </span>
+    </li>
+    <li>
+    <span class="pz-tag">
+      <span class="pz-tag__label" dir="auto">Season 3</span>
+    </span>
+    </li>
+    </ul>
+    <p id="topic-count" class="pz-hint" aria-live="polite">2 topics can be removed.</p>
+  </section>
+
+  <section>
+    <h2>KeyValueList</h2>
+    <div class="pz-kv">
+      <dl class="pz-kv__list" aria-label="Episode 48 details">
+        <div class="pz-kv__row"><dt class="pz-kv__label">Title</dt><dd class="pz-kv__value">Pricing a show nobody asked for</dd></div>
+        <div class="pz-kv__row"><dt class="pz-kv__label">Guest</dt><dd class="pz-kv__value">Amara Okafor</dd></div>
+        <div class="pz-kv__row"><dt class="pz-kv__label">Length</dt><dd class="pz-kv__value">41 minutes</dd></div>
+        <div class="pz-kv__row"><dt class="pz-kv__label">Plan</dt><dd class="pz-kv__value">Studio, billed yearly</dd></div>
+        <div class="pz-kv__row"><dt class="pz-kv__label">Feed address</dt><dd class="pz-kv__value">tideline.example/shows/the-long-edit/feed.xml</dd></div>
+        <div class="pz-kv__row"><dt class="pz-kv__label">Sponsor</dt><dd class="pz-kv__value" data-missing="">No sponsor yet</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>CodeBlock</h2>
+    <div class="pz-code">
+      <div class="pz-code__head">
+        <span class="pz-code__name" dir="ltr">embed.html</span>
+        <span class="pz-code__status" role="status" data-status="idle"></span>
+        <button type="button" class="pz-btn pz-code__copy" data-variant="quiet" data-size="sm">Copy code</button>
+      </div>
+      <pre class="pz-code__pre" role="region" aria-label="embed.html" tabindex="0" dir="ltr"><code class="pz-code__code">&lt;iframe
+  src="https://tideline.example/embed/the-long-edit/48?theme=auto&amp;autoplay=false"
+  title="The Long Edit, episode 48"
+  width="100%"
+  height="180"
+  loading="lazy"
+&gt;&lt;/iframe&gt;</code></pre>
+    </div>
+
+    <div class="pz-code">
+      <div class="pz-code__head">
+        <span class="pz-code__status" role="status" data-status="idle"></span>
+        <button type="button" class="pz-btn pz-code__copy" data-variant="quiet" data-size="sm">Copy</button>
+      </div>
+      <pre class="pz-code__pre" role="region" aria-label="Code" tabindex="0" dir="ltr"><code class="pz-code__code">https://tideline.example/shows/the-long-edit/feed.xml</code></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Charts drawn from data</h2>
+    <p class="pz-hint">These two figures start empty and are filled by renderBarChart and renderDonutChart.</p>
+    <div class="demo-grid">
+      <figure id="runtime-bars" class="pz-bars"></figure>
+      <figure id="runtime-donut" class="pz-donut"></figure>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import { renderBarChart, renderDonutChart } from "../src/display.js";
+
+  const formatCount = (value) => new Intl.NumberFormat("en-US").format(value);
+  const log = document.getElementById("event-log");
+  const topicCount = document.getElementById("topic-count");
+
+  for (const name of ["pz:sortchange", "pz:valuechange", "pz:remove"]) {
+    document.addEventListener(name, (event) => {
+      log.textContent = `${name} ${JSON.stringify(event.detail)}`;
+    });
+  }
+
+  document.addEventListener("pz:remove", () => {
+    // The event fires before the tag leaves the page, so count once it has gone.
+    queueMicrotask(() => {
+      topicCount.textContent = `${document.querySelectorAll(".demo-tags .pz-tag[data-removable]").length} topics can be removed.`;
+    });
+  });
+
+  document.querySelector(".pz-media__action .pz-btn").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const isSaved = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(isSaved));
+    button.textContent = isSaved ? "Saved" : "Save for later";
+  });
+
+  renderBarChart(document.getElementById("runtime-bars"), {
+    label: "Listens per episode",
+    categoryHeader: "Episode",
+    valueHeader: "Listens",
+    currentLabel: "newest, still climbing",
+    format: formatCount,
+    data: [
+      { label: "44", value: 7760 },
+      { label: "45", value: 5120 },
+      { label: "46", value: 9340 },
+      { label: "47", value: 6890 },
+      { label: "48", value: 4210, isCurrent: true },
+    ],
+  });
+
+  renderDonutChart(document.getElementById("runtime-donut"), {
+    label: "Subscribers by plan",
+    totalLabel: "subscribers",
+    format: formatCount,
+    otherLabel: "Other plans",
+    segments: [
+      { label: "Studio, yearly", value: 142 },
+      { label: "Studio, monthly", value: 88 },
+      { label: "Solo, yearly", value: 51 },
+      { label: "Solo, monthly", value: 24 },
+      { label: "Team", value: 9 },
+      { label: "Education", value: 4 },
+    ],
+  });
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+---
+/**
+ * Dated events in order, joined by a line, with the current one called out. Static.
+ * An item's description is its `description` text, or the slot named after the item's id when it
+ * needs markup: `<Timeline items={[{ id: "sent", ... }]}><p slot="sent">...</p></Timeline>`.
+ */
+export interface TimelineItem {
+  id: string;
+  title: string;
+  /** The date as it should be read, e.g. "12 November". */
+  date: string;
+  /** Machine-readable date for the same moment, e.g. "2026-11-12". */
+  dateTime?: string;
+  description?: string;
+  /** Marks where things stand now. Use on one item, usually the most recent. */
+  isCurrent?: boolean;
+}
+
+interface Props {
+  /** Names the list, e.g. "Episode 48 history". */
+  label: string;
+  /** Events in the order they should be read. */
+  items: ReadonlyArray<TimelineItem>;
+  /** Text on the marker of the current item. */
+  currentLabel?: string;
+  emptyMessage?: string;
+  class?: string;
+}
+
+const { label, items, currentLabel = "Latest", emptyMessage = "Nothing has happened yet.", class: className } = Astro.props;
+---
+
+{
+  items.length === 0 ? (
+    <p class:list={["pz-hint", className]}>{emptyMessage}</p>
+  ) : (
+    <ol class:list={["pz-timeline", className]} aria-label={label}>
+      {items.map((item) => (
+        <li class="pz-timeline__item" aria-current={item.isCurrent ? "true" : undefined}>
+          <span class="pz-timeline__dot" data-current={item.isCurrent ? "" : undefined} aria-hidden="true" />
+          <p class="pz-timeline__when"><time datetime={item.dateTime}>{item.date}</time>{item.isCurrent && <span class="pz-badge" data-tone="spark">{currentLabel}</span>}</p>
+          <p class="pz-timeline__title" dir="auto">{item.title}</p>
+          {(Astro.slots.has(item.id) || item.description) && (
+            <div class="pz-timeline__description">
+              <slot name={item.id}>{item.description}</slot>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+  )
+}

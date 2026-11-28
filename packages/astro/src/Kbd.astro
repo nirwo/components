@@ -1,0 +1,26 @@
+---
+/**
+ * Key cap for a keyboard shortcut. Static: no script. A single key goes in the default slot:
+ * `<Kbd>Esc</Kbd>`. Pass `keys` for a combination; it reads as "Ctrl plus K".
+ */
+interface Props {
+  /** Keys pressed together, in order, e.g. ["Ctrl", "K"]. Takes precedence over the slot. */
+  keys?: ReadonlyArray<string>;
+  /** What a screen reader says between keys of a combination. */
+  joinLabel?: string;
+  class?: string;
+}
+
+const { keys, joinLabel = "plus", class: className } = Astro.props;
+const isCombination = keys !== undefined && keys.length > 0;
+---
+
+{
+  isCombination ? (
+    <kbd class:list={["pz-kbd-combo", className]}>{keys.map((key, index) => (
+      <Fragment>{index > 0 && <Fragment><span class="pz-kbd-combo__join" aria-hidden="true">+</span><span class="pz-sr">{` ${joinLabel} `}</span></Fragment>}<kbd class="pz-kbd">{key}</kbd></Fragment>
+    ))}</kbd>
+  ) : (
+    <kbd class:list={["pz-kbd", className]}><slot /></kbd>
+  )
+}

@@ -1,0 +1,57 @@
+.pz-palette {
+  margin-block-start: 14vh;
+  inline-size: min(520px, calc(100vw - 32px));
+  padding: 0;
+  overflow: hidden;
+}
+.pz-palette__input {
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  block-size: 58px;
+  padding: 0 20px;
+  border: 0;
+  border-block-end: 1.5px solid var(--pz-line);
+  outline: 0;
+  background: transparent;
+  color: var(--pz-ink);
+  font: 400 17px/1 var(--pz-font-body);
+}
+.pz-palette__input:focus-visible {
+  box-shadow: none;
+}
+.pz-palette__input::placeholder {
+  color: var(--pz-ink-soft);
+}
+.pz-palette__list {
+  max-block-size: 296px;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+.pz-palette__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-block-size: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font: 500 15px/1.2 var(--pz-font-body);
+  cursor: pointer;
+}
+.pz-palette__option[aria-selected="true"] {
+  background: var(--pz-spark);
+  color: var(--pz-on-spark);
+}
+.pz-palette__hint {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.pz-palette__empty {
+  margin: 0;
+  padding: 24px 20px;
+  font-size: 15px;
+  color: var(--pz-ink-soft);
+}

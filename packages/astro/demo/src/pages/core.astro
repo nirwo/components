@@ -1,0 +1,214 @@
+---
+import AvatarStack from "../../../src/AvatarStack.astro";
+import Badge from "../../../src/Badge.astro";
+import Bento from "../../../src/Bento.astro";
+import BentoCell from "../../../src/BentoCell.astro";
+import Button from "../../../src/Button.astro";
+import Checkbox from "../../../src/Checkbox.astro";
+import CommandPalette from "../../../src/CommandPalette.astro";
+import Dialog from "../../../src/Dialog.astro";
+import Dock from "../../../src/Dock.astro";
+import Field from "../../../src/Field.astro";
+import Marquee from "../../../src/Marquee.astro";
+import Meter from "../../../src/Meter.astro";
+import OrbitTimeline from "../../../src/OrbitTimeline.astro";
+import PrismScope from "../../../src/PrismScope.astro";
+import PromptBox from "../../../src/PromptBox.astro";
+import Segmented from "../../../src/Segmented.astro";
+import Slider from "../../../src/Slider.astro";
+import Sparkline from "../../../src/Sparkline.astro";
+import Spinner from "../../../src/Spinner.astro";
+import SpotlightSurface from "../../../src/SpotlightSurface.astro";
+import Surface from "../../../src/Surface.astro";
+import Switch from "../../../src/Switch.astro";
+import Page from "../layouts/Page.astro";
+
+const DOCK_ITEMS = [
+  { id: "episodes", label: "Episodes" },
+  { id: "record", label: "Record" },
+  { id: "listeners", label: "Listeners" },
+  { id: "guests", label: "Guests" },
+  { id: "settings", label: "Settings" },
+];
+const COMMANDS = [
+  { id: "new", label: "New episode", hint: "N" },
+  { id: "publish", label: "Publish episode 48" },
+  { id: "notes", label: "Draft show notes" },
+  { id: "invite", label: "Invite a guest" },
+  { id: "export", label: "Export listener stats" },
+  { id: "theme", label: "Switch light and dark" },
+];
+const PIPELINE = [
+  { id: "record", label: "Record", detail: "Two tracks, 54 minutes." },
+  { id: "edit", label: "Edit", detail: "Cut to 41 minutes." },
+  { id: "master", label: "Master", detail: "Levelled to -16 LUFS." },
+  { id: "review", label: "Review", detail: "Waiting on the guest." },
+  { id: "publish", label: "Publish", detail: "Goes out Thursday 07:00." },
+];
+const TOPICS = ["Small teams", "Pricing", "Hiring", "Design systems", "Remote work", "Fundraising", "Burnout", "Open source"];
+const GUESTS = ["Amara Okafor", "Jonas Lindqvist", "Mei Tanaka", "Rafael Souza", "Ines Duarte", "Tomas Novak"].map((name) => ({ name }));
+const LISTENS = [820, 910, 880, 1040, 1010, 1190, 1150, 1320, 1280, 1460, 1390, 1580, 1710, 1840];
+const LISTENING_MINUTES = [41, 38, 44, 52, 47, 58, 63];
+const HUE_RAMP = "linear-gradient(to right in oklch longer hue, oklch(62% 0.2 0), oklch(62% 0.2 360))";
+const ICON = { viewBox: "0 0 24 24", width: "22", height: "22", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" } as const;
+const withThousands = (value: number) => value.toLocaleString("en-US");
+---
+
+<Page title="Core">
+  <p id="demo-log" role="status">Events appear here. Press Ctrl K or ⌘K for the command palette.</p>
+  <section>
+    <h2>PrismScope</h2>
+    <PrismScope hue={265}><p>Tideline Studio</p></PrismScope>
+  </section>
+  <section>
+    <h2>Surface</h2>
+    <Surface><p>Episode 48 is ready to publish.</p></Surface>
+    <Surface tone="sunken"><p>Drafts are only visible to your team.</p></Surface>
+  </section>
+  <section>
+    <h2>SpotlightSurface</h2>
+    <SpotlightSurface><p>Move the pointer across this panel.</p></SpotlightSurface>
+  </section>
+  <section>
+    <h2>Button</h2>
+    <div class="demo-row">
+      <Button>Publish</Button>
+      <Button variant="spark">Go live</Button>
+      <Button variant="quiet">Save draft</Button>
+      <Button variant="glass">Open commands</Button>
+      <Button variant="danger">Delete episode</Button>
+      <Button size="sm">Add guest</Button>
+      <Button disabled>Publishing</Button>
+    </div>
+  </section>
+  <section>
+    <h2>Badge</h2>
+    <div class="demo-row">
+      <Badge>Draft</Badge>
+      <Badge tone="primary">Scheduled</Badge>
+      <Badge tone="spark">Live</Badge>
+      <Badge tone="danger">Failed</Badge>
+    </div>
+  </section>
+  <section>
+    <h2>Field</h2>
+    <Field label="Title" hint="Shown in podcast apps." name="title" value="Why small teams ship faster" />
+    <Field label="Web address" error="Use letters, numbers and dashes only." name="slug" value="small teams" />
+  </section>
+  <section>
+    <h2>Switch</h2>
+    <div><Switch label="Trim silences" checked /></div>
+  </section>
+  <section>
+    <h2>Checkbox</h2>
+    <div><Checkbox label="Contains explicit language" name="explicit" /></div>
+  </section>
+  <section>
+    <h2>Segmented</h2>
+    <Segmented
+      label="Who can listen"
+      options={[{ value: "public", label: "Public" }, { value: "members", label: "Members" }, { value: "private", label: "Private" }]}
+      defaultValue="members"
+    />
+  </section>
+  <section>
+    <h2>Slider</h2>
+    <Slider label="Loudness target" min={-24} max={-12} defaultValue={-16} format="{value} LUFS" />
+    <Slider label="Brand hue" min={0} max={360} defaultValue={265} format="{value}°" track={HUE_RAMP} />
+  </section>
+  <section>
+    <h2>Meter</h2>
+    <Meter label="Storage" value={462} max={500} valueText="462 of 500 MB" />
+    <Meter label="Upload" value={38} />
+  </section>
+  <section>
+    <h2>Dialog</h2>
+    <div><Button variant="quiet" data-pz-dialog-open="delete-episode">Delete episode</Button></div>
+    <Dialog id="delete-episode" title="Delete episode 48?">
+      The audio and its listener stats are removed for everyone. This cannot be undone.
+      <Fragment slot="actions">
+        <Button variant="quiet" data-pz-dialog-close="">Keep episode</Button>
+        <Button variant="danger" data-pz-dialog-close="">Delete episode</Button>
+      </Fragment>
+    </Dialog>
+  </section>
+  <section>
+    <h2>Dock</h2>
+    <div>
+      <Dock label="Studio" items={DOCK_ITEMS} activeId="episodes">
+        <svg slot="episodes" {...ICON}><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
+        <svg slot="record" {...ICON}><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+        <svg slot="listeners" {...ICON}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+        <svg slot="guests" {...ICON}><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+        <svg slot="settings" {...ICON}><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>
+      </Dock>
+    </div>
+  </section>
+  <section>
+    <h2>PromptBox</h2>
+    <PromptBox label="Ask about this episode" placeholder="Draft show notes for episode 48" />
+  </section>
+  <section>
+    <h2>CommandPalette</h2>
+    <div><Button variant="glass" data-pz-dialog-open="studio-commands">Open commands</Button></div>
+    <CommandPalette id="studio-commands" label="Commands" commands={COMMANDS} placeholder="Search commands" />
+  </section>
+  <section>
+    <h2>OrbitTimeline</h2>
+    <OrbitTimeline label="Episode pipeline" steps={PIPELINE} defaultValue="master" size={280} />
+  </section>
+  <section>
+    <h2>Marquee</h2>
+    <Marquee duration={36}>{TOPICS.map((topic) => <Badge tone="primary">{topic}</Badge>)}</Marquee>
+  </section>
+  <section>
+    <h2>Bento</h2>
+    <Bento>
+      <BentoCell span={4}><Surface><p>Episode 48: Why small teams ship faster</p></Surface></BentoCell>
+      <BentoCell><Surface tone="sunken"><p>41 minutes</p></Surface></BentoCell>
+      <BentoCell span={3}><Surface><p>1,840 listens yesterday</p></Surface></BentoCell>
+      <BentoCell span={3}><Surface><p>Next recording: Thursday 14:00</p></Surface></BentoCell>
+    </Bento>
+  </section>
+  <section>
+    <h2>AvatarStack</h2>
+    <AvatarStack label="Guests this season" people={GUESTS} />
+  </section>
+  <section>
+    <h2>Spinner</h2>
+    <div class="demo-row">
+      <Spinner label="Syncing stats" />
+      <Spinner label="Uploading audio" isLabelVisible={false} />
+    </div>
+  </section>
+  <section>
+    <h2>Sparkline</h2>
+    <Sparkline label="Listens per day, last 14 days" values={LISTENS} format={withThousands} />
+    <Sparkline label="Average listening time, last 7 episodes" values={LISTENING_MINUTES} format={(value) => `${value} min`} />
+  </section>
+</Page>
+
+<style>
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  #demo-log { position: sticky; inset-block-start: 0; z-index: 1; margin: 0; padding: 12px 0; color: var(--pz-ink); background: var(--pz-ground); }
+</style>
+
+<script>
+  const EVENT_NAMES = ["pz:valuechange", "pz:select", "pz:send", "pz:run"];
+  const log = document.getElementById("demo-log");
+
+  for (const name of EVENT_NAMES) {
+    document.addEventListener(name, (event) => {
+      if (!log || !(event instanceof CustomEvent) || !(event.target instanceof Element)) return;
+      log.textContent = `${name} from ${event.target.className}: ${JSON.stringify(event.detail)}`;
+    });
+  }
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
+    const palette = document.getElementById("studio-commands");
+    if (!(palette instanceof HTMLDialogElement)) return;
+    event.preventDefault();
+    if (!palette.open) palette.showModal();
+  });
+</script>

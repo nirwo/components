@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** A grid of unequal cells that stack when the grid itself gets narrow. Fill it with `BentoCell`. */
+interface Props extends Omit<HTMLAttributes<"div">, "class"> {
+  /** Column count. */
+  columns?: number;
+  /** Gutter in pixels. */
+  gap?: number;
+  class?: string;
+}
+
+const DEFAULT_COLUMNS = 6;
+const DEFAULT_GAP_PX = 20;
+const { columns = DEFAULT_COLUMNS, gap = DEFAULT_GAP_PX, class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["pz-bento", className]} {...rest}>
+  <div class="pz-bento__grid" style={`--pz-cols: ${Number(columns)}; --pz-gap: ${Number(gap)}px`}><slot /></div>
+</div>

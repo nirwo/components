@@ -1,0 +1,63 @@
+---
+import Button from "./Button.astro";
+import { uid } from "./lib/uid";
+import { safeHref } from "./lib/url";
+
+/**
+ * Website header: brand, links and actions in a row, folding into a menu button when it runs out
+ * of room. The brand is the `brand` slot and the buttons at the end are the `actions` slot.
+ * The behaviour opens and closes the panel; it fires no events.
+ */
+export interface SiteNavLink {
+  label: string;
+  href: string;
+  isCurrent?: boolean;
+}
+
+interface Props {
+  links: ReadonlyArray<SiteNavLink>;
+  /** Accessible name for the link landmark. */
+  label?: string;
+  /** Text on the button that opens the links when the header is narrow. */
+  menuLabel?: string;
+  class?: string;
+}
+
+const { links, label = "Main", menuLabel = "Menu", class: className } = Astro.props;
+const baseId = uid("pz-sitenav");
+const toggleId = `${baseId}-toggle`;
+const panelId = `${baseId}-panel`;
+---
+
+<header class:list={["pz-sitenav", className]}>
+  <div class="pz-sitenav__bar">
+    <div class="pz-sitenav__brand"><slot name="brand" /></div>
+    <Button id={toggleId} variant="quiet" class="pz-sitenav__toggle" aria-expanded="false" aria-controls={panelId}><span class="pz-sitenav__bars" aria-hidden="true"></span>{menuLabel}</Button>
+    <div id={panelId} class="pz-sitenav__panel">
+      <nav aria-label={label}>
+        <ul class="pz-sitenav__links">
+          {
+            links.map((link) => (
+              <li>
+                <a class="pz-sitenav__link" href={safeHref(link.href)} aria-current={link.isCurrent ? "page" : undefined}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      {
+        Astro.slots.has("actions") && (
+          <div class="pz-sitenav__actions">
+            <slot name="actions" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<script>
+  import "./behaviour/navigation";
+</script>

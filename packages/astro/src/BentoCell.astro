@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** One cell of a `Bento`. Holds anything, usually a Surface. */
+interface Props extends Omit<HTMLAttributes<"div">, "class" | "style"> {
+  /** How many of the grid's columns the cell takes. */
+  span?: number;
+  class?: string;
+  /** Extra inline CSS, added after the span. */
+  style?: string;
+}
+
+const DEFAULT_SPAN = 2;
+const { span = DEFAULT_SPAN, class: className, style, ...rest } = Astro.props;
+const cellStyle = [`--pz-span: ${Number(span)}`, style].filter(Boolean).join("; ");
+---
+
+<div class:list={["pz-bento__cell", className]} style={cellStyle} {...rest}><slot /></div>

@@ -1,0 +1,13 @@
+{
+  "name": "@prism/react",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prism React components.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles/index.css"
+  },
+  "sideEffects": ["*.css"],
+  "dependencies": { "@prism/tokens": "*" },
+  "peerDependencies": { "react": "^19.0.0" }
+}

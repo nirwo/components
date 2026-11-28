@@ -1,0 +1,27 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * A short description that appears when its control is hovered or focused by keyboard. Escape
+ * hides it. Wrap one focusable control:
+ * `<Tooltip content="Copies a private link."><Button>Share</Button></Tooltip>`.
+ * The behaviour points the control at the bubble with `aria-describedby`. Fires no events.
+ */
+interface Props {
+  /** Id of the bubble. Generated when left out. */
+  id?: string;
+  /** Short plain-text description of the control. */
+  content: string;
+  /** Which side of the control the tooltip sits on. */
+  side?: "top" | "bottom";
+  class?: string;
+}
+
+const { id = uid("pz-tip"), content, side = "top", class: className } = Astro.props;
+---
+
+<span class:list={["pz-tip", className]}><slot /><span id={id} role="tooltip" class="pz-tip__bubble" data-side={side} dir="auto">{content}</span></span>
+
+<script>
+  import "./behaviour/navigation";
+</script>

@@ -1,0 +1,60 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * What customers say, flowing down columns of uneven height, with one quote given the loudest
+ * voice. A testimonial's portrait or initials is the slot named after its `id`; make it
+ * decorative (`aria-hidden="true"` or an img with `alt=""`). Static: no script, no events.
+ */
+export interface Testimonial {
+  /** Names this testimonial's avatar slot. */
+  id: string;
+  quote: string;
+  name: string;
+  role?: string;
+  /** Set the quote larger and place it first. Use on one quote. */
+  isFeatured?: boolean;
+}
+
+interface Props {
+  heading: string;
+  /** Sentence under the heading. For markup use the `lede` slot instead. */
+  lede?: string;
+  testimonials: ReadonlyArray<Testimonial>;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const { heading, lede, testimonials, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const titleId = uid("pz-quotes-title");
+const Title = headingTag(headingLevel);
+const ordered = [
+  ...testimonials.filter((testimonial) => testimonial.isFeatured),
+  ...testimonials.filter((testimonial) => !testimonial.isFeatured),
+];
+const hasLede = Boolean(lede) || Astro.slots.has("lede");
+---
+
+<section class:list={["pz-section", "pz-quotes", className]} aria-labelledby={titleId}>
+  <Title id={titleId} class="pz-section__title">{heading}</Title>
+  {hasLede && <p class="pz-section__lede"><slot name="lede">{lede}</slot></p>}
+  <div class="pz-quotes__wall">
+    {
+      ordered.map((testimonial) => (
+        <figure class="pz-quotes__item" data-featured={testimonial.isFeatured ? "" : undefined}>
+          <blockquote class="pz-quotes__quote" dir="auto">{testimonial.quote}</blockquote>
+          <figcaption class="pz-quotes__by">
+            <slot name={testimonial.id} />
+            <span>
+              <span class="pz-quotes__name" dir="auto">{testimonial.name}</span>
+              {testimonial.role && <span class="pz-quotes__role">{testimonial.role}</span>}
+            </span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

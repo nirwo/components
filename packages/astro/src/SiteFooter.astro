@@ -1,0 +1,81 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { uid } from "./lib/uid";
+import { safeHref } from "./lib/url";
+
+/**
+ * Page footer: brand, grouped links, and a bottom row for legal text. The logo or product name
+ * is the `brand` slot; `meta` is extra content at the end of the bottom row (a status badge, a
+ * theme or language choice). Static: no script, no events.
+ */
+export interface FooterLink {
+  label: string;
+  /** Must be http, https, mailto, tel or relative. */
+  href: string;
+  isCurrent?: boolean;
+}
+
+export interface FooterColumn {
+  heading: string;
+  links: ReadonlyArray<FooterLink>;
+}
+
+interface Props {
+  /** One line under the brand saying what the product is. For markup use the `description` slot instead. */
+  description?: string;
+  /** Two to four groups of links. Each becomes a navigation landmark named by its heading. */
+  columns: ReadonlyArray<FooterColumn>;
+  /** Copyright and other legal text. For markup use the `legal` slot instead. */
+  legal?: string;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const { description, columns, legal, headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const Heading = headingTag(headingLevel);
+const groups = columns.map((column) => ({
+  heading: column.heading,
+  headingId: uid("pz-footer-heading"),
+  links: column.links.map((link) => ({ ...link, href: safeHref(link.href) })),
+}));
+const hasDescription = Boolean(description) || Astro.slots.has("description");
+const hasLegal = Boolean(legal) || Astro.slots.has("legal");
+const hasBottom = hasLegal || Astro.slots.has("meta");
+---
+
+<footer class:list={["pz-section", "pz-footer", className]}>
+  <div class="pz-footer__top">
+    <div class="pz-footer__brand">
+      <slot name="brand" />
+      {hasDescription && <p class="pz-footer__about"><slot name="description">{description}</slot></p>}
+    </div>
+    <div class="pz-footer__columns" style={`--pz-n:${groups.length}`}>
+      {
+        groups.map((group) => (
+          <nav aria-labelledby={group.headingId}>
+            <Heading id={group.headingId} class="pz-footer__heading">{group.heading}</Heading>
+            <ul class="pz-footer__links">
+              {
+                group.links.map((link) => (
+                  <li>
+                    <a class="pz-footer__link" href={link.href} aria-current={link.isCurrent ? "page" : undefined}>{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
+  </div>
+  {
+    hasBottom && (
+      <div class="pz-footer__bottom">
+        {hasLegal && <p class="pz-footer__legal"><slot name="legal">{legal}</slot></p>}
+        <slot name="meta" />
+      </div>
+    )
+  }
+</footer>

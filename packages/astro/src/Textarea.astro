@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { uid } from "./lib/uid";
+
+/**
+ * Longer free text, with a live character count when `maxlength` is set. Native attributes
+ * (`name`, `required`, `disabled`, `placeholder`...) go to the `<textarea>`.
+ * Fires `pz:valuechange` with `{ value }` on the root.
+ */
+interface Props extends Omit<HTMLAttributes<"textarea">, "class" | "value"> {
+  label: string;
+  hint?: string;
+  /** When set, replaces the hint and marks the textarea invalid. */
+  error?: string;
+  /** Text in the box at first. */
+  defaultValue?: string;
+  class?: string;
+}
+
+/** Screen readers hear the remaining count only once it drops to this many characters. */
+const ANNOUNCE_REMAINING_FROM = 20;
+const DEFAULT_ROWS = 4;
+
+const { label, hint, error, defaultValue = "", maxlength, rows = DEFAULT_ROWS, id, class: className, ...rest } = Astro.props;
+const areaId = id ?? uid("pz-textarea");
+const note = error ?? hint;
+const noteId = note ? `${areaId}-note` : undefined;
+const limit = maxlength === undefined || maxlength === null ? undefined : Number(maxlength);
+const remaining = limit === undefined ? 0 : limit - defaultValue.length;
+const spokenCount = limit !== undefined && remaining <= ANNOUNCE_REMAINING_FROM ? `${remaining} characters left` : "";
+---
+
+<div class:list={["pz-textarea", className]}>
+  <label class="pz-label" for={areaId}>{label}</label>
+  <textarea id={areaId} class="pz-textarea__input" dir="auto" rows={rows} maxlength={limit} aria-invalid={error ? "true" : undefined} aria-describedby={noteId} {...rest}>{defaultValue}</textarea>
+  <div class="pz-textarea__foot">
+    {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+    {
+      limit !== undefined && (
+        <p class="pz-textarea__count" data-full={remaining <= 0 ? "" : undefined}>
+          <span aria-hidden="true">{`${defaultValue.length} / ${limit}`}</span>
+          <span class="pz-sr" aria-live="polite">{spokenCount}</span>
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  import "./behaviour/forms";
+</script>

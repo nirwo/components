@@ -1,0 +1,37 @@
+---
+import { GLYPH_PATHS } from "../../html/src/overlays-3.js";
+
+/**
+ * Full-width strip for one announcement that concerns the whole page.
+ * Slots: default (the announcement, one or two short sentences), `action` (one link or button).
+ * There is no `onDismiss`: the close button removes the banner and first fires the bubbling
+ * `pz:dismiss` event on it (no detail). Listen on a parent to remember the choice.
+ */
+interface Props {
+  /** Accessible name of the strip as a page region. */
+  label?: string;
+  /** Set to false for announcements people must not hide. */
+  isDismissible?: boolean;
+  /** Accessible name of the close button. */
+  dismissLabel?: string;
+  class?: string;
+}
+
+const { label = "Announcement", isDismissible = true, dismissLabel = "Dismiss announcement", class: className } = Astro.props;
+---
+
+<section class:list={["pz-banner", className]} aria-label={label}>
+  <div class="pz-banner__message" dir="auto"><slot /></div>
+  {Astro.slots.has("action") && <div class="pz-banner__action"><slot name="action" /></div>}
+  {
+    isDismissible && (
+      <button type="button" class="pz-close pz-banner__close" aria-label={dismissLabel}>
+        <svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={GLYPH_PATHS.close}></path></svg>
+      </button>
+    )
+  }
+</section>
+
+<script>
+  import "./behaviour/overlays";
+</script>

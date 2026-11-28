@@ -1,0 +1,74 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Email capture with a consent line. Success and failure are shown beside the field and announced.
+ * There is no `onSubscribe`: after validating the address the form fires `pz:subscribe` (bubbling)
+ * with `{ email, waitUntil }`. Your listener must call `event.detail.waitUntil(promise)`
+ * synchronously; the form stays pending until the promise settles, then shows success, or the
+ * error if it rejects. With no listener the error is shown, never a false success.
+ */
+interface Props {
+  label?: string;
+  placeholder?: string;
+  submitLabel?: string;
+  pendingLabel?: string;
+  /** Consent line under the field: what will be sent and how to stop it. For markup use the `hint` slot instead. */
+  hint?: string;
+  successMessage?: string;
+  errorMessage?: string;
+  invalidMessage?: string;
+  class?: string;
+}
+
+const {
+  label = "Email address",
+  placeholder,
+  submitLabel = "Subscribe",
+  pendingLabel,
+  hint,
+  successMessage,
+  errorMessage,
+  invalidMessage,
+  class: className,
+} = Astro.props;
+
+const baseId = uid("pz-newsletter");
+const inputId = `${baseId}-email`;
+const statusId = `${baseId}-status`;
+const hasHint = Boolean(hint) || Astro.slots.has("hint");
+const hintId = hasHint ? `${baseId}-hint` : undefined;
+const describedBy = [hintId, statusId].filter(Boolean).join(" ");
+---
+
+<div
+  class:list={["pz-section", "pz-newsletter", className]}
+  data-pz-pending-label={pendingLabel}
+  data-pz-success-message={successMessage}
+  data-pz-error-message={errorMessage}
+  data-pz-invalid-message={invalidMessage}
+>
+  <form class="pz-newsletter__form" novalidate>
+    <label class="pz-label" for={inputId}>{label}</label>
+    <div class="pz-newsletter__row">
+      <input
+        id={inputId}
+        class="pz-field__input pz-newsletter__input"
+        type="email"
+        name="email"
+        autocomplete="email"
+        dir="auto"
+        required
+        placeholder={placeholder}
+        aria-describedby={describedBy}
+      />
+      <button type="submit" class="pz-btn pz-newsletter__submit" data-variant="primary" data-size="md" aria-disabled="false">{submitLabel}</button>
+    </div>
+    {hasHint && <p id={hintId} class="pz-hint"><slot name="hint">{hint}</slot></p>}
+    <p id={statusId} class="pz-newsletter__status" role="status" data-state="idle"></p>
+  </form>
+</div>
+
+<script>
+  import "./behaviour/sections";
+</script>

@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/** A Surface lit by a soft light that follows the pointer. Decorative only; fires no event. */
+interface Props extends Omit<HTMLAttributes<"div">, "class"> {
+  tone?: "raised" | "sunken";
+  class?: string;
+}
+
+const { tone = "raised", class: className, ...rest } = Astro.props;
+---
+
+<div class:list={["pz-surface", "pz-spotlight", className]} data-tone={tone} {...rest}><slot /></div>
+
+<script>
+  import "./behaviour/core";
+</script>

@@ -1,0 +1,449 @@
+/* Cairn gallery shell, built on Prism tokens. Only `cs-` classes live here; `pz-` classes
+   belong to the kit and are never restyled. Instruments inside cards keep their own Tailwind. */
+
+.cs-shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background:
+    radial-gradient(70rem 32rem at 50% -10rem, color-mix(in oklch, var(--pz-primary) 12%, transparent), transparent 70%),
+    var(--pz-ground);
+}
+.cs-shell > main {
+  flex: 1;
+}
+
+.cs-skip {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-ink);
+  color: var(--pz-ground);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.cs-skip:focus-visible {
+  transform: none;
+}
+
+/* Header: the Prism nav floats as a pill a little below the top edge. */
+.cs-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  padding: 12px clamp(12px, 3vw, 32px) 0;
+  /* Fades the page out above the floating bar so scrolled content never shows through the gap. */
+  background: linear-gradient(var(--pz-ground) 40%, transparent);
+}
+.cs-header[data-page="prism"] {
+  /* The Prism showcase paints its own hue; a copper fade would band across its top. */
+  position: absolute;
+  inset-inline: 0;
+  background: none;
+}
+.cs-header[data-page="prism"] + main > .pzp {
+  padding-block-start: calc(88px + clamp(32px, 6vw, 88px));
+}
+.cs-header > * {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+.cs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pz-ink);
+  font: 700 19px/1.1 var(--pz-font-display);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.cs-brand__tag {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--pz-ink-soft);
+  font: 500 12px/1.2 var(--pz-font-body);
+  letter-spacing: 0;
+}
+.cs-mark {
+  flex: none;
+}
+.cs-theme {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.cs-theme svg {
+  inline-size: 20px;
+  block-size: 20px;
+}
+.cs-theme__sun,
+.dark .cs-theme__moon {
+  display: none;
+}
+.dark .cs-theme__sun {
+  display: block;
+}
+
+/* Page frame */
+.cs-page {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  padding: clamp(40px, 7vw, 88px) clamp(16px, 4vw, 40px) clamp(64px, 9vw, 112px);
+}
+.cs-loading {
+  color: var(--pz-ink-soft);
+}
+
+.cs-eyebrow {
+  margin: 0 0 16px;
+  color: var(--pz-primary);
+  font: 650 13px/1.2 var(--pz-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-h1 {
+  max-inline-size: 16ch;
+  margin: 0;
+  font: 760 clamp(2.5rem, 6.2vw, 4.75rem) / 0.96 var(--pz-font-display);
+  font-variation-settings: "wdth" 80;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.cs-h1 em {
+  color: var(--pz-primary);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.cs-h1--detail {
+  max-inline-size: none;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+.cs-h2 {
+  margin: 0;
+  font: 700 clamp(1.375rem, 2.4vw, 1.75rem) / 1.15 var(--pz-font-display);
+  letter-spacing: -0.02em;
+}
+.cs-lede {
+  max-inline-size: 54ch;
+  margin: 20px 0 0;
+  color: var(--pz-ink-soft);
+  font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+/* Hero */
+.cs-hero {
+  display: grid;
+  justify-items: start;
+}
+.cs-stats {
+  inline-size: 100%;
+  margin-block-start: clamp(32px, 5vw, 56px);
+}
+
+/* Toolbar: sticks under the header while the shelves scroll by. */
+.cs-toolbar {
+  position: sticky;
+  inset-block-start: 84px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-block: clamp(40px, 6vw, 64px) 8px;
+  padding: 10px;
+  border-radius: var(--pz-radius-container);
+  background: color-mix(in oklch, var(--pz-surface) 82%, transparent);
+  box-shadow: 0 0 0 1px var(--pz-line), var(--pz-shadow-sm);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+.cs-chips {
+  display: flex;
+  flex: 1 1 520px;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-inline-size: 0;
+}
+.cs-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-inline: 14px 10px;
+  border: 0;
+  border-radius: var(--pz-radius-pill);
+  background: transparent;
+  color: var(--pz-ink);
+  font: 600 14px/1 var(--pz-font-body);
+  cursor: pointer;
+  transition:
+    background var(--pz-duration-fast) ease,
+    color var(--pz-duration-fast) ease;
+}
+.cs-chip:hover {
+  background: var(--pz-sunken);
+}
+.cs-chip:focus-visible {
+  outline: 2px solid var(--pz-primary);
+  outline-offset: 2px;
+}
+.cs-chip[aria-pressed="true"] {
+  background: var(--pz-primary);
+  color: var(--pz-on-primary);
+}
+.cs-chip__count {
+  min-inline-size: 22px;
+  padding: 3px 6px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-sunken);
+  color: var(--pz-ink-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.cs-chip[aria-pressed="true"] .cs-chip__count {
+  background: color-mix(in oklch, var(--pz-on-primary) 22%, transparent);
+  color: var(--pz-on-primary);
+}
+.cs-search {
+  flex: 0 1 280px;
+  min-inline-size: 200px;
+}
+
+/* Shelves */
+.cs-shelves {
+  display: grid;
+  gap: clamp(56px, 8vw, 96px);
+  margin-block-start: clamp(40px, 6vw, 64px);
+}
+.cs-shelf + .cs-shelf,
+.cs-toolbar + .pz-sr + .cs-shelf {
+  margin-block-start: clamp(40px, 6vw, 64px);
+}
+.cs-shelf__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-block-end: 20px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--pz-line);
+}
+.cs-shelf__blurb {
+  margin: 6px 0 0;
+  color: var(--pz-ink-soft);
+  line-height: 1.5;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: clamp(14px, 2vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cs-grid__item {
+  min-inline-size: 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 30rem;
+}
+
+/* Card: a raised surface, the live demo on a sunken stage, then the name and one line. */
+.cs-card {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-surface);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--pz-line) 70%, transparent), var(--pz-shadow-sm);
+  transition:
+    box-shadow var(--pz-duration) var(--pz-ease-out),
+    translate var(--pz-duration) var(--pz-spring);
+}
+.cs-card:hover {
+  box-shadow: 0 0 0 1px var(--pz-line), var(--pz-shadow);
+  translate: 0 -2px;
+}
+.cs-card__stage {
+  flex: 1;
+  margin: 8px 8px 0;
+  padding: clamp(12px, 2vw, 18px);
+  border-radius: calc(var(--pz-radius-container) - 8px);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--pz-ink) 9%, transparent) 1px, transparent 0) 0 0 / 16px 16px,
+    var(--pz-sunken);
+}
+.cs-card__body {
+  padding: 14px 18px 18px;
+}
+.cs-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cs-card__title {
+  margin: 0;
+  font: 700 1.0625rem/1.25 var(--pz-font-display);
+  letter-spacing: -0.01em;
+}
+.cs-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 32px;
+  color: var(--pz-ink);
+  text-decoration: none;
+}
+.cs-card__link svg {
+  color: var(--pz-primary);
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity var(--pz-duration-fast) ease,
+    translate var(--pz-duration-fast) var(--pz-ease-out);
+}
+.cs-card__link:hover {
+  color: var(--pz-primary);
+}
+.cs-card:hover .cs-card__link svg,
+.cs-card__link:focus-visible svg {
+  opacity: 1;
+  translate: 0 0;
+}
+.cs-card__link:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--pz-primary);
+  outline-offset: 3px;
+}
+.cs-card__copy {
+  margin: 4px 0 0;
+  color: var(--pz-ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.cs-empty {
+  margin-block-start: 40px;
+}
+
+/* Source page */
+.cs-detail {
+  display: grid;
+  gap: clamp(28px, 4vw, 44px);
+  max-inline-size: 960px;
+  padding-block-start: clamp(28px, 5vw, 56px);
+}
+.cs-detail > * {
+  min-inline-size: 0;
+}
+.cs-detail__head .cs-lede {
+  margin-block-start: 12px;
+}
+.cs-detail__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 20px;
+}
+.cs-detail__stage {
+  display: grid;
+  place-items: center;
+  min-block-size: 320px;
+  padding: clamp(20px, 5vw, 56px) clamp(12px, 4vw, 48px);
+  border-radius: var(--pz-radius-container);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--pz-ink) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+    var(--pz-sunken);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
+}
+.cs-detail__demo {
+  inline-size: min(100%, 440px);
+}
+.cs-detail__source {
+  display: grid;
+  gap: 16px;
+}
+.cs-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding-block-start: 8px;
+}
+.cs-pager__link {
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-surface);
+  box-shadow: 0 0 0 1px var(--pz-line);
+  color: var(--pz-ink);
+  font: 650 1rem/1.3 var(--pz-font-display);
+  text-decoration: none;
+  transition: box-shadow var(--pz-duration-fast) ease;
+}
+.cs-pager__link:hover {
+  box-shadow: 0 0 0 1.5px var(--pz-primary);
+}
+.cs-pager__link:focus-visible {
+  outline: 2px solid var(--pz-primary);
+  outline-offset: 2px;
+}
+.cs-pager__link--next {
+  grid-column: 2;
+  text-align: end;
+}
+.cs-pager__dir {
+  color: var(--pz-ink-soft);
+  font: 500 13px/1.2 var(--pz-font-body);
+}
+
+.cs-missing {
+  max-inline-size: 640px;
+}
+
+/* Footer */
+.cs-footer {
+  padding: 0 clamp(16px, 4vw, 40px) 32px;
+  border-block-start: 1px solid var(--pz-line);
+}
+.cs-footer > * {
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  .cs-toolbar {
+    position: static;
+  }
+  .cs-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cs-search {
+    flex-basis: 100%;
+  }
+  .cs-pager {
+    grid-template-columns: 1fr;
+  }
+  .cs-pager__link--next {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-card:hover {
+    translate: none;
+  }
+}

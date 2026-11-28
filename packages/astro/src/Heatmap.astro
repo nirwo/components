@@ -1,0 +1,99 @@
+---
+import { heatmapLayout } from "../../html/src/widgets-3.js";
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+import { dayLabeller, weekdayLabels } from "./lib/widgets-heatmap";
+
+/** Calendar grid of daily values, weeks as columns, with a per-week table for screen readers. Static. */
+export interface HeatmapDay {
+  /** Calendar date as YYYY-MM-DD. */
+  date: string;
+  value: number;
+}
+
+interface Props {
+  title: string;
+  /** One entry per day, consecutive, oldest first. Reads best with up to about 26 weeks. */
+  days: ReadonlyArray<HeatmapDay>;
+  /** What a value counts, e.g. "listens". */
+  unit: string;
+  /** Number of intensity steps, including the empty one. */
+  steps?: 4 | 5;
+  /** 0 starts weeks on Sunday, 1 on Monday. */
+  weekStartsOn?: 0 | 1;
+  /** Prints a number. Runs on the server. */
+  format?: (value: number) => string;
+  locale?: string;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  emptyText?: string;
+  class?: string;
+}
+
+const {
+  title,
+  days,
+  unit,
+  steps = 5,
+  weekStartsOn = 1,
+  format = String,
+  locale = "en-US",
+  headingLevel = 3,
+  emptyText = "No daily figures yet.",
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-heat-title");
+const Heading = headingTag(headingLevel);
+const dayLabel = dayLabeller(locale);
+const layout = days.length > 0 ? heatmapLayout(days, { steps, weekStartsOn }) : null;
+const cells = (layout?.cells ?? []).map((cell) => ({
+  isBlank: cell.isBlank,
+  title: cell.date === null ? undefined : `${dayLabel(cell.date)}: ${format(cell.value)} ${unit}`,
+  style: `--pz-mix:${cell.mix}`,
+}));
+---
+
+<div class:list={["pz-surface", "pz-widget", className]} data-tone="raised" role="group" aria-labelledby={titleId}>
+  <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+  {
+    layout ? (
+      <Fragment>
+        <div>
+          <p class="pz-widget__figure">{format(layout.total)}</p>
+          <p class="pz-widget__note">{`${unit} in ${days.length} days. Busiest: ${dayLabel(layout.busiest.date)} with ${format(layout.busiest.value)}.`}</p>
+        </div>
+        <div aria-hidden="true">
+          <div class="pz-heat__grid" style={`--pz-weeks:${layout.weekCount}`}>
+            {weekdayLabels(locale, weekStartsOn).map((label) => <span class="pz-heat__weekday">{label}</span>)}
+            {cells.map((cell) => <span class="pz-heat__cell" data-blank={cell.isBlank ? "" : undefined} title={cell.title} style={cell.style} />)}
+          </div>
+          <div class="pz-heat__legend">Less{layout.legend.map((mix) => <span class="pz-heat__cell" style={`--pz-mix:${mix}`} />)}More</div>
+        </div>
+        <div class="pz-sr">
+          <table>
+            <caption>{`${title}, week by week`}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Week starting</th>
+                <th scope="col">{`Total ${unit}`}</th>
+                <th scope="col">Busiest day</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                layout.weeks.map((week) => (
+                  <tr>
+                    <th scope="row">{dayLabel(week.start)}</th>
+                    <td>{format(week.total)}</td>
+                    <td>{`${dayLabel(week.busiest.date)}, ${format(week.busiest.value)}`}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </Fragment>
+    ) : (
+      <p class="pz-widget__empty">{emptyText}</p>
+    )
+  }
+</div>
