@@ -1,0 +1,178 @@
+<!--
+Prism HTML recipes: overlays group.
+Every block must sit inside an element with class "pz" (the design tokens are scoped to it).
+The small line icons (svg.pz-oicon) and the 44px close button (button.pz-close) are shared pieces
+of this group; copy them as part of the block they appear in.
+Icon paths, for swapping the default icon of a tone:
+  info     M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.6v.2
+  check    M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM8 12.4l2.8 2.8L16 9.6
+  warning  M12 4 21.5 20h-19L12 4ZM12 10v4.5M12 17.1v.2
+  close    M6 6l12 12M18 6 6 18
+  copy     M9 9h10v11H9zM5 15V4h10
+-->
+
+<!-- pz:Toast
+Toasts are created by JavaScript, not pasted:
+  import { toast, configureToasts } from "@prism/html";
+  toast({ title, description?, tone?: "neutral" | "success" | "danger",
+          action?: { label, onSelect }, duration? });   // duration in ms, default 6000, 0 = stay until dismissed
+The stack region is created inside the first .pz element on first use, so the markup below is OPTIONAL:
+paste it (once per page) only to choose where the region lives or to add a class to it.
+configureToasts({ label, dismissLabel, duration }) changes the region name, the close-button prefix
+("Dismiss: <title>") and the default duration. Timers pause while the stack is hovered or focused.
+Danger toasts get role="alert"; the others are announced politely by the list. No events.
+-->
+<section popover="manual" class="pz-toasts" aria-label="Notifications">
+  <ol class="pz-toasts__list" aria-live="polite" aria-relevant="additions text"></ol>
+</section>
+<!-- /pz:Toast -->
+
+<!-- pz:Alert
+Change the title, body and actions. data-tone is neutral | primary | danger and sets the colour.
+Keep role in step with the tone: danger uses role="alert" (announced at once), the others role="status".
+Default icons: neutral = info, primary = check, danger = warning (paths at the top of this file).
+The body (pz-alert__body) and the actions row (pz-alert__actions) are optional. No JS.
+-->
+<div class="pz-alert" data-tone="neutral" role="status">
+  <span class="pz-alert__icon" aria-hidden="true"><svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5.5M12 7.6v.2"></path></svg></span>
+  <div class="pz-alert__text">
+    <p class="pz-alert__title" dir="auto">Transcripts take about ten minutes</p>
+    <div class="pz-alert__body">You can keep editing while we work on this one.</div>
+  </div>
+</div>
+<div class="pz-alert" data-tone="primary" role="status">
+  <span class="pz-alert__icon" aria-hidden="true"><svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM8 12.4l2.8 2.8L16 9.6"></path></svg></span>
+  <div class="pz-alert__text">
+    <p class="pz-alert__title" dir="auto">Guest release form signed</p>
+    <div class="pz-alert__body">Mei Tanaka approved the final cut, so the episode is clear to publish.</div>
+  </div>
+</div>
+<div class="pz-alert" data-tone="danger" role="alert">
+  <span class="pz-alert__icon" aria-hidden="true"><svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 21.5 20h-19L12 4ZM12 10v4.5M12 17.1v.2"></path></svg></span>
+  <div class="pz-alert__text">
+    <p class="pz-alert__title" dir="auto">Audio is clipping on track 2</p>
+    <div class="pz-alert__body">Peaks reach 0 dB between 14:32 and 15:10. Lower the gain or re-record that section.</div>
+    <div class="pz-alert__actions">
+      <button type="button" class="pz-btn" data-variant="danger" data-size="sm">Lower the gain</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Listen at 14:32</button>
+    </div>
+  </div>
+</div>
+<!-- /pz:Alert -->
+
+<!-- pz:Banner
+Change the message, the aria-label (the strip is a page region) and the close button's aria-label.
+pz-banner__action (one link or button) is optional. Remove the pz-banner__close button for an
+announcement people must not hide. JS: the close button removes the banner from the page and fires
+pz:dismiss on it first (bubbles, no detail); listen on a parent to remember the choice.
+-->
+<section class="pz-banner" aria-label="Tideline announcement">
+  <div class="pz-banner__message" dir="auto">Uploads pause for maintenance this Sunday morning. Episodes already scheduled will still go out on time.</div>
+  <div class="pz-banner__action"><a href="/status">See the maintenance window</a></div>
+  <button type="button" class="pz-close pz-banner__close" aria-label="Dismiss announcement"><svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</section>
+<!-- /pz:Banner -->
+
+<!-- pz:Drawer
+Change the title, body, footer and the close button's aria-label. Ids must be unique per page:
+the dialog id (used by triggers) and the title id (used by aria-labelledby).
+Open it from any button with data-pz-drawer-open="<dialog id>", or call openDrawer(dialog).
+It closes on its head close button, Escape, a click on the backdrop, any element inside it with
+data-pz-drawer-close, or closeDrawer(dialog). Fires pz:close on the dialog after every close
+(no detail; it does not say which button was used, so give Save its own click listener).
+Focus moves into the drawer and returns to the opener, as the native dialog does.
+The footer (pz-drawer__foot) is optional.
+-->
+<button type="button" class="pz-btn" data-variant="primary" data-size="md" data-pz-drawer-open="episode-details">Edit episode details</button>
+<dialog id="episode-details" class="pz-drawer" aria-labelledby="episode-details-title">
+  <div class="pz-drawer__panel">
+    <header class="pz-drawer__head">
+      <h2 id="episode-details-title" class="pz-drawer__title" dir="auto">Episode details</h2>
+      <button type="button" class="pz-close" aria-label="Close episode details"><svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+    </header>
+    <div class="pz-drawer__body">
+      <div class="pz-field"><label class="pz-label" for="episode-title">Title</label><input id="episode-title" class="pz-field__input" dir="auto" value="The small hours"/></div>
+    </div>
+    <footer class="pz-drawer__foot">
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-pz-drawer-close>Cancel</button>
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md" data-pz-drawer-close>Save details</button>
+    </footer>
+  </div>
+</dialog>
+<!-- /pz:Drawer -->
+
+<!-- pz:Popover
+Change the trigger text and the panel content. The panel id must be unique per page and match the
+trigger's popovertarget. The trigger is a normal pz-btn (any data-variant / data-size).
+Add data-pz-align="end" to the wrapper to line the panel up with the trigger's end edge
+(default: start); it flips by itself when there is no room. Opening, Escape, click-outside and
+focus return are native (popover="auto"). JS only positions the panel on click. No events:
+listen for the native "toggle" event on the panel if you need one.
+-->
+<span class="pz-popover">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" popovertarget="who-can-listen">Who can listen</button>
+  <div id="who-can-listen" popover="auto" class="pz-popover__panel">
+    <p>Episode 48 is open to everyone. Supporters hear new episodes two days early.</p>
+  </div>
+</span>
+<!-- /pz:Popover -->
+
+<!-- pz:Skeleton
+data-variant is text | block | circle. Text: one pz-skel__bone per line (the last of several is
+drawn shorter). Block and circle: exactly one bone. Size with inline --pz-skel-w and --pz-skel-h
+(any CSS length; text and block default to full width, circle to 44px wide, block to 120px high).
+Put aria-busy="true" on the parent while it shows and swap in the real content when loaded. No JS.
+-->
+<span class="pz-skel" data-variant="circle" style="--pz-skel-w:52px" aria-hidden="true"><span class="pz-skel__bone"></span></span>
+<span class="pz-skel" data-variant="text" aria-hidden="true"><span class="pz-skel__bone"></span><span class="pz-skel__bone"></span></span>
+<span class="pz-skel" data-variant="block" style="--pz-skel-h:72px" aria-hidden="true"><span class="pz-skel__bone"></span></span>
+<!-- /pz:Skeleton -->
+
+<!-- pz:ProgressRing
+Change aria-label and --pz-size (diameter). State lives in aria-valuemax, aria-valuenow,
+aria-valuetext, the fill circle's stroke-dasharray ("<percent> 100") and the centre text.
+Static rings need no JS. To move one, call setProgress(ring, value, { max?, format? }) from
+"@prism/html": it clamps the value and updates all five together. format(value, max) returns the
+text for the centre and for assistive tech (default: a whole percentage). No events.
+-->
+<div role="progressbar" aria-label="Upload progress for episode 49" aria-valuemin="0" aria-valuemax="86" aria-valuenow="43" aria-valuetext="50%" class="pz-ring" style="--pz-size:112px">
+  <svg class="pz-ring__svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="pz-ring__track" cx="50" cy="50" r="45" pathLength="100"></circle><circle class="pz-ring__fill" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="50 100"></circle></svg>
+  <span class="pz-ring__value" aria-hidden="true">50%</span>
+</div>
+<!-- /pz:ProgressRing -->
+
+<!-- pz:EmptyState
+Change the title, the sentence and the action. Use h2, h3 or h4 for the title to fit the page
+outline. The art (pz-empty__art, decorative), the copy and the action are each optional. No JS.
+-->
+<div class="pz-empty">
+  <div class="pz-empty__art" aria-hidden="true"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg></div>
+  <h3 class="pz-empty__title" dir="auto">No episodes yet</h3>
+  <p class="pz-empty__copy">Record or upload your first episode and it will appear here.</p>
+  <div class="pz-empty__action"><button type="button" class="pz-btn" data-variant="primary" data-size="md">Record an episode</button></div>
+</div>
+<!-- /pz:EmptyState -->
+
+<!-- pz:Kbd
+A single key is one kbd.pz-kbd. A combination wraps the keys in kbd.pz-kbd-combo; between two keys
+goes the visible "+" (hidden from assistive tech) and the spoken word in pz-sr (keep its spaces),
+so it reads "Ctrl plus K". No JS.
+-->
+<kbd class="pz-kbd">Esc</kbd>
+<kbd class="pz-kbd-combo"><kbd class="pz-kbd">Ctrl</kbd><span class="pz-kbd-combo__join" aria-hidden="true">+</span><span class="pz-sr"> plus </span><kbd class="pz-kbd">K</kbd></kbd>
+<kbd class="pz-kbd-combo"><kbd class="pz-kbd">Ctrl</kbd><span class="pz-kbd-combo__join" aria-hidden="true">+</span><span class="pz-sr"> plus </span><kbd class="pz-kbd">Shift</kbd><span class="pz-kbd-combo__join" aria-hidden="true">+</span><span class="pz-sr"> plus </span><kbd class="pz-kbd">P</kbd></kbd>
+<!-- /pz:Kbd -->
+
+<!-- pz:CopyButton
+data-pz-value (required) is the text that goes to the clipboard. The button text is the idle label;
+keep it directly after the icon with no line break. Optional data-pz-copied-label (default "Copied")
+and data-pz-failed-label (default "Could not copy"). The button is a normal pz-btn.
+JS sets data-state to idle | copied | failed on the wrapper, swaps the icon and label, announces the
+result in the role="status" span, and returns to idle after 2 seconds. Clipboard access needs
+https or localhost; anywhere else it shows the failed label. No events.
+-->
+<span class="pz-copy" data-state="idle" data-pz-value="https://tideline.example/feeds/small-hours.xml">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md"><svg class="pz-oicon pz-copy__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9h10v11H9zM5 15V4h10"></path></svg>Copy feed link</button>
+  <span class="pz-sr" role="status"></span>
+</span>
+<!-- /pz:CopyButton -->

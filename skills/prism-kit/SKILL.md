@@ -1,19 +1,26 @@
 ---
 name: prism-kit
-description: Build React websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets). Use this whenever the user asks for a website, page, section, dashboard, form or any React UI and has not named a different component library, and always when they mention Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, and the exact props. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # Prism kit
 
 Prism is a React 19 component kit written by the user. One number, the hue, sets every colour. The
 source lives in the `componentsreact` repository, three folders above this file
-(`packages/react/src` and `packages/tokens/tokens.css`). It is not published to npm.
+(`packages/react/src`, `packages/tokens/tokens.css` and `packages/html`). It is not published
+to npm.
+
+**Pick the build first.** A React project (Next.js, Vite + React) uses the React components
+described below. Anything else, such as a static site, server-rendered templates or a page with
+no framework, uses the plain HTML build: read `references/html.md` for its setup, markup recipes,
+events and functions, then come back here for sections 2 to 4, which apply to both. There is no
+Vue, Svelte or Web Components build yet; in those projects use the plain HTML build and say so.
 
 Reach for a Prism component before writing markup by hand. The kit already handles keyboard
 support, focus, reduced motion, dark mode and narrow layouts, so hand-rolled equivalents are
 usually worse and always more work.
 
-## 1. Add Prism to the project
+## 1. Add Prism to a React project
 
 Check first: if the project already has a `prism` folder containing `PrismScope.tsx`, or depends
 on `@prism/react`, skip this step.
@@ -59,22 +66,47 @@ export default function Page() {
 }
 ```
 
-- **Hue** (0 to 360) is the brand decision. Ask the user or derive it from their brand colour.
-  Scopes nest, so one section can take a different hue.
+- **Hue** (0 to 360) is the brand decision. It is an OKLCH hue angle, which differs from HSL:
+  about 25 red, 55 orange, 90 yellow, 145 green, 195 teal, 250 blue, 265 indigo (the default),
+  300 purple, 350 pink. Ask the user or derive it from their brand colour. Scopes nest, so one
+  section can take a different hue.
 - **Light and dark** follow the page's `color-scheme`. Set `color-scheme: light dark` on `:root`
   to follow the system, or pass `scheme="light" | "dark"` to force one.
 - **Fonts** default to the system font. Give the scope the project's fonts through
   `style={{ "--pz-font-display": "...", "--pz-font-body": "..." }}`. Choose a display face with
-  character; the kit's showcase pairs Bricolage Grotesque with Hanken Grotesk.
+  character; the kit's showcase pairs Bricolage Grotesque with Hanken Grotesk. Load fonts the
+  project's usual way (`next/font` in Next.js) and pass the resulting family or CSS variable.
 - **Page background** is not painted by the scope. Use `background: var(--pz-ground)` on the
   scope or page wrapper.
+- In TypeScript, a style object with `--pz-*` keys needs `as CSSProperties`.
+
+### Page shell
+
+Section components fill the width they are given and bring no outer spacing, so the page
+decides gutters and rhythm. Without a shell, text touches the viewport edge and sections butt
+together. Give the page something like this (class names are the project's own):
+
+```css
+.page { background: var(--pz-ground); min-block-size: 100dvh; }
+.page__inner {
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding: 24px clamp(16px, 4vw, 40px) 64px;
+  display: grid;
+  gap: clamp(56px, 9vw, 112px);
+}
+```
+
+Section components take `className` but no `id`. For in-page links from `SiteNav`, wrap each
+section in an element that carries the `id`.
 
 ## 3. Rules that keep it looking like Prism
 
 - **Spark means selected or the single loudest action.** `--pz-spark` is the complementary hue
   and is deliberately rare: the recommended pricing plan, the active item. A page with spark
   everywhere has no emphasis left. Default buttons are `primary`; use `variant="spark"` at most
-  once per view.
+  once per view. In a `PricingTable` the recommended plan already carries the spark, so its
+  button stays `primary`.
 - **Use tokens in any custom CSS**, never literal colours: `--pz-ground`, `--pz-surface`,
   `--pz-sunken`, `--pz-line`, `--pz-ink`, `--pz-ink-soft`, `--pz-primary`, `--pz-on-primary`,
   `--pz-spark`, `--pz-on-spark`, `--pz-danger`. Literal colours stop following the hue and break
@@ -91,6 +123,14 @@ export default function Page() {
 - **Controlled or uncontrolled.** Stateful components take `value` + `onValueChange`, or
   `defaultValue` to manage themselves.
 - **Toasts** need one `ToastProvider` above the callers; `useToast()` returns the show function.
+- **Heading levels.** Sections default to `h2` and cards and widgets to `h3`. A page needs one
+  `h1`, so pass `headingLevel={1}` to the `Hero` (or whichever component holds the page title).
+- **Links that look like buttons.** `Button` renders a `<button>`. For navigation, such as a
+  hero call to action that goes to another page, use a link with the button's classes:
+  `<a className="pz-btn" data-variant="primary" data-size="md" href="/start">`. This is the one
+  place to write a `pz-` class by hand.
+- **Lists are keyed by content.** Items passed in arrays (nav links, footer links, plans) should
+  have distinct labels or ids.
 
 ## 4. Choose components
 
@@ -107,13 +147,20 @@ Read the API file for a group before using its components. Props are specific (f
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
 
-Each API file starts with a linked list of its components, then for each one: a sentence on what
-it is for, whether it is a client component, and its exported types with comments.
+Each API file starts with a linked list of its source files, then for each one: what the
+component is for, its props type and default values, whether it is a client component, and its
+exported types with comments. Optional props with a listed default (most labels) can be left
+out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `BentoCell` under
+"Bento", `ToastProvider` and `useToast` under "Toast".
 
 ### Common pages
 
 - **Landing page:** SiteNav, Hero, LogoRow, FeatureGrid, StatBand, TestimonialWall, PricingTable,
-  FaqSection, CtaBand, SiteFooter. Use `CtaBand` once, near the end.
+  FaqSection, CtaBand, SiteFooter. Use `CtaBand` once, near the end. `NewsletterForm` is only the
+  form; put it in a `Surface` with a heading of the page's own, or in the footer area.
+- **Pricing with one billing period:** `PricingTable` always shows a monthly/yearly switch. If
+  the product has a single price, say so to the user and build the plans from `Surface`, `Badge`
+  and `Button` instead of hiding the switch with CSS.
 - **Pricing page:** PricingTable, ComparisonTable, FaqSection.
 - **Dashboard:** `Bento` for the layout, then StatCard, RevenueCard, BarChart, DonutChart,
   DataTable, ActivityFeed, plus widgets as the product needs.

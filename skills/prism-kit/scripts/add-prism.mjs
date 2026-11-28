@@ -1,15 +1,19 @@
 #!/usr/bin/env node
-// Copies the Prism source into a project so it deploys anywhere, with no link back to this repo.
-// Usage: node add-prism.mjs <target-dir> [--update]
+// Copies Prism into a project so it deploys anywhere, with no link back to this repo.
+// Usage: node add-prism.mjs <target-dir> [--html] [--update]
 //   <target-dir>  e.g. /path/to/site/src/prism (created if missing)
+//   --html        framework-free build: one flattened prism.css plus the behaviour modules
 //   --update      overwrite an existing copy with the current kit
-import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const [targetArg, flag] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const targetArg = args.find((arg) => !arg.startsWith("--"));
+const isHtml = args.includes("--html");
+const isUpdate = args.includes("--update");
 if (!targetArg) {
-  console.error("Usage: node add-prism.mjs <target-dir> [--update]");
+  console.error("Usage: node add-prism.mjs <target-dir> [--html] [--update]");
   process.exit(1);
 }
 
@@ -17,25 +21,41 @@ if (!targetArg) {
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const componentSource = join(repoRoot, "packages", "react", "src");
 const tokensFile = join(repoRoot, "packages", "tokens", "tokens.css");
+const htmlPackage = join(repoRoot, "packages", "html");
 const target = resolve(targetArg);
 
-if (!existsSync(componentSource) || !existsSync(tokensFile)) {
+if (!existsSync(componentSource) || !existsSync(tokensFile) || !existsSync(htmlPackage)) {
   console.error(`Prism source not found under ${repoRoot}. Has the repository moved?`);
   process.exit(1);
 }
 
 const hasExistingCopy = existsSync(target) && readdirSync(target).length > 0;
-if (hasExistingCopy && flag !== "--update") {
+if (hasExistingCopy && !isUpdate) {
   console.error(`${target} is not empty. Pass --update to overwrite it with the current kit.`);
   process.exit(1);
 }
 
-mkdirSync(target, { recursive: true });
-cpSync(componentSource, target, { recursive: true });
-cpSync(tokensFile, join(target, "tokens.css"));
+/** Inlines every relative @import so the result is one file that needs no bundler. */
+function flattenCss(file) {
+  const css = readFileSync(file, "utf8");
+  return css.replace(/^@import "(\.[^"]+)";\s*$/gm, (_, path) => flattenCss(join(dirname(file), path)));
+}
 
-console.log(`Prism copied to ${target}`);
-console.log("Import once, in the root layout or entry file:");
-console.log(`  import "<path>/tokens.css";`);
-console.log(`  import "<path>/styles/index.css";`);
-console.log(`Then: import { PrismScope, Button } from "<path>";`);
+mkdirSync(target, { recursive: true });
+
+if (isHtml) {
+  writeFileSync(join(target, "prism.css"), flattenCss(join(htmlPackage, "prism.css")));
+  cpSync(join(htmlPackage, "src"), join(target, "js"), { recursive: true });
+  console.log(`Prism for plain HTML copied to ${target}`);
+  console.log("In every page:");
+  console.log(`  <link rel="stylesheet" href="<path>/prism.css">`);
+  console.log(`  <script type="module" src="<path>/js/index.js"></script>`);
+} else {
+  cpSync(componentSource, target, { recursive: true });
+  cpSync(tokensFile, join(target, "tokens.css"));
+  console.log(`Prism copied to ${target}`);
+  console.log("Import once, in the root layout or entry file:");
+  console.log(`  import "<path>/tokens.css";`);
+  console.log(`  import "<path>/styles/index.css";`);
+  console.log(`Then: import { PrismScope, Button } from "<path>";`);
+}

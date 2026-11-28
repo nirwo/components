@@ -53,7 +53,7 @@ export function SiteNav({ brand, links, actions, label = "Main", menuLabel = "Me
           <nav aria-label={label}>
             <ul className="pz-sitenav__links">
               {links.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.label}-${link.href}`}>
                   <a
                     className="pz-sitenav__link"
                     href={link.href}

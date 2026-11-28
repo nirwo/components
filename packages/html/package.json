@@ -1,0 +1,12 @@
+{
+  "name": "@prism/html",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prism for plain HTML: the same components as markup recipes, with dependency-free behaviours.",
+  "exports": {
+    ".": "./src/index.js",
+    "./prism.css": "./prism.css"
+  },
+  "sideEffects": ["*.css", "./src/index.js"]
+}

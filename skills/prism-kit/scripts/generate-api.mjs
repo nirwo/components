@@ -35,6 +35,18 @@ function leadingDoc(source, start) {
   return isAdjacentDoc ? candidate : "";
 }
 
+/** Reads the props type name and the default values from a component's parameter list. */
+function describeSignature(source, start) {
+  const open = source.indexOf("(", start);
+  const close = source.indexOf(") {", open);
+  if (open === -1 || close === -1) return { propsType: "", defaults: "" };
+  const parameters = source.slice(open + 1, close);
+  if (!parameters.trimStart().startsWith("{")) return { propsType: "", defaults: "" };
+  const propsType = parameters.match(/\}: (\w+)\s*$/)?.[1] ?? "";
+  const defaults = [...parameters.matchAll(/(\w+) = ("[^"]*"|-?[\w.]+)/g)].map((pair) => `${pair[1]} = ${pair[2]}`);
+  return { propsType, defaults: defaults.join(", ") };
+}
+
 function describeFile(name) {
   const source = readFileSync(join(sourceDir, `${name}.tsx`), "utf8");
   const types = [...source.matchAll(/^export type \w+/gm)].map((match) => {
@@ -43,7 +55,7 @@ function describeFile(name) {
   });
   const components = [...source.matchAll(/^export (?:function|const) (\w+)/gm)].map((match) => {
     const doc = leadingDoc(source, match.index).replace(/^\/\*\*\s*|\s*\*\/$/g, "").replace(/\s*\n\s*\*\s?/g, " ");
-    return { name: match[1], doc };
+    return { name: match[1], doc, ...describeSignature(source, match.index) };
   });
   return { name, isClient: /^"use client";/.test(source), types, components };
 }
@@ -68,7 +80,11 @@ function renderGroup(group, names) {
   const sections = names.sort().map((name) => {
     const file = describeFile(name);
     const exported = file.components
-      .map((component) => `- \`${component.name}\`${component.doc ? ` — ${component.doc}` : ""}`)
+      .map((component) => {
+        const props = component.propsType ? ` Props: \`${component.propsType}\`.` : "";
+        const defaults = component.defaults ? ` Defaults: \`${component.defaults}\`.` : "";
+        return `- \`${component.name}\`${component.doc ? ` — ${component.doc}` : ""}${props}${defaults}`;
+      })
       .join("\n");
     const client = file.isClient ? "Client component." : "Server-safe (no client directive).";
     return `## ${name}\n\n${client}\n\n${exported}\n\n\`\`\`ts\n${file.types.join("\n\n")}\n\`\`\``;

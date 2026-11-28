@@ -43,7 +43,7 @@ export function SiteFooter({ brand, description, columns, legal, meta, headingLe
               </HeadingTag>
               <ul className="pz-footer__links">
                 {column.links.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${link.label}-${link.href}`}>
                     <a className="pz-footer__link" href={link.href} aria-current={link.isCurrent ? "page" : undefined}>
                       {link.label}
                     </a>

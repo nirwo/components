@@ -1,0 +1,3 @@
+/* Everything Prism needs in one import. The React kit's styles are the single source of truth. */
+@import "../tokens/tokens.css";
+@import "../react/src/styles/index.css";
