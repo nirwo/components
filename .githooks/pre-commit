@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stops a commit when prebuilt/prism.css no longer matches the component styles.
+# The plugin copies that file into projects, so a stale copy ships old styles.
+# Enabled by `npm install` (the "prepare" script) or: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+
+if ! node tools/build-css.mjs --check; then
+  echo "Commit stopped. Run: node tools/build-css.mjs && git add prebuilt/prism.css" >&2
+  exit 1
+fi
+
+# The check reads the working folder, so also make sure the rebuilt file is part of this commit.
+if ! git diff --quiet -- prebuilt/prism.css; then
+  echo "Commit stopped: prebuilt/prism.css was rebuilt but is not staged. Run: git add prebuilt/prism.css" >&2
+  exit 1
+fi

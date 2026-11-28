@@ -1,0 +1,299 @@
+/* Scroll and sequence: ScrollProgress, Parallax, Carousel. StickyStory is in motion-scroll-2.css. */
+
+@property --pz-scroll-progress {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.pz-scroll-progress {
+  --pz-scroll-progress-dir: 1;
+  inset-block-start: 0;
+  z-index: 10;
+  /* No height of its own, so it never pushes content down. */
+  block-size: 0;
+  pointer-events: none;
+}
+.pz-scroll-progress:dir(rtl) {
+  --pz-scroll-progress-dir: -1;
+}
+.pz-scroll-progress[data-source="page"] {
+  position: fixed;
+  inset-inline: 0;
+}
+.pz-scroll-progress[data-source="container"] {
+  position: sticky;
+}
+.pz-scroll-progress__track {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: var(--pz-scroll-progress-size, 3px);
+  /* Cut the fill at the sides only, so the glow at its head can spill downwards. */
+  clip-path: inset(0 0 -16px 0);
+  background: color-mix(in oklch, var(--pz-line) 60%, transparent);
+}
+.pz-scroll-progress__fill {
+  position: absolute;
+  inset: 0;
+  border-start-end-radius: var(--pz-radius-pill);
+  border-end-end-radius: var(--pz-radius-pill);
+  /* The body carries the primary so it reads on a light ground; the head is the spark. */
+  background: linear-gradient(
+    calc(90deg * var(--pz-scroll-progress-dir)),
+    var(--pz-primary) calc(100% - 180px),
+    var(--pz-spark)
+  );
+  box-shadow: 0 0 12px color-mix(in oklch, var(--pz-spark) 70%, transparent);
+  opacity: calc(var(--pz-scroll-progress) * 50);
+  translate: calc((var(--pz-scroll-progress) - 1) * 100% * var(--pz-scroll-progress-dir)) 0;
+}
+@keyframes pz-scroll-progress {
+  from {
+    --pz-scroll-progress: 0;
+  }
+  to {
+    --pz-scroll-progress: 1;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .pz-scroll-progress {
+    animation: pz-scroll-progress linear both;
+  }
+  .pz-scroll-progress[data-source="page"] {
+    animation-timeline: scroll(root block);
+  }
+  .pz-scroll-progress[data-source="container"] {
+    animation-timeline: scroll(nearest block);
+  }
+}
+
+.pz-parallax {
+  position: relative;
+  view-timeline: --pz-parallax block;
+}
+.pz-parallax[data-clipped] {
+  overflow: clip;
+}
+.pz-parallax__layer {
+  position: relative;
+}
+.pz-parallax__layer[data-decorative] {
+  position: absolute;
+  inset-inline: 0;
+  /* Taller than the section by its own travel, so drifting never uncovers an edge. */
+  inset-block: calc(
+    var(--pz-parallax-depth, 32px) * max(var(--pz-parallax-speed), var(--pz-parallax-speed) * -1) * -1
+  );
+  pointer-events: none;
+}
+@keyframes pz-parallax {
+  from {
+    translate: 0 calc(var(--pz-parallax-speed) * var(--pz-parallax-depth, 32px));
+  }
+  to {
+    translate: 0 calc(var(--pz-parallax-speed) * var(--pz-parallax-depth, 32px) * -1);
+  }
+}
+@supports (animation-timeline: view()) {
+  .pz-parallax__layer {
+    /* Tied to the scroll position, so it has to be linear: any easing would lag the finger. */
+    animation: pz-parallax linear both;
+    animation-timeline: --pz-parallax;
+    will-change: translate;
+  }
+}
+
+.pz-carousel {
+  --pz-carousel-per-view: 1;
+  --pz-carousel-gap: 16px;
+  --pz-carousel-dir: 1;
+  /* Room inside the scroller for focus rings and shadows, which it would otherwise cut off. */
+  --pz-carousel-bleed: 10px;
+  --pz-carousel-dot: 44px;
+  display: grid;
+  gap: 12px;
+  min-inline-size: 0;
+}
+.pz-carousel:dir(rtl) {
+  --pz-carousel-dir: -1;
+}
+.pz-carousel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.pz-carousel__heading {
+  min-inline-size: 0;
+}
+.pz-carousel__controls {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+.pz-carousel__btn {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-sunken);
+  color: var(--pz-ink);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  transition: scale var(--pz-duration) var(--pz-spring);
+}
+.pz-carousel__btn:active:not([aria-disabled="true"]) {
+  scale: 0.94;
+  transition: scale var(--pz-duration-fast) var(--pz-ease-out);
+}
+.pz-carousel__btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pz-carousel__icon {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  scale: var(--pz-carousel-dir) 1;
+}
+.pz-carousel__icon[data-icon="prev"] {
+  scale: calc(var(--pz-carousel-dir) * -1) 1;
+}
+.pz-carousel__icon[data-icon="play"] {
+  fill: currentColor;
+}
+.pz-carousel__viewport {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--pz-carousel-per-view) - 1) * var(--pz-carousel-gap)) / var(--pz-carousel-per-view)
+  );
+  gap: var(--pz-carousel-gap);
+  margin: calc(var(--pz-carousel-bleed) * -1);
+  padding: var(--pz-carousel-bleed);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--pz-carousel-bleed);
+  scrollbar-width: none;
+}
+.pz-carousel__slide {
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+.pz-carousel__slide > * {
+  block-size: 100%;
+}
+/* A slide gathers itself as it comes into view and lets go as it leaves, driven by the scroll itself. */
+@keyframes pz-carousel-pass {
+  entry 0% {
+    opacity: 0.35;
+    scale: 0.94;
+  }
+  entry 100%,
+  exit 0% {
+    opacity: 1;
+    scale: 1;
+  }
+  exit 100% {
+    opacity: 0.35;
+    scale: 0.94;
+  }
+}
+@supports (animation-timeline: view()) {
+  .pz-carousel__slide {
+    animation: pz-carousel-pass linear both;
+    animation-timeline: view(inline);
+  }
+}
+.pz-carousel__nav {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: var(--pz-carousel-dot);
+}
+/* Dots never shrink below a touch target: script swaps them for words, and without it they wrap. */
+.pz-carousel__dots {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+}
+.pz-carousel__dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--pz-carousel-dot);
+  block-size: var(--pz-carousel-dot);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pz-radius-control);
+  background: none;
+  cursor: pointer;
+}
+.pz-carousel__dot::before {
+  content: "";
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: var(--pz-radius-pill);
+  background: color-mix(in oklch, var(--pz-ink-soft) 70%, transparent);
+}
+.pz-carousel__dot[aria-current="true"]::before {
+  opacity: 0;
+}
+.pz-carousel__mark {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  display: grid;
+  place-items: center;
+  inline-size: var(--pz-carousel-dot);
+  block-size: var(--pz-carousel-dot);
+  pointer-events: none;
+  translate: calc(var(--pz-carousel-index) * 100% * var(--pz-carousel-dir)) 0;
+  transition: translate var(--pz-duration) var(--pz-spring);
+}
+.pz-carousel__mark::before {
+  content: "";
+  inline-size: 22px;
+  block-size: 8px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-primary);
+}
+.pz-carousel__position {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-sunken);
+  color: var(--pz-ink);
+  font: 600 0.875rem/1.25 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-scroll-progress__fill {
+    box-shadow: none;
+  }
+  .pz-parallax__layer {
+    animation: none;
+    translate: none;
+    will-change: auto;
+  }
+  .pz-carousel__slide {
+    animation: none;
+  }
+  .pz-carousel__btn,
+  .pz-carousel__mark {
+    transition: none;
+  }
+}

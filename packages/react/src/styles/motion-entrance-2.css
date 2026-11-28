@@ -1,0 +1,105 @@
+/* Entrances and text, part two: RotatingWords, AnimatedList. */
+
+/* RotatingWords. The slot is a button so the loop can be paused from the keyboard. */
+.pz-rotator__slot {
+  position: relative;
+  display: inline-block;
+  inline-size: var(--pz-rotator-w, auto);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--pz-rotator-ink, var(--pz-primary));
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  text-transform: inherit;
+  white-space: nowrap;
+  vertical-align: baseline;
+  cursor: pointer;
+  transition: inline-size var(--pz-duration) var(--pz-ease-out);
+}
+.pz-rotator__slot[data-paused] {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+}
+.pz-rotator__word {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pz-rotator__word[data-state="current"] {
+  position: relative;
+  display: inline-block;
+  opacity: 1;
+}
+.pz-rotator[data-rolling] .pz-rotator__word[data-state="current"] {
+  animation: pz-rotator-in var(--pz-duration) var(--pz-spring) backwards;
+}
+.pz-rotator[data-rolling] .pz-rotator__word[data-state="prev"] {
+  animation: pz-rotator-out var(--pz-duration-fast) var(--pz-ease-out) both;
+}
+@keyframes pz-rotator-in {
+  from {
+    opacity: 0;
+    translate: 0 min(0.4em, 20px);
+    filter: blur(6px);
+  }
+}
+@keyframes pz-rotator-out {
+  from {
+    opacity: 1;
+    translate: 0 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 max(-0.3em, -16px);
+    filter: blur(4px);
+  }
+}
+
+/* AnimatedList. Script holds each item where it was drawn, then lets these transitions carry it. */
+.pz-alist {
+  position: relative;
+  display: grid;
+  gap: var(--pz-gap, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-alist:focus-visible {
+  border-radius: var(--pz-radius-control);
+}
+.pz-alist__item {
+  min-inline-size: 0;
+  transition:
+    translate var(--pz-duration) var(--pz-spring),
+    scale var(--pz-duration) var(--pz-spring),
+    opacity var(--pz-duration) var(--pz-ease-out);
+}
+.pz-alist__item[data-leaving] {
+  box-sizing: border-box;
+  opacity: 0;
+  scale: 0.96;
+  pointer-events: none;
+  transition:
+    opacity var(--pz-duration-fast) var(--pz-ease-out),
+    scale var(--pz-duration-fast) var(--pz-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-rotator__slot,
+  .pz-alist__item {
+    transition: none;
+  }
+  .pz-rotator[data-rolling] .pz-rotator__word {
+    animation: none;
+  }
+  .pz-alist__item[data-leaving] {
+    display: none;
+  }
+}

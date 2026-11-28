@@ -1,0 +1,14 @@
+{
+  "name": "nir-kit",
+  "description": "Prism, a hue-driven component kit, as a Claude skill.",
+  "owner": {
+    "name": "nirwo-vibecoder"
+  },
+  "plugins": [
+    {
+      "name": "nir-kit",
+      "source": "./plugins/nir-kit",
+      "description": "Build websites, dashboards and app screens with Prism, a hue-driven kit of 95 components for React, Vue, Astro, custom elements and plain HTML."
+    }
+  ]
+}

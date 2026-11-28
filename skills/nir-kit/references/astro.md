@@ -9,8 +9,14 @@ Astro, unless the project already uses React islands for its UI.
 ## Set up
 
 ```bash
-node <this-skill>/scripts/add-prism.mjs <project>/src/prism --astro
+mkdir -p <project>/src/prism/html <project>/src/prism/astro
+cp <kit>/prebuilt/prism.css <project>/src/prism/prism.css
+cp -R <kit>/packages/html/src <project>/src/prism/html/src
+cp -R <kit>/packages/astro/src <project>/src/prism/astro/src
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` plus `astro/src/` (the components) and `html/src/` (the
 behaviours they load; keep both folders together). Import the stylesheet once, in the site's
@@ -58,11 +64,11 @@ import Hero from "../prism/astro/src/Hero.astro";
 
 File names match the React names: `PricingTable` is `astro/src/PricingTable.astro`, `Switch` and
 `Checkbox` are their own files, as is `BentoCell`. Each one is documented in the repository at
-`packages/astro/docs/<group>.md` (repository root is three folders above the skill), under a
+`<kit>/packages/astro/docs/<group>.md` (`<kit>` is the kit's repository; see "Find the kit" in SKILL.md), under a
 heading such as ``## `<Tabs>` ``: a copy-ready example, props, slots, events and runtime functions.
-Find one with `grep -n -A30 '^## .<Tabs>' packages/astro/docs/*.md`. Groups match the table in
+Find one with `grep -n -A30 '^## .<Tabs>' <kit>/packages/astro/docs/*.md`. Groups match the table in
 SKILL.md. Read the entry before using a component; a working page per group is in
-`packages/astro/demo/src/pages/`.
+`<kit>/packages/astro/demo/src/pages/`.
 
 The docs write imports as `@prism/astro/Hero.astro` and `@prism/html`. Those names only resolve
 inside the kit's own repository. In a project, use the copied paths:

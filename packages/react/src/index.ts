@@ -48,3 +48,4 @@ export * from "./groups/overlays";
 export * from "./groups/display";
 export * from "./groups/sections";
 export * from "./groups/widgets";
+export * from "./groups/motion";

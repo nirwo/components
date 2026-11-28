@@ -1,0 +1,229 @@
+/* Entrances and text, part one: Reveal, SplitText, Odometer. Part two is motion-entrance-2.css. */
+
+@property --pz-odo-turn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Reveal. Without script the scroll-linked animation below is the only thing that ever hides
+   content; where it is unsupported, script hides off-screen content after mount and plays it in. */
+.pz-reveal {
+  --pz-reveal-y: 0px;
+  --pz-reveal-scale: 1;
+  --pz-reveal-filter: none;
+}
+.pz-reveal[data-variant="rise"] {
+  --pz-reveal-y: 16px;
+}
+.pz-reveal[data-variant="blur"] {
+  --pz-reveal-y: 8px;
+  --pz-reveal-filter: blur(10px);
+}
+.pz-reveal[data-variant="scale"] {
+  --pz-reveal-scale: 0.94;
+}
+.pz-reveal[data-stagger] > * {
+  --pz-reveal-i: 0;
+}
+.pz-reveal[data-stagger] > :nth-child(2) {
+  --pz-reveal-i: 1;
+}
+.pz-reveal[data-stagger] > :nth-child(3) {
+  --pz-reveal-i: 2;
+}
+.pz-reveal[data-stagger] > :nth-child(4) {
+  --pz-reveal-i: 3;
+}
+.pz-reveal[data-stagger] > :nth-child(5) {
+  --pz-reveal-i: 4;
+}
+.pz-reveal[data-stagger] > :nth-child(6) {
+  --pz-reveal-i: 5;
+}
+.pz-reveal[data-stagger] > :nth-child(7) {
+  --pz-reveal-i: 6;
+}
+.pz-reveal[data-stagger] > :nth-child(n + 8) {
+  --pz-reveal-i: 7;
+}
+@keyframes pz-reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--pz-reveal-y);
+    scale: var(--pz-reveal-scale);
+    filter: var(--pz-reveal-filter);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pz-reveal:not([data-stagger], [data-reveal]),
+    .pz-reveal[data-stagger]:not([data-reveal]) > * {
+      animation: pz-reveal-in var(--pz-ease-out) both;
+      animation-timeline: view();
+      /* Ends no later than fully entered, so content at the foot of a page always completes. */
+      animation-range: entry 0% entry min(100%, 50vh);
+    }
+    .pz-reveal[data-stagger]:not([data-reveal]) > * {
+      animation-range-start: entry calc(var(--pz-reveal-i) * 7%);
+    }
+  }
+}
+.pz-reveal[data-reveal="waiting"]:not([data-stagger]),
+.pz-reveal[data-reveal="waiting"][data-stagger] > * {
+  opacity: 0;
+  translate: 0 var(--pz-reveal-y);
+  scale: var(--pz-reveal-scale);
+  filter: var(--pz-reveal-filter);
+}
+.pz-reveal[data-reveal="in"]:not([data-stagger]),
+.pz-reveal[data-reveal="in"][data-stagger] > * {
+  transition:
+    opacity var(--pz-duration) var(--pz-ease-out),
+    filter var(--pz-duration) var(--pz-ease-out),
+    translate var(--pz-duration) var(--pz-spring),
+    scale var(--pz-duration) var(--pz-spring);
+  transition-delay: var(--pz-reveal-delay, 0ms);
+}
+.pz-reveal[data-reveal="in"][data-stagger] > * {
+  transition-delay: calc(
+    var(--pz-reveal-delay, 0ms) + var(--pz-reveal-i) * var(--pz-reveal-stagger, var(--pz-stagger))
+  );
+}
+
+/* SplitText. The entrance is a CSS animation, so it plays on first paint without script. */
+.pz-split__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.pz-split__piece {
+  display: inline-block;
+  animation: pz-split-in var(--pz-duration) var(--pz-spring) backwards;
+  animation-delay: calc(var(--pz-split-delay, 0ms) + var(--pz-i, 0) * var(--pz-split-stagger, var(--pz-stagger)));
+}
+.pz-split[data-by="char"] {
+  --pz-split-stagger: calc(var(--pz-stagger) * 0.4);
+}
+.pz-split[data-by="line"] {
+  --pz-split-stagger: calc(var(--pz-stagger) * 2);
+}
+.pz-split[data-state="waiting"] .pz-split__piece {
+  animation: none;
+  opacity: 0;
+}
+@keyframes pz-split-in {
+  from {
+    opacity: 0;
+    translate: 0 min(0.45em, 24px);
+    filter: blur(8px);
+  }
+}
+
+/* Odometer. Each wheel's stop is a number that only ever grows or shrinks toward the new digit;
+   mod() turns it into a place on a ten-digit wheel. */
+.pz-odometer {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.pz-odometer__visual {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.pz-odometer__digit {
+  position: relative;
+  display: inline-block;
+}
+.pz-odometer__window {
+  display: none;
+}
+.pz-odometer__symbol {
+  display: inline-block;
+}
+@supports (translate: 0 calc(mod(11, 10) * 1lh)) {
+  .pz-odometer__rest {
+    visibility: hidden;
+  }
+  .pz-odometer__window {
+    --pz-odo-edge: 0.14em;
+    position: absolute;
+    inset: calc(var(--pz-odo-edge) * -1) 0;
+    display: block;
+    overflow: hidden;
+    mask-image: linear-gradient(
+      transparent,
+      #000 calc(var(--pz-odo-edge) * 2),
+      #000 calc(100% - var(--pz-odo-edge) * 2),
+      transparent
+    );
+  }
+  .pz-odometer__wheel {
+    position: absolute;
+    inset-block-start: var(--pz-odo-edge);
+    inset-inline: 0;
+    translate: 0 calc(mod(var(--pz-odo-turn), 10) * -1lh);
+    transition: --pz-odo-turn var(--pz-duration-slow) var(--pz-spring);
+    transition-delay: calc(min(var(--pz-odo-place), 6) * 30ms);
+  }
+  .pz-odometer__wheel > span {
+    display: block;
+    block-size: 1lh;
+    text-align: center;
+  }
+}
+.pz-odometer__digit,
+.pz-odometer__symbol {
+  transition: opacity var(--pz-duration) var(--pz-ease-out);
+}
+/* Only columns added after the first render fade in; server markup is never hidden. */
+@starting-style {
+  .pz-odometer__digit[data-new],
+  .pz-odometer__symbol[data-new] {
+    opacity: 0;
+  }
+  .pz-odometer__digit[data-new] .pz-odometer__wheel {
+    --pz-odo-turn: 0;
+  }
+}
+
+/* On paper there is no scroll to wait for: everything is shown in its final state. */
+@media print {
+  .pz-reveal:not([data-stagger], [data-reveal]),
+  .pz-reveal[data-stagger]:not([data-reveal]) > *,
+  .pz-reveal[data-reveal]:not([data-stagger]),
+  .pz-reveal[data-reveal][data-stagger] > * {
+    animation: none;
+    opacity: 1;
+    translate: none;
+    scale: none;
+    filter: none;
+    transition: none;
+  }
+  .pz-split__piece,
+  .pz-split[data-state="waiting"] .pz-split__piece {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-reveal[data-reveal]:not([data-stagger]),
+  .pz-reveal[data-reveal][data-stagger] > * {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    filter: none;
+    transition: none;
+  }
+  .pz-split__piece,
+  .pz-split[data-state="waiting"] .pz-split__piece {
+    animation: none;
+    opacity: 1;
+  }
+  .pz-odometer__wheel,
+  .pz-odometer__digit,
+  .pz-odometer__symbol {
+    transition: none;
+  }
+}

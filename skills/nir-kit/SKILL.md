@@ -1,14 +1,31 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (95 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
 
-nir-kit is the skill for Prism, a component kit written by the user, with React as its reference build. One number, the hue, sets every colour. The
-source lives in the `componentsreact` repository, three folders above this file
-(`packages/react/src`, `packages/tokens/tokens.css`, `packages/vue`, `packages/astro`, `packages/elements` and `packages/html`). It is not published
-to npm.
+nir-kit is the skill for Prism, a component kit with React as its reference build. One number,
+the hue, sets every colour. The kit is not published to npm and is not inside this skill: it lives
+in a public repository, and the skill copies what a project needs out of it.
+
+## 0. Find the kit
+
+`<kit>` in this skill and its references means the root folder of the kit's repository. Work out
+where it is before anything else:
+
+- **This skill sits inside the repository.** If `<this-skill>/../../packages/react/src` exists,
+  `<kit>` is that folder two levels above the skill folder. Use it; fetch nothing.
+- **This skill was installed as a plugin.** Use `~/.cache/nir-kit` if it already holds the kit.
+  Otherwise tell the user that the kit will be downloaded from
+  `https://github.com/nirwo/components` into that folder, then get it with
+  `git clone --depth 1 https://github.com/nirwo/components ~/.cache/nir-kit`. To pick up newer
+  components later, `git -C ~/.cache/nir-kit pull --ff-only`. This needs git only. Nothing is
+  installed from npm and nothing from the kit is run: the skill only copies files out of it.
+
+The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
+`<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
+with the whole stylesheet as one ready-made file at `<kit>/prebuilt/prism.css`.
 
 **Pick the build first.** There are five, with the same components and the same stylesheet:
 
@@ -39,11 +56,14 @@ Copy the source into the project. A copy deploys anywhere; a link back to the us
 breaks on any host or CI.
 
 ```bash
-node <this-skill>/scripts/add-prism.mjs <project>/src/prism
+mkdir -p <project>/src/prism
+cp -R <kit>/packages/react/src/. <project>/src/prism/
+cp <kit>/packages/tokens/tokens.css <project>/src/prism/tokens.css
 ```
 
-Use `--update` to refresh an existing copy. Then import the two stylesheets once, in the root
-layout or entry file, tokens first:
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes, delete
+the folder and copy again. Then import the two stylesheets once, in the root layout or entry file,
+tokens first:
 
 ```tsx
 import "./prism/tokens.css";
@@ -162,6 +182,7 @@ Read the API file for a group before using its components. Props are specific (f
 | Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
+| Motion | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
 
 Each API file starts with a linked list of its source files, then for each one: what the
 component is for, its props type and default values, whether it is a client component, and its
@@ -184,6 +205,36 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
   Textarea, with `Stepper` for a multi-step flow and `OtpInput` for verification.
 - **Empty, loading and result states:** EmptyState, Skeleton, Spinner, Alert, toasts.
 
+### Motion
+
+The motion group exists in React, Vue, Astro and plain HTML. It is not in the custom elements
+build yet: there, use the plain HTML motion recipes inside the page, or leave the animation out
+and say so. Per-build docs are `<kit>/packages/vue/docs/motion-*.md`,
+`<kit>/packages/astro/docs/motion-*.md` and the recipes `<kit>/packages/html/recipes/motion-*.html`.
+
+Motion is seasoning. A page where everything moves has no emphasis left, the same way spark
+everywhere has none. Per page, pick at most one hero moment (`SplitText` on the headline, or an
+`Aurora` behind it, not both shouting), let `Reveal` bring sections in quietly, and keep the rest
+still.
+
+- **Entrances:** `Reveal` for sections and cards as they scroll in (`stagger` for a row of cards);
+  `SplitText` for one headline per page, never body text.
+- **Numbers and words:** `Odometer` for a figure that changes (a price on a billing switch, a
+  live count); `RotatingWords` for one slot in one sentence.
+- **Lists that change:** `AnimatedList` when items are added, removed or reordered by the user.
+- **Light:** `Aurora` behind a hero; `BeamBorder` on the single card that deserves attention (the
+  recommended plan, a job in progress), never on several at once.
+- **Pointer:** `Magnetic` on the one primary call to action; `TiltCard` for a showpiece card;
+  `FlipCard` when a card has a second side worth reading.
+- **Celebration:** `ConfettiBurst` for a real achievement the user caused (published, paid), once.
+- **Scroll:** `ScrollProgress` on long reading pages; `StickyStory` to walk through a product in
+  steps; `Carousel` for peers of equal weight (testimonials, screenshots); `Parallax` for depth in
+  a hero image, with small speeds.
+
+Every motion component already stops under reduced motion, keeps its content readable without
+script and can be paused where it loops. Do not add wrappers that undo that, and do not animate
+anything a user must read to complete a task.
+
 ### Similar components, different jobs
 
 - `Alert` sits in the page next to what it is about; `Banner` is one page-wide announcement; a
@@ -197,17 +248,21 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
 - `Badge` is a status label; `Tag` is something the user applied and can remove.
 - `Accordion` is general; `FaqSection` is the full section with heading.
 - `CompareSlider` is a before/after image divider; `ComparisonTable` is features by plan.
+- `Marquee` scrolls logos or short labels endlessly; `Carousel` is slides a person steps through.
+- `SpotlightSurface` lights a panel under the pointer; `TiltCard` tilts the card itself; `Magnetic`
+  moves a single control.
+- `Reveal` hides nothing from a page whose script fails; never hand-roll `opacity: 0` entrances.
 
 ## 5. Working examples
 
 The repository's showcase page uses every component with realistic content. When the API types
 do not make the usage obvious, read the matching demo rather than guessing:
 
-- `app/prism/demos/NavigationDemo.tsx`, `FormsDemo.tsx`, `OverlaysDemo.tsx`, `DisplayDemo.tsx`,
+- `<kit>/app/prism/demos/NavigationDemo.tsx`, `FormsDemo.tsx`, `OverlaysDemo.tsx`, `DisplayDemo.tsx`,
   `WidgetsDemo.tsx`, `SectionsDemo.tsx`, with their data in the neighbouring files
-- `app/prism/PrismShowcase.tsx` and `app/prism/StudioCells.tsx` for the core components
+- `<kit>/app/prism/PrismShowcase.tsx` and `<kit>/app/prism/StudioCells.tsx` for the core components
 
-Paths are relative to the repository root, three folders above this file.
+Paths are relative to `<kit>`.
 
 ## 6. Known gaps
 
@@ -217,17 +272,4 @@ Say so rather than working around these silently:
   from the right and bottom edges.
 - Dismissing a `Banner` drops keyboard focus to the page.
 - There are no automated tests, and right-to-left layouts, Firefox and Safari were not checked.
-- A copied kit does not update itself. Rerun the add script with `--update` after the kit changes.
-
-## Keeping this skill current
-
-After components are added or their props change, regenerate the API references:
-
-```bash
-node <this-skill>/scripts/generate-api.mjs <repo>/packages/react/src
-```
-
-New components also need a line in the table in section 4. The custom element reference is
-written by hand in `packages/elements/docs/<group>.md`, and the Astro and Vue ones in
-`packages/astro/docs/<group>.md` and `packages/vue/docs/<group>.md`; update the matching entries
-there too.
+- A copied kit does not update itself. Update `<kit>` (see section 0), then copy again.
