@@ -9,8 +9,14 @@ Astro, unless the project already uses React islands for its UI.
 ## Set up
 
 ```bash
-node <kit>/skills/nir-kit/scripts/add-prism.mjs <project>/src/prism --astro
+mkdir -p <project>/src/prism/html <project>/src/prism/astro
+cp <kit>/prebuilt/prism.css <project>/src/prism/prism.css
+cp -R <kit>/packages/html/src <project>/src/prism/html/src
+cp -R <kit>/packages/astro/src <project>/src/prism/astro/src
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` plus `astro/src/` (the components) and `html/src/` (the
 behaviours they load; keep both folders together). Import the stylesheet once, in the site's

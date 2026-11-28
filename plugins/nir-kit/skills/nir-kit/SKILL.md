@@ -20,12 +20,12 @@ where it is before anything else:
   Otherwise tell the user that the kit will be downloaded from
   `https://github.com/nirwo/components` into that folder, then get it with
   `git clone --depth 1 https://github.com/nirwo/components ~/.cache/nir-kit`. To pick up newer
-  components later, `git -C ~/.cache/nir-kit pull --ff-only`. This needs git, and Node 18 or later
-  for the copy script. Nothing is installed from npm.
+  components later, `git -C ~/.cache/nir-kit pull --ff-only`. This needs git only. Nothing is
+  installed from npm and nothing from the kit is run: the skill only copies files out of it.
 
 The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
 `<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
-and the scripts this skill runs are in `<kit>/skills/nir-kit/scripts`.
+with the whole stylesheet as one ready-made file at `<kit>/prebuilt/prism.css`.
 
 **Pick the build first.** There are five, with the same components and the same stylesheet:
 
@@ -56,11 +56,14 @@ Copy the source into the project. A copy deploys anywhere; a link back to the us
 breaks on any host or CI.
 
 ```bash
-node <kit>/skills/nir-kit/scripts/add-prism.mjs <project>/src/prism
+mkdir -p <project>/src/prism
+cp -R <kit>/packages/react/src/. <project>/src/prism/
+cp <kit>/packages/tokens/tokens.css <project>/src/prism/tokens.css
 ```
 
-Use `--update` to refresh an existing copy. Then import the two stylesheets once, in the root
-layout or entry file, tokens first:
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes, delete
+the folder and copy again. Then import the two stylesheets once, in the root layout or entry file,
+tokens first:
 
 ```tsx
 import "./prism/tokens.css";
@@ -269,17 +272,4 @@ Say so rather than working around these silently:
   from the right and bottom edges.
 - Dismissing a `Banner` drops keyboard focus to the page.
 - There are no automated tests, and right-to-left layouts, Firefox and Safari were not checked.
-- A copied kit does not update itself. Rerun the add script with `--update` after the kit changes.
-
-## Keeping this skill current
-
-After components are added or their props change, regenerate the API references:
-
-```bash
-node <kit>/skills/nir-kit/scripts/generate-api.mjs <kit>/packages/react/src
-```
-
-New components also need a line in the table in section 4. The custom element reference is
-written by hand in `<kit>/packages/elements/docs/<group>.md`, and the Astro and Vue ones in
-`<kit>/packages/astro/docs/<group>.md` and `<kit>/packages/vue/docs/<group>.md`; update the matching entries
-there too.
+- A copied kit does not update itself. Update `<kit>` (see section 0), then copy again.

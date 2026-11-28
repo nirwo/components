@@ -7,8 +7,13 @@ them over the custom elements in Vue.
 ## Set up
 
 ```bash
-node <kit>/skills/nir-kit/scripts/add-prism.mjs <project>/src/prism --vue
+mkdir -p <project>/src/prism
+cp <kit>/prebuilt/prism.css <project>/src/prism/prism.css
+cp -R <kit>/packages/vue/src <project>/src/prism/vue
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` and a `vue/` folder with the components (`vue/*.vue`),
 their types, composables and an `index.ts`. Import the stylesheet once, in the app's entry:
