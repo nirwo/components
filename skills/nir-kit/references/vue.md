@@ -76,7 +76,7 @@ The docs name paths inside the kit's repository (`<kit>/packages/vue/src/Tabs.vu
 - **Props** have the React names, defaults and shapes; in templates write them in kebab-case
   (`heading-level`) or camelCase. There is no `className`: `class`, `style`, native attributes and
   listeners fall through to the root element.
-- **Form fields pass attributes to the real control.** On fields whose root is a wrapper, `class`
+- **Form fields forward attributes to the real control.** On fields whose root is a wrapper, `class`
   and `style` stay on the wrapper and everything else (`name`, `required`, `placeholder`,
   `@blur`) goes to the native input, so fields submit with a plain `<form>`.
 - **State is `v-model`.** React's `value` + `onValueChange` is `v-model`; every stateful component
@@ -100,7 +100,7 @@ The docs name paths inside the kit's repository (`<kit>/packages/vue/src/Tabs.vu
 
 - Checked in Chrome only, in a Vite app and through Vue's server renderer. Nuxt itself, Firefox,
   Safari and screen readers were not checked.
-- There are no automated tests. `npm run ssr --workspace @prism/vue` in the kit's repository
-  server-renders every demo page and fails on a Vue warning.
+- There are no automated tests. The kit's maintainers check server rendering in the kit's own
+  repository; a project using a copy has nothing to run.
 - Some components render another component's markup inline instead of composing it (a widget's
   segmented control, a section's badge), so restyling one by wrapping it does not reach the other.

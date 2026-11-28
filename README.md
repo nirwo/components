@@ -1,5 +1,7 @@
 # Cairn
 
+Looking for the Claude skill? See [Install and onboard nir-kit](docs/install.md).
+
 Cairn is an original React component library of dashboard instruments: token budgets, gauges, knobs, empty states, and team activity. The shapes are familiar. The drawings, names, and styling are not taken from any commercial kit.
 
 The gallery is a Next.js App Router app. Every instrument is one self-contained file under `components/<category>/`, styled with Tailwind utility classes (including `dark:`) and no component-library dependency.
@@ -157,6 +159,8 @@ lib/catalog.ts           names, slugs, and file paths
 Warm paper (`#f3efe6`) and ink (`#1d1a16`) in the light theme. A near-black field and bone text in the dark theme. Copper marks emphasis. Moss marks health. Figures use a serif; labels use a plain sans. Corners are soft, motion is short, and status is never color alone: every dot has a word next to it.
 
 ## Prism kit
+
+> **Use Prism with Claude:** install the nir-kit skill in Claude Code, the Claude app or claude.ai, online or offline. See [docs/install.md](docs/install.md).
 
 Prism is a second, separate component set that lives in `packages/`. It does not use Tailwind and does not share styles with Cairn. Every colour derives from one hue through OKLCH, so `--pz-hue` (or the `hue` prop) re-themes everything inside a scope. Light and dark follow the page's `color-scheme`.
 

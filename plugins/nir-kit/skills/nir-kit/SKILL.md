@@ -1,6 +1,6 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (95 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (104 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
@@ -72,7 +72,7 @@ import "./prism/styles/index.css";
 
 Requirements: React 19, a bundler that compiles TypeScript and imports CSS (Next.js, Vite), and
 current browsers (the CSS uses `oklch`, `light-dark()`, the `popover` attribute and
-`@starting-style`). Inside the `componentsreact` repo itself, import from `@prism/react`,
+`@starting-style`). Inside the kit's own repository, import from `@prism/react`,
 `@prism/tokens/tokens.css` and `@prism/react/styles.css` instead.
 
 ## 2. Wrap the UI in a scope
@@ -101,11 +101,11 @@ export default function Page() {
   300 purple, 350 pink. Ask the user or derive it from their brand colour. Scopes nest, so one
   section can take a different hue.
 - **Light and dark** follow the page's `color-scheme`. Set `color-scheme: light dark` on `:root`
-  to follow the system, or pass `scheme="light" | "dark"` to force one.
+  to follow the system, or set `scheme="light" | "dark"` to force one.
 - **Fonts** default to the system font. Give the scope the project's fonts through
   `style={{ "--pz-font-display": "...", "--pz-font-body": "..." }}`. Choose a display face with
   character; the kit's showcase pairs Bricolage Grotesque with Hanken Grotesk. Load fonts the
-  project's usual way (`next/font` in Next.js) and pass the resulting family or CSS variable.
+  project's usual way (`next/font` in Next.js) and hand over the resulting family or CSS variable.
 - **Page background** is not painted by the scope. Use `background: var(--pz-ground)` on the
   scope or page wrapper.
 - In TypeScript, a style object with `--pz-*` keys needs `as CSSProperties`.
@@ -143,7 +143,7 @@ section in an element that carries the `id`.
   dark mode. Radii: `--pz-radius-container` (22px), `--pz-radius-control` (14px),
   `--pz-radius-pill`. Motion: `--pz-spring`. Shadows: `--pz-shadow-sm`, `--pz-shadow`.
 - **The `pz-` class prefix belongs to the kit.** Name the project's own classes differently and
-  do not restyle `pz-` classes; pass `className` and use tokens instead.
+  do not restyle `pz-` classes; set `className` and use tokens instead.
 - **Server and client.** Many components are interactive and carry `"use client"`; each API
   reference says which. In Next.js, any prop that is a function (`onValueChange`, `onSelect`)
   has to be passed from a client component.
@@ -154,7 +154,7 @@ section in an element that carries the `id`.
   `defaultValue` to manage themselves.
 - **Toasts** need one `ToastProvider` above the callers; `useToast()` returns the show function.
 - **Heading levels.** Sections default to `h2` and cards and widgets to `h3`. A page needs one
-  `h1`, so pass `headingLevel={1}` to the `Hero` (or whichever component holds the page title).
+  `h1`, so give `headingLevel={1}` to the `Hero` (or whichever component holds the page title).
 - **Links that look like buttons.** `Button` renders a `<button>`. For navigation, such as a
   hero call to action that goes to another page, use a link with the button's classes:
   `<a className="pz-btn" data-variant="primary" data-size="md" href="/start">`. This is the one
@@ -181,6 +181,7 @@ Read the API file for a group before using its components. Props are specific (f
 | Overlays and feedback | ToastProvider, useToast, Alert, Banner, Drawer, Popover, Skeleton, ProgressRing, EmptyState, Kbd, CopyButton | `references/api-overlays.md` |
 | Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
+| System monitoring | StatusHeadline, HealthTile, TimeSeries, MetricGauge, ResourceMeters, ServiceMap, IncidentTimeline, AlertFeed, StatusGlyph (React only for now) | `references/api-monitoring.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
 | Motion | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
 

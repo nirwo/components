@@ -116,7 +116,7 @@ inside the kit's own repository. In a project, use the copied paths:
   (live counter, revenue card, slider), the prop is a locale and format description instead.
 - **Link targets** from props must be http, https, mailto, tel or relative. Anything else, such as
   a `javascript:` URL from a CMS, stops the build with an error naming the URL.
-- **Forms.** Inputs are real and submit with an enclosing `<form>`; pass `name`. `OtpInput` and
+- **Forms.** Inputs are real and submit with an enclosing `<form>`; set `name`. `OtpInput` and
   `TagInput` also take `name` and submit through a hidden input the behaviour keeps current.
 - **View transitions.** Behaviours are written to wire again after each client-side navigation
   (`astro:page-load`), but this was not tested.
@@ -130,7 +130,7 @@ inside the kit's own repository. In a project, use the copied paths:
   wrap the component in a `<div>`.
 - `PricingTable` has no function to switch billing period from script.
 - Generated ids count up within one build or server process. A page stitched from two processes
-  (a prerendered page plus a server island) can repeat an id; pass an explicit `id` there where
+  (a prerendered page plus a server island) can repeat an id; set an explicit `id` there where
   the component takes one.
 - Bad numbers and unsafe values stop the build with a `Prism:` error instead of rendering
   something broken: a non-finite `value`, a `javascript:` link target, a CSS value containing `;`.

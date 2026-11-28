@@ -17,6 +17,9 @@
   --pz-on-spark: oklch(24% 0.07 var(--pz-spark-hue));
   --pz-danger: light-dark(oklch(51% 0.2 25), oklch(74% 0.16 25));
   --pz-on-danger: light-dark(oklch(99% 0.01 25), oklch(17% 0.05 25));
+  /* Health states for monitoring. Fixed hues, so "healthy" and "degraded" read the same under any theme. */
+  --pz-ok: light-dark(oklch(54% 0.15 152), oklch(78% 0.16 152));
+  --pz-warn: light-dark(oklch(63% 0.16 68), oklch(83% 0.15 80));
 
   --pz-radius-container: 22px;
   --pz-radius-control: 14px;
