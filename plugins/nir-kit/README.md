@@ -3,8 +3,8 @@
 A Claude skill for building websites, landing pages, dashboards and app screens with Prism, a
 component kit where one number, the hue, sets every colour.
 
-- 95 components: navigation, forms, overlays, data display, dashboard widgets, website sections
-  and animated motion.
+- 104 components: navigation, forms, overlays, data display, dashboard widgets, system
+  monitoring, website sections and animated motion.
 - Five builds of the same components and stylesheet: React, Vue 3, Astro, custom elements
   (`<pz-*>`), and plain HTML with small behaviour scripts.
 
@@ -24,9 +24,9 @@ the [install and onboarding guide](https://github.com/nirwo/components/blob/main
 
 Instructions and reference pages only. The components themselves live in the public repository
 <https://github.com/nirwo/components>. Each plugin version is pinned to one commit of that
-repository and the SHA-256 checksum of its archive; this version pins commit `76c72ba`. The first
+repository and the SHA-256 checksum of its archive; this version pins commit `a53bf09`. The first
 time the skill is used in a project, Claude tells you it will download that commit's archive into
-`~/.cache/nir-kit/76c72ba`, checks it against the checksum, and stops if it does not match. It then
+`~/.cache/nir-kit/a53bf09`, checks it against the checksum, and stops if it does not match. It then
 copies the build your project needs into the project. Nothing from the repository is run and
 nothing is installed from npm; the skill only copies files. The copies have no link back to the
 cache, so the project deploys anywhere.
