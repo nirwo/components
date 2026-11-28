@@ -13,8 +13,8 @@ your projects. Its author receives no data from you through it.
 ## Network access
 
 The first time the skill is used outside the kit's own repository, Claude tells you it will
-download one pinned commit (`a53bf09`) of the public repository <https://github.com/nirwo/components>
-as an archive into `~/.cache/nir-kit/a53bf09`, checked against a SHA-256 checksum. That is a
+download one pinned commit (`348d3ba`) of the public repository <https://github.com/nirwo/components>
+as an archive into `~/.cache/nir-kit/348d3ba`, checked against a SHA-256 checksum. That is a
 read-only download from GitHub;
 nothing from your machine is uploaded. GitHub's own privacy statement covers that request:
 <https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement>.

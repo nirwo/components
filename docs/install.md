@@ -17,14 +17,14 @@ connection, and what to ask it for once it is installed.
 
 The plugin holds instructions and reference pages only, not the components. The components live
 in this public repository. Each plugin version is pinned to one commit of it and the SHA-256
-checksum of that commit's archive (this version: commit `a53bf09`). The first time you use the skill
-in a project, Claude tells you it will download that archive into `~/.cache/nir-kit/a53bf09`, checks
+checksum of that commit's archive (this version: commit `348d3ba`). The first time you use the skill
+in a project, Claude tells you it will download that archive into `~/.cache/nir-kit/348d3ba`, checks
 the checksum and stops if it does not match, then copies the build your project needs (for
 example `packages/react/src` or `prebuilt/prism.css`) into the project.
 
 Nothing from the repository is run and nothing is installed from npm. The copies have no link
 back to the cache, so the project deploys anywhere. The requirements are curl, tar and shasum
-(or sha256sum), or a copy of the pinned commit you put in `~/.cache/nir-kit/a53bf09` yourself (see
+(or sha256sum), or a copy of the pinned commit you put in `~/.cache/nir-kit/348d3ba` yourself (see
 [Offline install](#offline-install)).
 
 ## Online install
@@ -98,8 +98,8 @@ Every offline route starts from the archive of the commit the plugin pins, downl
 machine with a connection and moved to the one without:
 
 ```bash
-curl -fsSL -o kit-a53bf09.tar.gz https://github.com/nirwo/components/archive/a53bf0904172cb8fae346815d650a27a97328c3a.tar.gz
-echo "622a1f21c0b97732ae65ac72ce7dfa9976f7aa2bc4d4c60ee43e34ed2aa2604c  kit-a53bf09.tar.gz" | shasum -a 256 -c -
+curl -fsSL -o kit-348d3ba.tar.gz https://github.com/nirwo/components/archive/348d3ba68233d040df41e327cfc0b5c54c879bbb.tar.gz
+echo "1af744872493a2564b90725451963b8969969c525f95f04242500d1900ec427a  kit-348d3ba.tar.gz" | shasum -a 256 -c -
 ```
 
 The second line must print `OK`. The plugin pins a new commit and checksum in each new version;
@@ -107,16 +107,16 @@ the current pair is in `plugins/nir-kit/skills/nir-kit/SKILL.md`, section 0.
 
 ### 1. Put the kit where the skill looks for it
 
-The skill uses `~/.cache/nir-kit/a53bf09` when it already holds the kit, and only downloads when it
+The skill uses `~/.cache/nir-kit/348d3ba` when it already holds the kit, and only downloads when it
 does not. Put your copy there first and the skill never needs the network:
 
 ```bash
 mkdir -p ~/.cache/nir-kit
-tar -xzf kit-a53bf09.tar.gz -C ~/.cache/nir-kit
-mv ~/.cache/nir-kit/components-a53bf0904172cb8fae346815d650a27a97328c3a ~/.cache/nir-kit/a53bf09
+tar -xzf kit-348d3ba.tar.gz -C ~/.cache/nir-kit
+mv ~/.cache/nir-kit/components-348d3ba68233d040df41e327cfc0b5c54c879bbb ~/.cache/nir-kit/348d3ba
 ```
 
-Check it: `ls ~/.cache/nir-kit/a53bf09/packages/react/src ~/.cache/nir-kit/a53bf09/prebuilt/prism.css`
+Check it: `ls ~/.cache/nir-kit/348d3ba/packages/react/src ~/.cache/nir-kit/348d3ba/prebuilt/prism.css`
 should list the components and the stylesheet.
 
 ### 2. Install the plugin from the local copy (Claude Code)
@@ -130,7 +130,7 @@ Pick one.
 /plugin install nir-kit@nir-kit
 ```
 
-The path can be a clone, the unzipped GitHub folder or `~/.cache/nir-kit/a53bf09` itself. To pick up a
+The path can be a clone, the unzipped GitHub folder or `~/.cache/nir-kit/348d3ba` itself. To pick up a
 newer copy later, replace the folder and run `/plugin marketplace update nir-kit`.
 
 **One session only.** Load the plugin folder directly, without installing it:
@@ -147,7 +147,7 @@ cp -R /path/to/components/plugins/nir-kit/skills/nir-kit ~/.claude/skills/
 ```
 
 For one project only, copy it into `<project>/.claude/skills/` instead. Step 1 still applies: the
-skill finds the components in `~/.cache/nir-kit/a53bf09`.
+skill finds the components in `~/.cache/nir-kit/348d3ba`.
 
 ### 3. Claude desktop app or claude.ai without GitHub
 
@@ -174,7 +174,7 @@ the components. Attach the files the build needs to the chat and ask Claude to u
 
    > Build a one-page landing page for a podcast editor with nir-kit, in plain HTML, hue 200.
 
-3. The first time, Claude says it will download the pinned kit into `~/.cache/nir-kit/a53bf09`
+3. The first time, Claude says it will download the pinned kit into `~/.cache/nir-kit/348d3ba`
    and check its checksum (skipped when you pre-filled it), then copies `prism.css` into the
    project and writes the page.
 
@@ -283,7 +283,7 @@ Nine components for status pages and ops dashboards, in every build:
 | --- | --- |
 | `/plugin install` says the plugin is not found | Add the marketplace first, then install with the full id `nir-kit@nir-kit`. |
 | The skill does not start | Mention nir-kit or Prism in the request, and restart Claude Code after installing. |
-| The kit download fails | No network or no curl: pre-fill `~/.cache/nir-kit/a53bf09` (see [Offline install](#offline-install)). |
+| The kit download fails | No network or no curl: pre-fill `~/.cache/nir-kit/348d3ba` (see [Offline install](#offline-install)). |
 | The checksum check fails | The download is not the reviewed commit. Delete it and try again; if it still fails, open an issue. |
 | claude.ai rejects the ZIP | The ZIP must hold the `nir-kit` folder with `SKILL.md` inside it, not `SKILL.md` at the top. |
 | Components have no colours | They must sit inside a `PrismScope` (React) or an element with the `pz` class and `prism.css` loaded. |
