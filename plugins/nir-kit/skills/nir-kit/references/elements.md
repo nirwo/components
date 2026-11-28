@@ -63,7 +63,7 @@ in SKILL.md. Read the entry before using a tag; a working page per group is in
   same names work as camelCase properties from script (`element.headingLevel = 1`).
 - **Booleans** are true when the attribute is present. The few that default to true are switched
   off with the string `"false"` (for example `is-dismissible="false"`); the docs say which.
-- **Lists of data** (rows, plans, series) are JSON props. Three ways to pass one, best first for
+- **Lists of data** (rows, plans, series) are JSON props. Three ways to supply one, best first for
   anything long:
 
   ```html
@@ -101,7 +101,7 @@ in SKILL.md. Read the entry before using a tag; a working page per group is in
   `page`, `open`, `strength` and similar) apply in place.
 - Children must be in place when the tag is added to the page. Appending children to an already
   rendered tag does nothing.
-- `className` and arbitrary pass-through attributes are not forwarded to the inner markup.
+- `className` and arbitrary extra attributes are not forwarded to the inner markup.
 - Link targets (`href` in attributes and JSON) must be http, https, mailto, tel or relative.
   Anything else, such as a `javascript:` URL, is refused with a console error.
 - Do not copy a rendered tag (`cloneNode`, or saving a live page's markup). The copy cannot

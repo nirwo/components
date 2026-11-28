@@ -101,11 +101,11 @@ export default function Page() {
   300 purple, 350 pink. Ask the user or derive it from their brand colour. Scopes nest, so one
   section can take a different hue.
 - **Light and dark** follow the page's `color-scheme`. Set `color-scheme: light dark` on `:root`
-  to follow the system, or pass `scheme="light" | "dark"` to force one.
+  to follow the system, or set `scheme="light" | "dark"` to force one.
 - **Fonts** default to the system font. Give the scope the project's fonts through
   `style={{ "--pz-font-display": "...", "--pz-font-body": "..." }}`. Choose a display face with
   character; the kit's showcase pairs Bricolage Grotesque with Hanken Grotesk. Load fonts the
-  project's usual way (`next/font` in Next.js) and pass the resulting family or CSS variable.
+  project's usual way (`next/font` in Next.js) and hand over the resulting family or CSS variable.
 - **Page background** is not painted by the scope. Use `background: var(--pz-ground)` on the
   scope or page wrapper.
 - In TypeScript, a style object with `--pz-*` keys needs `as CSSProperties`.
@@ -143,7 +143,7 @@ section in an element that carries the `id`.
   dark mode. Radii: `--pz-radius-container` (22px), `--pz-radius-control` (14px),
   `--pz-radius-pill`. Motion: `--pz-spring`. Shadows: `--pz-shadow-sm`, `--pz-shadow`.
 - **The `pz-` class prefix belongs to the kit.** Name the project's own classes differently and
-  do not restyle `pz-` classes; pass `className` and use tokens instead.
+  do not restyle `pz-` classes; set `className` and use tokens instead.
 - **Server and client.** Many components are interactive and carry `"use client"`; each API
   reference says which. In Next.js, any prop that is a function (`onValueChange`, `onSelect`)
   has to be passed from a client component.
@@ -154,7 +154,7 @@ section in an element that carries the `id`.
   `defaultValue` to manage themselves.
 - **Toasts** need one `ToastProvider` above the callers; `useToast()` returns the show function.
 - **Heading levels.** Sections default to `h2` and cards and widgets to `h3`. A page needs one
-  `h1`, so pass `headingLevel={1}` to the `Hero` (or whichever component holds the page title).
+  `h1`, so give `headingLevel={1}` to the `Hero` (or whichever component holds the page title).
 - **Links that look like buttons.** `Button` renders a `<button>`. For navigation, such as a
   hero call to action that goes to another page, use a link with the button's classes:
   `<a className="pz-btn" data-variant="primary" data-size="md" href="/start">`. This is the one
