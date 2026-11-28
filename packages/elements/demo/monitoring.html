@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: monitoring</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/monitoring.js"></script>
+<style>
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main style="max-inline-size: 960px; margin-inline: auto">
+  <h1>monitoring</h1>
+  <section style="margin-block-end: 48px">
+    <h2>The switch</h2>
+    <div class="demo-row">
+      <button type="button" class="pz-btn" data-variant="danger" data-size="md" id="incident-toggle">Break the payments provider</button>
+      <pz-status-glyph id="incident-glyph" status="ok" label="All quiet" is-label-shown></pz-status-glyph>
+      <span class="pz-widget__note">Every panel below reacts to this one switch, and the readings move every two seconds.</span>
+    </div>
+    <p id="event-log" class="pz-widget__note">Acknowledge an alert to see the event it fires.</p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>StatusGlyph</h2>
+    <div class="demo-row">
+      <pz-status-glyph status="ok" is-label-shown></pz-status-glyph>
+      <pz-status-glyph status="warn" is-label-shown></pz-status-glyph>
+      <pz-status-glyph status="critical" is-label-shown></pz-status-glyph>
+      <pz-status-glyph status="unknown" is-label-shown></pz-status-glyph>
+      <pz-status-glyph status="critical" is-pulsing="false"></pz-status-glyph>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>StatusHeadline</h2>
+    <pz-status-headline id="headline" heading-level="3" updated-text="Checked 2 seconds ago">
+      <p>All systems operational. Checked 2 seconds ago.</p>
+      <script type="application/json" data-prop="services">[{"id":"web","name":"Web app","status":"ok"},{"id":"mobile","name":"Mobile API","status":"ok"},{"id":"gateway","name":"API gateway","status":"ok"},{"id":"auth","name":"Auth","status":"ok"},{"id":"catalog","name":"Catalog","status":"ok"},{"id":"checkout","name":"Checkout","status":"ok"},{"id":"search","name":"Search","status":"ok"},{"id":"payments","name":"Payments provider","status":"ok"},{"id":"db","name":"Primary database","status":"ok"},{"id":"cache","name":"Cache","status":"ok"},{"id":"queue","name":"Job queue","status":"ok"},{"id":"cdn","name":"CDN","status":"ok"}]</script>
+    </pz-status-headline>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>HealthTile</h2>
+    <div class="demo-grid">
+      <pz-health-tile id="tile-checkout" name="Checkout" value="0.3" unit="% errors" note="1,204 orders in the last hour"
+        locale="en-US" number-format='{"minimumFractionDigits":1,"maximumFractionDigits":1}'
+        thresholds='{"warn":1,"critical":2}' history="[0.3,0.4,0.3,0.5,0.4,0.3,0.2,0.4,0.3]"></pz-health-tile>
+      <pz-health-tile id="tile-search" name="Search" value="92" unit="ms p95" note="Queries per second 2.3k"
+        thresholds='{"warn":300,"critical":900}' history="[88,92,90,95,91,89,94,93,92]"></pz-health-tile>
+      <pz-health-tile id="tile-auth" name="Auth" value="42" unit="ms p95" note="Sign-ins 312 a minute"
+        thresholds='{"warn":150,"critical":400}' history="[44,41,45,43,40,42,46,43,42]"></pz-health-tile>
+      <pz-health-tile name="Edge cache" note="Agent stopped reporting at 14:51"></pz-health-tile>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>TimeSeries</h2>
+    <pz-time-series id="latency" title="Checkout latency, p95" unit="ms" limit="300" limit-label="SLO" step-minutes="5" baseline-label="Same time last week"
+      baseline="[170,172,181,179,168,165,171,183,180,188,185,181,175,172,176,181,190,187,182,176,174,179,184,180]">
+      <script type="application/json" data-prop="points">[{"label":"13:00","value":177},{"label":"13:05","value":178},{"label":"13:10","value":188},{"label":"13:15","value":190},{"label":"13:20","value":172},{"label":"13:25","value":165},{"label":"13:30","value":183},{"label":"13:35","value":194},{"label":"13:40","value":184},{"label":"13:45","value":204},{"label":"13:50","value":195},{"label":"13:55","value":182},{"label":"14:00","value":182},{"label":"14:05","value":174},{"label":"14:10","value":188},{"label":"14:15","value":193},{"label":"14:20","value":202},{"label":"14:25","value":203},{"label":"14:30","value":188},{"label":"14:35","value":177},{"label":"14:40","value":181},{"label":"14:45","value":185},{"label":"14:50","value":188},{"label":"14:55","value":191}]</script>
+    </pz-time-series>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>MetricGauge</h2>
+    <div class="demo-grid">
+      <pz-metric-gauge id="gauge-cpu" label="CPU" value="46" unit="%" note="32 cores" thresholds='{"warn":70,"critical":90}'></pz-metric-gauge>
+      <pz-metric-gauge id="gauge-memory" label="Free memory" value="38" max="64" unit="GB" note="of 64 GB"
+        thresholds='{"warn":16,"critical":8,"direction":"below"}'></pz-metric-gauge>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>ResourceMeters</h2>
+    <pz-resource-meters id="meters" title="Cluster capacity" is-sorted-by-use locale="en-US" number-format='{"notation":"compact"}'>
+      <script type="application/json" data-prop="lines">[
+        { "id": "disk", "label": "Database disk", "used": 81, "capacity": 100, "unit": "TB" },
+        { "id": "conn", "label": "Connections", "used": 940, "capacity": 2000 },
+        { "id": "queue", "label": "Queue depth", "used": 6200, "capacity": 50000 },
+        { "id": "bandwidth", "label": "Egress", "used": 3.1, "capacity": 10, "unit": "Gbps" }
+      ]</script>
+    </pz-resource-meters>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>ServiceMap</h2>
+    <div class="demo-row" style="margin-block-end: 16px">
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" id="map-pause" aria-pressed="false">Pause the traffic</button>
+    </div>
+    <pz-service-map id="map" title="Request path">
+      <script type="application/json" data-prop="nodes">[{"id":"web","label":"Web app","status":"ok","column":0,"metric":"39 ms"},{"id":"mobile","label":"Mobile API","status":"ok","column":0,"metric":"30 ms"},{"id":"gateway","label":"API gateway","status":"ok","column":1,"metric":"37 ms"},{"id":"auth","label":"Auth","status":"ok","column":2,"metric":"46 ms"},{"id":"catalog","label":"Catalog","status":"ok","column":2,"metric":"37 ms"},{"id":"checkout","label":"Checkout","status":"ok","column":2,"metric":"44 ms"},{"id":"db","label":"Primary database","status":"ok","column":3,"metric":"32 ms"},{"id":"payments","label":"Payments provider","status":"ok","column":3,"metric":"44 ms"}]</script>
+      <script type="application/json" data-prop="links">[{"from":"web","to":"gateway"},{"from":"mobile","to":"gateway"},{"from":"gateway","to":"auth"},{"from":"gateway","to":"catalog"},{"from":"gateway","to":"checkout"},{"from":"auth","to":"db"},{"from":"catalog","to":"db"},{"from":"checkout","to":"db"},{"from":"checkout","to":"payments"}]</script>
+    </pz-service-map>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>IncidentTimeline</h2>
+    <pz-incident-timeline id="timeline" title="Today" start-minutes="0" end-minutes="895">
+      <script type="application/json" data-prop="incidents">[
+        { "id": "dns", "title": "DNS resolution slow in eu-west", "status": "warn", "startMinutes": 190, "endMinutes": 232 },
+        { "id": "deploy", "title": "Bad deploy rolled back", "status": "critical", "startMinutes": 565, "endMinutes": 581 }
+      ]</script>
+    </pz-incident-timeline>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>AlertFeed</h2>
+    <pz-alert-feed id="alerts" title="Alerts" is-acknowledgeable>
+      <script type="application/json" data-prop="alerts">[
+        { "id": "disk", "severity": "warn", "title": "Disk 81% full on db-replica-2", "source": "Primary database · eu-west-1", "timeText": "12 min ago" },
+        { "id": "cert", "severity": "info", "title": "TLS certificate renews in 14 days", "source": "CDN", "timeText": "1 h ago", "isAcknowledged": true }
+      ]</script>
+    </pz-alert-feed>
+  </section>
+</main>
+<script type="module">
+  /* The story of the React showcase (app/prism/demos/monitoring-data.ts): the payments provider fails and checkout goes with it. */
+  const TICK_MS = 2000;
+  const WAVE = [0, 3, 5, 2, -2, -4, -1, 4, 6, 1];
+  const SERVICE_NAMES = [
+    ["web", "Web app"], ["mobile", "Mobile API"], ["gateway", "API gateway"], ["auth", "Auth"], ["catalog", "Catalog"], ["checkout", "Checkout"],
+    ["search", "Search"], ["payments", "Payments provider"], ["db", "Primary database"], ["cache", "Cache"], ["queue", "Job queue"], ["cdn", "CDN"],
+  ];
+  const NAME = Object.fromEntries(SERVICE_NAMES);
+  const FAILING = { checkout: "critical", search: "warn", payments: "critical", queue: "warn" };
+  const MAP_LAYOUT = [["web", 0], ["mobile", 0], ["gateway", 1], ["auth", 2], ["catalog", 2], ["checkout", 2], ["db", 3], ["payments", 3]];
+  const LATENCY_SHAPE = [182, 176, 190, 185, 171, 168, 179, 194, 188, 201, 196, 187, 180, 176, 183, 192, 205, 199, 188, 181, 178, 186, 193, 189];
+  const LATENCY_SPIKE = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 160, 280, 340, 390, 360, 310, 290, 330, 350, 320];
+  const EARLIER_INCIDENTS = [
+    { id: "dns", title: "DNS resolution slow in eu-west", status: "warn", startMinutes: 190, endMinutes: 232 },
+    { id: "deploy", title: "Bad deploy rolled back", status: "critical", startMinutes: 565, endMinutes: 581 },
+  ];
+  const QUIET_ALERTS = [
+    { id: "disk", severity: "warn", title: "Disk 81% full on db-replica-2", source: "Primary database · eu-west-1", timeText: "12 min ago" },
+    { id: "cert", severity: "info", title: "TLS certificate renews in 14 days", source: "CDN", timeText: "1 h ago", isAcknowledged: true },
+  ];
+  const INCIDENT_ALERTS = [
+    { id: "pay-5xx", severity: "critical", title: "Payments provider returning 503 on 38% of requests", source: "Payments provider · upstream", timeText: "just now" },
+    { id: "checkout-err", severity: "critical", title: "Checkout error rate 21%, limit 2%", source: "Checkout · eu-west-1", timeText: "1 min ago" },
+    { id: "queue-lag", severity: "warn", title: "Job queue lag 4 min and rising", source: "Job queue · workers", timeText: "2 min ago" },
+  ];
+
+  let tick = 0;
+  let isIncident = false;
+  const acknowledged = new Set();
+  const $ = (selector) => document.querySelector(selector);
+  const statusOf = (id) => (isIncident && FAILING[id]) || "ok";
+  const clock = (minutes) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+
+  function renderTiles(wave) {
+    Object.assign($("#tile-checkout"), {
+      value: isIncident ? 21.4 + wave / 10 : 0.3 + Math.abs(wave) / 20,
+      history: isIncident ? [0.3, 0.4, 0.3, 0.5, 2.8, 9.6, 15.2, 18.9, 21.4] : [0.3, 0.4, 0.3, 0.5, 0.4, 0.3, 0.2, 0.4, 0.3],
+      note: isIncident ? "Card payments failing since 14:05" : "1,204 orders in the last hour",
+    });
+    Object.assign($("#tile-search"), {
+      value: isIncident ? 640 + wave * 8 : 92 + wave,
+      history: isIncident ? [90, 94, 101, 180, 320, 480, 560, 610, 640] : [88, 92, 90, 95, 91, 89, 94, 93, 92],
+    });
+    Object.assign($("#tile-auth"), { value: 42 + wave, history: [44, 41, 45, 43, 40, 42, 46, 43, 42 + wave] });
+  }
+
+  function render() {
+    const wave = WAVE[tick % WAVE.length];
+    Object.assign($("#headline"), {
+      services: SERVICE_NAMES.map(([id, name]) => ({ id, name, status: statusOf(id) })),
+      updatedText: `Checked ${2 + (tick % 5) * 3} seconds ago`,
+    });
+    renderTiles(wave);
+    $("#latency").points = LATENCY_SHAPE.map((base, index) => ({
+      label: clock(13 * 60 + index * 5),
+      value: base + (((index * 7 + tick * 3) % 11) - 5) + (isIncident ? LATENCY_SPIKE[index] : 0),
+    }));
+    $("#gauge-cpu").value = isIncident ? 88 + wave : 46 + wave * 2;
+    $("#gauge-memory").value = isIncident ? 9 + wave / 2 : 38 + wave;
+    $("#meters").lines = [
+      { id: "disk", label: "Database disk", used: 81 + (isIncident ? 3 : 0), capacity: 100, unit: "TB" },
+      { id: "conn", label: "Connections", used: isIncident ? 1880 : 940 + wave * 10, capacity: 2000 },
+      { id: "queue", label: "Queue depth", used: isIncident ? 46000 : 6200, capacity: 50000 },
+      { id: "bandwidth", label: "Egress", used: 3.1 + wave / 10, capacity: 10, unit: "Gbps" },
+    ];
+    const metric = (id) => {
+      if (isIncident && id === "payments") return "503s";
+      if (isIncident && id === "checkout") return "21% errors";
+      return `${18 + ((id.length * 7 + tick) % 30)} ms`;
+    };
+    $("#map").nodes = MAP_LAYOUT.map(([id, column]) => ({ id, column, label: NAME[id], status: statusOf(id), metric: metric(id) }));
+    const ongoing = { id: "payments", title: "Card payments failing", status: "critical", startMinutes: 845 };
+    $("#timeline").incidents = isIncident ? [...EARLIER_INCIDENTS, ongoing] : EARLIER_INCIDENTS;
+    const alerts = [...(isIncident ? INCIDENT_ALERTS : []), ...QUIET_ALERTS];
+    $("#alerts").alerts = alerts.map((alert) => (acknowledged.has(alert.id) ? { ...alert, isAcknowledged: true } : alert));
+  }
+
+  const toggle = $("#incident-toggle");
+  toggle.addEventListener("click", () => {
+    isIncident = !isIncident;
+    acknowledged.clear();
+    toggle.dataset.variant = isIncident ? "primary" : "danger";
+    toggle.textContent = isIncident ? "Resolve the incident" : "Break the payments provider";
+    Object.assign($("#incident-glyph"), { status: isIncident ? "critical" : "ok", label: isIncident ? "Incident running" : "All quiet" });
+    render();
+  });
+
+  const mapPause = $("#map-pause");
+  mapPause.addEventListener("click", () => {
+    const isPaused = mapPause.getAttribute("aria-pressed") !== "true";
+    mapPause.setAttribute("aria-pressed", String(isPaused));
+    $("#map").isPaused = isPaused;
+  });
+
+  $("#alerts").addEventListener("pz:acknowledge", (event) => {
+    acknowledged.add(event.detail.id);
+    $("#event-log").textContent = `pz:acknowledge ${JSON.stringify(event.detail)}`;
+  });
+
+  /* A clock that ticks every two seconds, so every reading keeps moving, as in the React showcase. */
+  window.setInterval(() => {
+    tick += 1;
+    render();
+  }, TICK_MS);
+</script>
+</body></html>

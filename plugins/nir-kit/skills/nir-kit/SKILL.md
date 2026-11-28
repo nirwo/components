@@ -194,7 +194,7 @@ Read the API file for a group before using its components. Props are specific (f
 | Overlays and feedback | ToastProvider, useToast, Alert, Banner, Drawer, Popover, Skeleton, ProgressRing, EmptyState, Kbd, CopyButton | `references/api-overlays.md` |
 | Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
-| System monitoring | StatusHeadline, HealthTile, TimeSeries, MetricGauge, ResourceMeters, ServiceMap, IncidentTimeline, AlertFeed, StatusGlyph (React only for now) | `references/api-monitoring.md` |
+| System monitoring | StatusHeadline, HealthTile, TimeSeries, MetricGauge, ResourceMeters, ServiceMap, IncidentTimeline, AlertFeed, StatusGlyph | `references/api-monitoring.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
 | Motion | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
 
@@ -224,6 +224,11 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
 The motion group exists in every build. Per-build docs: `<kit>/packages/vue/docs/motion-*.md`,
 `<kit>/packages/astro/docs/motion-*.md`, `<kit>/packages/elements/docs/motion-*.md` and the recipes
 `<kit>/packages/html/recipes/motion-*.html`.
+
+The system monitoring group also exists in every build: `<kit>/packages/{vue,astro,elements}/docs/monitoring.md`
+and `<kit>/packages/html/recipes/monitoring.html`. Vue, Astro and the custom elements take
+`locale` and a number format instead of a `format` function, and an acknowledge event instead of
+`onAcknowledge`; the per-build docs list the props.
 
 Motion is seasoning. A page where everything moves has no emphasis left, the same way spark
 everywhere has none. Per page, pick at most one hero moment (`SplitText` on the headline, or an

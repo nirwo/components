@@ -239,7 +239,7 @@ Motion is in every build: React, Vue, Astro, the custom elements and plain HTML 
 
 ### System monitoring
 
-Nine components for status pages and ops dashboards, React only for now:
+Nine components for status pages and ops dashboards, in every build:
 
 - `StatusHeadline`: one line that says all is fine or what is broken, with a dot per service.
 - `HealthTile`: one service at a glance, its state, a figure and the recent trend.

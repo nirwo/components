@@ -1,0 +1,94 @@
+---
+import { mapModel } from "./lib/monitoring-models";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel, MonitorStatus } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import StatusGlyph from "./StatusGlyph.astro";
+
+/**
+ * Services as nodes, calls as lines with traffic flowing along them, drawn on the server. The
+ * summary names the root cause and who it affects. The script traces a node's connections on
+ * pointer or focus and stops the traffic while the map is off screen. No events. Pause it with
+ * `setServiceMapPaused(map, isPaused)` and redraw it with `setServiceMap(map, props)`, both from
+ * `@prism/html` monitoring.
+ */
+export interface ServiceNode {
+  id: string;
+  label: string;
+  status: MonitorStatus;
+  /** Left to right, from 0: callers on the left, what they depend on to the right. */
+  column: number;
+  /** A short reading under the name, e.g. "42 ms". */
+  metric?: string;
+}
+
+/** `from` calls `to`, so trouble at `to` reaches `from`. */
+export interface ServiceLink {
+  from: string;
+  to: string;
+}
+
+interface Props {
+  title: string;
+  nodes: ReadonlyArray<ServiceNode>;
+  links: ReadonlyArray<ServiceLink>;
+  /** Starts with the traffic stopped. Change it later with `setServiceMapPaused`. */
+  isPaused?: boolean;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const { title, nodes, links, isPaused = false, headingLevel = 3, class: className } = Astro.props;
+const titleId = uid("pz-map-title");
+const Heading = headingTag(headingLevel);
+const model = mapModel({ nodes, links });
+const pausedAttribute = isPaused ? "" : undefined;
+---
+
+<div
+  role="group"
+  aria-labelledby={titleId}
+  class:list={["pz-surface", "pz-widget", "pz-map", className]}
+  data-paused={pausedAttribute}
+  data-pz-paused={pausedAttribute}
+>
+  <div class="pz-widget__head">
+    <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+    <StatusGlyph status={model.overall} isLabelShown />
+  </div>
+  <p class="pz-map__story">{model.story}</p>
+  <div class="pz-map__canvas" style={`--pz-map-height:${model.height};--pz-map-columns:${model.columns}`}>
+    <svg class="pz-map__links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {
+        model.links.map((link) => (
+          <g class="pz-map__link" data-status={link.status} style={`--pz-index:${link.index}`} data-pz-from={link.from} data-pz-to={link.to}>
+            <path d={link.d} class="pz-map__wire" />
+            <path d={link.d} class="pz-map__flow" />
+          </g>
+        ))
+      }
+    </svg>
+    <ul class="pz-map__nodes">
+      {
+        model.nodes.map((node) => (
+          <li
+            class="pz-map__node"
+            data-status={node.status}
+            tabindex="0"
+            style={`inset-inline-start:${node.start};inset-block-start:${node.top};--pz-index:${node.index}`}
+            data-pz-id={node.id}
+          >
+            <StatusGlyph status={node.status} />
+            <span class="pz-map__label">{node.label}</span>
+            {node.metric ? <span class="pz-map__metric">{node.metric}</span> : null}
+            {node.calls ? <span class="pz-sr">{node.calls}</span> : null}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<script>
+  import "./behaviour/monitoring";
+</script>

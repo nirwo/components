@@ -47,7 +47,7 @@ export function AlertFeed({
 }: AlertFeedProps) {
   const titleId = useId();
   const listRef = useRef<HTMLUListElement>(null);
-  const [refocus, setRefocus] = useState(false);
+  const [refocusAt, setRefocusAt] = useState<number | null>(null);
   const Heading = `h${headingLevel}` as const;
   const sorted = [...alerts].sort(
     (a, b) =>
@@ -59,17 +59,17 @@ export function AlertFeed({
     severity,
     count: open.filter((alert) => alert.severity === severity).length,
   }));
-  // The acknowledged alert's button disappears, so focus moves to the next open alert, or the list.
+  // The acknowledged alert's button disappears, so focus moves to the next open alert's button, or the list.
   useEffect(() => {
-    if (!refocus) return;
-    setRefocus(false);
-    const next = listRef.current?.querySelector<HTMLButtonElement>(".pz-btn");
-    if (next) next.focus();
-    else listRef.current?.focus();
-  }, [refocus]);
-  const acknowledge = (id: string) => {
+    if (refocusAt === null) return;
+    setRefocusAt(null);
+    const buttons = [...(listRef.current?.querySelectorAll<HTMLButtonElement>(".pz-btn") ?? [])];
+    (buttons[refocusAt] ?? buttons[refocusAt - 1] ?? listRef.current)?.focus();
+  }, [refocusAt]);
+  const acknowledge = (id: string, button: HTMLButtonElement) => {
+    const buttons = [...(listRef.current?.querySelectorAll(".pz-btn") ?? [])];
     onAcknowledge?.(id);
-    setRefocus(true);
+    setRefocusAt(Math.max(0, buttons.indexOf(button)));
   };
   const openText = open.length === 0 ? "No open alerts" : `${open.length} open: ${counts.filter((c) => c.count).map((c) => `${c.count} ${SEVERITY_LABEL[c.severity].toLowerCase()}`).join(", ")}`;
 
@@ -114,7 +114,7 @@ export function AlertFeed({
               </p>
             </div>
             {onAcknowledge && !alert.isAcknowledged ? (
-              <Button variant="quiet" size="sm" onClick={() => acknowledge(alert.id)} aria-label={`Acknowledge: ${alert.title}`}>
+              <Button variant="quiet" size="sm" onClick={(event) => acknowledge(alert.id, event.currentTarget)} aria-label={`Acknowledge: ${alert.title}`}>
                 Acknowledge
               </Button>
             ) : null}

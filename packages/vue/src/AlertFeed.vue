@@ -56,11 +56,13 @@ const openText = computed(() => {
 });
 
 /** Emits, then moves focus to the next open alert's button once the parent has acknowledged it, or to the list. */
-async function acknowledge(id: string) {
+async function acknowledge(id: string, event: MouseEvent) {
+  const buttons = [...(list.value?.querySelectorAll(".pz-btn") ?? [])];
+  const index = Math.max(0, buttons.indexOf(event.currentTarget as Element));
   emit("acknowledge", id);
   await nextTick();
-  const next = list.value?.querySelector<HTMLButtonElement>(".pz-btn");
-  (next ?? list.value)?.focus();
+  const after = [...(list.value?.querySelectorAll<HTMLButtonElement>(".pz-btn") ?? [])];
+  (after[index] ?? after[index - 1] ?? list.value)?.focus();
 }
 </script>
 
@@ -99,7 +101,7 @@ async function acknowledge(id: string) {
           variant="quiet"
           size="sm"
           :aria-label="`Acknowledge: ${alert.title}`"
-          @click="acknowledge(alert.id)"
+          @click="acknowledge(alert.id, $event)"
           >Acknowledge</Button
         >
       </li>

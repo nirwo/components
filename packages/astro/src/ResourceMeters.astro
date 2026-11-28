@@ -1,0 +1,76 @@
+---
+import { metersModel } from "../../html/src/monitoring-2.js";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel, MonitorThresholds } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import StatusGlyph from "./StatusGlyph.astro";
+
+/**
+ * How full each resource is, against the warning and danger marks, with a note naming what runs
+ * high. Static, no events. Update it with `setResourceMeters(meters, props)` from `@prism/html`
+ * monitoring; the bars glide to their new fill (CSS).
+ */
+export interface ResourceLine {
+  id: string;
+  label: string;
+  /** Amount in use. */
+  used: number;
+  /** Total available, in the same unit. */
+  capacity: number;
+  /** e.g. "GB". Shown after both numbers. */
+  unit?: string;
+}
+
+interface Props {
+  title: string;
+  lines: ReadonlyArray<ResourceLine>;
+  /** In percent of capacity. Defaults to 75 and 90. */
+  thresholds?: MonitorThresholds;
+  /** Prints the amounts. Runs on the server. */
+  format?: (value: number) => string;
+  /** List the fullest first, so the one about to run out is on top. */
+  isSortedByUse?: boolean;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const PERCENT_MAX = 100;
+
+const { title, lines, thresholds, format, isSortedByUse = false, headingLevel = 3, class: className } = Astro.props;
+const titleId = uid("pz-meters-title");
+const Heading = headingTag(headingLevel);
+const model = metersModel({ lines, thresholds, format, isSortedByUse });
+---
+
+<div
+  role="group"
+  aria-labelledby={titleId}
+  class:list={["pz-surface", "pz-widget", "pz-meters", className]}
+  style={`--pz-meter-warn:${model.warn};--pz-meter-critical:${model.critical}`}
+>
+  <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+  <p class="pz-widget__note">{model.note}</p>
+  <ul class="pz-meters__list">
+    {
+      model.lines.map((line, index) => (
+        <li data-status={line.status} style={`--pz-index:${index}`} data-pz-id={line.id}>
+          <div class="pz-meters__meta">
+            <span class="pz-meters__label"><StatusGlyph status={line.status} isPulsing={false} />{line.label}</span>
+            <span class="pz-meters__value">{line.percentText}<span class="pz-widget__note">{line.amounts}</span></span>
+          </div>
+          <div
+            class="pz-meters__track"
+            role="meter"
+            aria-label={line.label}
+            aria-valuemin="0"
+            aria-valuemax={PERCENT_MAX}
+            aria-valuenow={line.rounded}
+            aria-valuetext={line.valueText}
+          >
+            <span class="pz-meters__fill" style={`--pz-fill:${line.fill}`} />
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>
