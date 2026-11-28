@@ -49,3 +49,4 @@ export * from "./groups/display";
 export * from "./groups/sections";
 export * from "./groups/widgets";
 export * from "./groups/motion";
+export * from "./groups/monitoring";

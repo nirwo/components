@@ -1,0 +1,48 @@
+import type { MonitorStatus, MonitorThresholds } from "../StatusGlyph";
+
+export type { MonitorStatus, MonitorThresholds };
+
+export const STATUS_LABEL: Record<MonitorStatus, string> = {
+  ok: "Healthy",
+  warn: "Degraded",
+  critical: "Down",
+  unknown: "No data",
+};
+
+const RANK: Record<MonitorStatus, number> = { ok: 0, unknown: 1, warn: 2, critical: 3 };
+
+/** The most severe status in the list; `ok` for an empty list. */
+export function worstStatus(statuses: ReadonlyArray<MonitorStatus>): MonitorStatus {
+  return statuses.reduce<MonitorStatus>((worst, status) => (RANK[status] > RANK[worst] ? status : worst), "ok");
+}
+
+/** Most severe first, so a list leads with what needs attention. */
+export function compareSeverity(a: MonitorStatus, b: MonitorStatus): number {
+  return RANK[b] - RANK[a];
+}
+
+export function statusForValue(value: number | null | undefined, thresholds?: MonitorThresholds): MonitorStatus {
+  if (value === null || value === undefined || Number.isNaN(value)) return "unknown";
+  if (!thresholds) return "ok";
+  const isBelow = thresholds.direction === "below";
+  const breaches = (limit: number) => (isBelow ? value <= limit : value >= limit);
+  if (breaches(thresholds.critical)) return "critical";
+  if (breaches(thresholds.warn)) return "warn";
+  return "ok";
+}
+
+/** Minutes since midnight as "HH:MM", the same on server and client. */
+export function clockTime(minutes: number): string {
+  const wrapped = ((Math.round(minutes) % 1440) + 1440) % 1440;
+  const hours = Math.floor(wrapped / 60);
+  return `${String(hours).padStart(2, "0")}:${String(wrapped % 60).padStart(2, "0")}`;
+}
+
+/** "45 min", "2 h 5 min". */
+export function spanText(minutes: number): string {
+  const whole = Math.round(minutes);
+  if (whole < 60) return `${whole} min`;
+  const hours = Math.floor(whole / 60);
+  const rest = whole % 60;
+  return rest ? `${hours} h ${rest} min` : `${hours} h`;
+}

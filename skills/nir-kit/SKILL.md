@@ -1,6 +1,6 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (95 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (104 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
@@ -181,6 +181,7 @@ Read the API file for a group before using its components. Props are specific (f
 | Overlays and feedback | ToastProvider, useToast, Alert, Banner, Drawer, Popover, Skeleton, ProgressRing, EmptyState, Kbd, CopyButton | `references/api-overlays.md` |
 | Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
+| System monitoring | StatusHeadline, HealthTile, TimeSeries, MetricGauge, ResourceMeters, ServiceMap, IncidentTimeline, AlertFeed, StatusGlyph (React only for now) | `references/api-monitoring.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
 | Motion | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
 
