@@ -99,7 +99,7 @@ function barTableMarkup(options, format) {
     return `<tr><th scope="row">${escapeHtml(name)}</th><td>${escapeHtml(format(item.value))}</td></tr>`;
   });
   const head = `<tr><th scope="col">${escapeHtml(categoryHeader)}</th><th scope="col">${escapeHtml(valueHeader)}</th></tr>`;
-  return `<table class="pz-sr"><caption>${escapeHtml(label)}</caption><thead>${head}</thead><tbody>${rows.join("")}</tbody></table>`;
+  return `<div class="pz-sr"><table><caption>${escapeHtml(label)}</caption><thead>${head}</thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 /**

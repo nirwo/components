@@ -11,6 +11,10 @@
   min-inline-size: 0;
   grid-column: span var(--pz-span, 2);
 }
+/* Lets a cell's content shrink to the cell, so wide content scrolls or wraps inside it. */
+.pz-bento__cell > * {
+  min-inline-size: 0;
+}
 @container (max-width: 640px) {
   .pz-bento__cell {
     grid-column: 1 / -1;

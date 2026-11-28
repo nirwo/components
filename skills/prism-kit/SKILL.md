@@ -135,6 +135,12 @@ section in an element that carries the `id`.
   hero call to action that goes to another page, use a link with the button's classes:
   `<a className="pz-btn" data-variant="primary" data-size="md" href="/start">`. This is the one
   place to write a `pz-` class by hand.
+- **Text for screen readers only** uses the kit's `pz-sr` class (the second place a `pz-` class is
+  written by hand). Never put it on a `<table>`: a table ignores the 1px size and widens the
+  page. Wrap the table in an element with `pz-sr` instead.
+- **Wide content needs room to shrink.** Inside a grid or flex layout of the page's own, give the
+  child holding a table, code block or chart `min-inline-size: 0`, or it pushes the page wider
+  than a phone screen instead of scrolling inside its box.
 - **Lists are keyed by content.** Items passed in arrays (nav links, footer links, plans) should
   have distinct labels or ids.
 

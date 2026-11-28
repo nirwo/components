@@ -339,6 +339,8 @@
 
 /* CodeBlock */
 .pz-code {
+  /* Lets the block shrink inside a grid or flex parent so the code scrolls instead of the page. */
+  min-inline-size: 0;
   border-radius: var(--pz-radius-control);
   background: var(--pz-sunken);
   box-shadow: inset 0 0 0 1.5px var(--pz-line);

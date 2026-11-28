@@ -1,3 +1,4 @@
+/* Never put this class on a <table>: tables ignore the 1px size. Wrap the table in a .pz-sr div. */
 .pz-sr {
   position: absolute;
   inline-size: 1px;
@@ -31,6 +32,9 @@
 
 .pz-dock {
   display: inline-flex;
+  /* In a space too narrow for one row the dock wraps, so its targets keep their 48px size. */
+  flex-wrap: wrap;
+  max-inline-size: 100%;
   align-items: flex-end;
   gap: 6px;
   padding: 8px;

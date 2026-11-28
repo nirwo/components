@@ -66,31 +66,33 @@ type Wording = { unit: string; format: (value: number) => string; dayLabel: Intl
 function WeekTable({ caption, weeks, wording }: { caption: string; weeks: Week[]; wording: Wording }) {
   const { unit, format, dayLabel } = wording;
   return (
-    <table className="pz-sr">
-      <caption>{caption}</caption>
-      <thead>
-        <tr>
-          <th scope="col">Week starting</th>
-          <th scope="col">Total {unit}</th>
-          <th scope="col">Busiest day</th>
-        </tr>
-      </thead>
-      <tbody>
-        {weeks.map((week) => {
-          const real = week.filter((day): day is HeatmapDay => day !== null);
-          const busiest = busiestOf(real);
-          return (
-            <tr key={real[0].date}>
-              <th scope="row">{dayLabel.format(toDate(real[0].date))}</th>
-              <td>{format(totalOf(real))}</td>
-              <td>
-                {dayLabel.format(toDate(busiest.date))}, {format(busiest.value)}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className="pz-sr">
+      <table>
+        <caption>{caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">Week starting</th>
+            <th scope="col">Total {unit}</th>
+            <th scope="col">Busiest day</th>
+          </tr>
+        </thead>
+        <tbody>
+          {weeks.map((week) => {
+            const real = week.filter((day): day is HeatmapDay => day !== null);
+            const busiest = busiestOf(real);
+            return (
+              <tr key={real[0].date}>
+                <th scope="row">{dayLabel.format(toDate(real[0].date))}</th>
+                <td>{format(totalOf(real))}</td>
+                <td>
+                  {dayLabel.format(toDate(busiest.date))}, {format(busiest.value)}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

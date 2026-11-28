@@ -178,13 +178,15 @@ function heatTable(caption, weeks, wording) {
       el("td", null, format(week.total)),
       el("td", null, `${day(week.busiest.date)}, ${format(week.busiest.value)}`),
     );
-  return el(
+  const table = el(
     "table",
-    { class: "pz-sr" },
+    null,
     el("caption", null, caption),
     el("thead", null, el("tr", null, headings.map((text) => el("th", { scope: "col" }, text)))),
     el("tbody", null, weeks.map(row)),
   );
+  // The wrapper carries the hiding: a table ignores a 1px width and would widen the page.
+  return el("div", { class: "pz-sr" }, table);
 }
 
 /** Calendar grid of daily values, weeks as columns, with a per-week table for screen readers. */

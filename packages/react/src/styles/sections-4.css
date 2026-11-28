@@ -120,6 +120,8 @@
 }
 
 .pz-plancompare__scroll {
+  /* Anchors screen-reader-only text inside, so it scrolls with the table instead of widening the page. */
+  position: relative;
   margin-block-start: 28px;
   overflow-x: auto;
   border-radius: 8px;

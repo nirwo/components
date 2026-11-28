@@ -2,6 +2,8 @@
 
 /* DataTable */
 .pz-table {
+  /* Anchors screen-reader-only text inside, so it scrolls with the table instead of widening the page. */
+  position: relative;
   overflow-x: auto;
   border-radius: var(--pz-radius-control);
   background: var(--pz-surface);

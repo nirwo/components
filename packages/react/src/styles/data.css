@@ -74,6 +74,8 @@
 .pz-spark-chart__plot {
   position: relative;
   margin-block-start: 12px;
+  /* Half the latest-point dot (12px plus two 3px borders), which is centred on the plot's end edge. */
+  margin-inline-end: 9px;
   block-size: var(--pz-chart-height, 64px);
 }
 .pz-spark-chart svg {
