@@ -10,10 +10,11 @@ component kit where one number, the hue, sets every colour.
 
 ## Install
 
-In Claude Code 2.1.275 or later:
+In Claude Code, add the marketplace, then install the plugin from it:
 
 ```
-/plugin install nir-kit --marketplace nirwo/components
+/plugin marketplace add nirwo/components
+/plugin install nir-kit@nir-kit
 ```
 
 ## What the plugin contains
