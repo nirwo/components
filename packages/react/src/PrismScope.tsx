@@ -13,9 +13,8 @@ export type PrismScopeProps = HTMLAttributes<HTMLDivElement> & {
 export function PrismScope({ hue, scheme, className, style, ...rest }: PrismScopeProps) {
   const scoped = {
     ...(hue === undefined ? {} : { "--pz-hue": hue }),
-    ...(scheme ? { colorScheme: scheme } : {}),
     ...style,
   } as CSSProperties;
 
-  return <div className={cx("pz", className)} style={scoped} {...rest} />;
+  return <div className={cx("pz", className)} style={scoped} data-scheme={scheme} {...rest} />;
 }

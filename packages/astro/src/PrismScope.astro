@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { hue, scheme, class: className, style } = Astro.props;
-const scopeStyle = [hue === undefined ? null : `--pz-hue: ${Number(hue)}`, scheme ? `color-scheme: ${scheme}` : null, style].filter(Boolean).join("; ");
+const scopeStyle = [hue === undefined ? null : `--pz-hue: ${Number(hue)}`, style].filter(Boolean).join("; ");
 ---
 
-<div class:list={["pz", className]} style={scopeStyle}><slot /></div>
+<div class:list={["pz", className]} style={scopeStyle} data-scheme={scheme}><slot /></div>
