@@ -1,0 +1,60 @@
+---
+import { headingTag } from "./lib/heading";
+
+/**
+ * Scrollytelling section: the steps scroll past while the media for the current step stays
+ * pinned. On narrow screens, and without script, it is a plain sequence of steps, each with its
+ * media. Each step's body is the slot named after its id, and its media the slot `media-<id>`:
+ * `<StickyStory label="..." steps={[{ id: "record", title: "Record" }]}><p slot="record">...</p><img slot="media-record" ... /></StickyStory>`.
+ * Fires `pz:activechange` with `{ id, index }` when another step reaches the middle of the
+ * viewport or takes keyboard focus. No runtime functions.
+ */
+export interface StickyStoryStep {
+  /** Names the step's slots and is the id `pz:activechange` reports. */
+  id: string;
+  /** Short line above the title, e.g. "Step 1" or "Record". */
+  eyebrow?: string;
+  title: string;
+}
+
+interface Props {
+  /** Accessible name for the section, e.g. "How an episode gets made". */
+  label: string;
+  steps: ReadonlyArray<StickyStoryStep>;
+  headingLevel?: 2 | 3 | 4;
+  /** Side the pinned media sits on, on wide screens. */
+  mediaSide?: "start" | "end";
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 3;
+const { label, steps, headingLevel = DEFAULT_HEADING_LEVEL, mediaSide = "end", class: className } = Astro.props;
+const Heading = headingTag(headingLevel);
+---
+
+<section class:list={["pz-sticky-story", className]} aria-label={label} data-media-side={mediaSide} style={`--pz-story-steps:${steps.length}`}>
+  <div class="pz-sticky-story__grid">
+    {
+      steps.map((step, index) => (
+        <div class="pz-sticky-story__step" data-step="" data-active={index === 0 ? "" : undefined} data-pz-id={step.id} style={`--pz-story-row:${index + 1}`}>
+          <div class="pz-sticky-story__text" data-index={index}>
+            {step.eyebrow ? <p class="pz-sticky-story__eyebrow">{step.eyebrow}</p> : null}
+            <Heading class="pz-sticky-story__title">{step.title}</Heading>
+            <div class="pz-sticky-story__body">
+              <slot name={step.id} />
+            </div>
+          </div>
+          <div class="pz-sticky-story__media">
+            <div class="pz-sticky-story__frame">
+              <slot name={`media-${step.id}`} />
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import "./behaviour/motion-scroll";
+</script>

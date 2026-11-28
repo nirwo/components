@@ -1,0 +1,184 @@
+---
+import Badge from "../../../src/Badge.astro";
+import Button from "../../../src/Button.astro";
+import Carousel from "../../../src/Carousel.astro";
+import Parallax from "../../../src/Parallax.astro";
+import ParallaxLayer from "../../../src/ParallaxLayer.astro";
+import ScrollProgress from "../../../src/ScrollProgress.astro";
+import StickyStory from "../../../src/StickyStory.astro";
+import Page from "../layouts/Page.astro";
+
+const DEMO_HUE = 265;
+const PARALLAX_DEPTH_PX = 36;
+const GLOW_SPEED = -1.6;
+const RINGS_SPEED = -0.7;
+const CHIP_SPEED = 1.4;
+
+const GLOW_STYLE =
+  "background: radial-gradient(60% 55% at 18% 30%, oklch(70% 0.19 calc(var(--pz-hue) + 40) / 0.45), transparent 70%), radial-gradient(55% 60% at 85% 75%, oklch(65% 0.2 calc(var(--pz-hue) - 40) / 0.4), transparent 70%)";
+const RINGS_STYLE =
+  "background: repeating-radial-gradient(circle at 50% 120%, transparent 0 38px, color-mix(in oklch, var(--pz-primary) 22%, transparent) 38px 40px); mask-image: linear-gradient(to top, #000, transparent 75%)";
+
+const showNotes = [
+  "Amara Okafor runs a four-person studio that has shipped a weekly show for three years without anyone working a weekend. In this episode she walks through the calendar that makes it possible.",
+  "Monday is for recording. Every guest joins from a browser link and lands on their own track, so a barking dog on one side never costs the other side a take.",
+  "Tuesday is for the cut. Tideline trims the dead air first, then the team edits the transcript like a document: delete a sentence and the audio follows.",
+  "Wednesday is for listening. One person who was not in the room hears the whole episode at normal speed and writes down every moment their attention drifted.",
+  "Thursday at seven in the morning the episode goes out everywhere at once. Friday nobody edits. That rule, Amara says, is the one that saved the show.",
+  "Jonas Lindqvist joins for the second half to talk about loudness targets, why he stopped chasing a perfect noise floor, and the one plug-in he would keep if he had to give up the rest.",
+];
+const templates = [
+  { id: "interview", title: "Interview", outline: "Cold open, intro, three questions, outro", length: "40 to 60 min" },
+  { id: "solo", title: "Solo essay", outline: "Hook, argument, one story, sign-off", length: "12 to 20 min" },
+  { id: "roundtable", title: "Roundtable", outline: "Headlines, deep dive, listener mail", length: "45 to 70 min" },
+  { id: "narrative", title: "Narrative", outline: "Scene, turn, tape, reflection, credits", length: "25 to 35 min" },
+  { id: "call-in", title: "Live call-in", outline: "Welcome, queue, three calls, wrap", length: "60 min" },
+  { id: "trailer", title: "Trailer", outline: "Promise, best clip, date, subscribe", length: "90 seconds" },
+];
+const week = [
+  { id: "monday", eyebrow: "Monday", title: "Everyone on their own track" },
+  { id: "tuesday", eyebrow: "Tuesday", title: "Cut the silence, keep the pauses" },
+  { id: "wednesday", eyebrow: "Wednesday", title: "Edit the words, not the waves" },
+  { id: "thursday", eyebrow: "Thursday", title: "Out everywhere at seven" },
+];
+---
+
+<Page title="Motion: scroll and sequence" hue={DEMO_HUE}>
+  <section>
+    <h2>ScrollProgress</h2>
+    <div class="demo-reader" role="region" aria-label="Show notes for episode 48" tabindex="0">
+      <ScrollProgress source="container" label="Reading progress" />
+      <div class="demo-reader__text">
+        <Badge tone="primary">Episode 48</Badge>
+        <h3>The four-day studio</h3>
+        {showNotes.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>Parallax</h2>
+    <Parallax depth={PARALLAX_DEPTH_PX} class="demo-hero">
+      <ParallaxLayer speed={GLOW_SPEED} isDecorative style={GLOW_STYLE} />
+      <ParallaxLayer speed={RINGS_SPEED} isDecorative style={RINGS_STYLE} />
+      <ParallaxLayer speed={0} class="demo-hero__copy">
+        <Badge tone="spark">New in Tideline 3</Badge>
+        <h3>Cut the silence. Keep the story.</h3>
+        <p>Tideline trims dead air, levels every voice and hands you a transcript you can edit like a document.</p>
+        <div class="demo-row">
+          <Button>Start a free show</Button>
+          <Button variant="quiet">Hear a sample</Button>
+        </div>
+      </ParallaxLayer>
+      <ParallaxLayer speed={CHIP_SPEED} isDecorative>
+        <Badge tone="primary" class="demo-hero__chip">Transcript ready, 6,412 words</Badge>
+      </ParallaxLayer>
+    </Parallax>
+  </section>
+  <section>
+    <h2>Carousel</h2>
+    <div class="demo-templates">
+      <Carousel label="Episode templates" slides={templates.map((template) => template.id)} hasAutoplay>
+        <h3 slot="heading" style="margin: 0">Start from a template</h3>
+        {
+          templates.map((template) => (
+            <article slot={template.id} class="demo-template">
+              <h4>{template.title}</h4>
+              <p>{template.outline}</p>
+              <div class="demo-template__foot">
+                <span>{template.length}</span>
+                <Button variant="quiet" size="sm">Use template</Button>
+              </div>
+            </article>
+          ))
+        }
+      </Carousel>
+    </div>
+    <p id="carousel-note" class="demo-note" aria-live="polite">Leading slide: 1.</p>
+    <p style="margin: 0"><Button variant="quiet" size="sm" id="carousel-last">Jump to the last template</Button></p>
+  </section>
+  <section>
+    <h2>StickyStory</h2>
+    <p id="story-note" class="demo-note" aria-live="polite">Now showing: monday.</p>
+    <StickyStory label="A week of making an episode" steps={week}>
+      <Fragment slot="monday">Send a link. Guests record in the browser, each on a separate track, with a local backup in case the call drops.</Fragment>
+      <div slot="media-monday" class="demo-shot">
+        <div class="demo-shot__head"><strong>Episode 48 session</strong><Badge tone="primary">Recording 12:04</Badge></div>
+        <ul>
+          <li>Amara, track 1</li>
+          <li>Jonas, track 2</li>
+          <li>Room tone, track 3</li>
+        </ul>
+      </div>
+      <Fragment slot="tuesday">Tideline finds the dead air and leaves the beats that carry meaning. You approve the trim in one pass.</Fragment>
+      <div slot="media-tuesday" class="demo-shot">
+        <div class="demo-shot__head"><strong>Silence trim</strong><Badge tone="primary">4 min 12 s removed</Badge></div>
+        <p class="demo-shot__soft">Raw take, 41 minutes</p>
+        <p>Cleaned, 36 min 48 s</p>
+        <p><Button variant="quiet" size="sm">Review the trim</Button></p>
+      </div>
+      <Fragment slot="wednesday">Strike a sentence in the transcript and the audio follows. Filler words go with one click, and nothing is destroyed.</Fragment>
+      <div slot="media-wednesday" class="demo-shot">
+        <div class="demo-shot__head"><strong>Transcript</strong><Badge tone="primary">6,412 words</Badge></div>
+        <p><b>Amara</b> So the rule is simple. <del>Um, you know,</del> nobody edits on a Friday.</p>
+        <p><b>Jonas</b> And the show still ships every single week, which surprised all of us.</p>
+      </div>
+      <Fragment slot="thursday">Schedule once. The episode, the show notes and the chapter marks reach every directory at the same minute.</Fragment>
+      <div slot="media-thursday" class="demo-shot">
+        <div class="demo-shot__head"><strong>Publish</strong><Badge tone="primary">Thursday 07:00</Badge></div>
+        <ul>
+          <li>Apple Podcasts</li>
+          <li>Spotify</li>
+          <li>Your RSS feed</li>
+        </ul>
+      </div>
+    </StickyStory>
+  </section>
+</Page>
+
+<style is:global>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  .demo-page h3, .demo-page h4 { margin: 0; color: var(--pz-ink); font-family: var(--pz-font-display); }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .demo-note { margin: 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body); }
+  .demo-reader { block-size: 320px; overflow-y: auto; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line); }
+  .demo-reader__text { padding: 24px; line-height: 1.65; color: var(--pz-ink-soft); }
+  .demo-reader__text h3 { margin-block-start: 12px; }
+  .demo-hero { display: grid; align-items: center; min-block-size: 340px; padding: 88px 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken); }
+  .demo-hero__copy { display: grid; justify-items: start; gap: 14px; }
+  .demo-hero__copy h3 { max-inline-size: 14ch; font: 800 2.25rem/1.05 var(--pz-font-display); letter-spacing: -0.03em; }
+  .demo-hero__copy p { max-inline-size: 40ch; margin: 0; line-height: 1.55; color: var(--pz-ink-soft); }
+  .demo-hero__chip { position: absolute; inset-block-end: 56px; inset-inline-end: 16px; }
+  /* Two templates side by side once there is room, then three. */
+  .demo-templates { container-type: inline-size; }
+  @container (min-width: 560px) { .demo-templates .pz-carousel { --pz-carousel-per-view: 2; } }
+  @container (min-width: 880px) { .demo-templates .pz-carousel { --pz-carousel-per-view: 3; } }
+  .demo-template { box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line); color: var(--pz-ink); }
+  .demo-template p { margin: 0; color: var(--pz-ink-soft); }
+  .demo-template__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft); }
+  .demo-shot { display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow); color: var(--pz-ink); }
+  .demo-shot__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .demo-shot p { margin: 0; line-height: 1.55; }
+  .demo-shot .demo-shot__soft { color: var(--pz-ink-soft); }
+  .demo-shot ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .demo-shot li { padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken); }
+</style>
+
+<script>
+  import { setCarouselIndex } from "../../../../html/src/motion-scroll.js";
+
+  function note(id: string, text: string): void {
+    const element = document.getElementById(id);
+    if (element) element.textContent = text;
+  }
+
+  const carousel = document.querySelector<HTMLElement>(".pz-carousel");
+  carousel?.addEventListener("pz:valuechange", (event) => {
+    note("carousel-note", `Leading slide: ${(event as CustomEvent<{ value: number }>).detail.value + 1}.`);
+  });
+  document.getElementById("carousel-last")?.addEventListener("click", () => {
+    if (carousel) setCarouselIndex(carousel, carousel.querySelectorAll(".pz-carousel__slide").length - 1);
+  });
+  document.querySelector(".pz-sticky-story")?.addEventListener("pz:activechange", (event) => {
+    note("story-note", `Now showing: ${(event as CustomEvent<{ id: string }>).detail.id}.`);
+  });
+</script>

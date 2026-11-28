@@ -1,0 +1,32 @@
+---
+import { clamp } from "../../html/src/motion-light-2.js";
+import { finite } from "./lib/guard";
+
+/**
+ * A card that tilts toward a mouse or pen in 3D, with a soft glare that follows the pointer and
+ * its content (the default slot) lifted slightly off the surface. Size the root through `class`;
+ * the card fills it. Without script, on touch and under reduced motion the card lies flat;
+ * keyboard focus inside it gives a small lift instead, in CSS. No events, no functions.
+ */
+interface Props {
+  /** Largest tilt in degrees, reached at the card's edges. Capped at 10. */
+  maxTilt?: number;
+  class?: string;
+}
+
+const DEFAULT_MAX_TILT_DEG = 7;
+const TILT_LIMIT_DEG = 10;
+const { maxTilt = DEFAULT_MAX_TILT_DEG, class: className } = Astro.props;
+const tilt = clamp(finite("TiltCard maxTilt", maxTilt), 0, TILT_LIMIT_DEG);
+---
+
+<div class:list={["pz-tilt", className]} style={`--pz-tilt-max:${tilt}deg`}>
+  <div class="pz-tilt__card">
+    <div class="pz-tilt__content"><slot /></div>
+    <span class="pz-tilt__glare" aria-hidden="true"></span>
+  </div>
+</div>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

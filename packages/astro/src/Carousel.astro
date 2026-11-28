@@ -1,0 +1,129 @@
+---
+import { finite } from "./lib/guard";
+import { fillLabel } from "./lib/motion-scroll-labels";
+import { uid } from "./lib/uid";
+
+/**
+ * Slides on native scroll snapping, with buttons, position dots, arrow keys and optional
+ * autoplay. `slides` is the list of slide ids, in order; each slide's content is the slot named
+ * after its id: `<Carousel label="Templates" slides={["interview"]}><article slot="interview">...</article></Carousel>`.
+ * Slides per view come from the `--pz-carousel-per-view` custom property (set it in
+ * your own stylesheet, e.g. in a container query). Without script every slide is reachable by scrolling.
+ * Fires `pz:valuechange` with `{ value }` (index of the leading slide) once scrolling rests, and
+ * `pz:pausedchange` with `{ isPaused }` when the pause button is pressed. From script:
+ * `setCarouselIndex(element, index)` and `setCarouselPaused(element, isPaused)`.
+ */
+interface Props {
+  /** Accessible name for the carousel, e.g. "Episode templates". */
+  label: string;
+  /** One id per slide, in order. Each names the slot holding that slide. */
+  slides: ReadonlyArray<string>;
+  /** Slide to lead with at the start, from 0. */
+  defaultValue?: number;
+  /** Advance on its own. Shows a pause button; stops on hover, on focus and off screen, and never runs under reduced motion. */
+  hasAutoplay?: boolean;
+  /** Milliseconds each position is held while autoplaying. Defaults to 6000. */
+  interval?: number;
+  /** Hold autoplay still from the start; release it with `setCarouselPaused`. */
+  isPaused?: boolean;
+  prevLabel?: string;
+  nextLabel?: string;
+  pauseLabel?: string;
+  playLabel?: string;
+  /** Names the group of position dots. */
+  dotsLabel?: string;
+  /** Name of each slide. Runs on the server. Defaults to "2 of 6". */
+  getSlideLabel?: (position: number, total: number) => string;
+  /** Name of each position dot, as a template the browser can fill too: `{position}` and `{total}`. */
+  dotLabel?: string;
+  /** Text that stands in for the dots when there is no room for them, as a template: `{position}` and `{total}`. */
+  positionLabel?: string;
+  class?: string;
+}
+
+const DEFAULT_DOT_LABEL = "Go to slide {position}";
+const CHEVRON_PATH = "M9 5l7 7-7 7";
+const PAUSE_PATH = "M8 5v14M16 5v14";
+
+const {
+  label,
+  slides,
+  defaultValue = 0,
+  hasAutoplay = false,
+  interval,
+  isPaused = false,
+  prevLabel = "Previous slide",
+  nextLabel = "Next slide",
+  pauseLabel = "Pause slide rotation",
+  playLabel,
+  dotsLabel = "Choose a slide",
+  getSlideLabel = (position: number, total: number) => `${position} of ${total}`,
+  dotLabel,
+  positionLabel,
+  class: className,
+} = Astro.props;
+const viewportId = uid("pz-carousel");
+const total = slides.length;
+const hasNoNextSlide = total <= 1;
+---
+
+<section
+  class:list={["pz-carousel", className]}
+  aria-roledescription="carousel"
+  aria-label={label}
+  data-pz-value={defaultValue > 0 ? finite("defaultValue", defaultValue) : undefined}
+  data-pz-autoplay={hasAutoplay ? "" : undefined}
+  data-pz-interval={interval === undefined ? undefined : finite("interval", interval)}
+  data-pz-paused={isPaused ? "" : undefined}
+  data-pz-play-label={playLabel}
+  data-pz-dot-label={dotLabel}
+  data-pz-position-label={positionLabel}
+>
+  <div class="pz-carousel__bar">
+    <div class="pz-carousel__heading"><slot name="heading" /></div>
+    <div class="pz-carousel__controls">
+      {
+        hasAutoplay ? (
+          <button type="button" class="pz-carousel__btn" aria-label={pauseLabel}>
+            <svg class="pz-carousel__icon" data-icon="pause" viewBox="0 0 24 24" aria-hidden="true"><path d={PAUSE_PATH}></path></svg>
+          </button>
+        ) : null
+      }
+      <button type="button" class="pz-carousel__btn" aria-label={prevLabel} aria-controls={viewportId} aria-disabled="true">
+        <svg class="pz-carousel__icon" data-icon="prev" viewBox="0 0 24 24" aria-hidden="true"><path d={CHEVRON_PATH}></path></svg>
+      </button>
+      <button type="button" class="pz-carousel__btn" aria-label={nextLabel} aria-controls={viewportId} aria-disabled={hasNoNextSlide ? "true" : "false"}>
+        <svg class="pz-carousel__icon" data-icon="next" viewBox="0 0 24 24" aria-hidden="true"><path d={CHEVRON_PATH}></path></svg>
+      </button>
+    </div>
+  </div>
+  <div id={viewportId} class="pz-carousel__viewport" aria-live="polite">
+    {
+      slides.map((id, index) => (
+        <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label={getSlideLabel(index + 1, total)} tabindex="-1">
+          <slot name={id} />
+        </div>
+      ))
+    }
+  </div>
+  <div class="pz-carousel__nav">
+    <div class="pz-carousel__dots" role="group" aria-label={dotsLabel} style="--pz-carousel-index:0">
+      {
+        slides.map((_id, index) => (
+          <button
+            type="button"
+            class="pz-carousel__dot"
+            aria-label={fillLabel(dotLabel ?? DEFAULT_DOT_LABEL, index + 1, total)}
+            aria-controls={viewportId}
+            aria-current={index === 0 ? "true" : undefined}
+          />
+        ))
+      }
+      <span class="pz-carousel__mark" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "./behaviour/motion-scroll";
+</script>

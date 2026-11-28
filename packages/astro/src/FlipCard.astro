@@ -1,0 +1,57 @@
+---
+/**
+ * A card with two faces, as tall as the taller one. The faces are the slots `front` and `back`.
+ * A real button on each face turns the card; the script makes the face that cannot be seen inert
+ * and moves keyboard focus to the other face's button when its face is hidden. Where scripting is
+ * off, the stylesheet lays both faces out one under the other and hides the buttons, so the back
+ * can still be read. Under reduced motion the faces cross-fade instead of turning.
+ * Fires `pz:flippedchange` on the root with `{ isFlipped }`; turn it from script with
+ * `setFlipped(flipElement, isFlipped)` from `motion-light.js`, which does not fire the event.
+ */
+interface Props {
+  /** Text of the button on the front that turns the card over, e.g. "Show the numbers". */
+  flipLabel: string;
+  /** Text of the button on the back that turns it front again, e.g. "Back to the episode". */
+  returnLabel: string;
+  /** Starts on the back. */
+  defaultFlipped?: boolean;
+  class?: string;
+}
+
+const { flipLabel, returnLabel, defaultFlipped = false, class: className } = Astro.props;
+const FACES = [
+  { side: "front", label: flipLabel },
+  { side: "back", label: returnLabel },
+] as const;
+---
+
+<div class:list={["pz-flip", className]} data-flipped={defaultFlipped ? "" : undefined}>
+  <div class="pz-flip__turn">
+    {
+      FACES.map((face) => (
+        <div class="pz-flip__face" data-side={face.side}>
+          <div class="pz-flip__content">
+            <slot name={face.side} />
+          </div>
+          <button type="button" class="pz-flip__button">
+            {face.label}
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+              <path
+                d="M3 6.5h8.5a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H7M3 6.5l2.5-2.5M3 6.5 5.5 9"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

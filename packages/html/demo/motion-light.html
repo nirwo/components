@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism HTML: motion, light</title>
+<link rel="stylesheet" href="../prism.css">
+<style>
+  main { display: grid; gap: 48px; max-inline-size: 760px; margin-inline: auto; }
+  section { display: grid; gap: 16px; min-inline-size: 0; }
+  h1, h2, .demo-note { margin: 0; color: var(--pz-ink); }
+  .demo-note { color: var(--pz-ink-soft); font: 400 15px/1.5 var(--pz-font-body); }
+  .demo-field { display: flex; flex-direction: column; align-items: center; justify-content: center; min-block-size: 180px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken); }
+  .pz-tilt, .pz-flip { inline-size: 100%; margin-inline: auto; }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px 16px; background: var(--pz-ground)">
+<main>
+<h1>Motion: light</h1>
+<section>
+<h2>Aurora</h2>
+<p class="demo-note">Slow light behind a hero. It stays dim enough to read on, and it can be paused.</p>
+<div class="pz-aurora" style="--pz-aurora-intensity:0.7; padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px); border-radius: var(--pz-radius-container); background: var(--pz-ground); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+  <div class="pz-aurora__light" aria-hidden="true">
+    <span class="pz-aurora__ray" data-ray="hue"></span>
+    <span class="pz-aurora__ray" data-ray="warm"></span>
+    <span class="pz-aurora__ray" data-ray="cool"></span>
+    <span class="pz-aurora__ray" data-ray="spark"></span>
+  </div>
+  <div class="pz-aurora__content">
+    <p style="margin: 0; font: 600 0.8125rem/1.2 var(--pz-font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pz-ink-soft)">Tideline 3</p>
+    <h3 style="max-inline-size: 16ch; margin: 12px 0 0; font: 700 clamp(2rem, 5.5vw, 3.5rem) / 1.02 var(--pz-font-display); letter-spacing: -0.035em; text-wrap: balance; color: var(--pz-ink)">Cut the silence. Keep the conversation.</h3>
+    <p style="max-inline-size: 46ch; margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--pz-ink-soft)">Tideline finds the dead air, the false starts and the long breaths in a recording, and takes them out without touching the rhythm of the people talking.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px">
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md">Start editing free</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="aurora-pause" aria-pressed="false">Pause the light</button>
+    </div>
+  </div>
+</div>
+</section>
+<section>
+<h2>BeamBorder</h2>
+<p class="demo-note">A bead of spark circling the one thing that is live. It follows any corner radius.</p>
+<div class="pz-beam" data-active style="--pz-beam-duration:6s">
+  <span class="pz-beam__glow" aria-hidden="true"></span>
+  <div class="pz-beam__body">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px">
+      <div>
+        <p style="margin: 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink)">Ep. 48 · The Night Ferry</p>
+        <p style="margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Mastering, 64% done</p>
+      </div>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" id="beam-export-toggle">Pause export</button>
+    </div>
+  </div>
+  <span class="pz-beam__ring" aria-hidden="true"></span>
+</div>
+</section>
+<section>
+<h2>Magnetic</h2>
+<p class="demo-note">Move a mouse near the button and it leans in, then springs back. Touch and keyboard see no change.</p>
+<div class="demo-field">
+<span class="pz-magnetic" data-pz-strength="0.35" data-pz-radius="80">
+  <span class="pz-magnetic__pull">
+    <button type="button" class="pz-btn" data-variant="spark" data-size="md">Publish episode</button>
+  </span>
+</span>
+</div>
+</section>
+<section>
+<h2>TiltCard</h2>
+<p class="demo-note">Tilts under the pointer with a glare on the surface. Tab to the button for the keyboard lift.</p>
+<div class="pz-tilt" style="--pz-tilt-max:7deg; max-inline-size: 340px">
+  <div class="pz-tilt__card">
+    <div class="pz-tilt__content">
+      <div style="display: grid; justify-items: start; gap: 4px; padding: 18px">
+        <div aria-hidden="true" style="display: grid; place-items: center; inline-size: 100%; aspect-ratio: 16 / 9; margin-block-end: 12px; border-radius: var(--pz-radius-control); background: linear-gradient(135deg, color-mix(in oklch, var(--pz-primary) 30%, var(--pz-sunken)), color-mix(in oklch, var(--pz-spark) 30%, var(--pz-sunken))); font: 700 3rem/1 var(--pz-font-display); letter-spacing: -0.04em; color: var(--pz-ink)">48</div>
+        <p style="margin: 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink)">The Night Ferry</p>
+        <p style="margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Harbour Lines · 38 min · mastered at -16 LUFS</p>
+        <button type="button" class="pz-btn" data-variant="primary" data-size="sm" style="margin-block-start: 12px">Play the preview</button>
+      </div>
+    </div>
+    <span class="pz-tilt__glare" aria-hidden="true"></span>
+  </div>
+</div>
+</section>
+<section>
+<h2>FlipCard</h2>
+<p class="demo-note">Two faces and a real button. The hidden face is inert and the height never changes.</p>
+<div class="pz-flip" style="max-inline-size: 340px">
+  <div class="pz-flip__turn">
+    <div class="pz-flip__face" data-side="front">
+      <div class="pz-flip__content">
+        <p style="margin: 0; font: 600 0.8125rem/1.2 var(--pz-font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pz-ink-soft)">Episode 48</p>
+        <p style="margin: 8px 0 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink)">The Night Ferry</p>
+        <p style="margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">A deckhand, a fog bank and the last crossing of the season. Recorded on board, cleaned up in Tideline.</p>
+      </div>
+      <button type="button" class="pz-flip__button">Show the numbers<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6.5h8.5a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H7M3 6.5l2.5-2.5M3 6.5 5.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="pz-flip__face" data-side="back">
+      <div class="pz-flip__content">
+        <dl style="display: grid; gap: 10px; margin: 0">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line)">
+            <dt style="font-size: 0.9375rem; color: var(--pz-ink-soft)">Listens in week one</dt>
+            <dd style="margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink)">18,420</dd>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line)">
+            <dt style="font-size: 0.9375rem; color: var(--pz-ink-soft)">Finished the episode</dt>
+            <dd style="margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink)">71%</dd>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line)">
+            <dt style="font-size: 0.9375rem; color: var(--pz-ink-soft)">Silence removed</dt>
+            <dd style="margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink)">6 min 12 s</dd>
+          </div>
+        </dl>
+      </div>
+      <button type="button" class="pz-flip__button">Back to the episode<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6.5h8.5a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H7M3 6.5l2.5-2.5M3 6.5 5.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</div>
+<p class="demo-note" id="flip-note" aria-live="polite">Showing: the front.</p>
+</section>
+<section>
+<h2>ConfettiBurst</h2>
+<p class="demo-note">Fired by a click on the button. Nothing appears under reduced motion.</p>
+<div class="demo-field">
+<span style="position: relative; display: inline-flex">
+  <button type="button" class="pz-btn" data-variant="spark" data-size="md" data-pz-confetti-burst="publish-confetti">Publish episode 48</button>
+  <span class="pz-confetti" id="publish-confetti" data-pz-count="28" data-pz-spread="120" style="--pz-confetti-reach:240px" aria-hidden="true"></span>
+</span>
+<p role="status" id="publish-status" style="margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Ready when you are.</p>
+</div>
+</section>
+</main>
+<script type="module">
+  import { init, setAuroraPaused, setBeamActive } from "../src/motion-light.js";
+
+  init(document);
+
+  const aurora = document.querySelector(".pz-aurora");
+  const auroraPause = document.getElementById("aurora-pause");
+  auroraPause.addEventListener("click", () => {
+    const isPaused = auroraPause.getAttribute("aria-pressed") !== "true";
+    auroraPause.setAttribute("aria-pressed", String(isPaused));
+    setAuroraPaused(aurora, isPaused);
+  });
+
+  const beam = document.querySelector(".pz-beam");
+  const exportToggle = document.getElementById("beam-export-toggle");
+  exportToggle.addEventListener("click", () => {
+    const isExporting = !beam.hasAttribute("data-active");
+    setBeamActive(beam, isExporting);
+    exportToggle.textContent = isExporting ? "Pause export" : "Resume export";
+  });
+
+  document.querySelector(".pz-flip").addEventListener("pz:flippedchange", (event) => {
+    document.getElementById("flip-note").textContent = event.detail.isFlipped ? "Showing: the back." : "Showing: the front.";
+  });
+
+  document.querySelector("[data-pz-confetti-burst]").addEventListener("click", () => {
+    document.getElementById("publish-status").textContent = "The Night Ferry is live in every podcast app.";
+  });
+</script>
+</body></html>

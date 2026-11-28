@@ -1,0 +1,162 @@
+<!-- pz:Aurora
+A slow backdrop of drifting light for a hero. Put your content in .pz-aurora__content (drop that
+div for a bare backdrop) and give the root its own padding, radius and background. The light is
+decorative (aria-hidden) and stays near the ground's lightness, so --pz-ink text stays readable.
+Strength: --pz-aurora-intensity in the root's style, 0 (off) to 1 (full); 0.7 is the default.
+The drift is CSS and runs without script. JS sets data-paused on the root while it is off-screen
+or the tab is hidden (from page load, and again after the element is removed and put back); under
+reduced motion CSS stops it. The loop never ends, so give people a
+pause control: call setAuroraPaused(auroraElement, isPaused) from a button and keep the button's
+aria-pressed in step. That sets data-pz-paused on the root, the attribute to write yourself (with
+data-paused beside it) for an Aurora that starts paused. No events.
+-->
+<div class="pz-aurora" style="--pz-aurora-intensity:0.7; padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px); border-radius: var(--pz-radius-container); background: var(--pz-ground); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+  <div class="pz-aurora__light" aria-hidden="true">
+    <span class="pz-aurora__ray" data-ray="hue"></span>
+    <span class="pz-aurora__ray" data-ray="warm"></span>
+    <span class="pz-aurora__ray" data-ray="cool"></span>
+    <span class="pz-aurora__ray" data-ray="spark"></span>
+  </div>
+  <div class="pz-aurora__content">
+    <p style="margin: 0; font: 600 0.8125rem/1.2 var(--pz-font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pz-ink-soft)">Tideline 3</p>
+    <h2 style="max-inline-size: 16ch; margin: 12px 0 0; font: 700 clamp(2rem, 5.5vw, 3.5rem) / 1.02 var(--pz-font-display); letter-spacing: -0.035em; text-wrap: balance; color: var(--pz-ink)">Cut the silence. Keep the conversation.</h2>
+    <p style="max-inline-size: 46ch; margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--pz-ink-soft)">Tideline finds the dead air, the false starts and the long breaths in a recording, and takes them out without touching the rhythm of the people talking.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px">
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md">Start editing free</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="aurora-pause" aria-pressed="false">Pause the light</button>
+    </div>
+  </div>
+</div>
+<!-- /pz:Aurora -->
+
+<!-- pz:BeamBorder
+A card frame with a bead of spark light travelling round its border, for the one item that is live
+or selected. Put your content in .pz-beam__body; keep the glow before it and the ring after it.
+data-active on the root runs the bead; remove it and the frame is a plain line (from code:
+setBeamActive(beamElement, isActive), which only toggles that attribute).
+--pz-beam-duration in the root's style is the seconds for one lap (6s by default). The frame
+follows the corner radius: set --pz-beam-radius or border-radius on the root for a pill.
+The lap is CSS and runs without script. JS sets data-paused on the root while it is off-screen or
+the tab is hidden; under reduced motion the lit edge stays put. No events.
+-->
+<div class="pz-beam" data-active style="--pz-beam-duration:6s">
+  <span class="pz-beam__glow" aria-hidden="true"></span>
+  <div class="pz-beam__body">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px">
+      <div>
+        <p style="margin: 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink)">Ep. 48 · The Night Ferry</p>
+        <p style="margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Mastering, 64% done</p>
+      </div>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" id="beam-export-toggle">Pause export</button>
+    </div>
+  </div>
+  <span class="pz-beam__ring" aria-hidden="true"></span>
+</div>
+<!-- /pz:BeamBorder -->
+
+<!-- pz:Magnetic
+Wraps ONE control (a button or a link) so it leans toward a nearby mouse or pen and springs back
+when the pointer leaves. Put the control inside .pz-magnetic__pull. Touch, keyboard and reduced
+motion get the control exactly as it is, and without script nothing moves.
+data-pz-strength: share of the pointer's offset the control travels, 0 to 0.6 (default 0.35).
+data-pz-radius: how far outside the control, in px, the pull begins (default 80).
+Both are read live, so they can be changed at any time. The control never moves more than 16px.
+JS sets data-pulled and --pz-pull-x / --pz-pull-y on the root, and listens to the window only while
+a magnet is on the page. No events, no functions.
+-->
+<span class="pz-magnetic" data-pz-strength="0.35" data-pz-radius="80">
+  <span class="pz-magnetic__pull">
+    <button type="button" class="pz-btn" data-variant="spark" data-size="md">Publish episode</button>
+  </span>
+</span>
+<!-- /pz:Magnetic -->
+
+<!-- pz:TiltCard
+A card that tilts toward a mouse or pen in 3D, with a soft glare that follows the pointer and its
+content lifted slightly off the surface. Put your content in .pz-tilt__content and keep the glare
+after it. Size the root (max-inline-size here); the card fills it.
+--pz-tilt-max in the root's style is the tilt reached at the card's edges; keep it at or under
+10deg (7deg is the default).
+Without script, on touch, and under reduced motion the card lies flat. Keyboard focus inside the
+card gives a small lift instead, in CSS. JS sets data-tilting, --pz-tilt-x / --pz-tilt-y and
+--pz-mx / --pz-my on the root. No events, no functions.
+-->
+<div class="pz-tilt" style="--pz-tilt-max:7deg; max-inline-size: 340px">
+  <div class="pz-tilt__card">
+    <div class="pz-tilt__content">
+      <div style="display: grid; justify-items: start; gap: 4px; padding: 18px">
+        <div aria-hidden="true" style="display: grid; place-items: center; inline-size: 100%; aspect-ratio: 16 / 9; margin-block-end: 12px; border-radius: var(--pz-radius-control); background: linear-gradient(135deg, color-mix(in oklch, var(--pz-primary) 30%, var(--pz-sunken)), color-mix(in oklch, var(--pz-spark) 30%, var(--pz-sunken))); font: 700 3rem/1 var(--pz-font-display); letter-spacing: -0.04em; color: var(--pz-ink)">48</div>
+        <p style="margin: 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink)">The Night Ferry</p>
+        <p style="margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Harbour Lines · 38 min · mastered at -16 LUFS</p>
+        <button type="button" class="pz-btn" data-variant="primary" data-size="sm" style="margin-block-start: 12px">Play the preview</button>
+      </div>
+    </div>
+    <span class="pz-tilt__glare" aria-hidden="true"></span>
+  </div>
+</div>
+<!-- /pz:TiltCard -->
+
+<!-- pz:FlipCard
+A card with two faces, as tall as the taller one. Put each face's content in its .pz-flip__content
+and change the two button labels; keep the icon. Size the root (max-inline-size here).
+Clicking either .pz-flip__button (or Enter / Space on it) turns the card: JS toggles data-flipped
+on the root and inert on the faces, and if keyboard focus was on the face being hidden it moves
+to the other face's button. Under reduced motion the faces cross-fade instead of turning.
+Fires pz:flippedchange on .pz-flip with detail { isFlipped }. From code:
+setFlipped(flipElement, isFlipped), which does not fire the event.
+To start on the back: add data-flipped to the root. Do not write inert yourself: the script adds
+it to the face that cannot be seen. Where scripting is off, the stylesheet lays both faces out one
+under the other and hides the flip buttons, so the back can still be read.
+-->
+<div class="pz-flip" style="max-inline-size: 340px">
+  <div class="pz-flip__turn">
+    <div class="pz-flip__face" data-side="front">
+      <div class="pz-flip__content">
+        <p style="margin: 0; font: 600 0.8125rem/1.2 var(--pz-font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pz-ink-soft)">Episode 48</p>
+        <p style="margin: 8px 0 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink)">The Night Ferry</p>
+        <p style="margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">A deckhand, a fog bank and the last crossing of the season. Recorded on board, cleaned up in Tideline.</p>
+      </div>
+      <button type="button" class="pz-flip__button">Show the numbers<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6.5h8.5a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H7M3 6.5l2.5-2.5M3 6.5 5.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="pz-flip__face" data-side="back">
+      <div class="pz-flip__content">
+        <dl style="display: grid; gap: 10px; margin: 0">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line)">
+            <dt style="font-size: 0.9375rem; color: var(--pz-ink-soft)">Listens in week one</dt>
+            <dd style="margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink)">18,420</dd>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line)">
+            <dt style="font-size: 0.9375rem; color: var(--pz-ink-soft)">Finished the episode</dt>
+            <dd style="margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink)">71%</dd>
+          </div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line)">
+            <dt style="font-size: 0.9375rem; color: var(--pz-ink-soft)">Silence removed</dt>
+            <dd style="margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink)">6 min 12 s</dd>
+          </div>
+        </dl>
+      </div>
+      <button type="button" class="pz-flip__button">Back to the episode<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6.5h8.5a2 2 0 0 1 2 2v0a2 2 0 0 1-2 2H7M3 6.5l2.5-2.5M3 6.5 5.5 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</div>
+<!-- /pz:FlipCard -->
+
+<!-- pz:ConfettiBurst
+A celebratory burst of particles in the hue, its neighbours and the spark. Put the empty
+.pz-confetti inside the thing being celebrated: a position: relative wrapper around the button
+works well, and the burst starts from that wrapper's centre. Give it an id that is unique per page.
+To fire it: put data-pz-confetti-burst="<that id>" on any element and a click on it fires a burst
+(as on the button here), or call burst(confettiElement) from your own code.
+data-pz-count: particles per burst, capped at 48 (default 28).
+data-pz-spread: roughly how far, in px, they travel (default 120). --pz-confetti-reach in the
+style is twice the spread; JS rewrites it from data-pz-spread on each burst.
+The particles are decorative, never in the way of a click, and removed when they land. Nothing
+appears without script or under reduced motion, so announce the success in text as well (the
+role="status" line here, which your own code fills in). No events.
+-->
+<span style="position: relative; display: inline-flex">
+  <button type="button" class="pz-btn" data-variant="spark" data-size="md" data-pz-confetti-burst="publish-confetti">Publish episode 48</button>
+  <span class="pz-confetti" id="publish-confetti" data-pz-count="28" data-pz-spread="120" style="--pz-confetti-reach:240px" aria-hidden="true"></span>
+</span>
+<p role="status" id="publish-status" style="margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Ready when you are.</p>
+<!-- /pz:ConfettiBurst -->

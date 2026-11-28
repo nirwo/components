@@ -16,6 +16,13 @@ In Claude Code 2.1.275 or later:
 /plugin install nir-kit --marketplace nirwo/components
 ```
 
+On earlier versions, add the marketplace first:
+
+```
+/plugin marketplace add nirwo/components
+/plugin install nir-kit@nir-kit
+```
+
 ## What the plugin contains
 
 Instructions and reference pages only. The components themselves live in the public repository
