@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 
 import { cx } from "./cx";
-import { spanText } from "./monitoring/status";
+import { isReading, spanText } from "./monitoring/status";
 import { areaPath, linePath, scaleTrace } from "./monitoring/trace";
 
 const VIEW_WIDTH = 300;
@@ -50,6 +50,19 @@ function runsAbove(values: ReadonlyArray<number>, limit: number): Run[] {
   return runs;
 }
 
+type LimitStory = { limit?: number; breachCount: number; runCount: number; total: number; stepMinutes?: number };
+
+/** The sentence about the limit: never crossed, crossed for so long, or crossed in so many readings. */
+function limitSentence({ limit, breachCount, runCount, total, stepMinutes }: LimitStory, withUnit: (value: number) => string) {
+  if (limit === undefined) return "";
+  if (breachCount === 0) return `Stayed under the ${withUnit(limit)} limit.`;
+  if (stepMinutes) {
+    const stretches = runCount === 1 ? "stretch" : "stretches";
+    return `Over the ${withUnit(limit)} limit for ${spanText(breachCount * stepMinutes)}, in ${runCount} ${stretches}.`;
+  }
+  return `Over the ${withUnit(limit)} limit in ${breachCount} of ${total} readings.`;
+}
+
 /**
  * A line over time with an optional limit and an earlier period behind it. It draws itself in,
  * shades the stretches over the limit, and writes the story in one line: the peak and how long
@@ -57,10 +70,10 @@ function runsAbove(values: ReadonlyArray<number>, limit: number): Run[] {
  */
 export function TimeSeries({
   title,
-  points,
-  baseline,
+  points: rawPoints,
+  baseline: rawBaseline,
   baselineLabel = "earlier",
-  limit,
+  limit: rawLimit,
   limitLabel = "Limit",
   unit = "",
   format = String,
@@ -71,16 +84,22 @@ export function TimeSeries({
   const titleId = useId();
   const gradientId = useId();
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
+  const [isKeyboard, setIsKeyboard] = useState(false);
+  const points = rawPoints.filter((point) => isReading(point.value));
+  const limit = isReading(rawLimit) ? rawLimit : undefined;
+  const baseline =
+    rawBaseline && rawBaseline.length === points.length && rawBaseline.every(isReading) ? rawBaseline : undefined;
   const Heading = `h${headingLevel}` as const;
 
   if (points.length === 0) return null;
 
   const values = points.map((point) => point.value);
-  const extra = [...(baseline ?? []), limit ?? 0];
-  const high = Math.max(...values, ...extra) * HEADROOM || 1;
-  const domain = { low: Math.min(0, ...values), high };
+  const extra = [...(baseline ?? []), limit ?? 0, 0];
+  const low = Math.min(0, ...values, ...extra);
+  const top = Math.max(...values, ...extra);
+  const domain = { low, high: top > low ? low + (top - low) * HEADROOM : low + 1 };
   const trace = scaleTrace(values, VIEW_WIDTH, VIEW_HEIGHT, PADDING_Y, domain);
-  const ghost = baseline && baseline.length === values.length ? scaleTrace(baseline, VIEW_WIDTH, VIEW_HEIGHT, PADDING_Y, domain) : null;
+  const ghost = baseline ? scaleTrace(baseline, VIEW_WIDTH, VIEW_HEIGHT, PADDING_Y, domain) : null;
   const stepX = values.length > 1 ? VIEW_WIDTH / (values.length - 1) : VIEW_WIDTH;
   const runs = limit === undefined ? [] : runsAbove(values, limit);
   const breachCount = runs.reduce((sum, run) => sum + run.to - run.from + 1, 0);
@@ -89,14 +108,10 @@ export function TimeSeries({
   const peak = points[peakIndex];
   const latest = points[points.length - 1];
   const withUnit = (value: number) => `${format(value)}${unit ? ` ${unit}` : ""}`;
-  const breachText =
-    limit === undefined
-      ? ""
-      : breachCount === 0
-        ? `Stayed under the ${withUnit(limit)} limit.`
-        : stepMinutes
-          ? `Over the ${withUnit(limit)} limit for ${spanText(breachCount * stepMinutes)}, in ${runs.length} ${runs.length === 1 ? "stretch" : "stretches"}.`
-          : `Over the ${withUnit(limit)} limit in ${breachCount} of ${values.length} readings.`;
+  const breachText = limitSentence(
+    { limit, breachCount, runCount: runs.length, total: values.length, stepMinutes },
+    withUnit,
+  );
   const story = `Peaked at ${withUnit(peak.value)} at ${peak.label}. ${breachText}`.trim();
 
   const shown = focusIndex === null ? null : points[focusIndex];
@@ -105,6 +120,7 @@ export function TimeSeries({
   const pick = (event: PointerEvent<HTMLDivElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
     const ratio = (event.clientX - box.left) / (box.width || 1);
+    setIsKeyboard(false);
     setFocusIndex(Math.min(points.length - 1, Math.max(0, Math.round(ratio * (points.length - 1)))));
   };
   const step = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -115,6 +131,7 @@ export function TimeSeries({
       const start = focusIndex ?? points.length - 1;
       setFocusIndex(Math.min(points.length - 1, Math.max(0, start + moves[event.key])));
     } else return;
+    setIsKeyboard(true);
     event.preventDefault();
   };
   const middle = points[Math.floor((points.length - 1) / 2)];
@@ -214,7 +231,7 @@ export function TimeSeries({
         </ul>
       ) : null}
       <p className="pz-sr" aria-live="polite">
-        {shown && focusIndex !== null ? `${withUnit(shown.value)} at ${shown.label}` : ""}
+        {isKeyboard && shown ? `${withUnit(shown.value)} at ${shown.label}` : ""}
       </p>
     </figure>
   );

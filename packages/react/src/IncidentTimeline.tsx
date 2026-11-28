@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { CSSProperties } from "react";
 
 import { cx } from "./cx";
-import { clockTime, spanText, STATUS_LABEL } from "./monitoring/status";
+import { clockTime, isReading, spanText, STATUS_LABEL } from "./monitoring/status";
 import { StatusGlyph } from "./StatusGlyph";
 
 const TICK_COUNT = 5;
@@ -43,15 +43,17 @@ export function IncidentTimeline({
 }: IncidentTimelineProps) {
   const titleId = useId();
   const Heading = `h${headingLevel}` as const;
-  const windowMinutes = Math.max(endMinutes - startMinutes, 1);
-  const placed = [...incidents]
+  const windowMinutes = isReading(endMinutes - startMinutes) ? Math.max(endMinutes - startMinutes, 1) : 1;
+  const placed = incidents
+    .filter((incident) => isReading(incident.startMinutes) && (incident.endMinutes === undefined || isReading(incident.endMinutes)))
     .sort((a, b) => a.startMinutes - b.startMinutes)
-    .map((incident, index) => {
+    .map((incident) => {
       const from = Math.max(incident.startMinutes, startMinutes);
       const to = Math.min(incident.endMinutes ?? endMinutes, endMinutes);
-      return { ...incident, number: index + 1, from, to, isOngoing: incident.endMinutes === undefined };
+      return { ...incident, from, to, isOngoing: incident.endMinutes === undefined };
     })
-    .filter((incident) => incident.to > incident.from);
+    .filter((incident) => incident.to > incident.from)
+    .map((incident, index) => ({ ...incident, number: index + 1 }));
   const minutesIn = (status: TimelineIncident["status"]) =>
     placed.filter((incident) => incident.status === status).reduce((sum, incident) => sum + incident.to - incident.from, 0);
   const downMinutes = minutesIn("critical");

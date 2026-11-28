@@ -150,7 +150,7 @@ export type ResourceMetersProps = {
 
 Client component.
 
-- `ServiceMap` — * Services as nodes, calls as lines with traffic flowing along them. A failing service turns its lines red and the summary names who it takes down with it. Point at or focus a node to trace its connections. Props: `ServiceMapProps`. Defaults: `headingLevel = 3`.
+- `ServiceMap` — * Services as nodes, calls as lines with traffic flowing along them. A failing service turns its lines red and the summary names who it takes down with it. Point at or focus a node to trace its connections. Props: `ServiceMapProps`. Defaults: `isPaused = false, headingLevel = 3`.
 
 ```ts
 export type ServiceNode = {
@@ -170,6 +170,8 @@ export type ServiceMapProps = {
   title: string;
   nodes: ReadonlyArray<ServiceNode>;
   links: ReadonlyArray<ServiceLink>;
+  /** Stops the traffic flowing along the lines. It also stops on its own while off screen. */
+  isPaused?: boolean;
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   className?: string;
 };

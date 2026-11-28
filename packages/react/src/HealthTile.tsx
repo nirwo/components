@@ -4,7 +4,7 @@ import { useId, useRef } from "react";
 
 import { cx } from "./cx";
 import { useIsOnScreen } from "./motion/useIsOnScreen";
-import { statusForValue } from "./monitoring/status";
+import { isReading, statusForValue } from "./monitoring/status";
 import type { MonitorStatus, MonitorThresholds } from "./monitoring/status";
 import { areaPath, linePath, scaleTrace } from "./monitoring/trace";
 import { StatusGlyph } from "./StatusGlyph";
@@ -49,9 +49,11 @@ export function HealthTile({
   const gradientId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const isOnScreen = useIsOnScreen(ref);
-  const state = status ?? statusForValue(value, thresholds);
+  const reading = isReading(value) ? value : null;
+  const state = status ?? statusForValue(reading, thresholds);
+  const readings = (history ?? []).filter(isReading);
   const Heading = `h${headingLevel}` as const;
-  const trace = history && history.length > 1 ? scaleTrace(history, VIEW_WIDTH, VIEW_HEIGHT, PADDING_Y) : null;
+  const trace = readings.length > 1 ? scaleTrace(readings, VIEW_WIDTH, VIEW_HEIGHT, PADDING_Y) : null;
   const last = trace?.points[trace.points.length - 1];
 
   return (
@@ -70,8 +72,8 @@ export function HealthTile({
         <StatusGlyph status={state} isLabelShown />
       </div>
       <p className="pz-tile__figure">
-        {value === null ? "—" : format(value)}
-        {unit && value !== null ? <span className="pz-tile__unit"> {unit}</span> : null}
+        {reading === null ? "—" : format(reading)}
+        {unit && reading !== null ? <span className="pz-tile__unit"> {unit}</span> : null}
       </p>
       {note ? <p className="pz-widget__note">{note}</p> : null}
       {trace && last ? (

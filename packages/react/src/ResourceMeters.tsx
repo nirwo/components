@@ -2,7 +2,7 @@ import { useId } from "react";
 import type { CSSProperties } from "react";
 
 import { cx } from "./cx";
-import { STATUS_LABEL, statusForValue } from "./monitoring/status";
+import { isReading, STATUS_LABEL, statusForValue } from "./monitoring/status";
 import type { MonitorThresholds } from "./monitoring/status";
 import { StatusGlyph } from "./StatusGlyph";
 
@@ -44,8 +44,9 @@ export function ResourceMeters({
   const titleId = useId();
   const Heading = `h${headingLevel}` as const;
   const measured = lines.map((line) => {
-    const percent = line.capacity > 0 ? Math.min((line.used / line.capacity) * 100, 100) : 0;
-    return { ...line, percent, status: statusForValue(percent, thresholds) };
+    const isMeasured = isReading(line.used) && isReading(line.capacity) && line.capacity > 0;
+    const percent = isMeasured ? Math.min(Math.max((line.used / line.capacity) * 100, 0), 100) : 0;
+    return { ...line, percent, status: isMeasured ? statusForValue(percent, thresholds) : ("unknown" as const) };
   });
   if (isSortedByUse) measured.sort((a, b) => b.percent - a.percent);
   const tight = measured.filter((line) => line.status !== "ok").map((line) => line.label);
@@ -73,7 +74,7 @@ export function ResourceMeters({
                 {Math.round(line.percent)}%
                 <span className="pz-widget__note">
                   {" "}
-                  {format(line.used)} / {format(line.capacity)}
+                  {isReading(line.used) ? format(line.used) : "—"} / {isReading(line.capacity) ? format(line.capacity) : "—"}
                   {line.unit ? ` ${line.unit}` : ""}
                 </span>
               </span>

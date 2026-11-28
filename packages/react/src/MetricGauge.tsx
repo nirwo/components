@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 
 import { cx } from "./cx";
-import { STATUS_LABEL, statusForValue } from "./monitoring/status";
-import type { MonitorThresholds } from "./monitoring/status";
+import { isReading, STATUS_LABEL, statusForValue } from "./monitoring/status";
+import type { MonitorStatus, MonitorThresholds } from "./monitoring/status";
 
 const CENTRE_X = 50;
 const CENTRE_Y = 52;
@@ -40,6 +40,25 @@ function arcPath(from: number, to: number, radius: number): string {
   return `M${start.x.toFixed(2)} ${start.y.toFixed(2)} A${radius} ${radius} 0 ${isLarge} 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
 }
 
+type Band = { status: MonitorStatus; from: number; to: number };
+
+/** Warning and danger stretches of the dial, as fractions of its sweep. */
+function bandsFor(thresholds: MonitorThresholds | undefined, toFraction: (reading: number) => number): Band[] {
+  if (!thresholds) return [];
+  const warn = toFraction(thresholds.warn);
+  const critical = toFraction(thresholds.critical);
+  if (thresholds.direction === "below") {
+    return [
+      { status: "critical", from: 0, to: critical },
+      { status: "warn", from: critical, to: warn },
+    ];
+  }
+  return [
+    { status: "warn", from: warn, to: critical },
+    { status: "critical", from: critical, to: 1 },
+  ];
+}
+
 /** A dial for one reading against its limits. The arc and needle swing to each new value. */
 export function MetricGauge({
   label,
@@ -52,23 +71,17 @@ export function MetricGauge({
   note,
   className,
 }: MetricGaugeProps) {
-  const span = max - min || 1;
-  const clamped = Math.min(Math.max(value, min), max);
-  const fraction = (clamped - min) / span;
-  const toFraction = (reading: number) => Math.min(Math.max((reading - min) / span, 0), 1);
-  const status = statusForValue(value, thresholds);
-  const bands = thresholds
-    ? thresholds.direction === "below"
-      ? [
-          { status: "critical", from: 0, to: toFraction(thresholds.critical) },
-          { status: "warn", from: toFraction(thresholds.critical), to: toFraction(thresholds.warn) },
-        ]
-      : [
-          { status: "warn", from: toFraction(thresholds.warn), to: toFraction(thresholds.critical) },
-          { status: "critical", from: toFraction(thresholds.critical), to: 1 },
-        ]
-    : [];
-  const text = `${format(value)}${unit ? ` ${unit}` : ""}`;
+  const low = isReading(min) ? min : 0;
+  const high = isReading(max) && max > low ? max : low + 1;
+  const span = high - low;
+  const hasReading = isReading(value);
+  const clamped = hasReading ? Math.min(Math.max(value, low), high) : low;
+  const fraction = (clamped - low) / span;
+  const toFraction = (reading: number) => Math.min(Math.max((reading - low) / span, 0), 1);
+  const status = statusForValue(hasReading ? value : null, thresholds);
+  const bands = bandsFor(thresholds, toFraction);
+  const shown = hasReading ? format(value) : "—";
+  const text = `${shown}${unit && hasReading ? ` ${unit}` : ""}`;
 
   return (
     <figure
@@ -80,9 +93,9 @@ export function MetricGauge({
         className="pz-gauge__dial"
         role="meter"
         aria-label={label}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        aria-valuenow={clamped}
+        aria-valuemin={low}
+        aria-valuemax={high}
+        aria-valuenow={hasReading ? clamped : undefined}
         aria-valuetext={`${text}, ${STATUS_LABEL[status].toLowerCase()}`}
       >
         <svg viewBox="0 0 100 82" aria-hidden="true" focusable="false">
@@ -104,8 +117,8 @@ export function MetricGauge({
           </g>
         </svg>
         <div className="pz-gauge__readout" aria-hidden="true">
-          <span className="pz-gauge__value">{format(value)}</span>
-          {unit ? <span className="pz-gauge__unit">{unit}</span> : null}
+          <span className="pz-gauge__value">{shown}</span>
+          {unit && hasReading ? <span className="pz-gauge__unit">{unit}</span> : null}
         </div>
       </div>
       <figcaption className="pz-gauge__caption">

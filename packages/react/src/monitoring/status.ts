@@ -2,6 +2,11 @@ import type { MonitorStatus, MonitorThresholds } from "../StatusGlyph";
 
 export type { MonitorStatus, MonitorThresholds };
 
+/** True for a real, finite number. Readings that fail this are treated as missing. */
+export function isReading(value: number | null | undefined): value is number {
+  return typeof value === "number" && Number.isFinite(value);
+}
+
 export const STATUS_LABEL: Record<MonitorStatus, string> = {
   ok: "Healthy",
   warn: "Degraded",
@@ -22,7 +27,7 @@ export function compareSeverity(a: MonitorStatus, b: MonitorStatus): number {
 }
 
 export function statusForValue(value: number | null | undefined, thresholds?: MonitorThresholds): MonitorStatus {
-  if (value === null || value === undefined || Number.isNaN(value)) return "unknown";
+  if (!isReading(value)) return "unknown";
   if (!thresholds) return "ok";
   const isBelow = thresholds.direction === "below";
   const breaches = (limit: number) => (isBelow ? value <= limit : value >= limit);
@@ -33,6 +38,7 @@ export function statusForValue(value: number | null | undefined, thresholds?: Mo
 
 /** Minutes since midnight as "HH:MM", the same on server and client. */
 export function clockTime(minutes: number): string {
+  if (!Number.isFinite(minutes)) return "--:--";
   const wrapped = ((Math.round(minutes) % 1440) + 1440) % 1440;
   const hours = Math.floor(wrapped / 60);
   return `${String(hours).padStart(2, "0")}:${String(wrapped % 60).padStart(2, "0")}`;
@@ -40,7 +46,7 @@ export function clockTime(minutes: number): string {
 
 /** "45 min", "2 h 5 min". */
 export function spanText(minutes: number): string {
-  const whole = Math.round(minutes);
+  const whole = Number.isFinite(minutes) ? Math.max(0, Math.round(minutes)) : 0;
   if (whole < 60) return `${whole} min`;
   const hours = Math.floor(whole / 60);
   const rest = whole % 60;
