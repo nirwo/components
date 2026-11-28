@@ -1,0 +1,52 @@
+.pzd-display-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.pzd-display-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 16px;
+}
+.pzd-display-cover {
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklch, var(--pz-primary) 18%, var(--pz-sunken));
+  color: var(--pz-ink);
+  font: 700 2.5rem/1 var(--pz-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.pzd-display-wave {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  block-size: 160px;
+  padding: 44px 16px 16px;
+  box-sizing: border-box;
+  background: var(--pz-surface);
+}
+.pzd-display-wave[data-tone="raw"] {
+  background: var(--pz-sunken);
+}
+.pzd-display-wave__bar {
+  flex: 1;
+  block-size: calc(var(--pzd-level) * 1%);
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-primary);
+}
+.pzd-display-wave__bar[data-tone="raw"] {
+  background: var(--pz-ink-soft);
+}
+.pzd-display-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.pzd-display-stack {
+  display: grid;
+  gap: 16px;
+}

@@ -1,0 +1,170 @@
+.pz-pricing__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.pz-pricing__billing {
+  display: grid;
+  gap: 8px;
+  min-inline-size: min(100%, 240px);
+}
+.pz-pricing__saving {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--pz-ink-soft);
+}
+/* One ruled panel, not a row of cards. Only the recommended plan lifts off it. */
+.pz-pricing__plans {
+  display: grid;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--pz-radius-container);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+}
+.pz-pricing__plan {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-inline-size: 0;
+  padding: 28px 24px;
+  border: 0 solid var(--pz-line);
+  border-block-start-width: 1.5px;
+}
+.pz-pricing__plan:first-child,
+.pz-pricing__plan[data-flush] {
+  border-color: transparent;
+}
+.pz-pricing__plan[data-recommended] {
+  border-color: transparent;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-surface);
+  box-shadow: inset 0 6px 0 var(--pz-spark), var(--pz-shadow);
+}
+.pz-pricing__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pz-pricing__name {
+  margin: 0;
+  font: 700 1.25rem/1.2 var(--pz-font-display);
+  letter-spacing: -0.02em;
+}
+.pz-pricing__about {
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--pz-ink-soft);
+}
+.pz-pricing__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0;
+}
+.pz-pricing__amount {
+  display: inline-block;
+  transform-origin: 0 100%;
+  font: 750 2.75rem/1 var(--pz-font-display);
+  font-variation-settings: "wdth" 78;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.pz-pricing__amount[data-pop] {
+  animation: pz-section-pop 0.45s var(--pz-spring);
+}
+.pz-pricing__period {
+  font-size: 0.875rem;
+  color: var(--pz-ink-soft);
+}
+.pz-pricing__features {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.pz-pricing__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.pz-pricing__feature[data-included="false"] {
+  color: var(--pz-ink-soft);
+}
+.pz-pricing__action {
+  display: grid;
+  margin-block-start: auto;
+  padding-block-start: 8px;
+}
+@container (min-width: 760px) {
+  .pz-pricing__plans {
+    grid-template-columns: repeat(var(--pz-n, 3), minmax(0, 1fr));
+  }
+  .pz-pricing__plan {
+    border-block-start-width: 0;
+    border-inline-start-width: 1.5px;
+  }
+  .pz-pricing__plan[data-recommended] {
+    margin-block: -14px;
+    padding-block: 42px;
+  }
+}
+
+.pz-quotes__wall {
+  columns: 3 260px;
+  column-gap: 40px;
+  margin-block-start: 36px;
+}
+.pz-quotes__item {
+  break-inside: avoid;
+  margin: 0;
+  padding-block: 24px;
+  border-block-start: 1.5px solid var(--pz-line);
+}
+.pz-quotes__item[data-featured] {
+  --pz-quote-font: 700 clamp(1.375rem, 1rem + 1.6cqi, 1.75rem) / 1.2 var(--pz-font-display);
+  --pz-quote-width: 82;
+  --pz-quote-ink: var(--pz-ink);
+  margin-block-end: 24px;
+  padding: 28px;
+  border: 0;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-surface);
+  box-shadow: var(--pz-shadow);
+}
+.pz-quotes__quote {
+  margin: 0;
+  font: var(--pz-quote-font, 400 1rem/1.55 var(--pz-font-body));
+  font-variation-settings: "wdth" var(--pz-quote-width, 100);
+  color: var(--pz-quote-ink, var(--pz-ink-soft));
+  text-wrap: pretty;
+}
+.pz-quotes__quote p {
+  margin: 0;
+}
+.pz-quotes__by {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 16px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.pz-quotes__name {
+  display: block;
+  font-weight: 650;
+  color: var(--pz-ink);
+}
+.pz-quotes__role {
+  display: block;
+  color: var(--pz-ink-soft);
+}

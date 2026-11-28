@@ -1,0 +1,22 @@
+.pzd-nav-stack {
+  display: grid;
+  gap: 16px;
+}
+.pzd-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pzd-nav-note {
+  margin: 0;
+  color: var(--pz-ink-soft);
+  font: 400 14px/1.5 var(--pz-font-body);
+}
+.pzd-nav-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

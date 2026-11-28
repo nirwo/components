@@ -1,0 +1,19 @@
+/* Demo-only layout for the forms group. */
+.pzd-forms-stack {
+  display: grid;
+  gap: 20px;
+}
+.pzd-forms-results {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pzd-forms-result {
+  padding: 10px 14px;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-sunken);
+  font: 500 14px/1.4 var(--pz-font-body);
+  overflow-wrap: anywhere;
+}

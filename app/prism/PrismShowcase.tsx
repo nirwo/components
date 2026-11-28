@@ -15,6 +15,7 @@ import {
   Surface,
 } from "@prism/react";
 
+import { ComponentGroups } from "./ComponentGroups";
 import { DOCK_ITEMS } from "./icons";
 import { PublishPanel } from "./PublishPanel";
 import { StudioCells } from "./StudioCells";
@@ -131,6 +132,8 @@ export function PrismShowcase() {
             <StudioCells />
           </Bento>
         </section>
+
+        <ComponentGroups />
       </div>
     </PrismScope>
   );

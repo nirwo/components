@@ -177,6 +177,21 @@ import { Button, PrismScope } from "@prism/react";
 </PrismScope>;
 ```
 
+### Component groups
+
+Prism has 80 component files. Beyond the core set above, `@prism/react` exports these groups, each demonstrated under its own heading on `/prism`:
+
+| Group | Components |
+| --- | --- |
+| Navigation | `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination`, `SiteNav`, `Stepper`, `Menu`, `Tooltip` |
+| Forms | `Select`, `Textarea`, `RadioCards`, `NumberStepper`, `OtpInput`, `TagInput`, `Rating`, `FileDrop`, `SearchField`, `PasswordField` |
+| Overlays and feedback | `ToastProvider`/`useToast`, `Alert`, `Drawer`, `Popover`, `Skeleton`, `ProgressRing`, `EmptyState`, `Kbd`, `CopyButton`, `Banner` |
+| Data display | `DataTable`, `BarChart`, `DonutChart`, `StatCard`, `MediaCard`, `CompareSlider`, `Timeline`, `Tag`, `KeyValueList`, `CodeBlock` |
+| Dashboard widgets | `UptimeBars`, `LiveCounter`, `PlanUsage`, `NotificationStack`, `Leaderboard`, `RevenueCard`, `ActivityFeed`, `GoalRings`, `Heatmap`, `ChatThread` |
+| Website sections | `Hero`, `FeatureGrid`, `PricingTable`, `TestimonialWall`, `FaqSection`, `CtaBand`, `SiteFooter`, `StatBand`, `LogoRow`, `NewsletterForm`, `ComparisonTable` |
+
+`Menu`, `Popover` and toasts use the native `popover` attribute.
+
 Both packages are npm workspaces that export TypeScript source, so the host bundler must transpile them (`transpilePackages` in `next.config.ts`). They have no build step and are not published. Set `--pz-font-display` and `--pz-font-body` on the scope to use your own fonts.
 
 Prism needs a browser with `light-dark()`, `oklch()` and `color-mix()` (2024 and later).

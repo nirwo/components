@@ -1,0 +1,278 @@
+@import "./widgets-2.css";
+
+/* Shared frame for every widget panel. */
+.pz-widget {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-inline-size: 0;
+}
+.pz-widget__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.pz-widget__title {
+  margin: 0;
+  font: 700 1rem/1.25 var(--pz-font-display);
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+.pz-widget__figure {
+  margin: 0;
+  font: 700 2.5rem/1 var(--pz-font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.pz-widget__note {
+  margin: 4px 0 0;
+  font: 400 14px/1.4 var(--pz-font-body);
+  color: var(--pz-ink-soft);
+}
+.pz-widget__empty {
+  margin: 0;
+  padding: 20px 16px;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-sunken);
+  color: var(--pz-ink-soft);
+  font: 500 14px/1.4 var(--pz-font-body);
+  text-align: center;
+}
+.pz-widget__action {
+  justify-self: start;
+}
+
+/* Direction of a change: the shape carries it, the words beside it say it. */
+.pz-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: 600 14px/1.3 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+}
+.pz-trend::before {
+  content: "";
+  flex: none;
+  inline-size: 10px;
+  block-size: 9px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.pz-trend[data-direction="down"]::before {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.pz-trend[data-direction="flat"]::before {
+  block-size: 3px;
+  clip-path: none;
+}
+
+.pz-initials {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: oklch(84% 0.11 calc(var(--pz-hue) + var(--pz-turn, 0) * 47));
+  color: oklch(26% 0.07 calc(var(--pz-hue) + var(--pz-turn, 0) * 47));
+  font: 700 13px/1 var(--pz-font-body);
+}
+
+.pz-uptime__rows,
+.pz-plan__lines,
+.pz-notes__list,
+.pz-board__list,
+.pz-feed__list,
+.pz-rings__legend {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-uptime__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+}
+.pz-uptime__name {
+  font: 600 14px/1.3 var(--pz-font-body);
+}
+.pz-uptime__bars {
+  --pz-bar-max: 28px;
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  margin-block-start: 8px;
+  block-size: var(--pz-bar-max);
+}
+.pz-uptime__bar {
+  flex: 1 1 0;
+  min-inline-size: 2px;
+  max-inline-size: 10px;
+  block-size: calc(var(--pz-bar-max, 14px) * var(--pz-bar-scale, 1));
+  border-radius: 3px;
+  background: var(--pz-primary);
+}
+.pz-uptime__bar[data-state="degraded"] {
+  --pz-bar-scale: 0.62;
+  background: repeating-linear-gradient(135deg, var(--pz-ink-soft) 0 2px, transparent 2px 4px);
+  box-shadow: inset 0 0 0 1.5px var(--pz-ink-soft);
+}
+.pz-uptime__bar[data-state="down"] {
+  --pz-bar-scale: 0.3;
+  background: var(--pz-danger);
+}
+.pz-uptime__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--pz-ink-soft);
+  font: 500 13px/1.2 var(--pz-font-body);
+}
+.pz-uptime__legend li {
+  display: inline-flex;
+  align-items: end;
+  gap: 6px;
+}
+.pz-uptime__legend .pz-uptime__bar {
+  flex: none;
+  inline-size: 6px;
+}
+
+.pz-live__badge::before {
+  animation: pz-live-pulse 1.6s ease-out infinite;
+}
+@keyframes pz-live-pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--pz-primary) 60%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.pz-notes__list {
+  gap: 0;
+}
+.pz-notes__item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding-block: 12px;
+}
+.pz-notes__item + .pz-notes__item {
+  border-block-start: 1.5px solid var(--pz-line);
+}
+.pz-notes__mark {
+  inline-size: 10px;
+  block-size: 10px;
+  margin-block-start: 5px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+}
+.pz-notes__item[data-unread] .pz-notes__mark {
+  background: var(--pz-primary);
+  box-shadow: none;
+}
+.pz-notes__title {
+  margin: 0;
+  font: 500 15px/1.35 var(--pz-font-body);
+  overflow-wrap: anywhere;
+}
+.pz-notes__item[data-unread] .pz-notes__title {
+  font-weight: 700;
+}
+.pz-notes__time {
+  display: block;
+  margin-block-start: 4px;
+  color: var(--pz-ink-soft);
+  font: 500 13px/1.2 var(--pz-font-body);
+}
+.pz-notes__dismiss {
+  position: relative;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-block-start: -8px;
+  border: 0;
+  border-radius: var(--pz-radius-control);
+  background: transparent;
+  color: var(--pz-ink-soft);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.pz-notes__dismiss:hover {
+  background: var(--pz-sunken);
+  color: var(--pz-ink);
+}
+.pz-notes__dismiss::before,
+.pz-notes__dismiss::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 1px);
+  inset-inline-start: calc(50% - 7px);
+  inline-size: 14px;
+  block-size: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  rotate: 45deg;
+}
+.pz-notes__dismiss::after {
+  rotate: -45deg;
+}
+
+.pz-board__list {
+  gap: 4px;
+}
+.pz-board__row {
+  --pz-row-soft: var(--pz-ink-soft);
+  display: grid;
+  grid-template-columns: 2ch auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 52px;
+  padding: 6px 12px;
+  border-radius: var(--pz-radius-control);
+}
+.pz-board__row[aria-current] {
+  --pz-row-soft: var(--pz-on-spark);
+  background: var(--pz-spark);
+  color: var(--pz-on-spark);
+  box-shadow: var(--pz-shadow-sm);
+}
+.pz-board__rank {
+  color: var(--pz-row-soft);
+  font: 700 15px/1 var(--pz-font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.pz-board__name {
+  font: 600 15px/1.3 var(--pz-font-body);
+  overflow-wrap: anywhere;
+}
+.pz-board__row .pz-trend {
+  min-inline-size: 34px;
+  color: var(--pz-row-soft);
+}
+.pz-board__score {
+  min-inline-size: 6ch;
+  font: 700 15px/1 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pz .pz-live__badge::before,
+  .pz .pz-chat__caret {
+    animation: none;
+  }
+}

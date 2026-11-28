@@ -1,0 +1,177 @@
+.pz-stats__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1.5px solid var(--pz-line);
+}
+.pz-stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  min-inline-size: 0;
+  padding: 24px 20px;
+  padding-inline-start: 0;
+  border: 0 solid var(--pz-line);
+}
+.pz-stats__item:nth-child(even) {
+  padding-inline-start: 20px;
+  border-inline-start-width: 1.5px;
+}
+.pz-stats__item:nth-child(n + 3) {
+  border-block-start-width: 1.5px;
+}
+.pz-stats__label {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--pz-ink-soft);
+}
+.pz-stats__value {
+  margin: 0;
+  font: 750 clamp(2rem, 1rem + 5cqi, 3.5rem) / 1 var(--pz-font-display);
+  font-variation-settings: "wdth" 78;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+@container (min-width: 640px) {
+  .pz-stats__list {
+    grid-template-columns: repeat(var(--pz-n, 3), minmax(0, 1fr));
+  }
+  .pz-stats__item:nth-child(n + 2) {
+    padding-inline-start: 24px;
+    border-block-start-width: 0;
+    border-inline-start-width: 1.5px;
+  }
+}
+
+.pz-logos__layout {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+}
+.pz-logos__caption {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--pz-ink-soft);
+}
+.pz-logos__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-logos__item {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font: 700 1.125rem/1.1 var(--pz-font-display);
+  font-variation-settings: "wdth" 82;
+  letter-spacing: -0.02em;
+  color: var(--pz-ink-soft);
+}
+@container (min-width: 760px) {
+  .pz-logos__layout {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+.pz-newsletter__form {
+  max-inline-size: 30rem;
+}
+.pz-newsletter__row {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 8px;
+}
+.pz-newsletter__input {
+  margin-block-start: 0;
+}
+.pz-newsletter__submit {
+  min-block-size: 48px;
+}
+.pz-newsletter__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  font: 600 0.9375rem/1.4 var(--pz-font-body);
+  transform-origin: 0 50%;
+}
+.pz-newsletter__status:empty {
+  margin: 0;
+}
+.pz-newsletter__status[data-state="success"] {
+  animation: pz-section-pop 0.45s var(--pz-spring);
+}
+.pz-newsletter__status[data-state="error"] {
+  color: var(--pz-danger);
+}
+@container (min-width: 420px) {
+  .pz-newsletter__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.pz-plancompare__scroll {
+  margin-block-start: 28px;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+.pz-plancompare__table {
+  inline-size: 100%;
+  min-inline-size: 560px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.pz-plancompare__corner,
+.pz-plancompare__feature {
+  padding: 14px 0;
+  padding-inline-end: 16px;
+  border-block-end: 1.5px solid var(--pz-line);
+  background: var(--pz-plancompare-ground, var(--pz-ground));
+  font-weight: 500;
+  text-align: start;
+}
+.pz-plancompare__col {
+  padding: 18px 16px 14px;
+  border-block-end: 1.5px solid var(--pz-line);
+  font: 700 1.0625rem/1.2 var(--pz-font-display);
+  text-align: start;
+  vertical-align: bottom;
+}
+.pz-plancompare__flag {
+  display: block;
+  margin-block-end: 8px;
+}
+.pz-plancompare__cell {
+  padding: 14px 16px;
+  border-block-end: 1.5px solid var(--pz-line);
+}
+.pz-plancompare__col[data-recommended],
+.pz-plancompare__cell[data-recommended] {
+  background: color-mix(in oklch, var(--pz-spark) 22%, transparent);
+}
+.pz-plancompare__col[data-recommended] {
+  border-start-start-radius: var(--pz-radius-control);
+  border-start-end-radius: var(--pz-radius-control);
+  box-shadow: inset 0 5px 0 var(--pz-spark);
+}
+@container (max-width: 640px) {
+  .pz-plancompare__corner,
+  .pz-plancompare__feature {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    max-inline-size: 9.5rem;
+    border-inline-end: 1.5px solid var(--pz-line);
+  }
+}
