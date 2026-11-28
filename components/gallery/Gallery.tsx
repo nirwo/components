@@ -1,10 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { demos } from "@/components/gallery/registry";
-import { catalog, categories, isCategory, type CategoryId } from "@/lib/catalog";
+
+import { Button, EmptyState, SearchField, StatBand } from "@prism/react";
+
+import { InstrumentCard } from "@/components/gallery/InstrumentCard";
+import { catalog, categories, isCategory, type CatalogEntry, type CategoryId } from "@/lib/catalog";
+
+const SEARCH_ID = "cs-search";
+
+const STATS = [
+  { value: String(catalog.length), label: "instruments" },
+  { value: String(categories.length), label: "categories" },
+  { value: "1 file", label: "per instrument, no shared runtime" },
+  { value: "2 themes", label: "light and dark, from the same classes" },
+];
+
+function countIn(id: CategoryId) {
+  return catalog.filter((entry) => entry.category === id).length;
+}
+
+/** Focus the filter with "/" from anywhere on the page, unless the user is already typing. */
+function useSlashToSearch() {
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      event.preventDefault();
+      document.getElementById(SEARCH_ID)?.focus();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+}
 
 export function Gallery() {
   const params = useSearchParams();
@@ -12,12 +43,22 @@ export function Gallery() {
   const raw = params.get("category");
   const category: CategoryId | "all" = isCategory(raw) ? raw : "all";
   const [query, setQuery] = useState("");
+  useSlashToSearch();
+  const chipsRef = useRef<HTMLDivElement>(null);
+
+  // On narrow screens the chips scroll sideways; keep the chosen one in view.
+  useEffect(() => {
+    const strip = chipsRef.current;
+    const pressed = strip?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!strip || !pressed) return;
+    const overflow = pressed.offsetLeft + pressed.offsetWidth - (strip.scrollLeft + strip.clientWidth);
+    if (overflow > 0 || pressed.offsetLeft < strip.scrollLeft) strip.scrollLeft = pressed.offsetLeft - 16;
+  }, [category]);
 
   const visible = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return catalog.filter((entry) => {
-      const categoryOk = category === "all" || entry.category === category;
-      if (!categoryOk) return false;
+      if (category !== "all" && entry.category !== category) return false;
       if (!needle) return true;
       return `${entry.name} ${entry.description}`.toLowerCase().includes(needle);
     });
@@ -31,122 +72,148 @@ export function Gallery() {
     router.replace(href, { scroll: false });
   }
 
-  const active = categories.find((item) => item.id === category);
+  function clearFilters() {
+    setQuery("");
+    selectCategory("all");
+  }
+
+  const isBrowsingAll = category === "all" && query.trim() === "";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-10">
-      <div className="max-w-2xl">
-        <p className="text-[11px] uppercase tracking-[0.18em] text-[#4f4940] dark:text-[#c4baad]">
-          {catalog.length} instruments
-        </p>
-        <h1 className="mt-2 font-serif text-4xl italic leading-tight text-[#1d1a16] sm:text-5xl dark:text-[#f4efe6]">
-          A shelf of quiet tools.
+    <div className="cs-page">
+      <header className="cs-hero">
+        <p className="cs-eyebrow">Cairn · React and Tailwind</p>
+        <h1 className="cs-h1">
+          A shelf of <em>quiet</em> tools for busy dashboards.
         </h1>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4f4940] sm:text-base dark:text-[#c4baad]">
-          {active ? active.blurb : "Gauges, controls, and status panels with one visual language. Open any card for the source."}
+        <p className="cs-lede">
+          Gauges, controls and status panels drawn in one visual language. Every card below is live: drag it, toggle it,
+          then open its source and copy the file.
         </p>
-      </div>
+        <StatBand stats={STATS} className="cs-stats" />
+      </header>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div role="toolbar" aria-label="Categories" className="flex gap-2 overflow-x-auto pb-1">
-          <FilterChip pressed={category === "all"} onClick={() => selectCategory("all")}>
-            All {catalog.length}
-          </FilterChip>
-          {categories.map((item) => {
-            const count = catalog.filter((entry) => entry.category === item.id).length;
-            return (
-              <FilterChip key={item.id} pressed={category === item.id} onClick={() => selectCategory(item.id)}>
-                {item.label} {count}
-              </FilterChip>
-            );
-          })}
+      <div className="cs-toolbar">
+        <div ref={chipsRef} role="toolbar" aria-label="Categories" className="cs-chips">
+          <Chip isPressed={category === "all"} count={catalog.length} onClick={() => selectCategory("all")}>
+            All
+          </Chip>
+          {categories.map((item) => (
+            <Chip
+              key={item.id}
+              isPressed={category === item.id}
+              count={countIn(item.id)}
+              onClick={() => selectCategory(item.id)}
+            >
+              {item.label}
+            </Chip>
+          ))}
         </div>
-        <label className="relative block sm:w-64">
-          <span className="sr-only">Filter by name</span>
-          <input
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Filter by name"
-            className="w-full rounded-full border border-[#e4dcd0] bg-[#fffcf6] px-4 py-2 text-sm text-[#1d1a16] outline-none placeholder:text-[#8a8175] focus-visible:border-[#b5522a] dark:border-[#34302a] dark:bg-[#1d1b17] dark:text-[#f4efe6] dark:focus-visible:border-[#e7a36f]"
-          />
-        </label>
+        <SearchField
+          id={SEARCH_ID}
+          className="cs-search"
+          label="Filter instruments by name"
+          isLabelHidden
+          placeholder="Filter by name"
+          value={query}
+          onValueChange={setQuery}
+          shortcut="/"
+        />
       </div>
 
-      <p className="sr-only" aria-live="polite">
+      <p className="pz-sr" aria-live="polite">
         Showing {visible.length} instruments
       </p>
 
       {visible.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-[#e4dcd0] px-6 py-12 text-center dark:border-[#34302a]">
-          <p className="font-serif text-2xl italic text-[#1d1a16] dark:text-[#f4efe6]">Nothing matches.</p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              selectCategory("all");
-            }}
-            className="mt-4 text-sm font-medium text-[#8d3e1e] underline-offset-2 hover:underline dark:text-[#e7a36f]"
-          >
-            Clear the filter
-          </button>
-        </div>
+        <EmptyState
+          className="cs-empty"
+          headingLevel={2}
+          title="Nothing on the shelf matches"
+          action={<Button onClick={clearFilters}>Clear the filter</Button>}
+        >
+          Try a shorter word, or look across every category.
+        </EmptyState>
+      ) : isBrowsingAll ? (
+        <ShelfByCategory onSelect={selectCategory} />
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {visible.map((entry) => {
-            const Demo = demos[entry.slug];
-            const group = categories.find((item) => item.id === entry.category);
-            return (
-              <article
-                key={entry.slug}
-                id={entry.slug}
-                className="flex min-w-0 flex-col rounded-3xl border border-[#e4dcd0] bg-[#fffcf6]/70 p-3 [content-visibility:auto] [contain-intrinsic-size:auto_28rem] dark:border-[#34302a] dark:bg-[#1d1b17]/60"
-              >
-                <div className="flex items-center justify-between gap-3 px-1 pb-2">
-                  <p className="text-[10px] uppercase tracking-[0.16em] text-[#4f4940] dark:text-[#c4baad]">
-                    {group?.label}
-                  </p>
-                  <Link
-                    href={`/components/${entry.slug}`}
-                    className="rounded-full px-2 py-1 text-xs font-medium text-[#8d3e1e] underline-offset-2 hover:underline dark:text-[#e7a36f]"
-                  >
-                    View source
-                  </Link>
-                </div>
-                <h2 className="sr-only">{entry.name}</h2>
-                <div className="rounded-2xl bg-[#f3efe6] p-3 dark:bg-[#141311]">
-                  <Demo />
-                </div>
-                <p className="px-1 pt-2 text-xs leading-relaxed text-[#4f4940] dark:text-[#c4baad]">{entry.description}</p>
-              </article>
-            );
-          })}
-        </div>
+        <FilteredShelf entries={visible} categoryId={category} />
       )}
     </div>
   );
 }
 
-function FilterChip({
-  pressed,
+/** The default view: one titled shelf per category, so 48 cards read as six groups. */
+function ShelfByCategory({ onSelect }: { onSelect: (id: CategoryId) => void }) {
+  return (
+    <div className="cs-shelves">
+      {categories.map((item) => (
+        <section key={item.id} className="cs-shelf" aria-labelledby={`shelf-${item.id}`}>
+          <div className="cs-shelf__head">
+            <div>
+              <h2 id={`shelf-${item.id}`} className="cs-h2">
+                {item.label}
+              </h2>
+              <p className="cs-shelf__blurb">{item.blurb}</p>
+            </div>
+            <Button variant="quiet" size="sm" onClick={() => onSelect(item.id)}>
+              Only {item.label.toLowerCase()}
+            </Button>
+          </div>
+          <CardGrid entries={catalog.filter((entry) => entry.category === item.id)} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function FilteredShelf({ entries, categoryId }: { entries: CatalogEntry[]; categoryId: CategoryId | "all" }) {
+  const active = categories.find((item) => item.id === categoryId);
+  return (
+    <section className="cs-shelf" aria-labelledby="shelf-results">
+      <div className="cs-shelf__head">
+        <div>
+          <h2 id="shelf-results" className="cs-h2">
+            {active ? active.label : "Matching instruments"}
+          </h2>
+          <p className="cs-shelf__blurb">{active ? active.blurb : `${entries.length} found across the shelf.`}</p>
+        </div>
+        <Link href="/" className="pz-btn" data-variant="quiet" data-size="sm">
+          Back to every shelf
+        </Link>
+      </div>
+      <CardGrid entries={entries} showCategory={!active} />
+    </section>
+  );
+}
+
+function CardGrid({ entries, showCategory = false }: { entries: CatalogEntry[]; showCategory?: boolean }) {
+  return (
+    <ul className="cs-grid">
+      {entries.map((entry) => (
+        <li key={entry.slug} id={entry.slug} className="cs-grid__item">
+          <InstrumentCard entry={entry} showCategory={showCategory} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Chip({
+  isPressed,
+  count,
   onClick,
   children,
 }: {
-  pressed: boolean;
+  isPressed: boolean;
+  count: number;
   onClick: () => void;
-  children: ReactNode;
+  children: React.ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={onClick}
-      className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
-        pressed
-          ? "bg-[#1d1a16] text-[#f4efe6] dark:bg-[#f4efe6] dark:text-[#1d1a16]"
-          : "border border-[#e4dcd0] text-[#1d1a16] hover:border-[#b5522a] dark:border-[#34302a] dark:text-[#f4efe6] dark:hover:border-[#e7a36f]"
-      }`}
-    >
+    <button type="button" aria-pressed={isPressed} onClick={onClick} className="cs-chip">
       {children}
+      <span className="cs-chip__count">{count}</span>
     </button>
   );
 }
