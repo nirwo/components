@@ -1,0 +1,139 @@
+.pzp-light-hero {
+  padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px);
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-ground);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+}
+.pzp-light-eyebrow {
+  margin: 0;
+  font: 600 0.8125rem/1.2 var(--pz-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pz-ink-soft);
+}
+.pzp-light-headline {
+  max-inline-size: 16ch;
+  margin: 12px 0 0;
+  font: 700 clamp(2rem, 5.5vw, 3.5rem) / 1.02 var(--pz-font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.pzp-light-lede {
+  max-inline-size: 46ch;
+  margin: 16px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--pz-ink-soft);
+}
+.pzp-light-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 28px;
+}
+.pzp-light-stack {
+  display: grid;
+  gap: 14px;
+  justify-items: stretch;
+}
+.pzp-light-export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+}
+.pzp-light-title {
+  margin: 0;
+  font: 700 1.0625rem/1.25 var(--pz-font-display);
+  letter-spacing: -0.01em;
+}
+.pzp-light-meta {
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--pz-ink-soft);
+}
+.pzp-light-pill {
+  --pz-beam-radius: var(--pz-radius-pill);
+  justify-self: start;
+}
+.pzp-light-pill__text {
+  display: block;
+  padding: 10px 18px;
+  font: 600 0.875rem/1.2 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+}
+.pzp-light-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-block-size: 180px;
+  padding: 24px;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-sunken);
+}
+.pzp-light-field[data-layout="column"] {
+  flex-direction: column;
+  gap: 16px;
+}
+.pzp-light-anchor {
+  position: relative;
+  display: inline-flex;
+}
+.pzp-light-card {
+  max-inline-size: 340px;
+  margin-inline: auto;
+}
+.pzp-light-episode {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 18px;
+}
+.pzp-light-episode .pz-btn {
+  margin-block-start: 12px;
+}
+.pzp-light-cover {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  margin-block-end: 12px;
+  border-radius: var(--pz-radius-control);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--pz-primary) 30%, var(--pz-sunken)),
+    color-mix(in oklch, var(--pz-spark) 30%, var(--pz-sunken))
+  );
+  font: 700 3rem/1 var(--pz-font-display);
+  letter-spacing: -0.04em;
+}
+.pzp-light-stats {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+.pzp-light-stats__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block-end: 10px;
+  border-block-end: 1.5px solid var(--pz-line);
+}
+.pzp-light-stats__row dt {
+  font-size: 0.9375rem;
+  color: var(--pz-ink-soft);
+}
+.pzp-light-stats__row dd {
+  margin: 0;
+  font: 700 1.0625rem/1.2 var(--pz-font-display);
+  font-variant-numeric: tabular-nums;
+}
+.pzp-light-eyebrow + .pzp-light-title {
+  margin-block-start: 8px;
+}

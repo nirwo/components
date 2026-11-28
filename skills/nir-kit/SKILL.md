@@ -1,6 +1,6 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (95 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
@@ -162,6 +162,7 @@ Read the API file for a group before using its components. Props are specific (f
 | Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
+| Motion (React only) | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
 
 Each API file starts with a linked list of its source files, then for each one: what the
 component is for, its props type and default values, whether it is a client component, and its
@@ -184,6 +185,34 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
   Textarea, with `Stepper` for a multi-step flow and `OtpInput` for verification.
 - **Empty, loading and result states:** EmptyState, Skeleton, Spinner, Alert, toasts.
 
+### Motion
+
+The motion group exists in the React build only so far. In Vue, Astro, custom elements and plain
+HTML, say so and leave the animation out rather than hand-roll it.
+
+Motion is seasoning. A page where everything moves has no emphasis left, the same way spark
+everywhere has none. Per page, pick at most one hero moment (`SplitText` on the headline, or an
+`Aurora` behind it, not both shouting), let `Reveal` bring sections in quietly, and keep the rest
+still.
+
+- **Entrances:** `Reveal` for sections and cards as they scroll in (`stagger` for a row of cards);
+  `SplitText` for one headline per page, never body text.
+- **Numbers and words:** `Odometer` for a figure that changes (a price on a billing switch, a
+  live count); `RotatingWords` for one slot in one sentence.
+- **Lists that change:** `AnimatedList` when items are added, removed or reordered by the user.
+- **Light:** `Aurora` behind a hero; `BeamBorder` on the single card that deserves attention (the
+  recommended plan, a job in progress), never on several at once.
+- **Pointer:** `Magnetic` on the one primary call to action; `TiltCard` for a showpiece card;
+  `FlipCard` when a card has a second side worth reading.
+- **Celebration:** `ConfettiBurst` for a real achievement the user caused (published, paid), once.
+- **Scroll:** `ScrollProgress` on long reading pages; `StickyStory` to walk through a product in
+  steps; `Carousel` for peers of equal weight (testimonials, screenshots); `Parallax` for depth in
+  a hero image, with small speeds.
+
+Every motion component already stops under reduced motion, keeps its content readable without
+script and can be paused where it loops. Do not add wrappers that undo that, and do not animate
+anything a user must read to complete a task.
+
 ### Similar components, different jobs
 
 - `Alert` sits in the page next to what it is about; `Banner` is one page-wide announcement; a
@@ -197,6 +226,10 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
 - `Badge` is a status label; `Tag` is something the user applied and can remove.
 - `Accordion` is general; `FaqSection` is the full section with heading.
 - `CompareSlider` is a before/after image divider; `ComparisonTable` is features by plan.
+- `Marquee` scrolls logos or short labels endlessly; `Carousel` is slides a person steps through.
+- `SpotlightSurface` lights a panel under the pointer; `TiltCard` tilts the card itself; `Magnetic`
+  moves a single control.
+- `Reveal` hides nothing from a page whose script fails; never hand-roll `opacity: 0` entrances.
 
 ## 5. Working examples
 

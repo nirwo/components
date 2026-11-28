@@ -4,6 +4,9 @@ import type { ReactNode } from "react";
 
 import { DisplayDemo } from "./demos/DisplayDemo";
 import { FormsDemo } from "./demos/FormsDemo";
+import { MotionEntranceDemo } from "./demos/MotionEntranceDemo";
+import { MotionLightDemo } from "./demos/MotionLightDemo";
+import { MotionScrollDemo } from "./demos/MotionScrollDemo";
 import { NavigationDemo } from "./demos/NavigationDemo";
 import { OverlaysDemo } from "./demos/OverlaysDemo";
 import { SectionsDemo } from "./demos/SectionsDemo";
@@ -16,6 +19,9 @@ const GROUPS: ReadonlyArray<{ id: string; title: string; demo: ReactNode }> = [
   { id: "display", title: "Data display", demo: <DisplayDemo /> },
   { id: "widgets", title: "Dashboard widgets", demo: <WidgetsDemo /> },
   { id: "sections", title: "Website sections", demo: <SectionsDemo /> },
+  { id: "motion-entrance", title: "Motion: entrances and text", demo: <MotionEntranceDemo /> },
+  { id: "motion-light", title: "Motion: light and pointer", demo: <MotionLightDemo /> },
+  { id: "motion-scroll", title: "Motion: scroll and sequence", demo: <MotionScrollDemo /> },
 ];
 
 /** Every component group, each under its own heading, with a jump list on top. */
