@@ -8,8 +8,13 @@ behaviour React state provided.
 ## Set up
 
 ```bash
-node <kit>/skills/nir-kit/scripts/add-prism.mjs <project>/assets/prism --html
+mkdir -p <project>/assets/prism
+cp <kit>/prebuilt/prism.css <project>/assets/prism/prism.css
+cp -R <kit>/packages/html/src <project>/assets/prism/js
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` (tokens and every component, no bundler needed) and a `js/`
 folder. Then in every page:

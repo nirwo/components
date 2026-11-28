@@ -9,8 +9,14 @@ choose plain HTML instead when the page must work before any script loads.
 ## Set up
 
 ```bash
-node <kit>/skills/nir-kit/scripts/add-prism.mjs <project>/assets/prism --elements
+mkdir -p <project>/assets/prism/html <project>/assets/prism/elements
+cp <kit>/prebuilt/prism.css <project>/assets/prism/prism.css
+cp -R <kit>/packages/html/src <project>/assets/prism/html/src
+cp -R <kit>/packages/elements/src <project>/assets/prism/elements/src
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` plus `elements/src/` and `html/src/` (the elements reuse
 the plain HTML behaviours, so keep both folders together). Then in every page:

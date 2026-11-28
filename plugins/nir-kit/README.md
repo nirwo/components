@@ -21,10 +21,11 @@ In Claude Code 2.1.275 or later:
 Instructions and reference pages only. The components themselves live in the public repository
 <https://github.com/nirwo/components>. The first time the skill is used in a project, Claude
 tells you it will download that repository into `~/.cache/nir-kit` with `git clone`, then copies
-the build your project needs into the project. Nothing is installed from npm, and the copied
-files have no link back to the cache, so the project deploys anywhere.
+the build your project needs into the project. Nothing from the repository is run and nothing is
+installed from npm; the skill only copies files. The copies have no link back to the cache, so
+the project deploys anywhere.
 
-Requirements: git, and Node 18 or later for the copy script.
+Requirements: git.
 
 ## Use
 
