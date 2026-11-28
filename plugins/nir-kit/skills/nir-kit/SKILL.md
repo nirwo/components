@@ -16,12 +16,25 @@ where it is before anything else:
 
 - **This skill sits inside the repository.** If `<this-skill>/../../packages/react/src` exists,
   `<kit>` is that folder two levels above the skill folder. Use it; fetch nothing.
-- **This skill was installed as a plugin.** Use `~/.cache/nir-kit` if it already holds the kit.
-  Otherwise tell the user that the kit will be downloaded from
-  `https://github.com/nirwo/components` into that folder, then get it with
-  `git clone --depth 1 https://github.com/nirwo/components ~/.cache/nir-kit`. To pick up newer
-  components later, `git -C ~/.cache/nir-kit pull --ff-only`. This needs git only. Nothing is
-  installed from npm and nothing from the kit is run: the skill only copies files out of it.
+- **This skill was installed as a plugin.** The kit is pinned to one reviewed version:
+  commit `76c72ba996594437b19ae18a7a44734059f6ccda` of `https://github.com/nirwo/components`, whose GitHub archive has the
+  SHA-256 checksum `a5312a417ae4531ebdfcffb54c8d488bdc87a1eb632332de413d5f3687156dc9`. `<kit>` is `~/.cache/nir-kit/76c72ba`. If that folder already holds
+  `packages/react/src`, use it and fetch nothing. Otherwise tell the user that this exact version
+  of the kit will be downloaded from GitHub into that folder and checked against the checksum,
+  then run:
+
+  ```bash
+  mkdir -p ~/.cache/nir-kit && cd ~/.cache/nir-kit
+  curl -fsSL -o kit-76c72ba.tar.gz https://github.com/nirwo/components/archive/76c72ba996594437b19ae18a7a44734059f6ccda.tar.gz
+  echo "a5312a417ae4531ebdfcffb54c8d488bdc87a1eb632332de413d5f3687156dc9  kit-76c72ba.tar.gz" | shasum -a 256 -c -
+  tar -xzf kit-76c72ba.tar.gz && mv components-76c72ba996594437b19ae18a7a44734059f6ccda 76c72ba && rm kit-76c72ba.tar.gz
+  ```
+
+  Where `shasum` is missing, `sha256sum -c -` takes the same line. If the check fails, delete
+  the download, stop and tell the user; never use a copy that did not match. Do not fetch any
+  other version, branch or `main`: a newer kit arrives only with a newer version of this plugin,
+  which pins a new commit and checksum. This needs curl, tar and shasum. Nothing is installed
+  from npm and nothing from the kit is run: the skill only copies files out of it.
 
 The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
 `<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
@@ -273,4 +286,5 @@ Say so rather than working around these silently:
   from the right and bottom edges.
 - Dismissing a `Banner` drops keyboard focus to the page.
 - There are no automated tests, and right-to-left layouts, Firefox and Safari were not checked.
-- A copied kit does not update itself. Update `<kit>` (see section 0), then copy again.
+- A copied kit does not update itself. A newer kit comes with a newer plugin version (see
+  section 0); copy again from its `<kit>`.
