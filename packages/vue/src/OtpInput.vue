@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+
 const DEFAULT_LENGTH = 6;
 const NOT_DIGIT = /\D/g;
 const NOT_ALPHANUMERIC = /[^a-z0-9]/gi;
@@ -24,6 +26,8 @@ const props = withDefaults(
     /** Form field name. When set, the whole code is submitted in a hidden input of this name. */
     name?: string;
     isDisabled?: boolean;
+    /** The code, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: string;
   }>(),
   { length: DEFAULT_LENGTH, isAlphanumeric: false, isDisabled: false },
 );
@@ -31,15 +35,16 @@ const props = withDefaults(
 const emit = defineEmits<{
   /** Fired once every box is filled. */
   complete: [code: string];
+  /** A character was typed, pasted or removed. */
+  "update:modelValue": [code: string];
 }>();
 
-const model = defineModel<string>();
 const id = useId();
 const row = ref<HTMLElement | null>(null);
-const inner = ref(props.defaultValue ?? "");
+const model = useControlled(() => props.modelValue, props.defaultValue ?? "", (next) => emit("update:modelValue", next));
 
 const clean = (text: string) => text.replace(props.isAlphanumeric ? NOT_ALPHANUMERIC : NOT_DIGIT, "").toUpperCase();
-const current = computed(() => clean(model.value ?? inner.value).slice(0, props.length));
+const current = computed(() => clean(model.value).slice(0, props.length));
 const note = computed(() => props.error ?? props.hint);
 const noteId = computed(() => (note.value ? `${id}-note` : undefined));
 
@@ -48,7 +53,6 @@ const focusBox = (index: number) => boxes()[Math.max(0, Math.min(index, props.le
 
 function commit(next: string, focusIndex: number) {
   const hasChanged = next !== current.value;
-  inner.value = next;
   focusBox(focusIndex);
   if (!hasChanged) return;
   model.value = next;

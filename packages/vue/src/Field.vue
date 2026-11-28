@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useNativeSync } from "./composables/useNativeSync";
 import { controlAttrs, describedBy, invalidState, rootAttrs } from "./lib/attrs";
 
@@ -20,12 +21,16 @@ const props = defineProps<{
   id?: string;
   /** Text at first when `v-model` is not bound. */
   defaultValue?: string;
+  /** The text, as bound by `v-model`. While it is bound it is always what shows. */
+  modelValue?: string;
 }>();
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** The text was edited. */
+  "update:modelValue": [text: string];
+}>();
 const autoId = useId();
-const inner = ref(props.defaultValue ?? "");
-const text = computed(() => model.value ?? inner.value);
+const text = useControlled(() => props.modelValue, props.defaultValue ?? "", (next) => emit("update:modelValue", next));
 const control = ref<HTMLInputElement | null>(null);
 const resync = useNativeSync(control, () => text.value);
 const inputId = computed(() => props.id ?? autoId);
@@ -33,9 +38,7 @@ const note = computed(() => props.error ?? props.hint);
 const noteId = computed(() => (note.value ? `${inputId.value}-note` : undefined));
 
 function onInput(event: Event) {
-  const next = (event.target as HTMLInputElement).value;
-  inner.value = next;
-  model.value = next;
+  text.value = (event.target as HTMLInputElement).value;
   resync();
 }
 </script>

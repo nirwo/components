@@ -77,7 +77,7 @@ No slots or emits. Same as React.
 
 v-model: `v-model:is-paused` (`boolean`), optional. The slot is a button: a press toggles the
 pause. It also holds while hovered, focused from the keyboard, off-screen or in a hidden tab.
-Bound one-way (`:is-paused="true"`), the prop is what shows: a press only emits `update:isPaused`.
+A bound value always wins: user input only emits `update:isPaused`, and what shows changes only when the parent changes the value.
 Differs from React: `isPaused` + `onPausedChange` became `v-model:is-paused` (`update:isPaused`).
 
 ## `AnimatedList`

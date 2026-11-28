@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useNativeSync } from "./composables/useNativeSync";
 
 const DEFAULT_MAX = 5;
@@ -22,15 +23,20 @@ const props = withDefaults(
     isReadOnly?: boolean;
     /** Form field name. Generated when omitted. */
     name?: string;
+    /** The score, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: number;
   }>(),
   { max: DEFAULT_MAX, isReadOnly: false },
 );
 
-const model = defineModel<number>();
+const emit = defineEmits<{
+  /** A score was chosen. */
+  "update:modelValue": [score: number];
+}>();
 const autoName = useId();
-const inner = ref(props.defaultValue ?? 0);
+const model = useControlled(() => props.modelValue, props.defaultValue ?? 0, (next) => emit("update:modelValue", next));
 
-const current = computed(() => Math.min(props.max, Math.max(0, model.value ?? inner.value)));
+const current = computed(() => Math.min(props.max, Math.max(0, model.value)));
 const group = ref<HTMLElement | null>(null);
 const resync = useNativeSync(group, (radio) => radio.value === String(current.value));
 const fillStyle = computed(() => ({ "--pz-rating-fill": `${(current.value / props.max) * PERCENT}%` }));
@@ -39,7 +45,6 @@ const summary = computed(() => (current.value > 0 ? `${current.value} of ${props
 const starWord = (count: number) => (count === 1 ? "star" : "stars");
 
 function choose(next: number) {
-  inner.value = next;
   model.value = next;
   resync();
 }

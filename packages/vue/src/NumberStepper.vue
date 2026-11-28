@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useAttrs, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
 import { controlAttrs, describedBy, hasFlag, invalidState, rootAttrs } from "./lib/attrs";
 
 defineOptions({ inheritAttrs: false });
@@ -27,11 +29,16 @@ const props = withDefaults(
     isDisabled?: boolean;
     /** Id of the `<input>`. Generated when omitted. */
     id?: string;
+    /** The number, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: number;
   }>(),
   { min: 0, max: Number.MAX_SAFE_INTEGER, step: 1, isDisabled: false },
 );
 
-const model = defineModel<number>();
+const emit = defineEmits<{
+  /** A usable number inside the range was typed or stepped to. */
+  "update:modelValue": [value: number];
+}>();
 const attrs = useAttrs();
 const autoId = useId();
 const inputId = computed(() => props.id ?? autoId);
@@ -46,20 +53,22 @@ function tidy(raw: number): number {
   return Number(clamped.toFixed(decimals.value));
 }
 
-const inner = ref(tidy(props.defaultValue ?? props.min));
+const current = useControlled(() => props.modelValue, tidy(props.defaultValue ?? props.min), (next) => emit("update:modelValue", next));
 /** What the user is mid-way through typing; null when the box mirrors the committed value. */
 const draft = ref<string | null>(null);
 
-const current = computed(() => model.value ?? inner.value);
+const control = ref<HTMLInputElement | null>(null);
+/** Leaves the box alone while it already reads as the committed number, e.g. "5.0" for 5. */
+const resync = useNativeSync(control, (box) =>
+  Number(box.value) === current.value ? undefined : String(current.value),
+);
 const note = computed(() => props.error ?? props.hint);
 const noteId = computed(() => (note.value ? `${inputId.value}-note` : undefined));
 
 function commit(raw: number) {
-  const next = tidy(raw);
-  const hasChanged = next !== current.value;
-  inner.value = next;
   draft.value = null;
-  if (hasChanged) model.value = next;
+  current.value = tidy(raw);
+  resync();
 }
 
 function onType(event: Event) {
@@ -92,6 +101,7 @@ function onBlur(event: Event) {
       </button>
       <input
         :id="inputId"
+        ref="control"
         class="pz-numstep__input"
         type="number"
         :inputmode="decimals > 0 ? 'decimal' : 'numeric'"

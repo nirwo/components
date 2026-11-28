@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useId, watch } from "vue";
+import { computed, nextTick, onMounted, ref, useId, watch } from "vue";
 
 import CarouselControls from "./CarouselControls.vue";
 import CarouselDots from "./CarouselDots.vue";
@@ -30,9 +30,10 @@ const emit = defineEmits<{ "update:modelValue": [index: number] }>();
 const root = ref<HTMLElement | null>(null);
 const viewportId = useId();
 const count = computed(() => props.slides.length);
-const { viewport, index, perView, isReady, goTo } = useSnapCarousel(count, (settled) =>
-  emit("update:modelValue", settled),
-);
+const { viewport, index, perView, isReady, goTo } = useSnapCarousel(count, (settled) => {
+  emit("update:modelValue", settled);
+  void nextTick(() => returnToBound(settled));
+});
 /** The furthest the leading slide can go: the last position that still fills the view. */
 const last = computed(() => Math.max(0, count.value - perView.value));
 const current = computed(() => Math.min(index.value, last.value));
@@ -60,6 +61,11 @@ function steerByKey(event: KeyboardEvent) {
   if (target === null) return;
   event.preventDefault();
   goTo(target);
+}
+
+/** A bound index the parent did not move is still where the carousel belongs: scroll back to it. */
+function returnToBound(settled: number) {
+  if (props.modelValue !== undefined && props.modelValue !== settled) goTo(props.modelValue);
 }
 
 onMounted(() => {

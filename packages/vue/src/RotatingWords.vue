@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useIsOnScreen } from "./composables/useIsOnScreen";
 import { usePrefersReducedMotion } from "./composables/usePrefersReducedMotion";
 
@@ -52,13 +53,12 @@ const root = ref<HTMLElement | null>(null);
 const slot = ref<HTMLButtonElement | null>(null);
 const index = ref(0);
 const hasRolled = ref(false);
-const inner = ref(props.defaultIsPaused);
 const isHovered = ref(false);
 const isKeyboardFocused = ref(false);
 const isOnScreen = useIsOnScreen(root);
 const isReduced = usePrefersReducedMotion();
 
-const isHeld = computed(() => props.isPaused ?? inner.value);
+const isHeld = useControlled(() => props.isPaused, props.defaultIsPaused, (next) => emit("update:isPaused", next));
 const count = computed(() => props.words.length);
 const isEngaged = computed(() => isHovered.value || isKeyboardFocused.value);
 const isRunning = computed(
@@ -83,9 +83,7 @@ function onPress() {
     showNext();
     return;
   }
-  const next = !isHeld.value;
-  if (props.isPaused === undefined) inner.value = next;
-  emit("update:isPaused", next);
+  isHeld.value = !isHeld.value;
 }
 
 function onFocus(event: FocusEvent) {

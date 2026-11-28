@@ -86,8 +86,8 @@ const showToast = useToast();
 | `title` | `string` | required | Heading of the sheet; also names the dialog. |
 | `closeLabel` | `string` | `"Close"` | Accessible name of the close button. |
 
-- v-model: `v-model:open` (`boolean`, default `false`). Set to false by the close button, Escape and a
-  click on the backdrop.
+- v-model: `v-model:open` (`boolean`, default `false`). Asked to be false by the close button, Escape and a
+  click on the backdrop. A bound value always wins: user input only emits `update:open`, and what shows changes only when the parent changes the value.
 - Emits: `close` (no payload) on every close of the native dialog, including after you set `open` to false.
 - Slots: default (body), `footer`.
 - Focus moves into the drawer and returns to the opener, as the native `<dialog>` does.

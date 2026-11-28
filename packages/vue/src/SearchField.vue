@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
 import { controlAttrs, rootAttrs } from "./lib/attrs";
 
 defineOptions({ inheritAttrs: false });
@@ -21,21 +23,26 @@ const props = withDefaults(
     shortcut?: string;
     /** Id of the `<input>`. Generated when omitted. */
     id?: string;
+    /** The query, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: string;
   }>(),
   { isLabelHidden: false },
 );
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** The query was edited or cleared. */
+  "update:modelValue": [query: string];
+}>();
 const autoId = useId();
 const input = ref<HTMLInputElement | null>(null);
-const inner = ref(props.defaultValue ?? "");
 
 const inputId = computed(() => props.id ?? autoId);
-const current = computed(() => model.value ?? inner.value);
+const current = useControlled(() => props.modelValue, props.defaultValue ?? "", (next) => emit("update:modelValue", next));
+const resync = useNativeSync(input, () => current.value);
 
 function update(next: string) {
-  inner.value = next;
-  model.value = next;
+  current.value = next;
+  resync();
 }
 
 function clear() {

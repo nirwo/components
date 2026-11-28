@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends string">
-import { computed, ref, shallowRef, useId } from "vue";
+import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useNativeSync } from "./composables/useNativeSync";
 import type { RadioCardOption } from "./types/forms";
 
@@ -16,20 +17,27 @@ const props = defineProps<{
   hint?: string;
   /** Form field name. Generated when omitted. */
   name?: string;
+  /** The selected value, as bound by `v-model`. While it is bound it is always what shows. */
+  modelValue?: T;
 }>();
 
-const model = defineModel<T>();
+const emit = defineEmits<{
+  /** A card was chosen. */
+  "update:modelValue": [value: T];
+}>();
 const autoId = useId();
-const inner = shallowRef<T | undefined>(props.defaultValue);
 
-const selected = computed(() => model.value ?? inner.value);
+const selected = useControlled(
+  () => props.modelValue,
+  props.defaultValue,
+  (next: T) => emit("update:modelValue", next),
+);
 const group = ref<HTMLElement | null>(null);
 const resync = useNativeSync(group, (radio) => radio.value === selected.value);
 const hintId = computed(() => (props.hint ? `${autoId}-hint` : undefined));
 
 function choose(next: T) {
-  inner.value = next;
-  model.value = next;
+  selected.value = next;
   resync();
 }
 </script>

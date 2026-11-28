@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, useId, watch } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { controlAttrs, describedBy, invalidState, rootAttrs } from "./lib/attrs";
 import type { SelectOption } from "./types/forms";
 
@@ -24,15 +25,23 @@ const props = defineProps<{
   defaultValue?: string;
   /** Id of the `<select>`. Generated when omitted. */
   id?: string;
+  /** The selected value, as bound by `v-model`. While it is bound it is always what shows. */
+  modelValue?: string;
 }>();
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** An option was picked. */
+  "update:modelValue": [value: string];
+}>();
 const autoId = useId();
 const control = ref<HTMLSelectElement | null>(null);
-const inner = ref(props.defaultValue ?? (props.placeholder ? "" : undefined));
 
 const selectId = computed(() => props.id ?? autoId);
-const current = computed(() => model.value ?? inner.value);
+const current = useControlled(
+  () => props.modelValue,
+  props.defaultValue ?? (props.placeholder ? "" : undefined),
+  (next: string) => emit("update:modelValue", next),
+);
 const note = computed(() => props.error ?? props.hint);
 const noteId = computed(() => (note.value ? `${selectId.value}-note` : undefined));
 
@@ -42,9 +51,7 @@ function syncControl() {
 }
 
 function onChange(event: Event) {
-  const next = (event.target as HTMLSelectElement).value;
-  inner.value = next;
-  model.value = next;
+  current.value = (event.target as HTMLSelectElement).value;
   // A parent that binds the value one-way may not accept the change: show what the model holds.
   void nextTick(syncControl);
 }

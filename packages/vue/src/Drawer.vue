@@ -2,6 +2,7 @@
 import { ref, useId } from "vue";
 
 import OverlayPartsClose from "./OverlayPartsClose.vue";
+import { useControlled } from "./composables/useControlled";
 import { useModal } from "./composables/useModal";
 
 /**
@@ -9,29 +10,34 @@ import { useModal } from "./composables/useModal";
  * Bind `v-model:open` to open and close it. Slots: default (the body) and `footer` (actions
  * pinned to the bottom edge).
  */
-withDefaults(
+const props = withDefaults(
   defineProps<{
     title: string;
     /** Accessible name of the close button. */
     closeLabel?: string;
+    /** Whether it is open, as bound by `v-model:open`. While it is bound it is always what shows. */
+    open?: boolean;
   }>(),
-  { closeLabel: "Close" },
+  { closeLabel: "Close", open: undefined },
 );
 
 const emit = defineEmits<{
   /** Fired when the drawer closes: close button, Escape, a click outside it, or `open` set to false. */
   close: [];
+  /** It closed by itself (close button, Escape, a click outside it) and asks for `open` to follow. */
+  "update:open": [isOpen: boolean];
 }>();
 
-const isOpen = defineModel<boolean>("open", { default: false });
+const isOpen = useControlled(() => props.open, false, (next) => emit("update:open", next));
 const dialog = ref<HTMLDialogElement | null>(null);
 const titleId = useId();
 
-useModal(dialog, () => isOpen.value);
+const resync = useModal(dialog, () => isOpen.value);
 
 function onNativeClose() {
   isOpen.value = false;
   emit("close");
+  resync();
 }
 
 // The dialog has no padding, so a click that lands on the element itself is a click on the backdrop.

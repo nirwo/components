@@ -207,10 +207,9 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
 
 ### Motion
 
-The motion group exists in React, Vue, Astro and plain HTML. It is not in the custom elements
-build yet: there, use the plain HTML motion recipes inside the page, or leave the animation out
-and say so. Per-build docs are `<kit>/packages/vue/docs/motion-*.md`,
-`<kit>/packages/astro/docs/motion-*.md` and the recipes `<kit>/packages/html/recipes/motion-*.html`.
+The motion group exists in every build. Per-build docs: `<kit>/packages/vue/docs/motion-*.md`,
+`<kit>/packages/astro/docs/motion-*.md`, `<kit>/packages/elements/docs/motion-*.md` and the recipes
+`<kit>/packages/html/recipes/motion-*.html`.
 
 Motion is seasoning. A page where everything moves has no emphasis left, the same way spark
 everywhere has none. Per page, pick at most one hero moment (`SplitText` on the headline, or an

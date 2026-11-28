@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
 import { controlAttrs, describedBy, invalidState, rootAttrs } from "./lib/attrs";
 
 /** Screen readers hear the remaining count only once it drops to this many characters. */
@@ -27,16 +29,22 @@ const props = withDefaults(
     rows?: number | string;
     /** Id of the `<textarea>`. Generated when omitted. */
     id?: string;
+    /** The text, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: string;
   }>(),
   { rows: DEFAULT_ROWS },
 );
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** The text was edited. */
+  "update:modelValue": [text: string];
+}>();
 const autoId = useId();
-const inner = ref(props.defaultValue ?? "");
 
 const areaId = computed(() => props.id ?? autoId);
-const current = computed(() => model.value ?? inner.value);
+const current = useControlled(() => props.modelValue, props.defaultValue ?? "", (next) => emit("update:modelValue", next));
+const control = ref<HTMLTextAreaElement | null>(null);
+const resync = useNativeSync(control, () => current.value);
 const note = computed(() => props.error ?? props.hint);
 const noteId = computed(() => (note.value ? `${areaId.value}-note` : undefined));
 const limit = computed(() => (props.maxlength === undefined ? undefined : Number(props.maxlength)));
@@ -44,9 +52,8 @@ const remaining = computed(() => (limit.value === undefined ? 0 : limit.value - 
 const shouldAnnounce = computed(() => limit.value !== undefined && remaining.value <= ANNOUNCE_REMAINING_FROM);
 
 function onInput(event: Event) {
-  const next = (event.target as HTMLTextAreaElement).value;
-  inner.value = next;
-  model.value = next;
+  current.value = (event.target as HTMLTextAreaElement).value;
+  resync();
 }
 </script>
 
@@ -55,6 +62,7 @@ function onInput(event: Event) {
     <label class="pz-label" :for="areaId">{{ label }}</label>
     <textarea
       :id="areaId"
+      ref="control"
       class="pz-textarea__input"
       dir="auto"
       :rows="rows"

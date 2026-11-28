@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useStrandedFocus } from "./composables/useStrandedFocus";
 
 import type { FlipCardSide } from "./types/motion-light";
@@ -31,8 +32,7 @@ const emit = defineEmits<{
   /** One of the card's buttons was pressed; `true` asks for the back. */
   "update:isFlipped": [isFlipped: boolean];
 }>();
-const inner = ref(props.defaultFlipped);
-const isFlipped = computed(() => props.isFlipped ?? inner.value);
+const isFlipped = useControlled(() => props.isFlipped, props.defaultFlipped, (next) => emit("update:isFlipped", next));
 const root = ref<HTMLElement | null>(null);
 const takeStrandedFocus = useStrandedFocus(root);
 
@@ -48,9 +48,7 @@ const faces = computed<ReadonlyArray<{ side: FlipCardSide; isShown: boolean; lab
 ]);
 
 function flip() {
-  const next = !isFlipped.value;
-  if (props.isFlipped === undefined) inner.value = next;
-  emit("update:isFlipped", next);
+  isFlipped.value = !isFlipped.value;
 }
 
 // Nothing is remembered between flips: focus moves only when the face holding it has just gone inert.

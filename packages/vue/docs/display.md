@@ -37,7 +37,7 @@ const sort = ref<DataTableSort | null>(null);
 | `defaultSort` | `DataTableSort \| null` | `null` | First sort when `v-model:sort` is not bound. |
 | `emptyMessage` | `string` | `"Nothing to show yet."` | Shown when there are no rows. |
 
-- v-model: `v-model:sort` (`DataTableSort | null`, `{ columnId, direction }`). Optional.
+- v-model: `v-model:sort` (`DataTableSort | null`, `{ columnId, direction }`). Optional. A bound value always wins: user input only emits `update:sort`, and what shows changes only when the parent changes the value.
 - Emits: `update:sort` with the new `DataTableSort`.
 - Slots: `cell-<column id>`, receives `{ row, column }`. It wins over the column's `cell`.
 - Differs from React: `cell` returns text (`string | number`) and is optional; rich cells are
@@ -130,7 +130,7 @@ No v-model, emits or slots. Same as React.
 | `afterLabel` | `string` | `"After"` | Tag on the end side. |
 | `defaultValue` | `number` | `50` | First position when `v-model` is not bound. |
 
-- v-model: `number`, 0 to 100, how much of the "before" side shows. Optional.
+- v-model: `number`, 0 to 100, how much of the "before" side shows. Optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Emits: `update:modelValue` with the new number.
 - Slots: `before`, `after` (`after` sets the height).
 - Differs from React: `before` / `after` are slots; `value` / `onValueChange` are `v-model`.

@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="Row">
-import { computed, ref, useId } from "vue";
+import { computed, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { nextSort, sortRows } from "./lib/display-sort";
 import type { DataTableColumn, DataTableSort, DataTableSortDirection } from "./types/display";
 
@@ -21,16 +22,24 @@ const props = withDefaults(
     defaultSort?: DataTableSort | null;
     /** Shown in place of rows when there are none. */
     emptyMessage?: string;
+    /** The sort, as bound by `v-model:sort`; `null` is no sort. While it is bound it is always what shows. */
+    sort?: DataTableSort | null;
   }>(),
   { isCaptionHidden: false, defaultSort: null, emptyMessage: "Nothing to show yet." },
 );
 
 defineSlots<{ [name: `cell-${string}`]: (slotProps: { row: Row; column: DataTableColumn<Row> }) => unknown }>();
 
-const model = defineModel<DataTableSort | null>("sort");
+const emit = defineEmits<{
+  /** A sortable column's header was pressed. */
+  "update:sort": [sort: DataTableSort | null];
+}>();
 const captionId = useId();
-const inner = ref<DataTableSort | null>(props.defaultSort);
-const active = computed(() => (model.value === undefined ? inner.value : model.value));
+const active = useControlled<DataTableSort | null>(
+  () => props.sort,
+  props.defaultSort,
+  (next) => emit("update:sort", next),
+);
 const sorted = computed(() => sortRows(props.rows, props.columns, active.value));
 
 function directionOf(column: DataTableColumn<Row>): DataTableSortDirection | undefined {
@@ -42,9 +51,7 @@ function ariaSort(column: DataTableColumn<Row>): DataTableSortDirection | "none"
 }
 
 function toggleSort(columnId: string) {
-  const next = nextSort(active.value, columnId);
-  inner.value = next;
-  model.value = next;
+  active.value = nextSort(active.value, columnId);
 }
 
 /** An empty attribute when the flag is on, no attribute when it is off. */

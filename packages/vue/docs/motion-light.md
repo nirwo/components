@@ -75,7 +75,7 @@ Slots: default. Mouse and pen only; keyboard focus inside gives a small static l
 | `defaultFlipped` | `boolean` | `false` | Side shown at first when `v-model:is-flipped` is not bound. |
 
 v-model: `v-model:is-flipped` (`boolean`), optional. Emits: `update:isFlipped` with the new
-value. Bound one-way (`:is-flipped="false"`), the prop is what shows and a press only emits. Slots: `#front`, `#back`. The hidden face is `inert`; when a flip hides the face holding
+value. A bound value always wins: user input only emits `update:isFlipped`, and what shows changes only when the parent changes the value. Slots: `#front`, `#back`. The hidden face is `inert`; when a flip hides the face holding
 keyboard focus, focus moves to the other face's button, whoever asked for the flip.
 Differs from React: `front` / `back` are slots, and `isFlipped` + `onFlippedChange` are the model.
 

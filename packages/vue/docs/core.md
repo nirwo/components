@@ -77,7 +77,7 @@ Slots: default.
 | `id` | `string` | generated | Id of the input. |
 | `defaultValue` | `string` | `""` | Text at first when `v-model` is not bound. |
 
-v-model: the text (`string`), optional. `class` and `style` go to the wrapper; every other
+v-model: the text (`string`), optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. `class` and `style` go to the wrapper; every other
 attribute and listener (`type`, `name`, `placeholder`, `required`, `@blur`) goes to the input.
 Differs from React: `value` / `onChange` become `v-model`.
 
@@ -92,7 +92,7 @@ Differs from React: `value` / `onChange` become `v-model`.
 | `label` | `string` | required | Visible label. |
 | `defaultChecked` | `boolean` | `false` | Checked at first when `v-model` is not bound. |
 
-v-model: checked (`boolean`), optional. `class` and `style` go to the label; other attributes
+v-model: checked (`boolean`), optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. `class` and `style` go to the label; other attributes
 (`name`, `disabled`) go to the input. Differs from React: `checked` / `onChange` become `v-model`.
 
 ## `Checkbox`
@@ -101,7 +101,7 @@ v-model: checked (`boolean`), optional. `class` and `style` go to the label; oth
 <Checkbox v-model="isExplicit" label="Contains explicit language" name="explicit" />
 ```
 
-Same props, v-model and attribute rules as `Switch`. Use it for a choice submitted with a form.
+Same props, v-model and attribute rules as `Switch`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. Use it for a choice submitted with a form.
 
 ## `Segmented`
 
@@ -115,7 +115,7 @@ Same props, v-model and attribute rules as `Switch`. Use it for a choice submitt
 | `options` | `SegmentedOption<T>[]` (`{ value, label }`) | required | The choices. |
 | `defaultValue` | `T` | first option | Chosen at first when `v-model` is not bound. |
 
-v-model: the chosen `value`, optional. Arrow keys move the selection. The component is generic
+v-model: the chosen `value`, optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. Arrow keys move the selection. The component is generic
 over the option values.
 
 ## `Slider`
@@ -132,7 +132,7 @@ over the option values.
 | `format` | `(value: number) => string` | `String` | Text shown and announced. |
 | `track` | `string` | none | Any CSS background, to replace the filled track. |
 
-v-model: the number, optional.
+v-model: the number, optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 
 ## `Meter`
 
@@ -162,7 +162,7 @@ At 90% and above it turns to the danger colour and adds ", nearly full".
 | --- | --- | --- | --- |
 | `title` | `string` | required | Heading, also the accessible name. |
 
-v-model:open: `boolean`. Emits: `close` (no payload) when the dialog closes, including with
+v-model:open: `boolean`. A bound value always wins: user input only emits `update:open`, and what shows changes only when the parent changes the value. Emits: `close` (no payload) when the dialog closes, including with
 Escape. Slots: default (body), `actions`. Differs from React: `open` + `onClose` become
 `v-model:open` + `close`; `:open` with `@close` also works.
 
@@ -209,7 +209,7 @@ Emits: `send` (the trimmed text). Enter sends, Shift+Enter adds a line.
 | `commands` | `Command[]` (`{ id, label, hint? }`) | required | The actions. |
 | `placeholder` | `string` | `"Type a command"` | Placeholder of the search input. |
 
-v-model:open: `boolean`. Emits: `run` (the command's `id`), then `close` (no payload) whenever
+v-model:open: `boolean`. A bound value always wins: user input only emits `update:open`, and what shows changes only when the parent changes the value. Emits: `run` (the command's `id`), then `close` (no payload) whenever
 the palette closes. Arrow keys move, Enter runs, Escape closes. Opening it from a shortcut is up
 to the page.
 
@@ -226,7 +226,7 @@ to the page.
 | `defaultValue` | `string` | first step | Chosen at first when `v-model` is not bound. |
 | `size` | `number` | `300` | Diameter in pixels. |
 
-v-model: the chosen step's `id`, optional.
+v-model: the chosen step's `id`, optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 
 ## `Marquee`
 

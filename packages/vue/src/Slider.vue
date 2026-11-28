@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useNativeSync } from "./composables/useNativeSync";
 
 /**
@@ -19,16 +20,20 @@ const props = withDefaults(
     format?: (value: number) => string;
     /** Any CSS background, to replace the filled track (e.g. a hue ramp). */
     track?: string;
+    /** The number, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: number;
   }>(),
   { min: 0, max: 100, step: 1, format: String },
 );
 
 const PERCENT = 100;
 
-const model = defineModel<number>();
+const emit = defineEmits<{
+  /** The thumb was moved. */
+  "update:modelValue": [value: number];
+}>();
 const id = useId();
-const inner = ref(props.defaultValue ?? props.min);
-const current = computed(() => model.value ?? inner.value);
+const current = useControlled(() => props.modelValue, props.defaultValue ?? props.min, (next) => emit("update:modelValue", next));
 const control = ref<HTMLInputElement | null>(null);
 const resync = useNativeSync(control, () => String(current.value));
 const reading = computed(() => props.format(current.value));
@@ -38,9 +43,7 @@ const inputStyle = computed(() => {
 });
 
 function onInput(event: Event) {
-  const next = Number((event.target as HTMLInputElement).value);
-  inner.value = next;
-  model.value = next;
+  current.value = Number((event.target as HTMLInputElement).value);
   resync();
 }
 </script>

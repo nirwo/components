@@ -71,7 +71,7 @@ Slides per view come from the `--pz-carousel-per-view` custom property.
 | `getDotLabel` | `(position, total) => string` | `"Go to slide 2"` | Name of each position dot. |
 | `getPositionLabel` | `(position, total) => string` | `"2 of 6"` | Text shown in place of the dots when they do not fit. |
 
-- `v-model` (`number`): index of the leading slide. Updated once scrolling has come to rest; setting it scrolls there. Optional.
+- `v-model` (`number`): index of the leading slide. Updated once scrolling has come to rest; setting it scrolls there. Optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. The carousel scrolls back to a bound index the parent did not move.
 - Emits: `update:modelValue(index: number)` only.
 - Slots: default (the slides), `heading`.
 - Keys: arrow keys (mirrored in right-to-left text), Home and End, unless a widget inside a slide uses them.

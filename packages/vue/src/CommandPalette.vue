@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useModal } from "./composables/useModal";
 import type { Command } from "./types/core";
 
@@ -11,8 +12,10 @@ const props = withDefaults(
     label: string;
     commands: ReadonlyArray<Command>;
     placeholder?: string;
+    /** Whether it is open, as bound by `v-model:open`. While it is bound it is always what shows. */
+    open?: boolean;
   }>(),
-  { placeholder: "Type a command" },
+  { placeholder: "Type a command", open: undefined },
 );
 
 const emit = defineEmits<{
@@ -20,15 +23,17 @@ const emit = defineEmits<{
   close: [];
   /** A command was chosen. The payload is its id. */
   run: [id: string];
+  /** It closed by itself (Escape, a button inside it) and asks for `open` to follow. */
+  "update:open": [isOpen: boolean];
 }>();
 
-const open = defineModel<boolean>("open", { default: false });
+const isOpen = useControlled(() => props.open, false, (next) => emit("update:open", next));
 const dialog = ref<HTMLDialogElement | null>(null);
 const listId = useId();
 const query = ref("");
 const cursor = ref(0);
 
-useModal(dialog, () => open.value);
+const resync = useModal(dialog, () => isOpen.value);
 
 const matches = computed(() => {
   const needle = query.value.trim().toLowerCase();
@@ -67,8 +72,9 @@ function onInput(event: Event) {
 function onClose() {
   query.value = "";
   cursor.value = 0;
-  open.value = false;
+  isOpen.value = false;
   emit("close");
+  resync();
 }
 </script>
 

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: motion-entrance</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<style>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  main { display: grid; gap: 48px; max-inline-size: 960px; margin-inline: auto; overflow-x: clip; }
+  section { display: grid; gap: 16px; min-inline-size: 0; }
+  h1, h2, h3 { margin: 0; color: var(--pz-ink); font-family: var(--pz-font-display); }
+  .demo-headline { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+  .demo-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .demo-note { margin: 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body); }
+  .demo-figure { margin: 0; color: var(--pz-ink); font: 600 40px/1.2 var(--pz-font-display); }
+  .demo-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .demo-cards .pz-surface { display: grid; gap: 8px; justify-items: start; block-size: 100%; padding: 16px; }
+  .demo-episode { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 12px 16px; }
+  .demo-episode__actions { display: flex; gap: 8px; }
+  .demo-spacer { min-block-size: 60vh; display: grid; place-items: center; }
+</style>
+<script type="module" src="../src/motion-entrance.js"></script></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground); color: var(--pz-ink); font-family: var(--pz-font-body)">
+<main>
+<h1>motion-entrance</h1>
+<section>
+<h2>SplitText</h2>
+<pz-split-text id="split-words" as="h3" inner-class="demo-headline">Cut the silence. Keep the conversation.</pz-split-text>
+<pz-split-text id="split-chars" as="h3" by="char" inner-class="demo-headline">Written as plain text, split by character.</pz-split-text>
+<div class="demo-row">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-split="word">Words</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-split="char">Characters</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-split="line">Lines</button>
+</div>
+</section>
+<section>
+<h2>RotatingWords</h2>
+<p class="demo-headline" style="margin: 0">Edit your podcast in <pz-rotating-words id="rotator" words='["minutes","one take","your browser"]' read-as="minutes, in one take, in your browser">minutes</pz-rotating-words></p>
+<p id="rotator-note" class="demo-note" aria-live="polite">Rotating. Press the phrase to pause it.</p>
+<div class="demo-row">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="rotator-toggle">Pause or resume from outside</button>
+</div>
+</section>
+<section>
+<h2>Odometer</h2>
+<p class="demo-note">Listeners this week</p>
+<p class="demo-figure"><pz-odometer id="odometer-listeners" value="12847" announce="polite">12,847</pz-odometer></p>
+<div class="demo-row">
+  <button type="button" class="pz-btn" data-variant="primary" data-size="md" id="odometer-one">New listener</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="odometer-many">Episode drops</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="odometer-reset">Reset</button>
+</div>
+<p class="demo-note">Tideline Studio, per seat</p>
+<p class="demo-figure"><pz-odometer id="odometer-price" value="19" format='{"style":"currency","currency":"USD"}'>$19.00</pz-odometer></p>
+<div class="demo-row">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-price="19">Monthly</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-price="15.5">Yearly</button>
+</div>
+</section>
+<section>
+<h2>AnimatedList</h2>
+<div class="demo-row">
+  <button type="button" class="pz-btn" data-variant="primary" data-size="md" id="list-add">Add episode</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="list-sort">Shortest first</button>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="list-reverse">Reverse</button>
+</div>
+<pz-animated-list id="queue" as="ol" label="Publishing queue">
+  <div class="pz-surface demo-episode" data-tone="raised" data-key="ep48" data-minutes="42"><span><strong>The Night Ferry</strong> <span>with Ines Okafor · 42 min</span></span><span class="demo-episode__actions"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="up" aria-label="Move The Night Ferry up">Up</button><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="remove" aria-label="Remove The Night Ferry from the queue">Remove</button></span></div>
+  <div class="pz-surface demo-episode" data-tone="raised" data-key="ep49" data-minutes="31"><span><strong>Salt and Static</strong> <span>with Tomas Reyes · 31 min</span></span><span class="demo-episode__actions"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="up" aria-label="Move Salt and Static up">Up</button><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="remove" aria-label="Remove Salt and Static from the queue">Remove</button></span></div>
+  <div class="pz-surface demo-episode" data-tone="raised" data-key="ep50" data-minutes="57"><span><strong>A Room With No Echo</strong> <span>with Priya Nair · 57 min</span></span><span class="demo-episode__actions"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="up" aria-label="Move A Room With No Echo up">Up</button><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="remove" aria-label="Remove A Room With No Echo from the queue">Remove</button></span></div>
+  <div class="pz-surface demo-episode" data-tone="raised" data-key="ep51" data-minutes="24"><span><strong>Field Notes From the Pier</strong> <span>solo episode · 24 min</span></span><span class="demo-episode__actions"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="up" aria-label="Move Field Notes From the Pier up">Up</button><button type="button" class="pz-btn" data-variant="quiet" data-size="md" data-action="remove" aria-label="Remove Field Notes From the Pier from the queue">Remove</button></span></div>
+</pz-animated-list>
+</section>
+<section>
+<h2>Reveal</h2>
+<p class="demo-spacer demo-note">Scroll on: the cards below enter as they come into view.</p>
+<pz-reveal as="ul" stagger inner-class="demo-cards">
+  <li><div class="pz-surface" data-tone="raised"><span class="pz-badge" data-tone="primary">Cleanup</span> <strong>Silence, found for you</strong> <span>Dead air, false starts and long breaths are marked the moment a recording lands.</span></div></li>
+  <li><div class="pz-surface" data-tone="raised"><span class="pz-badge" data-tone="primary">Mastering</span> <strong>One loudness for every voice</strong> <span>Each speaker is levelled to the same target, so nobody reaches for the volume.</span></div></li>
+  <li><div class="pz-surface" data-tone="raised"><span class="pz-badge" data-tone="primary">Publishing</span> <strong>Out to every app at once</strong> <span>Chapters, transcript and artwork go to the feed in a single export.</span></div></li>
+</pz-reveal>
+<ul class="demo-cards">
+  <pz-reveal as="li" variant="rise"><div class="pz-surface" data-tone="sunken"><strong>Rise</strong><span>Lifts 16px into place.</span></div></pz-reveal>
+  <pz-reveal as="li" variant="fade"><div class="pz-surface" data-tone="sunken"><strong>Fade</strong><span>Opacity only, for dense layouts.</span></div></pz-reveal>
+  <pz-reveal as="li" variant="blur"><div class="pz-surface" data-tone="sunken"><strong>Blur</strong><span>Comes into focus as it lands.</span></div></pz-reveal>
+  <pz-reveal as="li" variant="scale"><div class="pz-surface" data-tone="sunken"><strong>Scale</strong><span>Grows from 94%, for cards.</span></div></pz-reveal>
+</ul>
+<pz-split-text as="h3" by="line" once="false" inner-class="demo-headline">A headline below the fold waits for the scroll, then lands line by line.</pz-split-text>
+</section>
+</main>
+<script type="module">
+  const LISTENERS_AT_START = 12847;
+  const EPISODE_DROP = 1386;
+  const NEW_EPISODES = [["Low Tide Sessions", 38], ["The Lighthouse Tapes", 46], ["Harbour Radio", 19]];
+
+  for (const button of document.querySelectorAll("[data-split]")) {
+    button.addEventListener("click", () => {
+      for (const id of ["split-words", "split-chars"]) document.getElementById(id).by = button.dataset.split;
+    });
+  }
+
+  const rotator = document.getElementById("rotator");
+  rotator.addEventListener("pz:pausedchange", (event) => {
+    document.getElementById("rotator-note").textContent = event.detail.isPaused ? "Paused. Press the phrase to resume." : "Rotating. Press the phrase to pause it.";
+  });
+  document.getElementById("rotator-toggle").addEventListener("click", () => {
+    rotator.isPaused = !rotator.isPaused;
+  });
+
+  const listeners = document.getElementById("odometer-listeners");
+  document.getElementById("odometer-one").addEventListener("click", () => (listeners.value += 1));
+  document.getElementById("odometer-many").addEventListener("click", () => (listeners.value += EPISODE_DROP));
+  document.getElementById("odometer-reset").addEventListener("click", () => (listeners.value = LISTENERS_AT_START));
+  for (const button of document.querySelectorAll("[data-price]")) {
+    button.addEventListener("click", () => document.getElementById("odometer-price").setAttribute("value", button.dataset.price));
+  }
+
+  const queue = document.getElementById("queue");
+  const stayingItems = () => Array.from(queue.list.children).filter((item) => !item.hasAttribute("data-leaving"));
+  let addedCount = 0;
+
+  function buildEpisode(title, minutes) {
+    const card = stayingItems()[0].firstElementChild.cloneNode(true);
+    const [up, remove] = card.querySelectorAll("button");
+    addedCount += 1;
+    card.dataset.key = `new${addedCount}`;
+    card.dataset.minutes = String(minutes);
+    card.querySelector("strong").textContent = title;
+    card.querySelector("strong + span").textContent = `new episode · ${minutes} min`;
+    up.setAttribute("aria-label", `Move ${title} up`);
+    remove.setAttribute("aria-label", `Remove ${title} from the queue`);
+    return card;
+  }
+
+  const minutesOf = (item) => Number(item.firstElementChild.dataset.minutes);
+  queue.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-action]");
+    const item = button?.closest(".pz-alist__item");
+    if (!item) return;
+    if (button.dataset.action === "remove") queue.removeItem(item);
+    else if (item.previousElementSibling) queue.change(() => item.previousElementSibling.before(item));
+  });
+  document.getElementById("list-add").addEventListener("click", () => {
+    if (stayingItems().length === 0) return;
+    const [title, minutes] = NEW_EPISODES[addedCount % NEW_EPISODES.length];
+    queue.insertItem(buildEpisode(title, minutes), stayingItems()[0]);
+  });
+  document.getElementById("list-sort").addEventListener("click", () => {
+    queue.reorder(stayingItems().sort((first, second) => minutesOf(first) - minutesOf(second)).map((item) => item.dataset.key));
+  });
+  document.getElementById("list-reverse").addEventListener("click", () => {
+    queue.reorder(stayingItems().reverse().map((item) => item.dataset.key));
+  });
+</script>
+</body></html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: motion-scroll</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<style>
+  /* Demo only: two templates side by side once there is room, then three. */
+  .demo-templates { container-type: inline-size; }
+  @container (min-width: 560px) { .demo-templates .pz-carousel { --pz-carousel-per-view: 2; } }
+  @container (min-width: 880px) { .demo-templates .pz-carousel { --pz-carousel-per-view: 3; } }
+  .demo-note { margin: 12px 0 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body); }
+</style>
+<script type="module" src="../src/motion-scroll.js"></script></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main style="max-inline-size: 1040px; margin-inline: auto">
+<h1>motion-scroll</h1>
+<section style="margin-block-end: 48px">
+<h2>ScrollProgress</h2>
+<div role="region" aria-label="Show notes for episode 48" tabindex="0" style="block-size: 320px; overflow-y: auto; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+  <pz-scroll-progress id="progress" source="container" label="Reading progress"></pz-scroll-progress>
+  <div style="padding: 24px; line-height: 1.65; color: var(--pz-ink-soft)">
+    <span class="pz-badge" data-tone="primary">Episode 48</span>
+    <h3 style="margin: 12px 0 0; color: var(--pz-ink)">The four-day studio</h3>
+    <p>Amara Okafor runs a four-person studio that has shipped a weekly show for three years without anyone working a weekend. In this episode she walks through the calendar that makes it possible.</p>
+    <p>Monday is for recording. Every guest joins from a browser link and lands on their own track, so a barking dog on one side never costs the other side a take.</p>
+    <p>Tuesday is for the cut. Tideline trims the dead air first, then the team edits the transcript like a document: delete a sentence and the audio follows.</p>
+    <p>Wednesday is for listening. One person who was not in the room hears the whole episode at normal speed and writes down every moment their attention drifted.</p>
+    <p>Thursday at seven in the morning the episode goes out everywhere at once. Friday nobody edits. That rule, Amara says, is the one that saved the show.</p>
+    <p>Jonas Lindqvist joins for the second half to talk about loudness targets, why he stopped chasing a perfect noise floor, and the one plug-in he would keep if he had to give up the rest.</p>
+  </div>
+</div>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Parallax</h2>
+<pz-parallax depth="36" inner-style="display: grid; align-items: center; min-block-size: 340px; padding: 88px 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken)">
+  <pz-parallax-layer speed="-1.6" is-decorative inner-style="background: radial-gradient(60% 55% at 18% 30%, oklch(70% 0.19 calc(var(--pz-hue) + 40) / 0.45), transparent 70%), radial-gradient(55% 60% at 85% 75%, oklch(65% 0.2 calc(var(--pz-hue) - 40) / 0.4), transparent 70%)"></pz-parallax-layer>
+  <pz-parallax-layer speed="-0.7" is-decorative inner-style="background: repeating-radial-gradient(circle at 50% 120%, transparent 0 38px, color-mix(in oklch, var(--pz-primary) 22%, transparent) 38px 40px); mask-image: linear-gradient(to top, #000, transparent 75%)"></pz-parallax-layer>
+  <pz-parallax-layer speed="0" inner-style="display: grid; justify-items: start; gap: 14px">
+    <span class="pz-badge" data-tone="spark">New in Tideline 3</span>
+    <h3 style="max-inline-size: 14ch; margin: 0; font: 800 2.25rem/1.05 var(--pz-font-display); letter-spacing: -0.03em">Cut the silence. Keep the story.</h3>
+    <p style="max-inline-size: 40ch; margin: 0; line-height: 1.55; color: var(--pz-ink-soft)">Tideline trims dead air, levels every voice and hands you a transcript you can edit like a document.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md">Start a free show</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md">Hear a sample</button>
+    </div>
+  </pz-parallax-layer>
+  <pz-parallax-layer speed="1.4" is-decorative>
+    <span class="pz-badge" data-tone="primary" style="position: absolute; inset-block-end: 56px; inset-inline-end: 16px">Transcript ready, 6,412 words</span>
+  </pz-parallax-layer>
+</pz-parallax>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Carousel</h2>
+<div class="demo-templates">
+<pz-carousel id="templates" label="Episode templates" has-autoplay>
+  <h3 slot="heading" style="margin: 0">Start from a template</h3>
+  <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+    <h4 style="margin: 0">Interview</h4>
+    <p style="margin: 0; color: var(--pz-ink-soft)">Cold open, intro, three questions, outro</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>40 to 60 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+  </article>
+  <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+    <h4 style="margin: 0">Solo essay</h4>
+    <p style="margin: 0; color: var(--pz-ink-soft)">Hook, argument, one story, sign-off</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>12 to 20 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+  </article>
+  <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+    <h4 style="margin: 0">Roundtable</h4>
+    <p style="margin: 0; color: var(--pz-ink-soft)">Headlines, deep dive, listener mail</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>45 to 70 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+  </article>
+  <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+    <h4 style="margin: 0">Narrative</h4>
+    <p style="margin: 0; color: var(--pz-ink-soft)">Scene, turn, tape, reflection, credits</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>25 to 35 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+  </article>
+  <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+    <h4 style="margin: 0">Live call-in</h4>
+    <p style="margin: 0; color: var(--pz-ink-soft)">Welcome, queue, three calls, wrap</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>60 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+  </article>
+  <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+    <h4 style="margin: 0">Trailer</h4>
+    <p style="margin: 0; color: var(--pz-ink-soft)">Promise, best clip, date, subscribe</p>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>90 seconds</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+  </article>
+</pz-carousel>
+</div>
+<p id="carousel-note" class="demo-note" aria-live="polite">Leading slide: 1.</p>
+<p style="margin: 12px 0 0"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="carousel-last">Go to the last template</button></p>
+</section>
+<section style="margin-block-end: 48px">
+<h2>StickyStory</h2>
+<p id="story-note" class="demo-note" aria-live="polite" style="margin-block-end: 12px">Now showing: monday.</p>
+<pz-sticky-story id="story" label="A week of making an episode">
+  <pz-story-step id="monday">
+    <p slot="eyebrow">Monday</p>
+    <h3 slot="title">Everyone on their own track</h3>
+    <p>Send a link. Guests record in the browser, each on a separate track, with a local backup in case the call drops.</p>
+    <div slot="media" style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Episode 48 session</strong><span class="pz-badge" data-tone="primary">Recording 12:04</span></div>
+      <ul style="display: grid; gap: 8px; margin: 0; padding: 0; list-style: none">
+        <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Amara, track 1</li>
+        <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Jonas, track 2</li>
+        <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Room tone, track 3</li>
+      </ul>
+    </div>
+  </pz-story-step>
+  <pz-story-step id="tuesday">
+    <p slot="eyebrow">Tuesday</p>
+    <h3 slot="title">Cut the silence, keep the pauses</h3>
+    <p>Tideline finds the dead air and leaves the beats that carry meaning. You approve the trim in one pass.</p>
+    <div slot="media" style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Silence trim</strong><span class="pz-badge" data-tone="primary">4 min 12 s removed</span></div>
+      <p style="margin: 0; color: var(--pz-ink-soft)">Raw take, 41 minutes</p>
+      <p style="margin: 0">Cleaned, 36 min 48 s</p>
+      <p style="margin: 0"><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Review the trim</button></p>
+    </div>
+  </pz-story-step>
+  <pz-story-step id="wednesday">
+    <p slot="eyebrow">Wednesday</p>
+    <h3 slot="title">Edit the words, not the waves</h3>
+    <p>Strike a sentence in the transcript and the audio follows. Filler words go with one click, and nothing is destroyed.</p>
+    <div slot="media" style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Transcript</strong><span class="pz-badge" data-tone="primary">6,412 words</span></div>
+      <p style="margin: 0; line-height: 1.55"><b>Amara</b> So the rule is simple. <del>Um, you know,</del> nobody edits on a Friday.</p>
+      <p style="margin: 0; line-height: 1.55"><b>Jonas</b> And the show still ships every single week, which surprised all of us.</p>
+    </div>
+  </pz-story-step>
+  <pz-story-step id="thursday">
+    <p slot="eyebrow">Thursday</p>
+    <h3 slot="title">Out everywhere at seven</h3>
+    <p>Schedule once. The episode, the show notes and the chapter marks reach every directory at the same minute.</p>
+    <div slot="media" style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Publish</strong><span class="pz-badge" data-tone="primary">Thursday 07:00</span></div>
+      <ul style="display: grid; gap: 8px; margin: 0; padding: 0; list-style: none">
+        <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Apple Podcasts</li>
+        <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Spotify</li>
+        <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Your RSS feed</li>
+      </ul>
+    </div>
+  </pz-story-step>
+</pz-sticky-story>
+</section>
+</main>
+<script type="module">
+  const carousel = document.getElementById("templates");
+  carousel.addEventListener("pz:valuechange", (event) => {
+    document.getElementById("carousel-note").textContent = `Leading slide: ${event.detail.value + 1}.`;
+  });
+  document.getElementById("carousel-last").addEventListener("click", () => {
+    carousel.value = carousel.querySelectorAll(".pz-carousel__slide").length - 1;
+  });
+  document.getElementById("story").addEventListener("pz:activechange", (event) => {
+    document.getElementById("story-note").textContent = `Now showing: ${event.detail.id}.`;
+  });
+</script>
+</body></html>

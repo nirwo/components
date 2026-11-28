@@ -2,6 +2,7 @@
 import { computed, ref, useId, watch } from "vue";
 
 import Button from "./Button.vue";
+import { useControlled } from "./composables/useControlled";
 import { useSnapshot } from "./composables/useSnapshot";
 import { headingTag } from "./lib/heading";
 
@@ -26,15 +27,25 @@ const props = withDefaults(
     /** Screen readers hear the value at most this often. */
     announceEveryMs?: number;
     headingLevel?: WidgetHeadingLevel;
+    /** The pause, as bound by `v-model:is-paused`. While it is bound it is always what shows. */
+    isPaused?: boolean;
   }>(),
-  { format: (value: number) => String(value), defaultIsPaused: false, announceEveryMs: DEFAULT_ANNOUNCE_MS, headingLevel: 3 },
+  {
+    format: (value: number) => String(value),
+    defaultIsPaused: false,
+    announceEveryMs: DEFAULT_ANNOUNCE_MS,
+    headingLevel: 3,
+    isPaused: undefined,
+  },
 );
 
-const isPaused = defineModel<boolean | undefined>("isPaused", { default: undefined });
+const emit = defineEmits<{
+  /** The pause button was pressed; `true` asks for a pause. */
+  "update:isPaused": [isPaused: boolean];
+}>();
 const titleId = useId();
-const inner = ref(props.defaultIsPaused);
 const frozen = ref<number | null>(null);
-const isHeld = computed(() => isPaused.value ?? inner.value);
+const isHeld = useControlled(() => props.isPaused, props.defaultIsPaused, (next) => emit("update:isPaused", next));
 const snapshot = useSnapshot(
   () => props.value,
   () => isHeld.value,
@@ -56,9 +67,7 @@ watch(isHeld, (isNowHeld) => {
 });
 
 function toggle() {
-  const next = !isHeld.value;
-  inner.value = next;
-  isPaused.value = next;
+  isHeld.value = !isHeld.value;
 }
 </script>
 
