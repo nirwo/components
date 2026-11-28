@@ -1,6 +1,6 @@
 {
   "name": "nir-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Build websites, dashboards and app screens with Prism, a hue-driven kit of 95 components for React, Vue, Astro, custom elements and plain HTML.",
   "author": {
     "name": "nirwo-vibecoder"

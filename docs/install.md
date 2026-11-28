@@ -16,13 +16,16 @@ connection, and what to ask it for once it is installed.
 ## How it works
 
 The plugin holds instructions and reference pages only, not the components. The components live
-in this public repository. The first time you use the skill in a project, Claude tells you it
-will download the repository into `~/.cache/nir-kit` with `git clone`, then copies the build your
-project needs (for example `packages/react/src` or `prebuilt/prism.css`) into the project.
+in this public repository. Each plugin version is pinned to one commit of it and the SHA-256
+checksum of that commit's archive (this version: commit `76c72ba`). The first time you use the skill
+in a project, Claude tells you it will download that archive into `~/.cache/nir-kit/76c72ba`, checks
+the checksum and stops if it does not match, then copies the build your project needs (for
+example `packages/react/src` or `prebuilt/prism.css`) into the project.
 
 Nothing from the repository is run and nothing is installed from npm. The copies have no link
-back to the cache, so the project deploys anywhere. The only requirement is git, or a copy of the
-repository you put in `~/.cache/nir-kit` yourself (see [Offline install](#offline-install)).
+back to the cache, so the project deploys anywhere. The requirements are curl, tar and shasum
+(or sha256sum), or a copy of the pinned commit you put in `~/.cache/nir-kit/76c72ba` yourself (see
+[Offline install](#offline-install)).
 
 ## Online install
 
@@ -82,7 +85,7 @@ plan, including Free.
 3. Go to **Customize > Skills**, choose **+**, then **Create skill > Upload a skill**, and pick
    `nir-kit.zip`.
 
-The skill fetches the kit with `git clone` from github.com inside Claude's sandbox. github.com is
+The skill downloads the pinned kit archive from github.com inside Claude's sandbox. github.com is
 on the default allowed list when network egress is on (the default for Free, Pro, Max and Ultra).
 On Team and Enterprise an owner may need to allow github.com. If the sandbox has no network,
 see [claude.ai with no network](#claudeai-with-no-network).
@@ -91,26 +94,30 @@ The same ZIP uploads in the Claude desktop app, through the same Customize > Ski
 
 ## Offline install
 
-Every offline route starts from a copy of this repository, either a `git clone` or the GitHub
-ZIP (Code > Download ZIP), moved to the machine that has no connection.
+Every offline route starts from the archive of the commit the plugin pins, downloaded on a
+machine with a connection and moved to the one without:
+
+```bash
+curl -fsSL -o kit-76c72ba.tar.gz https://github.com/nirwo/components/archive/76c72ba996594437b19ae18a7a44734059f6ccda.tar.gz
+echo "a5312a417ae4531ebdfcffb54c8d488bdc87a1eb632332de413d5f3687156dc9  kit-76c72ba.tar.gz" | shasum -a 256 -c -
+```
+
+The second line must print `OK`. The plugin pins a new commit and checksum in each new version;
+the current pair is in `plugins/nir-kit/skills/nir-kit/SKILL.md`, section 0.
 
 ### 1. Put the kit where the skill looks for it
 
-The skill uses `~/.cache/nir-kit` when it already holds the kit, and only downloads when it does
-not. Put your copy there first and the skill never needs the network:
+The skill uses `~/.cache/nir-kit/76c72ba` when it already holds the kit, and only downloads when it
+does not. Put your copy there first and the skill never needs the network:
 
 ```bash
-# from a clone
-cp -R /path/to/components ~/.cache/nir-kit
-
-# from the GitHub ZIP
-unzip components-main.zip -d /tmp/nir-kit-src
-mkdir -p ~/.cache
-mv /tmp/nir-kit-src/components-main ~/.cache/nir-kit
+mkdir -p ~/.cache/nir-kit
+tar -xzf kit-76c72ba.tar.gz -C ~/.cache/nir-kit
+mv ~/.cache/nir-kit/components-76c72ba996594437b19ae18a7a44734059f6ccda ~/.cache/nir-kit/76c72ba
 ```
 
-Check it: `ls ~/.cache/nir-kit/packages/react/src ~/.cache/nir-kit/prebuilt/prism.css` should list
-the components and the stylesheet.
+Check it: `ls ~/.cache/nir-kit/76c72ba/packages/react/src ~/.cache/nir-kit/76c72ba/prebuilt/prism.css`
+should list the components and the stylesheet.
 
 ### 2. Install the plugin from the local copy (Claude Code)
 
@@ -123,7 +130,7 @@ Pick one.
 /plugin install nir-kit@nir-kit
 ```
 
-The path can be the clone, the unzipped GitHub folder or `~/.cache/nir-kit` itself. To pick up a
+The path can be a clone, the unzipped GitHub folder or `~/.cache/nir-kit/76c72ba` itself. To pick up a
 newer copy later, replace the folder and run `/plugin marketplace update nir-kit`.
 
 **One session only.** Load the plugin folder directly, without installing it:
@@ -140,7 +147,7 @@ cp -R /path/to/components/plugins/nir-kit/skills/nir-kit ~/.claude/skills/
 ```
 
 For one project only, copy it into `<project>/.claude/skills/` instead. Step 1 still applies: the
-skill finds the components in `~/.cache/nir-kit`.
+skill finds the components in `~/.cache/nir-kit/76c72ba`.
 
 ### 3. Claude desktop app or claude.ai without GitHub
 
@@ -166,8 +173,9 @@ the components. Attach the files the build needs to the chat and ask Claude to u
 
    > Build a one-page landing page for a podcast editor with nir-kit, in plain HTML, hue 200.
 
-3. The first time, Claude says it will download the kit into `~/.cache/nir-kit` (skipped when you
-   pre-filled it), then copies `prism.css` into the project and writes the page.
+3. The first time, Claude says it will download the pinned kit into `~/.cache/nir-kit/76c72ba`
+   and check its checksum (skipped when you pre-filled it), then copies `prism.css` into the
+   project and writes the page.
 
 To check a local copy of the plugin before installing it:
 
@@ -258,13 +266,14 @@ Nine components for status pages and ops dashboards, React only for now:
 
 ## Update and uninstall
 
-- **Newer components:** `git -C ~/.cache/nir-kit pull --ff-only` (or replace the folder offline),
-  then ask Claude to copy the kit into the project again. Copies in a project never update by
+- **Newer components:** they come with a newer plugin version, which pins a new commit and
+  checksum and downloads it into its own folder under `~/.cache/nir-kit`. After updating the
+  plugin, ask Claude to copy the kit into the project again. Copies in a project never update by
   themselves.
 - **Newer skill:** `/plugin marketplace update nir-kit`, then `/plugin update nir-kit@nir-kit` and
   restart. For an uploaded skill, upload a new ZIP.
 - **Remove:** `/plugin uninstall nir-kit@nir-kit` and `/plugin marketplace remove nir-kit`;
-  delete `~/.cache/nir-kit` to remove the downloaded kit. Projects keep their copies.
+  delete `~/.cache/nir-kit` to remove the downloaded kits. Projects keep their copies.
 
 ## Troubleshooting
 
@@ -272,7 +281,8 @@ Nine components for status pages and ops dashboards, React only for now:
 | --- | --- |
 | `/plugin install` says the plugin is not found | Add the marketplace first, then install with the full id `nir-kit@nir-kit`. |
 | The skill does not start | Mention nir-kit or Prism in the request, and restart Claude Code after installing. |
-| `git clone` fails | No network or no git: pre-fill `~/.cache/nir-kit` (see [Offline install](#offline-install)). |
+| The kit download fails | No network or no curl: pre-fill `~/.cache/nir-kit/76c72ba` (see [Offline install](#offline-install)). |
+| The checksum check fails | The download is not the reviewed commit. Delete it and try again; if it still fails, open an issue. |
 | claude.ai rejects the ZIP | The ZIP must hold the `nir-kit` folder with `SKILL.md` inside it, not `SKILL.md` at the top. |
 | Components have no colours | They must sit inside a `PrismScope` (React) or an element with the `pz` class and `prism.css` loaded. |
 | Motion missing in Vue, Astro or HTML | Those versions are not in the repository yet; see [Motion](#motion). |
