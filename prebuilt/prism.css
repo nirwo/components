@@ -5301,10 +5301,7 @@ button.pz-stepper__item {
 
 /* Pulses run a few times when a state appears, then rest. The map's traffic is the only loop:
    it stops while off screen or paused, and never runs for anyone who asked for less motion. */
-.pz [data-paused] *,
-.pz [data-paused]::before,
-.pz [data-paused] *::before,
-.pz [data-paused] *::after {
+.pz .pz-map[data-paused] .pz-map__flow {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {

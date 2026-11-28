@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 import { Button } from "./Button";
@@ -46,6 +46,8 @@ export function AlertFeed({
   className,
 }: AlertFeedProps) {
   const titleId = useId();
+  const listRef = useRef<HTMLUListElement>(null);
+  const [refocus, setRefocus] = useState(false);
   const Heading = `h${headingLevel}` as const;
   const sorted = [...alerts].sort(
     (a, b) =>
@@ -57,6 +59,18 @@ export function AlertFeed({
     severity,
     count: open.filter((alert) => alert.severity === severity).length,
   }));
+  // The acknowledged alert's button disappears, so focus moves to the next open alert, or the list.
+  useEffect(() => {
+    if (!refocus) return;
+    setRefocus(false);
+    const next = listRef.current?.querySelector<HTMLButtonElement>(".pz-btn");
+    if (next) next.focus();
+    else listRef.current?.focus();
+  }, [refocus]);
+  const acknowledge = (id: string) => {
+    onAcknowledge?.(id);
+    setRefocus(true);
+  };
   const openText = open.length === 0 ? "No open alerts" : `${open.length} open: ${counts.filter((c) => c.count).map((c) => `${c.count} ${SEVERITY_LABEL[c.severity].toLowerCase()}`).join(", ")}`;
 
   return (
@@ -78,7 +92,7 @@ export function AlertFeed({
         {openText}
       </p>
       {sorted.length === 0 ? <p className="pz-widget__empty">{emptyText}</p> : null}
-      <ul className="pz-alerts__list">
+      <ul ref={listRef} className="pz-alerts__list" tabIndex={-1} aria-label="Alerts, open first">
         {sorted.map((alert, index) => (
           <li
             key={alert.id}
@@ -100,7 +114,7 @@ export function AlertFeed({
               </p>
             </div>
             {onAcknowledge && !alert.isAcknowledged ? (
-              <Button variant="quiet" size="sm" onClick={() => onAcknowledge(alert.id)} aria-label={`Acknowledge: ${alert.title}`}>
+              <Button variant="quiet" size="sm" onClick={() => acknowledge(alert.id)} aria-label={`Acknowledge: ${alert.title}`}>
                 Acknowledge
               </Button>
             ) : null}

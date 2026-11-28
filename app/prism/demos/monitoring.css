@@ -23,3 +23,6 @@
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 20px;
 }
+.pzd-monitor__pause {
+  margin-block-start: 12px;
+}

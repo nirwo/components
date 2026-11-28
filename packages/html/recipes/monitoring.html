@@ -1,0 +1,554 @@
+<!-- pz:StatusGlyph
+Health as a shape and a colour: ok is a ticked circle, warn a triangle, critical a diamond, unknown
+a dashed ring, so the state still reads without colour. data-status: ok | warn | critical | unknown.
+The words are always in the markup: class pz-glyph__label shows them beside the shape, class pz-sr
+keeps them for screen readers only. Default words: Healthy, Degraded, Down, No data (React's
+`label` replaces them). data-pulse lets a critical glyph send out a ring three times, then rest
+(CSS; leave it off in dense lists, React's isPulsing={false}); reduced motion shows no ring.
+No JS. To change one at runtime: setStatusGlyph(glyph, { status, label, isLabelShown, isPulsing }).
+No events.
+-->
+<span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">Down</span></span>
+<!-- /pz:StatusGlyph -->
+
+<!-- pz:StatusHeadline
+One line that tells the whole story, with the services that need attention under it (most severe
+first) and a dot per service, in the order given, behind it. Root data-status is the worst status;
+the heading (h2 by default, any level works) is a polite live region and names the group through
+aria-labelledby, so give it an id unique on the page. The written line follows React: "All systems
+operational", "X is down", "N of M services need attention", "X is degraded", "N of M services
+degraded", "Some services are not reporting", or "Nothing is being monitored yet". Each affected
+<li> and dot carries data-pz-id (the service id) so updates keep them in place. The note
+(.pz-widget__note) is optional.
+Static markup; the sweep and pulses are CSS and finite. JS (init) only sets data-paused while it is
+off screen or the tab is hidden. To update: setStatusHeadline(element, { services: [{ id, name,
+status }], headline?, updatedText? }); the heading is rewritten only when its words change.
+No events.
+-->
+<div role="group" aria-labelledby="4-of-12-services-need-attention-title" class="pz-headline" data-status="critical">
+  <span class="pz-headline__sweep" aria-hidden="true"></span>
+  <div class="pz-headline__main">
+    <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Overall: Down</span></span>
+    <div>
+      <h2 id="4-of-12-services-need-attention-title" class="pz-headline__title" aria-live="polite">4 of 12 services need attention</h2>
+      <p class="pz-widget__note">Checked 2 seconds ago</p>
+    </div>
+  </div>
+  <ul class="pz-headline__affected" aria-label="Affected services">
+    <li data-pz-id="checkout">
+      <span class="pz-glyph" data-status="critical"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>
+      <span>Checkout</span>
+    </li>
+    <li data-pz-id="payments">
+      <span class="pz-glyph" data-status="critical"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>
+      <span>Payments provider</span>
+    </li>
+    <li data-pz-id="search">
+      <span class="pz-glyph" data-status="warn"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Degraded</span></span>
+      <span>Search</span>
+    </li>
+    <li data-pz-id="queue">
+      <span class="pz-glyph" data-status="warn"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Degraded</span></span>
+      <span>Job queue</span>
+    </li>
+  </ul>
+  <ol class="pz-headline__dots" aria-hidden="true">
+    <li data-status="ok" title="Web app: Healthy" style="--pz-index:0" data-pz-id="web"></li>
+    <li data-status="ok" title="Mobile API: Healthy" style="--pz-index:1" data-pz-id="mobile"></li>
+    <li data-status="ok" title="API gateway: Healthy" style="--pz-index:2" data-pz-id="gateway"></li>
+    <li data-status="ok" title="Auth: Healthy" style="--pz-index:3" data-pz-id="auth"></li>
+    <li data-status="ok" title="Catalog: Healthy" style="--pz-index:4" data-pz-id="catalog"></li>
+    <li data-status="critical" title="Checkout: Down" style="--pz-index:5" data-pz-id="checkout"></li>
+    <li data-status="warn" title="Search: Degraded" style="--pz-index:6" data-pz-id="search"></li>
+    <li data-status="critical" title="Payments provider: Down" style="--pz-index:7" data-pz-id="payments"></li>
+    <li data-status="ok" title="Primary database: Healthy" style="--pz-index:8" data-pz-id="db"></li>
+    <li data-status="ok" title="Cache: Healthy" style="--pz-index:9" data-pz-id="cache"></li>
+    <li data-status="warn" title="Job queue: Degraded" style="--pz-index:10" data-pz-id="queue"></li>
+    <li data-status="ok" title="CDN: Healthy" style="--pz-index:11" data-pz-id="cdn"></li>
+  </ol>
+</div>
+<!-- /pz:StatusHeadline -->
+
+<!-- pz:HealthTile
+One service at a glance: name, state as glyph (label shown), one figure with its unit, an optional
+note and an optional trace of recent readings (drawn only with two or more finite readings). Root
+data-status: ok | warn | critical | unknown. With no reading the figure is "—" and the unit is left
+out. The gradient id must be unique on the page (the area path's fill points at it), as must the
+heading id. The figure's unit span starts with a space.
+Static markup; the line draws in and the end dot beats twice (CSS). JS (init) only sets data-paused
+while it is off screen or the tab is hidden. To update: setHealthTile(tile, { value, unit, format,
+history, thresholds: { warn, critical, direction }, status, note, name }): status comes from value
+and thresholds unless status is given. No events.
+-->
+<div role="group" aria-labelledby="checkout-title" class="pz-surface pz-tile" data-status="critical">
+  <div class="pz-tile__head">
+    <h3 id="checkout-title" class="pz-widget__title">Checkout</h3>
+    <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">Down</span></span>
+  </div>
+  <p class="pz-tile__figure">21.4<span class="pz-tile__unit"> % errors</span></p>
+  <p class="pz-widget__note">Card payments failing since 14:05</p>
+  <div class="pz-tile__trace" aria-hidden="true">
+    <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="checkout-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="pz-tile__stop" style="stop-opacity:0.32"/>
+          <stop offset="1" class="pz-tile__stop" style="stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path class="pz-tile__area" d="M0.00 27.00 L12.50 26.89 L25.00 27.00 L37.50 26.77 L50.00 24.16 L62.50 16.42 L75.00 10.05 L87.50 5.84 L100.00 3.00 L100.00 30 L0.00 30 Z" fill="url(#checkout-fill)"/>
+      <path class="pz-tile__line" d="M0.00 27.00 L12.50 26.89 L25.00 27.00 L37.50 26.77 L50.00 24.16 L62.50 16.42 L75.00 10.05 L87.50 5.84 L100.00 3.00"/>
+    </svg>
+    <span class="pz-tile__dot" style="inset-inline-start:100%;inset-block-start:10%"></span>
+  </div>
+</div>
+<div role="group" aria-labelledby="search-title" class="pz-surface pz-tile" data-status="warn">
+  <div class="pz-tile__head">
+    <h3 id="search-title" class="pz-widget__title">Search</h3>
+    <span class="pz-glyph" data-status="warn" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">Degraded</span></span>
+  </div>
+  <p class="pz-tile__figure">640<span class="pz-tile__unit"> ms p95</span></p>
+  <p class="pz-widget__note">Queries per second 2.3k</p>
+  <div class="pz-tile__trace" aria-hidden="true">
+    <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="search-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="pz-tile__stop" style="stop-opacity:0.32"/>
+          <stop offset="1" class="pz-tile__stop" style="stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path class="pz-tile__area" d="M0.00 27.00 L12.50 26.83 L25.00 26.52 L37.50 23.07 L50.00 16.96 L62.50 9.98 L75.00 6.49 L87.50 4.31 L100.00 3.00 L100.00 30 L0.00 30 Z" fill="url(#search-fill)"/>
+      <path class="pz-tile__line" d="M0.00 27.00 L12.50 26.83 L25.00 26.52 L37.50 23.07 L50.00 16.96 L62.50 9.98 L75.00 6.49 L87.50 4.31 L100.00 3.00"/>
+    </svg>
+    <span class="pz-tile__dot" style="inset-inline-start:100%;inset-block-start:10%"></span>
+  </div>
+</div>
+<div role="group" aria-labelledby="auth-title" class="pz-surface pz-tile" data-status="ok">
+  <div class="pz-tile__head">
+    <h3 id="auth-title" class="pz-widget__title">Auth</h3>
+    <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">Healthy</span></span>
+  </div>
+  <p class="pz-tile__figure">42<span class="pz-tile__unit"> ms p95</span></p>
+  <p class="pz-widget__note">Sign-ins 312 a minute</p>
+  <div class="pz-tile__trace" aria-hidden="true">
+    <svg viewBox="0 0 100 30" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="auth-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" class="pz-tile__stop" style="stop-opacity:0.32"/>
+          <stop offset="1" class="pz-tile__stop" style="stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <path class="pz-tile__area" d="M0.00 11.00 L12.50 23.00 L25.00 7.00 L37.50 15.00 L50.00 27.00 L62.50 19.00 L75.00 3.00 L87.50 15.00 L100.00 19.00 L100.00 30 L0.00 30 Z" fill="url(#auth-fill)"/>
+      <path class="pz-tile__line" d="M0.00 11.00 L12.50 23.00 L25.00 7.00 L37.50 15.00 L50.00 27.00 L62.50 19.00 L75.00 3.00 L87.50 15.00 L100.00 19.00"/>
+    </svg>
+    <span class="pz-tile__dot" style="inset-inline-start:100%;inset-block-start:63.33333333333333%"></span>
+  </div>
+</div>
+<div role="group" aria-labelledby="edge-cache-title" class="pz-surface pz-tile" data-status="unknown">
+  <div class="pz-tile__head">
+    <h3 id="edge-cache-title" class="pz-widget__title">Edge cache</h3>
+    <span class="pz-glyph" data-status="unknown" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">No data</span></span>
+  </div>
+  <p class="pz-tile__figure">—</p>
+  <p class="pz-widget__note">Agent stopped reporting at 14:51</p>
+</div>
+<!-- /pz:HealthTile -->
+
+<!-- pz:TimeSeries
+A line over time with an earlier period (dashed), a limit (dashed rule plus label), shaded
+stretches over the limit, a one-line story and the latest reading. The plot is a focusable image
+whose aria-label carries the whole story. Point at it, or focus it and use ArrowLeft / ArrowRight /
+Home / End, to read a point: JS adds line.pz-series__cursor to the svg and span.pz-series__tip
+(data-side="start" | "end") to the plot, and fills the polite p.pz-sr with the reading only while
+the keys are in use. Blur or leaving the plot removes the readout.
+Data for the readout, on the <figure>: data-pz-points (JSON [{"label","value"}], oldest first),
+data-pz-baseline (numbers, comma separated, same count as the points), data-pz-baseline-label,
+data-pz-limit, data-pz-limit-label (default "Limit"), data-pz-unit, data-pz-step-minutes (gives the
+time over the limit), and optionally data-pz-locale / data-pz-number-format (JSON options for
+Intl.NumberFormat). init() redraws the chart from them in place, so they must agree with the
+markup. Without data-pz-points the readout waits for setTimeSeries(figure, { title?, points,
+baseline, baselineLabel, limit, limitLabel, unit, format, stepMinutes }). With no finite reading
+the setter hides the figure (React renders nothing). Gradient and heading ids must be unique.
+No events.
+-->
+<figure role="group" aria-labelledby="checkout-latency-p95-title" class="pz-surface pz-series" data-pz-points='[{"label":"13:00","value":177},{"label":"13:05","value":178},{"label":"13:10","value":188},{"label":"13:15","value":190},{"label":"13:20","value":172},{"label":"13:25","value":165},{"label":"13:30","value":183},{"label":"13:35","value":194},{"label":"13:40","value":184},{"label":"13:45","value":204},{"label":"13:50","value":195},{"label":"13:55","value":182},{"label":"14:00","value":182},{"label":"14:05","value":214},{"label":"14:10","value":348},{"label":"14:15","value":473},{"label":"14:20","value":542},{"label":"14:25","value":593},{"label":"14:30","value":548},{"label":"14:35","value":487},{"label":"14:40","value":471},{"label":"14:45","value":515},{"label":"14:50","value":538},{"label":"14:55","value":511}]' data-pz-baseline="170,172,181,179,168,165,171,183,180,188,185,181,175,172,176,181,190,187,182,176,174,179,184,180" data-pz-baseline-label="Same time last week" data-pz-limit="300" data-pz-limit-label="SLO" data-pz-unit="ms" data-pz-step-minutes="5">
+  <div class="pz-series__head">
+    <div>
+      <h3 id="checkout-latency-p95-title" class="pz-widget__title">Checkout latency, p95</h3>
+      <p class="pz-series__story">Peaked at 593 ms at 14:25. Over the 300 ms limit for 50 min, in 1 stretch.</p>
+    </div>
+    <div class="pz-series__now">
+      <span class="pz-series__now-value">511 ms</span>
+      <span class="pz-widget__note">at 14:55</span>
+    </div>
+  </div>
+  <div class="pz-series__plot" tabindex="0" role="img" aria-label="Checkout latency, p95. Peaked at 593 ms at 14:25. Over the 300 ms limit for 50 min, in 1 stretch. Latest 511 ms at 14:55. Use the arrow keys to read each point.">
+    <svg class="pz-series__svg" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="checkout-latency-p95-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--pz-primary);stop-opacity:0.3"/>
+          <stop offset="1" style="stop-color:var(--pz-primary);stop-opacity:0"/>
+        </linearGradient>
+      </defs>
+      <rect class="pz-series__breach" x="176.08695652173913" width="123.91304347826087" y="0" height="120"/>
+      <path class="pz-series__ghost" d="M0.00 86.36 L13.04 86.03 L26.09 84.57 L39.13 84.89 L52.17 86.68 L65.22 87.17 L78.26 86.19 L91.30 84.24 L104.35 84.73 L117.39 83.43 L130.43 83.92 L143.48 84.57 L156.52 85.54 L169.57 86.03 L182.61 85.38 L195.65 84.57 L208.70 83.10 L221.74 83.59 L234.78 84.40 L247.83 85.38 L260.87 85.71 L273.91 84.89 L286.96 84.08 L300.00 84.73"/>
+      <g class="pz-series__ink">
+        <path d="M0.00 85.22 L13.04 85.06 L26.09 83.43 L39.13 83.10 L52.17 86.03 L65.22 87.17 L78.26 84.24 L91.30 82.45 L104.35 84.08 L117.39 80.83 L130.43 82.29 L143.48 84.40 L156.52 84.40 L169.57 79.20 L182.61 57.41 L195.65 37.08 L208.70 25.86 L221.74 17.57 L234.78 24.89 L247.83 34.81 L260.87 37.41 L273.91 30.26 L286.96 26.52 L300.00 30.91 L300.00 120 L0.00 120 Z" fill="url(#checkout-latency-p95-fill)"/>
+        <path class="pz-series__line" d="M0.00 85.22 L13.04 85.06 L26.09 83.43 L39.13 83.10 L52.17 86.03 L65.22 87.17 L78.26 84.24 L91.30 82.45 L104.35 84.08 L117.39 80.83 L130.43 82.29 L143.48 84.40 L156.52 84.40 L169.57 79.20 L182.61 57.41 L195.65 37.08 L208.70 25.86 L221.74 17.57 L234.78 24.89 L247.83 34.81 L260.87 37.41 L273.91 30.26 L286.96 26.52 L300.00 30.91"/>
+      </g>
+      <line class="pz-series__limit" x1="0" x2="300" y1="65.2165743194411" y2="65.2165743194411"/>
+    </svg>
+    <span class="pz-series__limit-label" style="inset-block-start:54.34714526620091%">SLO 300 ms</span>
+    <span class="pz-series__dot" data-over style="inset-inline-start:100%;inset-block-start:25.75463743676224%"></span>
+  </div>
+  <div class="pz-series__axis" aria-hidden="true">
+    <span>13:00</span>
+    <span>13:55</span>
+    <span>14:55</span>
+  </div>
+  <ul class="pz-series__legend">
+    <li data-key="now">Now</li>
+    <li data-key="ghost">Same time last week</li>
+    <li data-key="breach">Over the limit</li>
+  </ul>
+  <p class="pz-sr" aria-live="polite"></p>
+</figure>
+<!-- /pz:TimeSeries -->
+
+<!-- pz:MetricGauge
+A dial for one reading against its limits: warning and danger bands, an arc and a needle that
+glide to new values (CSS, driven by --pz-gauge-turn and the fill's stroke-dasharray). The dial is a
+role="meter" with aria-valuemin / max / now (now is left out with no reading) and aria-valuetext
+"<value> <unit>, <state>". Root data-status: ok | warn | critical | unknown. The note is optional.
+Bands: data-status="warn" then "critical" (direction "below" puts critical first, at the low end).
+No JS. To update: setMetricGauge(gauge, { value, min, max, unit, format, thresholds, note, label });
+format defaults to a rounded number. No events.
+-->
+<figure class="pz-gauge" data-status="warn" style="--pz-gauge-turn:91.19999999999999deg">
+  <div class="pz-gauge__dial" role="meter" aria-label="CPU" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88" aria-valuetext="88 %, degraded">
+    <svg viewBox="0 0 100 82" aria-hidden="true" focusable="false">
+      <path class="pz-gauge__band" data-status="warn" d="M84.93 20.55 A47 47 0 0 1 96.74 56.91"/>
+      <path class="pz-gauge__band" data-status="critical" d="M96.74 56.91 A47 47 0 0 1 90.70 75.50"/>
+      <path class="pz-gauge__track" d="M15.36 72.00 A40 40 0 1 1 84.64 72.00"/>
+      <path class="pz-gauge__fill" d="M15.36 72.00 A40 40 0 1 1 84.64 72.00" pathLength="100" style="stroke-dasharray:88.00 100"/>
+      <g class="pz-gauge__needle">
+        <line x1="50" y1="52" x2="50" y2="21"/>
+        <circle cx="50" cy="52" r="3.5"/>
+      </g>
+    </svg>
+    <div class="pz-gauge__readout" aria-hidden="true">
+      <span class="pz-gauge__value">88</span>
+      <span class="pz-gauge__unit">%</span>
+    </div>
+  </div>
+  <figcaption class="pz-gauge__caption">
+    <span class="pz-label">CPU</span>
+    <span class="pz-gauge__state">Degraded</span>
+    <span class="pz-widget__note">32 cores</span>
+  </figcaption>
+</figure>
+<figure class="pz-gauge" data-status="warn" style="--pz-gauge-turn:-86.25deg">
+  <div class="pz-gauge__dial" role="meter" aria-label="Free memory" aria-valuemin="0" aria-valuemax="64" aria-valuenow="9" aria-valuetext="9 GB, degraded">
+    <svg viewBox="0 0 100 82" aria-hidden="true" focusable="false">
+      <path class="pz-gauge__band" data-status="critical" d="M9.30 75.50 A47 47 0 0 1 3.00 52.00"/>
+      <path class="pz-gauge__band" data-status="warn" d="M3.00 52.00 A47 47 0 0 1 9.30 28.50"/>
+      <path class="pz-gauge__track" d="M15.36 72.00 A40 40 0 1 1 84.64 72.00"/>
+      <path class="pz-gauge__fill" d="M15.36 72.00 A40 40 0 1 1 84.64 72.00" pathLength="100" style="stroke-dasharray:14.06 100"/>
+      <g class="pz-gauge__needle">
+        <line x1="50" y1="52" x2="50" y2="21"/>
+        <circle cx="50" cy="52" r="3.5"/>
+      </g>
+    </svg>
+    <div class="pz-gauge__readout" aria-hidden="true">
+      <span class="pz-gauge__value">9</span>
+      <span class="pz-gauge__unit">GB</span>
+    </div>
+  </div>
+  <figcaption class="pz-gauge__caption">
+    <span class="pz-label">Free memory</span>
+    <span class="pz-gauge__state">Degraded</span>
+    <span class="pz-widget__note">of 64 GB</span>
+  </figcaption>
+</figure>
+<!-- /pz:MetricGauge -->
+
+<!-- pz:ResourceMeters
+How full each resource is: a role="meter" bar per line (aria-valuetext "<n>% used, <state>"), the
+warning and danger marks from --pz-meter-warn / --pz-meter-critical on the root (percent of
+capacity; 75% and 90% by default), and a note naming what runs high. Each <li> carries data-status
+and data-pz-id (the line id). A bar in danger crawls a few times (CSS).
+No JS. To update: setResourceMeters(meters, { lines: [{ id, label, used, capacity, unit }],
+thresholds, format, isSortedByUse, title }); bars glide to their new fill. No events.
+-->
+<div role="group" aria-labelledby="cluster-capacity-title" class="pz-surface pz-widget pz-meters" style="--pz-meter-warn:75%;--pz-meter-critical:90%">
+  <h3 id="cluster-capacity-title" class="pz-widget__title">Cluster capacity</h3>
+  <p class="pz-widget__note">Running high: Connections, Queue depth, Database disk</p>
+  <ul class="pz-meters__list">
+    <li data-status="critical" style="--pz-index:0" data-pz-id="conn">
+      <div class="pz-meters__meta">
+        <span class="pz-meters__label"><span class="pz-glyph" data-status="critical"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>Connections</span>
+        <span class="pz-meters__value">94%<span class="pz-widget__note"> 1.9k / 2k</span></span>
+      </div>
+      <div class="pz-meters__track" role="meter" aria-label="Connections" aria-valuemin="0" aria-valuemax="100" aria-valuenow="94" aria-valuetext="94% used, down">
+        <span class="pz-meters__fill" style="--pz-fill:0.94"></span>
+      </div>
+    </li>
+    <li data-status="critical" style="--pz-index:1" data-pz-id="queue">
+      <div class="pz-meters__meta">
+        <span class="pz-meters__label"><span class="pz-glyph" data-status="critical"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>Queue depth</span>
+        <span class="pz-meters__value">92%<span class="pz-widget__note"> 46k / 50k</span></span>
+      </div>
+      <div class="pz-meters__track" role="meter" aria-label="Queue depth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92% used, down">
+        <span class="pz-meters__fill" style="--pz-fill:0.92"></span>
+      </div>
+    </li>
+    <li data-status="warn" style="--pz-index:2" data-pz-id="disk">
+      <div class="pz-meters__meta">
+        <span class="pz-meters__label"><span class="pz-glyph" data-status="warn"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Degraded</span></span>Database disk</span>
+        <span class="pz-meters__value">84%<span class="pz-widget__note"> 84 / 100 TB</span></span>
+      </div>
+      <div class="pz-meters__track" role="meter" aria-label="Database disk" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84" aria-valuetext="84% used, degraded">
+        <span class="pz-meters__fill" style="--pz-fill:0.84"></span>
+      </div>
+    </li>
+    <li data-status="ok" style="--pz-index:3" data-pz-id="bandwidth">
+      <div class="pz-meters__meta">
+        <span class="pz-meters__label"><span class="pz-glyph" data-status="ok"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>Egress</span>
+        <span class="pz-meters__value">31%<span class="pz-widget__note"> 3.1 / 10 Gbps</span></span>
+      </div>
+      <div class="pz-meters__track" role="meter" aria-label="Egress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="31" aria-valuetext="31% used, healthy">
+        <span class="pz-meters__fill" style="--pz-fill:0.31"></span>
+      </div>
+    </li>
+  </ul>
+</div>
+<!-- /pz:ResourceMeters -->
+
+<!-- pz:ServiceMap
+Services as nodes in columns (callers left, what they call right), calls as lines with traffic
+flowing along them, a summary that names the root cause and who it affects, and the worst state as
+a glyph. Under 520px of width the lines hide and the nodes form a list. Each node <li> carries
+data-pz-id; each line <g> carries data-pz-from and data-pz-to (node ids) and data-status (the
+callee's state). Nodes are focusable and say who they call (the pz-sr span).
+JS (init): pointing at or focusing a node sets data-focus on the root, data-active on its lines and
+data-near on the nodes at their ends. The traffic is the group's only loop: JS sets data-paused on
+the root while it is off screen or the tab is hidden, and it never runs under reduced motion (CSS).
+Give people a pause control: setServiceMapPaused(map, isPaused) sets data-pz-paused (write it with
+data-paused for a map that starts paused) and keep the button's aria-pressed in step. To update:
+setServiceMap(map, { nodes: [{ id, label, status, column, metric }], links: [{ from, to }], title }).
+No events.
+-->
+<div role="group" aria-labelledby="request-path-title" class="pz-surface pz-widget pz-map">
+  <div class="pz-widget__head">
+    <h3 id="request-path-title" class="pz-widget__title">Request path</h3>
+    <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">Down</span></span>
+  </div>
+  <p class="pz-map__story">Payments provider is down, affecting Checkout, API gateway, Web app, Mobile API.</p>
+  <div class="pz-map__canvas" style="--pz-map-height:228px;--pz-map-columns:4">
+    <svg class="pz-map__links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <g class="pz-map__link" data-status="ok" style="--pz-index:0" data-pz-from="web" data-pz-to="gateway">
+        <path d="M12.5 25 C25 25, 25 50, 37.5 50" class="pz-map__wire"/>
+        <path d="M12.5 25 C25 25, 25 50, 37.5 50" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="ok" style="--pz-index:1" data-pz-from="mobile" data-pz-to="gateway">
+        <path d="M12.5 75 C25 75, 25 50, 37.5 50" class="pz-map__wire"/>
+        <path d="M12.5 75 C25 75, 25 50, 37.5 50" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="ok" style="--pz-index:2" data-pz-from="gateway" data-pz-to="auth">
+        <path d="M37.5 50 C50 50, 50 16.666666666666664, 62.5 16.666666666666664" class="pz-map__wire"/>
+        <path d="M37.5 50 C50 50, 50 16.666666666666664, 62.5 16.666666666666664" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="ok" style="--pz-index:3" data-pz-from="gateway" data-pz-to="catalog">
+        <path d="M37.5 50 C50 50, 50 50, 62.5 50" class="pz-map__wire"/>
+        <path d="M37.5 50 C50 50, 50 50, 62.5 50" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="critical" style="--pz-index:4" data-pz-from="gateway" data-pz-to="checkout">
+        <path d="M37.5 50 C50 50, 50 83.33333333333334, 62.5 83.33333333333334" class="pz-map__wire"/>
+        <path d="M37.5 50 C50 50, 50 83.33333333333334, 62.5 83.33333333333334" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="ok" style="--pz-index:5" data-pz-from="auth" data-pz-to="db">
+        <path d="M62.5 16.666666666666664 C75 16.666666666666664, 75 25, 87.5 25" class="pz-map__wire"/>
+        <path d="M62.5 16.666666666666664 C75 16.666666666666664, 75 25, 87.5 25" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="ok" style="--pz-index:6" data-pz-from="catalog" data-pz-to="db">
+        <path d="M62.5 50 C75 50, 75 25, 87.5 25" class="pz-map__wire"/>
+        <path d="M62.5 50 C75 50, 75 25, 87.5 25" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="ok" style="--pz-index:7" data-pz-from="checkout" data-pz-to="db">
+        <path d="M62.5 83.33333333333334 C75 83.33333333333334, 75 25, 87.5 25" class="pz-map__wire"/>
+        <path d="M62.5 83.33333333333334 C75 83.33333333333334, 75 25, 87.5 25" class="pz-map__flow"/>
+      </g>
+      <g class="pz-map__link" data-status="critical" style="--pz-index:8" data-pz-from="checkout" data-pz-to="payments">
+        <path d="M62.5 83.33333333333334 C75 83.33333333333334, 75 75, 87.5 75" class="pz-map__wire"/>
+        <path d="M62.5 83.33333333333334 C75 83.33333333333334, 75 75, 87.5 75" class="pz-map__flow"/>
+      </g>
+    </svg>
+    <ul class="pz-map__nodes">
+      <li class="pz-map__node" data-status="ok" tabindex="0" style="inset-inline-start:12.5%;inset-block-start:25%;--pz-index:0" data-pz-id="web">
+        <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>
+        <span class="pz-map__label">Web app</span>
+        <span class="pz-map__metric">39 ms</span>
+        <span class="pz-sr">, calls API gateway</span>
+      </li>
+      <li class="pz-map__node" data-status="ok" tabindex="0" style="inset-inline-start:12.5%;inset-block-start:75%;--pz-index:1" data-pz-id="mobile">
+        <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>
+        <span class="pz-map__label">Mobile API</span>
+        <span class="pz-map__metric">30 ms</span>
+        <span class="pz-sr">, calls API gateway</span>
+      </li>
+      <li class="pz-map__node" data-status="ok" tabindex="0" style="inset-inline-start:37.5%;inset-block-start:50%;--pz-index:2" data-pz-id="gateway">
+        <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>
+        <span class="pz-map__label">API gateway</span>
+        <span class="pz-map__metric">37 ms</span>
+        <span class="pz-sr">, calls Auth, Catalog, Checkout</span>
+      </li>
+      <li class="pz-map__node" data-status="ok" tabindex="0" style="inset-inline-start:62.5%;inset-block-start:16.666666666666664%;--pz-index:3" data-pz-id="auth">
+        <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>
+        <span class="pz-map__label">Auth</span>
+        <span class="pz-map__metric">46 ms</span>
+        <span class="pz-sr">, calls Primary database</span>
+      </li>
+      <li class="pz-map__node" data-status="ok" tabindex="0" style="inset-inline-start:62.5%;inset-block-start:50%;--pz-index:4" data-pz-id="catalog">
+        <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>
+        <span class="pz-map__label">Catalog</span>
+        <span class="pz-map__metric">37 ms</span>
+        <span class="pz-sr">, calls Primary database</span>
+      </li>
+      <li class="pz-map__node" data-status="critical" tabindex="0" style="inset-inline-start:62.5%;inset-block-start:83.33333333333334%;--pz-index:5" data-pz-id="checkout">
+        <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>
+        <span class="pz-map__label">Checkout</span>
+        <span class="pz-map__metric">21% errors</span>
+        <span class="pz-sr">, calls Primary database, Payments provider</span>
+      </li>
+      <li class="pz-map__node" data-status="ok" tabindex="0" style="inset-inline-start:87.5%;inset-block-start:25%;--pz-index:6" data-pz-id="db">
+        <span class="pz-glyph" data-status="ok" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Healthy</span></span>
+        <span class="pz-map__label">Primary database</span>
+        <span class="pz-map__metric">32 ms</span>
+      </li>
+      <li class="pz-map__node" data-status="critical" tabindex="0" style="inset-inline-start:87.5%;inset-block-start:75%;--pz-index:7" data-pz-id="payments">
+        <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>
+        <span class="pz-map__label">Payments provider</span>
+        <span class="pz-map__metric">503s</span>
+      </li>
+    </ul>
+  </div>
+</div>
+<!-- /pz:ServiceMap -->
+
+<!-- pz:IncidentTimeline
+One track across a window of time (minutes since midnight), healthy unless an incident sits on it:
+the healthy share, a summary, numbered spans (data-status warn | critical; data-ongoing on one still
+going on, which runs to "now" and glows twice), five clock ticks ending at "Now", and a numbered
+list. Spans and list items carry data-pz-id (the incident id). The track and ticks are aria-hidden;
+the list and the figure carry the text.
+No JS. To update: setIncidentTimeline(timeline, { startMinutes, endMinutes, incidents: [{ id,
+title, status, startMinutes, endMinutes? }], title }); leave endMinutes out while it is going on.
+No events.
+-->
+<div role="group" aria-labelledby="today-title" class="pz-surface pz-widget pz-incidents">
+  <div class="pz-widget__head">
+    <h3 id="today-title" class="pz-widget__title">Today</h3>
+    <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-glyph__label">Down now</span></span>
+  </div>
+  <div>
+    <p class="pz-widget__figure">87.93%</p>
+    <p class="pz-widget__note">healthy · 3 incidents · 1 h 6 min down · 42 min degraded</p>
+  </div>
+  <div class="pz-incidents__track" aria-hidden="true">
+    <span class="pz-incidents__span" data-status="warn" style="inset-inline-start:21.22905027932961%;inline-size:max(6px, 4.692737430167598%);--pz-index:0" data-pz-id="dns"><span class="pz-incidents__pin">1</span></span>
+    <span class="pz-incidents__span" data-status="critical" style="inset-inline-start:63.128491620111724%;inline-size:max(6px, 1.7877094972067038%);--pz-index:1" data-pz-id="deploy"><span class="pz-incidents__pin">2</span></span>
+    <span class="pz-incidents__span" data-status="critical" data-ongoing style="inset-inline-start:94.41340782122904%;inline-size:max(6px, 5.58659217877095%);--pz-index:2" data-pz-id="payments"><span class="pz-incidents__pin">3</span></span>
+    <span class="pz-incidents__now"></span>
+  </div>
+  <div class="pz-incidents__ticks" aria-hidden="true">
+    <span>00:00</span>
+    <span>03:44</span>
+    <span>07:28</span>
+    <span>11:11</span>
+    <span>Now</span>
+  </div>
+  <ol class="pz-incidents__list">
+    <li data-status="warn" data-pz-id="dns">
+      <span class="pz-incidents__number" aria-hidden="true">1</span>
+      <span class="pz-incidents__title">DNS resolution slow in eu-west</span>
+      <span class="pz-widget__note">Degraded · 03:10–03:52 · 42 min</span>
+    </li>
+    <li data-status="critical" data-pz-id="deploy">
+      <span class="pz-incidents__number" aria-hidden="true">2</span>
+      <span class="pz-incidents__title">Bad deploy rolled back</span>
+      <span class="pz-widget__note">Down · 09:25–09:41 · 16 min</span>
+    </li>
+    <li data-status="critical" data-pz-id="payments">
+      <span class="pz-incidents__number" aria-hidden="true">3</span>
+      <span class="pz-incidents__title">Card payments failing</span>
+      <span class="pz-widget__note">Down · 14:05–now · 50 min</span>
+    </li>
+  </ol>
+</div>
+<!-- /pz:IncidentTimeline -->
+
+<!-- pz:AlertFeed
+Alerts as they fire: open ones first, critical on top with a pulsing edge, acknowledged ones last,
+faded and struck through. The counts are aria-hidden; the polite, atomic p.pz-sr says "N open: ..."
+instead and changes only when the counts do. Each item carries data-pz-id (the alert id) and
+data-severity (critical | warn | info; info shows the unknown glyph), plus data-acknowledged.
+data-pz-acknowledge on the root gives open alerts an Acknowledge button (React: onAcknowledge);
+data-pz-empty-text replaces "No alerts. Everything is quiet." (shown as p.pz-widget__empty before the
+list when there are none).
+JS (init): a click on Acknowledge marks the alert acknowledged, moves it down, recounts, moves focus
+to the next open alert's button (or the one before) and fires pz:acknowledge with { id } on the
+root. acknowledgeAlert(feed, id) does the same without the event. To update: setAlertFeed(feed,
+[{ id, severity, title, source, timeText, isAcknowledged }]); new items slide in.
+-->
+<div role="group" aria-labelledby="alerts-title" class="pz-surface pz-widget pz-alerts" data-pz-acknowledge>
+  <div class="pz-widget__head">
+    <h3 id="alerts-title" class="pz-widget__title">Alerts</h3>
+    <ul class="pz-alerts__counts" aria-hidden="true">
+      <li data-severity="critical"><span class="pz-glyph" data-status="critical"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Down</span></span>2</li>
+      <li data-severity="warn"><span class="pz-glyph" data-status="warn"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Degraded</span></span>2</li>
+      <li data-severity="info" data-zero><span class="pz-glyph" data-status="unknown"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">No data</span></span>0</li>
+    </ul>
+  </div>
+  <p class="pz-sr" aria-live="polite" aria-atomic="true">4 open: 2 critical, 2 warning</p>
+  <ul class="pz-alerts__list" tabindex="-1" aria-label="Alerts, open first">
+    <li class="pz-alerts__item" data-severity="critical" style="--pz-index:0" data-pz-id="pay-5xx">
+      <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Critical</span></span>
+      <div class="pz-alerts__body">
+        <p class="pz-alerts__title">Payments provider returning 503 on 38% of requests</p>
+        <p class="pz-widget__note">Payments provider · upstream · just now</p>
+      </div>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-label="Acknowledge: Payments provider returning 503 on 38% of requests">Acknowledge</button>
+    </li>
+    <li class="pz-alerts__item" data-severity="critical" style="--pz-index:1" data-pz-id="checkout-err">
+      <span class="pz-glyph" data-status="critical" data-pulse><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Critical</span></span>
+      <div class="pz-alerts__body">
+        <p class="pz-alerts__title">Checkout error rate 21%, limit 2%</p>
+        <p class="pz-widget__note">Checkout · eu-west-1 · 1 min ago</p>
+      </div>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-label="Acknowledge: Checkout error rate 21%, limit 2%">Acknowledge</button>
+    </li>
+    <li class="pz-alerts__item" data-severity="warn" style="--pz-index:2" data-pz-id="queue-lag">
+      <span class="pz-glyph" data-status="warn"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Warning</span></span>
+      <div class="pz-alerts__body">
+        <p class="pz-alerts__title">Job queue lag 4 min and rising</p>
+        <p class="pz-widget__note">Job queue · workers · 2 min ago</p>
+      </div>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-label="Acknowledge: Job queue lag 4 min and rising">Acknowledge</button>
+    </li>
+    <li class="pz-alerts__item" data-severity="warn" style="--pz-index:3" data-pz-id="disk">
+      <span class="pz-glyph" data-status="warn"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Warning</span></span>
+      <div class="pz-alerts__body">
+        <p class="pz-alerts__title">Disk 81% full on db-replica-2</p>
+        <p class="pz-widget__note">Primary database · eu-west-1 · 12 min ago</p>
+      </div>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-label="Acknowledge: Disk 81% full on db-replica-2">Acknowledge</button>
+    </li>
+    <li class="pz-alerts__item" data-severity="info" data-acknowledged style="--pz-index:4" data-pz-id="cert">
+      <span class="pz-glyph" data-status="unknown"><span class="pz-glyph__mark" aria-hidden="true"></span><span class="pz-sr">Info</span></span>
+      <div class="pz-alerts__body">
+        <p class="pz-alerts__title">TLS certificate renews in 14 days</p>
+        <p class="pz-widget__note">CDN · 1 h ago · Acknowledged</p>
+      </div>
+    </li>
+  </ul>
+</div>
+<!-- /pz:AlertFeed -->
