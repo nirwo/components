@@ -19,6 +19,9 @@
   vertical-align: baseline;
   cursor: pointer;
   transition: inline-size var(--pz-duration) var(--pz-ease-out);
+  /* The waiting phrases sit stacked at the slot's start and can be wider than it; without this
+     they widen the page on a narrow screen. Only the inline axis clips, so the roll still shows. */
+  overflow-x: clip;
 }
 .pz-rotator__slot[data-paused] {
   text-decoration: underline dotted;

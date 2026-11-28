@@ -53,6 +53,24 @@
 .pz-flip__button:hover {
   background: var(--pz-sunken);
 }
+/* With scripting off the card cannot turn, so both faces are laid out to be read and the
+   buttons that would turn it are hidden. */
+@media (scripting: none) {
+  .pz-flip__turn,
+  .pz-flip[data-flipped] > .pz-flip__turn,
+  .pz-flip__face[data-side="back"] {
+    transform: none;
+  }
+  .pz-flip__turn {
+    gap: 12px;
+  }
+  .pz-flip__face {
+    grid-area: auto;
+  }
+  .pz-flip__button {
+    display: none;
+  }
+}
 
 /* ConfettiBurst. Each bit flies out on the ease while a second animation pulls it down. */
 .pz-confetti {
