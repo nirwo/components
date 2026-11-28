@@ -17,17 +17,17 @@ where it is before anything else:
 - **This skill sits inside the repository.** If `<this-skill>/../../packages/react/src` exists,
   `<kit>` is that folder two levels above the skill folder. Use it; fetch nothing.
 - **This skill was installed as a plugin.** The kit is pinned to one reviewed version:
-  commit `76c72ba996594437b19ae18a7a44734059f6ccda` of `https://github.com/nirwo/components`, whose GitHub archive has the
-  SHA-256 checksum `a5312a417ae4531ebdfcffb54c8d488bdc87a1eb632332de413d5f3687156dc9`. `<kit>` is `~/.cache/nir-kit/76c72ba`. If that folder already holds
+  commit `a53bf0904172cb8fae346815d650a27a97328c3a` of `https://github.com/nirwo/components`, whose GitHub archive has the
+  SHA-256 checksum `622a1f21c0b97732ae65ac72ce7dfa9976f7aa2bc4d4c60ee43e34ed2aa2604c`. `<kit>` is `~/.cache/nir-kit/a53bf09`. If that folder already holds
   `packages/react/src`, use it and fetch nothing. Otherwise tell the user that this exact version
   of the kit will be downloaded from GitHub into that folder and checked against the checksum,
   then run:
 
   ```bash
   mkdir -p ~/.cache/nir-kit && cd ~/.cache/nir-kit
-  curl -fsSL -o kit-76c72ba.tar.gz https://github.com/nirwo/components/archive/76c72ba996594437b19ae18a7a44734059f6ccda.tar.gz
-  echo "a5312a417ae4531ebdfcffb54c8d488bdc87a1eb632332de413d5f3687156dc9  kit-76c72ba.tar.gz" | shasum -a 256 -c -
-  tar -xzf kit-76c72ba.tar.gz && mv components-76c72ba996594437b19ae18a7a44734059f6ccda 76c72ba && rm kit-76c72ba.tar.gz
+  curl -fsSL -o kit-a53bf09.tar.gz https://github.com/nirwo/components/archive/a53bf0904172cb8fae346815d650a27a97328c3a.tar.gz
+  echo "622a1f21c0b97732ae65ac72ce7dfa9976f7aa2bc4d4c60ee43e34ed2aa2604c  kit-a53bf09.tar.gz" | shasum -a 256 -c -
+  tar -xzf kit-a53bf09.tar.gz && mv components-a53bf0904172cb8fae346815d650a27a97328c3a a53bf09 && rm kit-a53bf09.tar.gz
   ```
 
   Where `shasum` is missing, `sha256sum -c -` takes the same line. If the check fails, delete
