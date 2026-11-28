@@ -1,0 +1,88 @@
+---
+import { computeBarHeights } from "../../html/src/display-2.js";
+
+/** Vertical bars for a small series, with a value on every bar and a table for screen readers. Static. */
+export interface BarChartItem {
+  label: string;
+  /** Zero or more. Negative values are drawn as zero. */
+  value: number;
+  /** Marks the bar for the period in progress. Use on one bar at most. */
+  isCurrent?: boolean;
+}
+
+interface Props {
+  /** Names the chart, e.g. "Listens per episode". */
+  label: string;
+  data: ReadonlyArray<BarChartItem>;
+  /** Turns a value into the text shown. Runs on the server. */
+  format?: (value: number) => string;
+  /** Heading of the category column in the screen reader table. */
+  categoryHeader?: string;
+  /** Heading of the value column in the screen reader table. */
+  valueHeader?: string;
+  /** Text added to the current bar for screen readers. */
+  currentLabel?: string;
+  emptyMessage?: string;
+  class?: string;
+}
+
+const {
+  label,
+  data,
+  format = String,
+  categoryHeader = "Item",
+  valueHeader = "Value",
+  currentLabel = "current",
+  emptyMessage = "No data yet.",
+  class: className,
+} = Astro.props;
+
+// computeBarHeights is plain arithmetic: display-2.js touches neither document nor window.
+const heights = computeBarHeights(data.map((item) => item.value));
+const columnCount = `--pz-n:${data.length}`;
+---
+
+<figure class:list={["pz-bars", className]}>
+  <figcaption class="pz-label">{label}</figcaption>
+  {data.length === 0 && <p class="pz-hint">{emptyMessage}</p>}
+  {
+    data.length > 0 && (
+      <>
+        <div class="pz-bars__plot" style={columnCount} aria-hidden="true">
+          {data.map((item, index) => (
+            <div class="pz-bars__col">
+              <span class="pz-bars__value">{format(item.value)}</span>
+              <span class="pz-bars__bar" data-current={item.isCurrent ? "" : undefined} style={`--pz-v:${heights[index]}`} />
+            </div>
+          ))}
+        </div>
+        <div class="pz-bars__axis" style={columnCount} aria-hidden="true">
+          {data.map((item) => (
+            <span class="pz-bars__tick" data-current={item.isCurrent ? "" : undefined}>
+              {item.label}
+            </span>
+          ))}
+        </div>
+        <div class="pz-sr">
+          <table>
+            <caption>{label}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{categoryHeader}</th>
+                <th scope="col">{valueHeader}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((item) => (
+                <tr>
+                  <th scope="row">{item.isCurrent ? `${item.label} (${currentLabel})` : item.label}</th>
+                  <td>{format(item.value)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    )
+  }
+</figure>

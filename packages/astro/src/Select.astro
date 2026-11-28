@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { uid } from "./lib/uid";
+
+/**
+ * Pick one value from a longer list, using the platform's own menu. Native attributes (`name`,
+ * `required`, `disabled`, `autocomplete`...) go to the `<select>`.
+ * Fires `pz:valuechange` with `{ value }` on the root.
+ */
+export interface SelectOption {
+  value: string;
+  label: string;
+  isDisabled?: boolean;
+}
+
+interface Props extends Omit<HTMLAttributes<"select">, "class" | "value"> {
+  label: string;
+  hint?: string;
+  /** When set, replaces the hint and marks the select invalid. */
+  error?: string;
+  /** Choices to list. Use the default slot instead for option groups. */
+  options?: ReadonlyArray<SelectOption>;
+  /** Shown as a first, unselectable choice until the user picks one. */
+  placeholder?: string;
+  /** Value of the option selected at first. Options in the slot carry their own `selected`. */
+  defaultValue?: string;
+  class?: string;
+}
+
+const { label, hint, error, options = [], placeholder, defaultValue, id, class: className, ...rest } = Astro.props;
+const selectId = id ?? uid("pz-select");
+const note = error ?? hint;
+const noteId = note ? `${selectId}-note` : undefined;
+---
+
+<div class:list={["pz-select", className]}>
+  <label class="pz-label" for={selectId}>{label}</label>
+  <div class="pz-select__wrap">
+    <select id={selectId} class="pz-select__input" aria-invalid={error ? "true" : undefined} aria-describedby={noteId} {...rest}>
+      {placeholder && <option value="" disabled selected={defaultValue === undefined}>{placeholder}</option>}
+      {
+        options.map((option) => (
+          <option value={option.value} disabled={option.isDisabled} selected={option.value === defaultValue}>
+            {option.label}
+          </option>
+        ))
+      }
+      <slot />
+    </select>
+  </div>
+  {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+</div>
+
+<script>
+  import "./behaviour/forms";
+</script>

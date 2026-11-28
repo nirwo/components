@@ -1,0 +1,15 @@
+---
+/** Says that something is in progress when the amount of work is unknown. */
+interface Props {
+  label?: string;
+  /** False hides the text visually and keeps it for screen readers. */
+  isLabelVisible?: boolean;
+  class?: string;
+}
+
+const { label = "Loading", isLabelVisible = true, class: className } = Astro.props;
+---
+
+<span role="status" class:list={["pz-spinner", className]}
+  ><span class="pz-spinner__ring" aria-hidden="true"></span><span class={isLabelVisible ? undefined : "pz-sr"}>{label}</span></span
+>

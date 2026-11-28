@@ -1,0 +1,41 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Stacked sections that expand in place, built on native details and summary. Each item's body
+ * is the slot named after the item's id:
+ * `<Accordion items={[{ id: "hours", title: "How many hours?" }]}><p slot="hours">...</p></Accordion>`.
+ * No script and no Prism events: listen for the native `toggle` event on a `<details>`.
+ */
+export interface AccordionItem {
+  id: string;
+  title: string;
+  isDefaultOpen?: boolean;
+}
+
+interface Props {
+  items: ReadonlyArray<AccordionItem>;
+  /** Opening one section closes the others. */
+  isSingleOpen?: boolean;
+  class?: string;
+}
+
+const { items, isSingleOpen = false, class: className } = Astro.props;
+const groupName = isSingleOpen ? uid("pz-accordion") : undefined;
+---
+
+<div class:list={["pz-accordion", className]}>
+  {
+    items.map((item) => (
+      <details class="pz-accordion__item" name={groupName} open={item.isDefaultOpen === true}>
+        <summary class="pz-accordion__summary">
+          <span dir="auto">{item.title}</span>
+          <span class="pz-accordion__chevron" aria-hidden="true" />
+        </summary>
+        <div class="pz-accordion__body">
+          <slot name={item.id} />
+        </div>
+      </details>
+    ))
+  }
+</div>

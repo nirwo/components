@@ -222,8 +222,12 @@ button.pz-stepper__item {
   rotate: 45deg;
 }
 .pz-menu__list {
+  /* Page coordinates measured from the trigger when the menu opens, hence physical top/left/right. */
   position: absolute;
   inset: auto;
+  top: var(--pz-menu-top, auto);
+  left: var(--pz-menu-left, auto);
+  right: var(--pz-menu-right, auto);
   box-sizing: border-box;
   min-inline-size: 200px;
   max-inline-size: min(320px, calc(100vw - 32px));

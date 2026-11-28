@@ -1,0 +1,44 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Pick one of a few options; arrow keys move the selection (a native radio group).
+ * Fires `pz:valuechange` on the fieldset with `{ value }`. To change it from script, set
+ * `.checked` on a radio and dispatch a bubbling `change` event.
+ */
+export interface SegmentedOption {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  label: string;
+  options: ReadonlyArray<SegmentedOption>;
+  /** Value selected at first. Defaults to the first option. */
+  defaultValue?: string;
+  class?: string;
+}
+
+const { label, options, defaultValue, class: className } = Astro.props;
+const name = uid("pz-seg");
+const selectedIndex = Math.max(0, options.findIndex((option) => option.value === defaultValue));
+---
+
+<fieldset class:list={["pz-seg", className]}>
+  <legend class="pz-label">{label}</legend>
+  <div class="pz-seg__track" style={`--pz-n: ${options.length}; --pz-i: ${selectedIndex}`}>
+    <span class="pz-seg__thumb" aria-hidden="true"></span>
+    {
+      options.map((option, index) => (
+        <label class="pz-seg__option">
+          <input type="radio" name={name} value={option.value} checked={index === selectedIndex} />
+          {option.label}
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<script>
+  import "./behaviour/core";
+</script>

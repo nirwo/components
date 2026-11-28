@@ -1,0 +1,93 @@
+---
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Conversation with an assistant: a scrolling live log, a writing state and a `composer` slot for
+ * the message input (usually a PromptBox, which fires `pz:send` with `{ text }`).
+ * `messages` is the first render. Add messages with `appendChatMessage(widget, { role, text, time })`
+ * and show or clear the writing placeholder with `setChatWriting(widget, text | null)`, both from
+ * `@prism/html` widgets. The behaviour keeps the log scrolled to its newest message. No events of its own.
+ */
+export interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  text: string;
+  /** Time as shown, e.g. "14:02". */
+  time?: string;
+}
+
+interface Props {
+  title: string;
+  messages: ReadonlyArray<ChatMessage>;
+  /** Starts with a placeholder message from the assistant with a blinking caret. */
+  isAssistantWriting?: boolean;
+  /** Partial reply to show while writing. Not read out until it arrives as a message. */
+  draftText?: string;
+  /** Names the assistant, also on messages added from script. Default "Assistant". */
+  assistantName?: string;
+  /** Names the person, also on messages added from script. Default "You". */
+  userName?: string;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Shown while the log is empty. Default "Ask a question to start the conversation." */
+  emptyText?: string;
+  class?: string;
+}
+
+const DEFAULT_ASSISTANT_NAME = "Assistant";
+const DEFAULT_USER_NAME = "You";
+const DEFAULT_EMPTY_TEXT = "Ask a question to start the conversation.";
+
+const {
+  title,
+  messages,
+  isAssistantWriting = false,
+  draftText = "",
+  assistantName,
+  userName,
+  headingLevel = 3,
+  emptyText,
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-chat-title");
+const Heading = headingTag(headingLevel);
+const assistant = assistantName ?? DEFAULT_ASSISTANT_NAME;
+const authorOf = (message: ChatMessage) => (message.role === "user" ? (userName ?? DEFAULT_USER_NAME) : assistant);
+---
+
+<div
+  class:list={["pz-surface", "pz-widget", className]}
+  data-tone="raised"
+  role="group"
+  aria-labelledby={titleId}
+  data-pz-assistant-name={assistantName}
+  data-pz-user-name={userName}
+  data-pz-empty-text={emptyText}
+>
+  <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+  <div class="pz-chat__log" role="log" aria-live="polite" aria-labelledby={titleId} tabindex="0">
+    {messages.length === 0 && !isAssistantWriting ? <p class="pz-widget__empty">{emptyText ?? DEFAULT_EMPTY_TEXT}</p> : null}
+    {
+      messages.map((message) => (
+        <div class="pz-chat__message" data-role={message.role}>
+          <p class="pz-chat__author">{authorOf(message)}{message.time ? <span class="pz-chat__time">{` at ${message.time}`}</span> : null}</p>
+          <p class="pz-chat__bubble" dir="auto">{message.text}</p>
+        </div>
+      ))
+    }
+    {
+      isAssistantWriting ? (
+        <div class="pz-chat__message" data-role="assistant">
+          <p class="pz-chat__author">{assistant}</p>
+          <p class="pz-chat__bubble"><span class="pz-sr">{`${assistant} is writing`}</span><span aria-hidden="true" dir="auto">{draftText}<span class="pz-chat__caret" /></span></p>
+        </div>
+      ) : null
+    }
+  </div>
+  {Astro.slots.has("composer") ? <div class="pz-chat__composer"><slot name="composer" /></div> : null}
+</div>
+
+<script>
+  import "./behaviour/widgets";
+  import "./behaviour/core";
+</script>

@@ -1,0 +1,104 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Feature-by-plan comparison as a real table. It scrolls sideways when narrow and keeps the
+ * feature names in view. Static: no script, no events.
+ */
+export interface ComparisonPlan {
+  id: string;
+  name: string;
+  isRecommended?: boolean;
+}
+
+export interface ComparisonRow {
+  feature: string;
+  /** Keyed by plan id. true or false draws a yes or no mark; a string is shown as written. A missing key means no. */
+  values: Readonly<Record<string, boolean | string>>;
+}
+
+interface Props {
+  heading: string;
+  plans: ReadonlyArray<ComparisonPlan>;
+  rows: ReadonlyArray<ComparisonRow>;
+  /** Header for the first column. Read by screen readers only. */
+  featureLabel?: string;
+  recommendedLabel?: string;
+  includedLabel?: string;
+  notIncludedLabel?: string;
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const {
+  heading,
+  plans,
+  rows,
+  featureLabel = "Feature",
+  recommendedLabel = "Recommended",
+  includedLabel = "Included",
+  notIncludedLabel = "Not included",
+  headingLevel = DEFAULT_HEADING_LEVEL,
+  class: className,
+} = Astro.props;
+
+const titleId = uid("pz-plancompare-title");
+const Title = headingTag(headingLevel);
+const cellsOf = (row: ComparisonRow) =>
+  plans.map((plan) => ({ isRecommended: plan.isRecommended, value: row.values[plan.id] ?? false }));
+---
+
+<section class:list={["pz-section", "pz-plancompare", className]} aria-labelledby={titleId}>
+  <Title id={titleId} class="pz-section__title">{heading}</Title>
+  <div class="pz-plancompare__scroll" role="region" aria-labelledby={titleId} tabindex="0">
+    <table class="pz-plancompare__table" aria-labelledby={titleId}>
+      <thead>
+        <tr>
+          <th scope="col" class="pz-plancompare__corner"><span class="pz-sr">{featureLabel}</span></th>
+          {
+            plans.map((plan) => (
+              <th scope="col" class="pz-plancompare__col" data-recommended={plan.isRecommended ? "" : undefined}>
+                {
+                  plan.isRecommended && (
+                    <span class="pz-plancompare__flag">
+                      <span class="pz-badge" data-tone="spark">{recommendedLabel}</span>
+                    </span>
+                  )
+                }
+                {plan.name}
+              </th>
+            ))
+          }
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((row) => (
+            <tr>
+              <th scope="row" class="pz-plancompare__feature">{row.feature}</th>
+              {
+                cellsOf(row).map((cell) => (
+                  <td class="pz-plancompare__cell" data-recommended={cell.isRecommended ? "" : undefined}>
+                    {
+                      typeof cell.value === "string" ? (
+                        cell.value
+                      ) : (
+                        <Fragment>
+                          <span class="pz-mark" data-included={String(cell.value)} aria-hidden="true" />
+                          <span class="pz-sr">{cell.value ? includedLabel : notIncludedLabel}</span>
+                        </Fragment>
+                      )
+                    }
+                  </td>
+                ))
+              }
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

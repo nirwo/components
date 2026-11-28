@@ -3,6 +3,18 @@ import { each, emit } from "./ready.js";
 const NOT_DIGIT = /\D/g;
 const NOT_ALPHANUMERIC = /[^a-z0-9]/gi;
 const SEPARATOR = ",";
+const FORM_VALUE_SELECTOR = "input[data-pz-form-value]";
+
+/**
+ * Code boxes and tags have no single native input, so an optional hidden one carries the value
+ * into an enclosing form: `<input type="hidden" name="..." data-pz-form-value>` inside the component.
+ * @param {HTMLElement} root
+ * @param {string} text
+ */
+function writeFormValue(root, text) {
+  const input = root.querySelector(FORM_VALUE_SELECTOR);
+  if (input) input.value = text;
+}
 
 /**
  * Holds the code for one group of boxes. The code never has gaps, so it is a plain string.
@@ -24,6 +36,7 @@ function createCode(group, boxes) {
     show();
     focusBox(focusIndex);
     if (!hasChanged) return;
+    writeFormValue(group, next);
     emit(group, "valuechange", { value: next });
     if (next.length === length) emit(group, "complete", { value: next });
   };
@@ -162,6 +175,7 @@ function createTagEditor(field, input) {
     view.tags = next;
     drawTags(field, input, view);
     if (status) status.textContent = message;
+    writeFormValue(field, next.join(SEPARATOR));
     emit(field, "valuechange", { value: [...next] });
   };
 

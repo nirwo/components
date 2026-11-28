@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+/**
+ * An on/off setting that applies immediately. `checked`, `disabled`, `name` and other input
+ * attributes pass through. Listen for the native `change` event and read `.checked`.
+ */
+interface Props extends Omit<HTMLAttributes<"input">, "class" | "type" | "role"> {
+  label: string;
+  /** Goes on the wrapping label, not the input. */
+  class?: string;
+}
+
+const { label, class: className, ...rest } = Astro.props;
+---
+
+<label class:list={["pz-switch", className]}><input type="checkbox" role="switch" {...rest} />{label}</label>

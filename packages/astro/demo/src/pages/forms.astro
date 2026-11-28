@@ -1,0 +1,159 @@
+---
+import Button from "../../../src/Button.astro";
+import FileDrop from "../../../src/FileDrop.astro";
+import NumberStepper from "../../../src/NumberStepper.astro";
+import OtpInput from "../../../src/OtpInput.astro";
+import PasswordField from "../../../src/PasswordField.astro";
+import RadioCards from "../../../src/RadioCards.astro";
+import Rating from "../../../src/Rating.astro";
+import SearchField from "../../../src/SearchField.astro";
+import Select from "../../../src/Select.astro";
+import TagInput from "../../../src/TagInput.astro";
+import Textarea from "../../../src/Textarea.astro";
+import Page from "../layouts/Page.astro";
+
+const categories = [
+  { value: "business", label: "Business" },
+  { value: "design", label: "Design" },
+  { value: "technology", label: "Technology" },
+  { value: "society", label: "Society and culture" },
+];
+const timeZones = [
+  { value: "utc", label: "UTC" },
+  { value: "jerusalem", label: "Jerusalem (UTC+2)" },
+  { value: "lisbon", label: "Lisbon (UTC+0)" },
+  { value: "toronto", label: "Toronto (UTC-5)" },
+];
+const plans = [
+  { value: "solo", title: "Solo", description: "One show and five hours of audio a month.", meta: "Free" },
+  { value: "studio", title: "Studio", description: "Three shows, guest invites and transcripts.", meta: "$18 a month" },
+  { value: "network", title: "Network", description: "Unlimited shows with shared listener stats.", meta: "$49 a month" },
+];
+const showNotes = "Amara explains how she priced her first product by asking ten customers what they would stop paying for.";
+---
+
+<Page title="Forms">
+  <form id="episode-form" class="demo-form">
+    <section>
+      <h2>Last event</h2>
+      <p id="event-log" class="demo-log">Change any field to see the event it fires.</p>
+    </section>
+    <section>
+      <h2>Select</h2>
+      <Select label="Episode category" name="category" options={categories} defaultValue="business" hint="Used to place the episode in listener apps." />
+      <Select
+        label="Release time zone"
+        name="time-zone"
+        options={timeZones}
+        placeholder="Choose a time zone"
+        error="Choose a time zone so we can schedule Thursday's release."
+      />
+    </section>
+    <section>
+      <h2>Textarea</h2>
+      <Textarea label="Show notes" name="notes" maxlength={280} defaultValue={showNotes} hint="Shown under the player. Plain text only." />
+    </section>
+    <section>
+      <h2>RadioCards</h2>
+      <RadioCards label="Plan for your studio" name="plan" options={plans} defaultValue="studio" hint="Billed monthly. Your first 14 days are free." />
+    </section>
+    <section>
+      <h2>NumberStepper</h2>
+      <NumberStepper label="Guest seats" name="seats" min={1} max={8} defaultValue={2} hint="Up to 8 people can record together on the Studio plan." />
+      <NumberStepper label="Intro fade in seconds" name="fade" max={5} step={0.5} defaultValue={1.5} />
+    </section>
+    <section>
+      <h2>OtpInput</h2>
+      <OtpInput label="Code from your guest invite" name="code" hint="We emailed six digits to the address your host invited. Pasting works too." />
+    </section>
+    <section>
+      <h2>TagInput</h2>
+      <TagInput
+        label="Episode topics"
+        name="topics"
+        defaultValue={["Pricing", "Small teams"]}
+        placeholder="Add a topic"
+        hint="Press Enter or type a comma to add one. Listeners can browse episodes by topic."
+      />
+    </section>
+    <section>
+      <h2>Rating</h2>
+      <Rating label="How did the recording sound?" name="rating" defaultValue={4} />
+      <Rating label="Average listener rating for episode 48" defaultValue={4.4} isReadOnly />
+    </section>
+    <section>
+      <h2>FileDrop</h2>
+      <FileDrop label="Upload the raw recording" name="recording" accept=".mp3,.wav,audio/*" multiple hint="MP3 or WAV, up to 500 MB each." />
+    </section>
+    <section>
+      <h2>SearchField</h2>
+      <SearchField label="Search episodes" name="episode-query" placeholder="Title or number"><Fragment slot="shortcut">/</Fragment></SearchField>
+      <SearchField label="Search guests" name="guest-query" placeholder="Search guests by name" isLabelHidden />
+    </section>
+    <section>
+      <h2>PasswordField</h2>
+      <PasswordField
+        label="Studio password"
+        name="password"
+        autocomplete="new-password"
+        strength={0}
+        hint="Use at least 10 characters. A capital, a number and a symbol each make it stronger."
+      />
+    </section>
+    <section>
+      <h2>What the form submits</h2>
+      <div><Button type="submit">Save episode</Button></div>
+      <output id="form-data" class="demo-log" for="episode-form">Press the button to list the form's fields.</output>
+    </section>
+  </form>
+</Page>
+
+<style is:global>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  .demo-form { display: grid; gap: 48px; min-inline-size: 0; }
+  .demo-form > section { display: grid; gap: 16px; min-inline-size: 0; max-inline-size: 640px; }
+  .demo-form > section > * { min-inline-size: 0; }
+  .demo-form > section > h2 { margin: 0; color: var(--pz-ink); font-family: var(--pz-font-display); }
+  .demo-log { margin: 0; font: 13px/1.5 ui-monospace, monospace; color: var(--pz-ink-soft); overflow-wrap: anywhere; white-space: pre-wrap; }
+</style>
+
+<script>
+  // Page-level logic a site would write itself; the components only fire events.
+  import { setPasswordStrength } from "../../../../html/src/forms.js";
+
+  const MIN_PASSWORD_LENGTH = 10;
+  const MAX_STRENGTH = 4;
+  const EVENT_NAMES = ["pz:valuechange", "pz:complete", "pz:fileschange"];
+  const KINDS_OF_CHARACTER = [/[A-Z]/, /\d/, /[^A-Za-z0-9]/];
+
+  const log = document.getElementById("event-log");
+  const describe = (detail: { files?: File[]; value?: unknown }) => (detail.files ? detail.files.map((file) => file.name) : detail.value);
+
+  for (const name of EVENT_NAMES) {
+    document.addEventListener(name, (event) => {
+      if (!(event instanceof CustomEvent) || !(event.target instanceof Element) || !log) return;
+      log.textContent = `${name} from .${event.target.classList[0]}: ${JSON.stringify(describe(event.detail))}`;
+    });
+  }
+
+  /** Rough score for the demo only: length first, then one point per kind of character beyond letters. */
+  function scorePassword(password: string): number {
+    if (password.length === 0) return 0;
+    if (password.length < MIN_PASSWORD_LENGTH) return 1;
+    return Math.min(MAX_STRENGTH, 1 + KINDS_OF_CHARACTER.filter((kind) => kind.test(password)).length);
+  }
+
+  const passwordField = document.querySelector(".pz-password");
+  passwordField?.addEventListener("input", (event) => {
+    if (event.target instanceof HTMLInputElement) setPasswordStrength(passwordField, scorePassword(event.target.value));
+  });
+
+  const form = document.getElementById("episode-form");
+  const output = document.getElementById("form-data");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement) || !output) return;
+    const describeEntry = (value: FormDataEntryValue) => (typeof value === "string" ? value : `(file) ${value.name}`);
+    output.textContent = Array.from(new FormData(form), ([name, value]) => `${name} = ${describeEntry(value)}`).join("\n");
+  });
+</script>

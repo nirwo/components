@@ -1,0 +1,34 @@
+---
+import type { ComponentProps } from "astro/types";
+
+import Button from "./Button.astro";
+import { uid } from "./lib/uid";
+
+/**
+ * Button that opens a small non-modal panel. Escape or a click elsewhere closes it and focus
+ * returns (native popover="auto"); the script only positions the panel.
+ * Slots: default (the panel content), `label` (rich trigger content; replaces the `label` prop).
+ * No Prism events: listen for the native `toggle` event on the panel.
+ */
+interface Props {
+  /** Text of the trigger button. Use the `label` slot instead for markup. */
+  label?: string;
+  /** Which edge of the trigger the panel lines up with. It flips when there is no room. */
+  align?: "start" | "end";
+  variant?: ComponentProps<typeof Button>["variant"];
+  size?: ComponentProps<typeof Button>["size"];
+  class?: string;
+}
+
+const { label, align = "start", variant = "quiet", size = "md", class: className } = Astro.props;
+const panelId = uid("pz-popover");
+---
+
+<span class:list={["pz-popover", className]} data-pz-align={align === "end" ? "end" : undefined}>
+  <Button variant={variant} size={size} popovertarget={panelId}><slot name="label">{label}</slot></Button>
+  <div id={panelId} popover="auto" class="pz-popover__panel"><slot /></div>
+</span>
+
+<script>
+  import "./behaviour/overlays";
+</script>

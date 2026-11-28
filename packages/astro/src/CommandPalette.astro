@@ -1,0 +1,58 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Type to filter a list of actions, then run one with Enter or a click. It starts closed: open it
+ * with `data-pz-dialog-open="<id>"` on any button, or `dialog.showModal()`. Fires `pz:run` on the
+ * dialog with `{ id }`, then closes; the native `close` event fires on every close.
+ */
+export interface Command {
+  id: string;
+  label: string;
+  /** Short text at the end of the row, e.g. a shortcut key. */
+  hint?: string;
+}
+
+interface Props {
+  /** The id that `data-pz-dialog-open` points at. Generated when left out. */
+  id?: string;
+  /** Accessible name, e.g. "Commands". */
+  label: string;
+  commands: ReadonlyArray<Command>;
+  placeholder?: string;
+  class?: string;
+}
+
+const { id = uid("pz-palette"), label, commands, placeholder = "Type a command", class: className } = Astro.props;
+const listId = `${id}-list`;
+const optionId = (index: number) => `${listId}-${index}`;
+---
+
+<dialog id={id} class:list={["pz-dialog", "pz-palette", className]} aria-label={label}>
+  <input
+    class="pz-palette__input"
+    role="combobox"
+    aria-label={label}
+    aria-expanded="true"
+    aria-controls={listId}
+    aria-activedescendant={commands.length > 0 ? optionId(0) : undefined}
+    aria-autocomplete="list"
+    autocomplete="off"
+    placeholder={placeholder}
+    value=""
+  />
+  <ul id={listId} role="listbox" aria-label={label} class="pz-palette__list" hidden={commands.length === 0}>
+    {
+      commands.map((command, index) => (
+        <li id={optionId(index)} role="option" aria-selected={index === 0 ? "true" : "false"} class="pz-palette__option" data-pz-id={command.id}>
+          {command.label}
+          {command.hint && <span class="pz-palette__hint">{command.hint}</span>}
+        </li>
+      ))
+    }
+  </ul>
+</dialog>
+
+<script>
+  import "./behaviour/core";
+</script>

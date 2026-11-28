@@ -1,0 +1,44 @@
+---
+/**
+ * An icon bar whose items grow as the pointer nears them. Each item's icon (any 22px,
+ * `aria-hidden` graphic) is the slot named after the item's id:
+ * `<Dock label="Studio" items={[{ id: "record", label: "Record" }]}><svg slot="record" ... /></Dock>`.
+ * Clicking an item moves `aria-current` to it and fires `pz:select` on the nav with `{ id }`.
+ */
+export interface DockItem {
+  id: string;
+  label: string;
+}
+
+interface Props {
+  /** Accessible name for the bar, e.g. "Workspace". */
+  label: string;
+  items: ReadonlyArray<DockItem>;
+  /** Id of the item marked as current at first. */
+  activeId?: string;
+  class?: string;
+}
+
+const { label, items, activeId, class: className } = Astro.props;
+---
+
+<nav aria-label={label} class:list={["pz-dock", className]}>
+  {
+    items.map((item) => (
+      <button
+        type="button"
+        class="pz-dock__item"
+        aria-label={item.label}
+        aria-current={item.id === activeId ? "true" : undefined}
+        data-pz-id={item.id}
+      >
+        <span class="pz-dock__tip" aria-hidden="true">{item.label}</span>
+        <slot name={item.id} />
+      </button>
+    ))
+  }
+</nav>
+
+<script>
+  import "./behaviour/core";
+</script>

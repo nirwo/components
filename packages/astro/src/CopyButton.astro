@@ -1,0 +1,36 @@
+---
+import type { ComponentProps } from "astro/types";
+
+import { GLYPH_PATHS } from "../../html/src/overlays-3.js";
+import Button from "./Button.astro";
+
+/**
+ * Copies a string to the clipboard and confirms it in the label and to screen readers, then
+ * returns to idle after 2 seconds. The script sets `data-state` (idle | copied | failed) on the
+ * wrapper. Clipboard access needs https or localhost; anywhere else it shows the failed label.
+ * No events.
+ */
+interface Props {
+  /** The text that goes to the clipboard. */
+  value: string;
+  label?: string;
+  /** Default "Copied" (set by the script). */
+  copiedLabel?: string;
+  /** Shown when the browser refuses clipboard access. Default "Could not copy" (set by the script). */
+  failedLabel?: string;
+  variant?: ComponentProps<typeof Button>["variant"];
+  size?: ComponentProps<typeof Button>["size"];
+  class?: string;
+}
+
+const { value, label = "Copy", copiedLabel, failedLabel, variant = "quiet", size = "md", class: className } = Astro.props;
+---
+
+<span class:list={["pz-copy", className]} data-state="idle" data-pz-value={value} data-pz-copied-label={copiedLabel} data-pz-failed-label={failedLabel}>
+  <Button variant={variant} size={size}><svg class="pz-oicon pz-copy__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={GLYPH_PATHS.copy}></path></svg>{label}</Button>
+  <span class="pz-sr" role="status"></span>
+</span>
+
+<script>
+  import "./behaviour/overlays";
+</script>

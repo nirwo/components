@@ -1,0 +1,30 @@
+---
+import { cssValue } from "./lib/guard";
+/**
+ * Placeholder in the shape of content that is loading. Static: no script.
+ * Put aria-busy="true" on the parent while it shows and swap in the real content when loaded.
+ */
+interface Props {
+  /** Text draws lines of copy, block a card or image, circle an avatar. */
+  variant?: "text" | "block" | "circle";
+  /** Number of lines for the text variant. The last one is shorter. */
+  lines?: number;
+  /** Any CSS length. Numbers are pixels. */
+  width?: number | string;
+  /** Any CSS length. Numbers are pixels. */
+  height?: number | string;
+  class?: string;
+}
+
+const { variant = "text", lines = 1, width, height, class: className } = Astro.props;
+
+const toLength = (value: number | string) => (typeof value === "number" ? `${value}px` : cssValue("Skeleton size", value));
+
+const lineCount = variant === "text" ? Math.max(1, Math.floor(lines)) : 1;
+const vars = [
+  width === undefined ? null : `--pz-skel-w:${toLength(width)}`,
+  height === undefined ? null : `--pz-skel-h:${toLength(height)}`,
+].filter(Boolean);
+---
+
+<span class:list={["pz-skel", className]} data-variant={variant} style={vars.length > 0 ? vars.join(";") : undefined} aria-hidden="true">{Array.from({ length: lineCount }, () => <span class="pz-skel__bone" />)}</span>

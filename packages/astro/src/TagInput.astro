@@ -1,0 +1,73 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Free-form labels. Enter or a comma adds one, Backspace in the empty box removes the last.
+ * Fires `pz:valuechange` with `{ value }` (array of strings) on the root.
+ */
+interface Props {
+  label: string;
+  /** Tags listed at first. */
+  defaultValue?: ReadonlyArray<string>;
+  /** Shown in the box whenever there are no tags. */
+  placeholder?: string;
+  hint?: string;
+  /** When set, replaces the hint and marks the input invalid. */
+  error?: string;
+  /** Stop accepting tags once this many exist. No limit when omitted. */
+  maxTags?: number;
+  /**
+   * Adds a hidden input with this name holding the initial tags joined by commas, so a form
+   * submits them. The behaviour does not update it: write `event.detail.value.join(",")` into it
+   * on `pz:valuechange`.
+   */
+  name?: string;
+  class?: string;
+}
+
+const SEPARATOR = ",";
+
+const { label, defaultValue = [], placeholder, hint, error, maxTags, name, class: className } = Astro.props;
+const inputId = uid("pz-tags");
+const note = error ?? hint;
+const noteId = note ? `${inputId}-note` : undefined;
+const hasTags = defaultValue.length > 0;
+---
+
+<div class:list={["pz-tags", className]} data-pz-max-tags={maxTags}>
+  <label class="pz-label" for={inputId}>{label}</label>
+  <div class="pz-tags__box" data-invalid={error ? "" : undefined}>
+    {
+      hasTags && (
+        <ul class="pz-tags__list" aria-label={`${label}, ${defaultValue.length} added`}>
+          {defaultValue.map((tag) => (
+            <li class="pz-tags__tag">
+              <span class="pz-tags__text" dir="auto">{tag}</span>
+              <button type="button" class="pz-tags__remove" aria-label={`Remove ${tag}`}>
+                <span class="pz-tags__cross" aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <input
+      id={inputId}
+      class="pz-tags__input"
+      type="text"
+      dir="auto"
+      enterkeyhint="done"
+      placeholder={hasTags ? undefined : placeholder}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={noteId}
+      data-pz-placeholder={placeholder}
+    />
+  </div>
+  {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+  <p class="pz-sr" role="status"></p>
+  {name !== undefined && <input type="hidden" name={name} value={defaultValue.join(SEPARATOR)} data-pz-form-value />}
+</div>
+
+<script>
+  import "./behaviour/forms";
+</script>

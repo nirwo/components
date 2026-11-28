@@ -1,0 +1,25 @@
+---
+/**
+ * An endless horizontal strip. Pauses on hover and becomes a plain scroll row with reduced motion
+ * (CSS only). Non-interactive content only: the slot is rendered twice, the second copy hidden
+ * from assistive technology, to make the loop seamless.
+ */
+interface Props {
+  /** Seconds for one full loop. */
+  duration?: number;
+  /** Space between items, in pixels. */
+  gap?: number;
+  class?: string;
+}
+
+const DEFAULT_DURATION_S = 30;
+const DEFAULT_GAP_PX = 12;
+const { duration = DEFAULT_DURATION_S, gap = DEFAULT_GAP_PX, class: className } = Astro.props;
+---
+
+<div class:list={["pz-marquee", className]} style={`--pz-duration: ${Number(duration)}s; --pz-gap: ${Number(gap)}px`}>
+  <div class="pz-marquee__track">
+    <div class="pz-marquee__group"><slot /></div>
+    <div class="pz-marquee__group" aria-hidden="true"><slot /></div>
+  </div>
+</div>

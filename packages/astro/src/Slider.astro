@@ -1,0 +1,48 @@
+---
+import { cssValue, finite } from "./lib/guard";
+import { formatValue } from "../../html/src/core-3.js";
+import { uid } from "./lib/uid";
+
+/**
+ * A labelled range. Fires `pz:valuechange` on the root with `{ value }` (a number) while
+ * dragging. To set it from script, change `input.value` and dispatch an `input` event.
+ */
+interface Props {
+  label: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  /** Starting value. Defaults to `min`. */
+  defaultValue?: number;
+  /**
+   * Text template for the reading; `{value}` is replaced by the number, e.g. `"{value} dB"`.
+   * A template, not a function as in React, because the browser redraws the reading on input.
+   */
+  format?: string;
+  /** Any CSS background, to replace the filled track (e.g. a hue ramp). */
+  track?: string;
+  class?: string;
+}
+
+const PERCENT = 100;
+const DEFAULT_MAX = 100;
+const { label, min = 0, max = DEFAULT_MAX, step = 1, defaultValue, format, track, class: className } = Astro.props;
+const id = uid("pz-slider");
+const current = finite("Slider defaultValue", Number(defaultValue ?? min));
+const span = max - min || 1;
+const reading = formatValue(current, format);
+const fill = `--pz-fill: ${((current - min) / span) * PERCENT}%`;
+const inputStyle = track ? `${fill}; --pz-track: ${cssValue("Slider track", track)}` : fill;
+---
+
+<div class:list={["pz-slider", className]} data-pz-format={format}>
+  <div class="pz-slider__head">
+    <label class="pz-label" for={id}>{label}</label>
+    <output class="pz-slider__value" for={id}>{reading}</output>
+  </div>
+  <input id={id} type="range" min={min} max={max} step={step} value={current} aria-valuetext={reading} style={inputStyle} />
+</div>
+
+<script>
+  import "./behaviour/core";
+</script>

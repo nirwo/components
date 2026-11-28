@@ -1,0 +1,52 @@
+---
+import Button from "./Button.astro";
+import { uid } from "./lib/uid";
+
+/**
+ * A button that opens a short list of actions. Arrow keys move, Escape closes and returns focus.
+ * Choosing an item fires `pz:select` on the menu with `{ value }`, the item's id.
+ */
+export interface MenuItem {
+  id: string;
+  label: string;
+  isDisabled?: boolean;
+  isDanger?: boolean;
+}
+
+interface Props {
+  /** Text on the button that opens the menu. */
+  label: string;
+  items: ReadonlyArray<MenuItem>;
+  class?: string;
+}
+
+const { label, items, class: className } = Astro.props;
+const baseId = uid("pz-menu");
+const triggerId = `${baseId}-trigger`;
+const listId = `${baseId}-list`;
+---
+
+<div class:list={["pz-menu", className]}>
+  <Button id={triggerId} variant="quiet" popovertarget={listId} aria-haspopup="menu" aria-expanded="false" aria-controls={listId}>{label}<span class="pz-menu__chevron" aria-hidden="true"></span></Button>
+  <div id={listId} popover="auto" role="menu" aria-labelledby={triggerId} class="pz-menu__list">
+    {
+      items.map((item) => (
+        <button
+          type="button"
+          role="menuitem"
+          tabindex="-1"
+          class="pz-menu__item"
+          data-pz-value={item.id}
+          aria-disabled={item.isDisabled ? "true" : undefined}
+          data-danger={item.isDanger ? "" : undefined}
+        >
+          {item.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  import "./behaviour/navigation";
+</script>

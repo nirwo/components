@@ -82,6 +82,7 @@ data-pz-drawer-close, or closeDrawer(dialog). Fires pz:close on the dialog after
 (no detail; it does not say which button was used, so give Save its own click listener).
 Focus moves into the drawer and returns to the opener, as the native dialog does.
 The footer (pz-drawer__foot) is optional.
+Add data-pz-open to the dialog to have it open, as a modal, when the page loads.
 -->
 <button type="button" class="pz-btn" data-variant="primary" data-size="md" data-pz-drawer-open="episode-details">Edit episode details</button>
 <dialog id="episode-details" class="pz-drawer" aria-labelledby="episode-details-title">

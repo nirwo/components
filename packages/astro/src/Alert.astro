@@ -1,0 +1,34 @@
+---
+import { GLYPH_PATHS } from "../../html/src/overlays-3.js";
+
+/**
+ * Inline message that stays in the page flow next to the thing it is about. Static: no script.
+ * Slots: default (the body: what happened and what to do next), `icon` (replaces the default
+ * icon for the tone; treated as decoration), `actions` (buttons or links that act on the message).
+ */
+export type AlertTone = "neutral" | "primary" | "danger";
+
+interface Props {
+  /** Danger is announced at once (role="alert"); the others wait their turn (role="status"). */
+  tone?: AlertTone;
+  title: string;
+  class?: string;
+}
+
+const TONE_GLYPHS: Record<AlertTone, keyof typeof GLYPH_PATHS> = { neutral: "info", primary: "check", danger: "warning" };
+
+const { tone = "neutral", title, class: className } = Astro.props;
+---
+
+<div class:list={["pz-alert", className]} data-tone={tone} role={tone === "danger" ? "alert" : "status"}>
+  <span class="pz-alert__icon" aria-hidden="true">
+    <slot name="icon">
+      <svg class="pz-oicon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={GLYPH_PATHS[TONE_GLYPHS[tone]]}></path></svg>
+    </slot>
+  </span>
+  <div class="pz-alert__text">
+    <p class="pz-alert__title" dir="auto">{title}</p>
+    {Astro.slots.has("default") && <div class="pz-alert__body"><slot /></div>}
+    {Astro.slots.has("actions") && <div class="pz-alert__actions"><slot name="actions" /></div>}
+  </div>
+</div>

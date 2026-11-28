@@ -42,6 +42,19 @@ export function Menu({ label, items, onSelect, className }: MenuProps) {
     document.getElementById(triggerId)?.focus();
   };
 
+  /** An open popover no longer follows its trigger in the page, so its place is measured as page coordinates. */
+  const onBeforeToggle = (event: ToggleEvent<HTMLDivElement>) => {
+    const trigger = document.getElementById(triggerId);
+    if (event.newState !== "open" || !trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const isRtl = getComputedStyle(trigger).direction === "rtl";
+    const fromRight = document.documentElement.clientWidth - rect.right - window.scrollX;
+    const list = event.currentTarget;
+    list.style.setProperty("--pz-menu-top", `${rect.bottom + window.scrollY}px`);
+    list.style.setProperty("--pz-menu-left", isRtl ? "auto" : `${rect.left + window.scrollX}px`);
+    list.style.setProperty("--pz-menu-right", isRtl ? `${fromRight}px` : "auto");
+  };
+
   const onToggle = (event: ToggleEvent<HTMLDivElement>) => {
     const isNowOpen = event.newState === "open";
     setIsOpen(isNowOpen);
@@ -94,6 +107,7 @@ export function Menu({ label, items, onSelect, className }: MenuProps) {
         role="menu"
         aria-labelledby={triggerId}
         className="pz-menu__list"
+        onBeforeToggle={onBeforeToggle}
         onToggle={onToggle}
         onKeyDown={onListKeyDown}
       >

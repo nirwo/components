@@ -1,0 +1,103 @@
+---
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Usage against plan limits, saying in words which lines are running out. Static.
+ * The `action` slot holds an upgrade button. To change a meter later, use `setMeter` from `@prism/html` core.
+ */
+export interface PlanUsageLine {
+  id: string;
+  label: string;
+  used: number;
+  limit: number;
+  /** Shown after the numbers, e.g. "GB". */
+  unit?: string;
+}
+
+interface Props {
+  title: string;
+  /** Name of the current plan, shown beside the title. */
+  planName?: string;
+  lines: ReadonlyArray<PlanUsageLine>;
+  /** Prints a number. Runs on the server. */
+  format?: (value: number) => string;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  emptyText?: string;
+  class?: string;
+}
+
+/** The point at which a meter switches to its "nearly full" reading. */
+const NEAR_LIMIT_RATIO = 0.9;
+const PERCENT = 100;
+
+const {
+  title,
+  planName,
+  lines,
+  format = String,
+  headingLevel = 3,
+  emptyText = "Nothing on this plan is metered.",
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-plan-title");
+const Heading = headingTag(headingLevel);
+
+function meterOf(line: PlanUsageLine) {
+  const max = line.limit > 0 ? line.limit : 1;
+  const ratio = Math.min(1, Math.max(0, line.used / max));
+  const reading = `${format(line.used)} of ${format(line.limit)}${line.unit ? ` ${line.unit}` : ""}`;
+  return {
+    labelId: uid("pz-plan-label"),
+    label: line.label,
+    max,
+    now: Math.min(max, Math.max(0, line.used)),
+    reading,
+    isHigh: ratio >= NEAR_LIMIT_RATIO,
+    fill: `inline-size:${ratio * PERCENT}%`,
+  };
+}
+
+function summarise(near: ReadonlyArray<string>, lineCount: number): string {
+  if (near.length === 0) return "Everything is well within your plan.";
+  if (near.length === 1) return `${near[0]} is close to its limit.`;
+  return `${near.length} of ${lineCount} are close to their limits: ${near.join(", ")}.`;
+}
+
+const meters = lines.map(meterOf);
+const nearLimit = meters.filter((meter) => meter.isHigh).map((meter) => meter.label);
+---
+
+<div class:list={["pz-surface", "pz-widget", className]} data-tone="raised" role="group" aria-labelledby={titleId}>
+  <div class="pz-widget__head">
+    <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+    {planName ? <span class="pz-badge" data-tone="primary">{planName}</span> : null}
+  </div>
+  <p class="pz-widget__note">{lines.length === 0 ? emptyText : summarise(nearLimit, lines.length)}</p>
+  <ul class="pz-plan__lines">
+    {
+      meters.map((meter) => (
+        <li>
+          <div class="pz-meter" data-state={meter.isHigh ? "high" : "ok"}>
+            <div class="pz-meter__head">
+              <span class="pz-label" id={meter.labelId}>{meter.label}</span>
+              <span class="pz-meter__value">{meter.isHigh ? `${meter.reading}, nearly full` : meter.reading}</span>
+            </div>
+            <div
+              class="pz-meter__bar"
+              role="meter"
+              aria-labelledby={meter.labelId}
+              aria-valuemin="0"
+              aria-valuemax={meter.max}
+              aria-valuenow={meter.now}
+              aria-valuetext={meter.reading}
+            >
+              <div class="pz-meter__fill" style={meter.fill} />
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  {Astro.slots.has("action") ? <div class="pz-widget__action"><slot name="action" /></div> : null}
+</div>

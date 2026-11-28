@@ -1,0 +1,51 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Choose files by dropping them or by opening the native picker, then see what was chosen.
+ * Dropped files are copied into the real input, so a form submits them under `name`.
+ * Fires `pz:fileschange` with `{ files }` (array of File) on the root.
+ */
+interface Props {
+  /** The action, e.g. "Upload the raw recording". */
+  label: string;
+  /** Limits in plain words, e.g. "MP3 or WAV, up to 500 MB". */
+  hint?: string;
+  /** Same syntax as the native attribute: ".mp3,audio/*". */
+  accept?: string;
+  multiple?: boolean;
+  /** Form field name. */
+  name?: string;
+  isDisabled?: boolean;
+  class?: string;
+}
+
+const { label, hint, accept, multiple = false, name, isDisabled = false, class: className } = Astro.props;
+const baseId = uid("pz-filedrop");
+// The behaviour looks for this exact sentence to swap it while files are dragged over the zone.
+const lead = `Drop ${multiple ? "files" : "a file"} here, or press to browse.`;
+const hintText = hint ? `${lead} ${hint}` : lead;
+---
+
+<div class:list={["pz-filedrop", className]}>
+  <label class="pz-filedrop__zone" data-disabled={isDisabled ? "" : undefined}>
+    <input
+      class="pz-filedrop__input"
+      type="file"
+      name={name}
+      accept={accept}
+      multiple={multiple}
+      disabled={isDisabled}
+      aria-labelledby={`${baseId}-title`}
+      aria-describedby={`${baseId}-hint`}
+    />
+    <svg class="pz-filedrop__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>
+    <span id={`${baseId}-title`} class="pz-filedrop__title">{label}</span>
+    <span id={`${baseId}-hint`} class="pz-filedrop__hint">{hintText}</span>
+  </label>
+  <div role="status"></div>
+</div>
+
+<script>
+  import "./behaviour/forms";
+</script>

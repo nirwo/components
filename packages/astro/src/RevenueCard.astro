@@ -1,0 +1,120 @@
+---
+import { areaChartPaths } from "../../html/src/widgets-3.js";
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+import { formatterFor, numberFormatAttributes } from "./lib/widgets-format";
+import { describeRevenueChange } from "./lib/widgets-revenue";
+
+/**
+ * Headline amount with its change on the previous period, an area chart and a range switch.
+ * The behaviour redraws the amount, trend and chart when a range is picked, and fires
+ * `pz:rangechange` with `{ value, range }` (React's `onValueChange`). Pick a range from script
+ * with `selectRevenueRange(widget, value)` from `@prism/html` widgets.
+ */
+export interface RevenueRange {
+  value: string;
+  /** Names the period, e.g. "30 days". Used on the switch and in "the previous 30 days". */
+  label: string;
+  amount: number;
+  /** Total for the period before this one. 0 means there is nothing to compare with. */
+  previousAmount: number;
+  /** Readings across the period, oldest first. */
+  series: ReadonlyArray<number>;
+}
+
+interface Props {
+  title: string;
+  ranges: ReadonlyArray<RevenueRange>;
+  /** `value` of the range shown at first. Defaults to the first range. */
+  defaultValue?: string;
+  /** Locale for printing amounts, e.g. "en-US". Replaces React's `format`: the browser redraws the amounts too. */
+  locale?: string;
+  /** Options for Intl.NumberFormat, used on the server and in the browser. */
+  numberFormat?: Intl.NumberFormatOptions;
+  /** Visible label for the range switch. */
+  rangeLabel?: string;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Shown instead of the chart when a range has fewer than two readings. Default "No figures for this period yet." */
+  emptyText?: string;
+  class?: string;
+}
+
+const MIN_CHART_POINTS = 2;
+const DEFAULT_EMPTY_TEXT = "No figures for this period yet.";
+
+const {
+  title,
+  ranges,
+  defaultValue,
+  locale,
+  numberFormat,
+  rangeLabel = "Period",
+  headingLevel = 3,
+  emptyText,
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-revenue-title");
+const radioName = uid("pz-revenue-period");
+const Heading = headingTag(headingLevel);
+const formatAttributes = numberFormatAttributes(locale, numberFormat);
+const format = formatterFor(formatAttributes);
+const range = ranges.find((candidate) => candidate.value === defaultValue) ?? ranges[0];
+const change = range ? describeRevenueChange(range) : null;
+const chart = range && range.series.length >= MIN_CHART_POINTS ? areaChartPaths(range.series) : null;
+const trackStyle = `--pz-n:${ranges.length};--pz-i:${range ? ranges.indexOf(range) : 0}`;
+---
+
+<div
+  class:list={["pz-surface", "pz-widget", className]}
+  data-tone="raised"
+  role="group"
+  aria-labelledby={titleId}
+  data-pz-empty-text={emptyText}
+  data-pz-ranges={range ? JSON.stringify(ranges) : undefined}
+  {...formatAttributes}
+>
+  <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+  {
+    range && change ? (
+      <div aria-live="polite">
+        <p class="pz-widget__figure">{format(range.amount)}</p>
+        <p class="pz-trend" data-direction={change.direction}>{change.text}</p>
+      </div>
+    ) : null
+  }
+  {
+    range && chart ? (
+      <figure class="pz-revenue__chart">
+        <div role="img" aria-label={`${title} across the last ${range.label}. Lowest ${format(chart.low)}, highest ${format(chart.high)}.`}>
+          <svg viewBox={chart.viewBox} preserveAspectRatio="none" aria-hidden="true">
+            <path class="pz-revenue__area" d={chart.area} />
+            <path class="pz-revenue__line" d={chart.line} />
+          </svg>
+        </div>
+        <figcaption class="pz-revenue__scale" aria-hidden="true"><span>{`Lowest ${format(chart.low)}`}</span><span>{`Highest ${format(chart.high)}`}</span></figcaption>
+      </figure>
+    ) : (
+      <p class="pz-widget__empty">{emptyText ?? DEFAULT_EMPTY_TEXT}</p>
+    )
+  }
+  {
+    range ? (
+      <fieldset class="pz-seg">
+        <legend class="pz-label">{rangeLabel}</legend>
+        <div class="pz-seg__track" style={trackStyle}>
+          <span class="pz-seg__thumb" aria-hidden="true" />
+          {
+            ranges.map((option) => (
+              <label class="pz-seg__option"><input type="radio" name={radioName} value={option.value} checked={option === range} />{option.label}</label>
+            ))
+          }
+        </div>
+      </fieldset>
+    ) : null
+  }
+</div>
+
+<script>
+  import "./behaviour/widgets";
+  import "./behaviour/core";
+</script>

@@ -1,0 +1,77 @@
+---
+import Button from "./Button.astro";
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+import { formatterFor, numberFormatAttributes } from "./lib/widgets-format";
+
+/**
+ * A live number with a pause button. Screen readers hear it on a slow clock, and not at all while paused.
+ * `value` is the first reading: feed later ones with `setLiveCounterValue(widget, number)` and pause
+ * from script with `setLiveCounterPaused(widget, boolean)`, both from `@prism/html` widgets.
+ * Fires `pz:pausedchange` with `{ isPaused }` when the button is used.
+ */
+interface Props {
+  title: string;
+  /** The reading shown at first. */
+  value: number;
+  /** What is being counted, e.g. "listening now". */
+  unit: string;
+  /** Locale for printing numbers, e.g. "en-US". Replaces React's `format`: the browser redraws the number too. */
+  locale?: string;
+  /** Options for Intl.NumberFormat, used on the server and in the browser. */
+  numberFormat?: Intl.NumberFormatOptions;
+  defaultIsPaused?: boolean;
+  /** Screen readers hear the value at most this often. Default 10000. */
+  announceEveryMs?: number;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  class?: string;
+}
+
+const {
+  title,
+  value,
+  unit,
+  locale,
+  numberFormat,
+  defaultIsPaused = false,
+  announceEveryMs,
+  headingLevel = 3,
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-live-title");
+const Heading = headingTag(headingLevel);
+const formatAttributes = numberFormatAttributes(locale, numberFormat);
+const reading = formatterFor(formatAttributes)(value);
+---
+
+<div
+  class:list={["pz-surface", "pz-widget", className]}
+  data-tone="raised"
+  role="group"
+  aria-labelledby={titleId}
+  data-pz-value={value}
+  data-pz-announce-ms={announceEveryMs}
+  {...formatAttributes}
+>
+  <div class="pz-widget__head">
+    <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+    {
+      defaultIsPaused ? (
+        <span class="pz-badge" data-tone="neutral">Paused</span>
+      ) : (
+        <span class="pz-badge pz-live__badge" data-tone="primary">Live</span>
+      )
+    }
+  </div>
+  <div>
+    <p class="pz-widget__figure">{reading}</p>
+    <p class="pz-widget__note">{unit}</p>
+  </div>
+  <p class="pz-trend" data-direction="flat">No change from a moment ago</p>
+  <p class="pz-sr" aria-live={defaultIsPaused ? "off" : "polite"} aria-atomic="true">{`${reading} ${unit}`}</p>
+  <Button variant="quiet" class="pz-widget__action">{defaultIsPaused ? "Resume updates" : "Pause updates"}</Button>
+</div>
+
+<script>
+  import "./behaviour/widgets";
+</script>

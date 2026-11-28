@@ -1,0 +1,29 @@
+---
+import Button from "./Button.astro";
+import { uid } from "./lib/uid";
+
+/**
+ * A message input that grows with its text. Enter or the button sends, Shift+Enter adds a line.
+ * Fires `pz:send` on the root with `{ text }` (trimmed), then clears the box.
+ */
+interface Props {
+  /** Accessible name for the text area. */
+  label: string;
+  placeholder?: string;
+  sendLabel?: string;
+  class?: string;
+}
+
+const { label, placeholder, sendLabel = "Send", class: className } = Astro.props;
+const id = uid("pz-prompt");
+---
+
+<div class:list={["pz-prompt", className]}>
+  <label class="pz-sr" for={id}>{label}</label>
+  <textarea id={id} rows="1" placeholder={placeholder}></textarea>
+  <Button variant="spark" disabled>{sendLabel}</Button>
+</div>
+
+<script>
+  import "./behaviour/core";
+</script>

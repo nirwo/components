@@ -1,0 +1,20 @@
+{
+  "name": "@prism/astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prism as Astro components: server-rendered markup, with the @prism/html behaviours for the interactive ones.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*.astro": "./src/*.astro"
+  },
+  "scripts": {
+    "dev": "astro dev --root demo --port 3230",
+    "build": "astro build --root demo",
+    "check": "astro check --root demo"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "astro": "7.4.13"
+  }
+}

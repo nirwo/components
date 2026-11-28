@@ -1,0 +1,84 @@
+---
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/** Status history panel: overall uptime, then a row of day bars per service with a written summary. Static. */
+export type UptimeDayState = "ok" | "degraded" | "down";
+
+export interface UptimeService {
+  id: string;
+  name: string;
+  days: ReadonlyArray<UptimeDayState>;
+}
+
+interface Props {
+  title: string;
+  /** Measured uptime across all services, 0 to 100. */
+  uptimePercent: number;
+  /** Completes "uptime ...", e.g. "over the last 30 days". */
+  periodText: string;
+  /** One row per service, days oldest first. */
+  services: ReadonlyArray<UptimeService>;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  emptyText?: string;
+  class?: string;
+}
+
+const PERCENT_DIGITS = 2;
+const LEGEND: ReadonlyArray<{ state: UptimeDayState; label: string }> = [
+  { state: "ok", label: "Fine" },
+  { state: "degraded", label: "Degraded" },
+  { state: "down", label: "Down" },
+];
+
+function summarise(days: ReadonlyArray<UptimeDayState>): string {
+  const downCount = days.filter((day) => day === "down").length;
+  const degradedCount = days.filter((day) => day === "degraded").length;
+  if (downCount + degradedCount === 0) return `No incidents in ${days.length} days`;
+  const parts = [downCount ? `${downCount} down` : "", degradedCount ? `${degradedCount} degraded` : ""];
+  return `${parts.filter(Boolean).join(", ")} in ${days.length} days`;
+}
+
+const {
+  title,
+  uptimePercent,
+  periodText,
+  services,
+  headingLevel = 3,
+  emptyText = "No services are being monitored yet.",
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-uptime-title");
+const Heading = headingTag(headingLevel);
+---
+
+<div class:list={["pz-surface", "pz-widget", className]} data-tone="raised" role="group" aria-labelledby={titleId}>
+  <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+  <div>
+    <p class="pz-widget__figure">{`${uptimePercent.toFixed(PERCENT_DIGITS)}%`}</p>
+    <p class="pz-widget__note">{`uptime ${periodText}`}</p>
+  </div>
+  {services.length === 0 ? <p class="pz-widget__empty">{emptyText}</p> : null}
+  <ul class="pz-uptime__rows">
+    {
+      services.map((service) => (
+        <li>
+          <div class="pz-uptime__meta">
+            <span class="pz-uptime__name">{service.name}</span>
+            <span class="pz-widget__note">{summarise(service.days)}</span>
+          </div>
+          <div class="pz-uptime__bars" aria-hidden="true">
+            {service.days.map((day) => <span class="pz-uptime__bar" data-state={day} />)}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    services.length > 0 ? (
+      <ul class="pz-uptime__legend">
+        {LEGEND.map((entry) => <li><span class="pz-uptime__bar" data-state={entry.state} aria-hidden="true" />{entry.label}</li>)}
+      </ul>
+    ) : null
+  }
+</div>

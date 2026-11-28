@@ -1,0 +1,69 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * Tabs that switch panels of content. Each item's panel is the slot named after the item's id:
+ * `<Tabs items={[{ id: "notes", label: "Notes" }]}><p slot="notes">...</p></Tabs>`.
+ * Fires `pz:valuechange` with `{ value }`; switch from script with `setTab`.
+ */
+export interface TabItem {
+  id: string;
+  label: string;
+  isDisabled?: boolean;
+}
+
+interface Props {
+  /** Accessible name for the tab list, e.g. "Episode sections". */
+  label: string;
+  items: ReadonlyArray<TabItem>;
+  /** Id of the tab selected at first. Defaults to the first one that is not disabled. */
+  defaultValue?: string;
+  class?: string;
+}
+
+const { label, items, defaultValue, class: className } = Astro.props;
+const baseId = uid("pz-tabs");
+const isSelectable = (id: string | undefined) => items.some((item) => item.id === id && !item.isDisabled);
+// A default that names no tab, or a disabled one, would leave every panel hidden and no tab reachable.
+const selectedId = isSelectable(defaultValue) ? defaultValue : items.find((item) => !item.isDisabled)?.id;
+---
+
+<div class:list={["pz-tabs", className]}>
+  <div role="tablist" aria-label={label} class="pz-tabs__list">
+    {
+      items.map((item, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${baseId}-tab-${index}`}
+          class="pz-tabs__tab"
+          aria-selected={item.id === selectedId ? "true" : "false"}
+          aria-controls={`${baseId}-panel-${index}`}
+          tabindex={item.id === selectedId ? 0 : -1}
+          data-pz-value={item.id}
+          disabled={item.isDisabled}
+        >
+          {item.label}
+        </button>
+      ))
+    }
+  </div>
+  {
+    items.map((item, index) => (
+      <div
+        role="tabpanel"
+        id={`${baseId}-panel-${index}`}
+        class="pz-tabs__panel"
+        aria-labelledby={`${baseId}-tab-${index}`}
+        tabindex="0"
+        hidden={item.id !== selectedId}
+      >
+        <slot name={item.id} />
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  import "./behaviour/navigation";
+</script>

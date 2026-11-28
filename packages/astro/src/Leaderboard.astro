@@ -1,0 +1,70 @@
+---
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+import { initialsOf } from "./lib/widgets-initials";
+
+/** Ranked list with scores and how far each entry moved. The viewer's own row is highlighted. Static. */
+export interface LeaderboardEntry {
+  id: string;
+  name: string;
+  score: number;
+  /** Places gained since the last ranking. Negative means places lost, 0 means no change. */
+  movement: number;
+  /** Marks the row that belongs to the person looking at the board. */
+  isViewer?: boolean;
+}
+
+interface Props {
+  title: string;
+  /** Already sorted, best first. */
+  entries: ReadonlyArray<LeaderboardEntry>;
+  /** What the score counts, e.g. "listens". Shown as "Ranked by listens". */
+  scoreUnit: string;
+  /** Prints a score. Runs on the server. */
+  formatScore?: (score: number) => string;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  emptyText?: string;
+  class?: string;
+}
+
+function describeMovement(movement: number) {
+  const places = Math.abs(movement) === 1 ? "place" : "places";
+  if (movement > 0) return { direction: "up", shown: String(movement), spoken: `up ${movement} ${places}` };
+  if (movement < 0) return { direction: "down", shown: String(-movement), spoken: `down ${-movement} ${places}` };
+  return { direction: "flat", shown: "", spoken: "no change" };
+}
+
+const {
+  title,
+  entries,
+  scoreUnit,
+  formatScore = String,
+  headingLevel = 3,
+  emptyText = "No rankings yet.",
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-board-title");
+const Heading = headingTag(headingLevel);
+const rows = entries.map((entry, index) => ({ entry, rank: index + 1, movement: describeMovement(entry.movement) }));
+---
+
+<div class:list={["pz-surface", "pz-widget", className]} data-tone="raised" role="group" aria-labelledby={titleId}>
+  <div class="pz-widget__head">
+    <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+    <span class="pz-widget__note">{`Ranked by ${scoreUnit}`}</span>
+  </div>
+  {entries.length === 0 ? <p class="pz-widget__empty">{emptyText}</p> : null}
+  <ol class="pz-board__list">
+    {
+      rows.map(({ entry, rank, movement }) => (
+        <li class="pz-board__row" aria-current={entry.isViewer ? "true" : undefined}>
+          <span class="pz-board__rank">{rank}</span>
+          <span class="pz-initials" aria-hidden="true" style={`--pz-turn:${rank}`}>{initialsOf(entry.name)}</span>
+          <span class="pz-board__name" dir="auto">{entry.isViewer ? `${entry.name} (you)` : entry.name}</span>
+          <span class="pz-trend" data-direction={movement.direction}><span aria-hidden="true">{movement.shown}</span><span class="pz-sr">{movement.spoken}</span></span>
+          <span class="pz-board__score">{formatScore(entry.score)}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>

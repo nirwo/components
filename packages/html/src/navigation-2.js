@@ -217,12 +217,30 @@ function wireMenuKeys(list, trigger) {
   });
 }
 
+/**
+ * Puts the list under its trigger. An open popover sits in the top layer, where it no longer
+ * follows the trigger's place in the page, so the position is measured and written as page coordinates.
+ * @param {HTMLElement} trigger
+ * @param {HTMLElement} list
+ */
+function placeMenu(trigger, list) {
+  const rect = trigger.getBoundingClientRect();
+  const isRtl = getComputedStyle(trigger).direction === "rtl";
+  const fromRight = document.documentElement.clientWidth - rect.right - window.scrollX;
+  list.style.setProperty("--pz-menu-top", `${rect.bottom + window.scrollY}px`);
+  list.style.setProperty("--pz-menu-left", isRtl ? "auto" : `${rect.left + window.scrollX}px`);
+  list.style.setProperty("--pz-menu-right", isRtl ? `${fromRight}px` : "auto");
+}
+
 /** @param {HTMLElement} menu */
 function setupMenu(menu) {
   const trigger = menu.querySelector(':scope > [aria-haspopup="menu"]');
   const list = menu.querySelector(":scope > .pz-menu__list");
   if (!(trigger instanceof HTMLElement) || !(list instanceof HTMLElement)) return;
 
+  list.addEventListener("beforetoggle", (event) => {
+    if (event.newState === "open") placeMenu(trigger, list);
+  });
   list.addEventListener("toggle", (event) => {
     const isNowOpen = event.newState === "open";
     trigger.setAttribute("aria-expanded", String(isNowOpen));

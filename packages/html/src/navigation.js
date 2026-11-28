@@ -1,6 +1,8 @@
 import { initMenu, initPagination, initStepper } from "./navigation-2.js";
 import { each, emit } from "./ready.js";
 
+const TOOLTIP_CONTROL_SELECTOR = "a[href], button, input, select, textarea, [tabindex]";
+
 export { setPage, setStep } from "./navigation-2.js";
 
 const TAB_SELECTOR = ':scope > .pz-tabs__list > [role="tab"]';
@@ -146,10 +148,24 @@ function setupSiteNav(siteNav) {
   });
 }
 
+/**
+ * Points the wrapped control at the bubble, so a screen reader reads the tooltip with it. Markup
+ * that already carries the bubble's id in aria-describedby is left as it is.
+ * @param {HTMLElement} tip
+ * @param {HTMLElement} bubble
+ */
+function describeControl(tip, bubble) {
+  const control = [...tip.querySelectorAll(TOOLTIP_CONTROL_SELECTOR)].find((node) => !bubble.contains(node));
+  if (!control || !bubble.id) return;
+  const ids = (control.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
+  if (!ids.includes(bubble.id)) control.setAttribute("aria-describedby", [...ids, bubble.id].join(" "));
+}
+
 /** @param {HTMLElement} tip */
 function setupTooltip(tip) {
   const bubble = tip.querySelector(":scope > .pz-tip__bubble");
   if (!(bubble instanceof HTMLElement)) return;
+  describeControl(tip, bubble);
 
   /** @param {KeyboardEvent} event */
   const onDocumentKeyDown = (event) => {

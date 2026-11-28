@@ -1,0 +1,73 @@
+---
+import { cleanCode } from "./lib/forms-otp";
+import { uid } from "./lib/uid";
+
+/**
+ * One box per character of a short verification code. Typing advances, Backspace goes back,
+ * paste fills every box. Fires on the root `pz:valuechange` with `{ value }` on every change and
+ * `pz:complete` with `{ value }` once every box is filled.
+ */
+interface Props {
+  /** Names the whole group, e.g. "Verification code". */
+  label: string;
+  length?: number;
+  /** Code in the boxes at first. */
+  defaultValue?: string;
+  /** Accept letters as well as digits. */
+  isAlphanumeric?: boolean;
+  hint?: string;
+  /** When set, replaces the hint and marks the boxes invalid. */
+  error?: string;
+  isDisabled?: boolean;
+  /**
+   * Adds a hidden input with this name holding the initial code, so a form submits it.
+   * The behaviour does not update it: copy `event.detail.value` into it on `pz:valuechange`.
+   */
+  name?: string;
+  class?: string;
+}
+
+const DEFAULT_LENGTH = 6;
+
+const {
+  label,
+  length = DEFAULT_LENGTH,
+  defaultValue = "",
+  isAlphanumeric = false,
+  hint,
+  error,
+  isDisabled = false,
+  name,
+  class: className,
+} = Astro.props;
+const code = cleanCode(defaultValue, { length, isAlphanumeric });
+const positions = Array.from({ length }, (_, index) => index);
+const note = error ?? hint;
+const noteId = note ? `${uid("pz-otp")}-note` : undefined;
+---
+
+<fieldset class:list={["pz-otp", className]} disabled={isDisabled} aria-describedby={noteId}>
+  <legend class="pz-label">{label}</legend>
+  <div class="pz-otp__row" dir="ltr">
+    {
+      positions.map((index) => (
+        <input
+          class="pz-otp__box"
+          type="text"
+          inputmode={isAlphanumeric ? "text" : "numeric"}
+          autocomplete={index === 0 ? "one-time-code" : "off"}
+          autocapitalize="characters"
+          aria-label={`Character ${index + 1} of ${length}`}
+          aria-invalid={error ? "true" : undefined}
+          value={code[index]}
+        />
+      ))
+    }
+  </div>
+  {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+  {name !== undefined && <input type="hidden" name={name} value={code} data-pz-form-value />}
+</fieldset>
+
+<script>
+  import "./behaviour/forms";
+</script>

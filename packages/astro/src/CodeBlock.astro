@@ -1,0 +1,36 @@
+---
+import Button from "./Button.astro";
+
+/**
+ * A snippet to read or copy. Long lines scroll sideways inside the block.
+ * The copy button is wired by the behaviour; it fires no events.
+ */
+interface Props {
+  code: string;
+  /** Shown in the header and used to name the block. */
+  filename?: string;
+  /** Names the scrollable code area when there is no filename. */
+  label?: string;
+  copyLabel?: string;
+  /** Status text after a copy. Default "Copied". */
+  copiedLabel?: string;
+  /** Status text when the browser refuses the copy. Default "Could not copy. Select the text instead." */
+  copyFailedLabel?: string;
+  class?: string;
+}
+
+const { code, filename, label = "Code", copyLabel = "Copy", copiedLabel, copyFailedLabel, class: className } = Astro.props;
+---
+
+<div class:list={["pz-code", className]} data-pz-copied-label={copiedLabel} data-pz-copy-failed-label={copyFailedLabel}>
+  <div class="pz-code__head">
+    {filename && <span class="pz-code__name" dir="ltr">{filename}</span>}
+    <span class="pz-code__status" role="status" data-status="idle"></span>
+    <Button variant="quiet" size="sm" class="pz-code__copy">{copyLabel}</Button>
+  </div>
+  <pre class="pz-code__pre" role="region" aria-label={filename ?? label} tabindex="0" dir="ltr"><code class="pz-code__code">{code}</code></pre>
+</div>
+
+<script>
+  import "./behaviour/display";
+</script>

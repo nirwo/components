@@ -1,0 +1,48 @@
+---
+import { finite } from "./lib/guard";
+/**
+ * Two versions of the same thing with a divider to drag or move with the arrow keys.
+ * Slots: `before` (shown on the start side of the divider) and `after` (the end side; it also sets
+ * the height). Neither can be interactive: the slider covers them.
+ * Fires `pz:valuechange` with `{ value }`; move the divider from script with `setCompareValue`.
+ */
+interface Props {
+  /** Names the slider, e.g. "Compare raw and mastered audio". */
+  label: string;
+  beforeLabel?: string;
+  afterLabel?: string;
+  /** How much of the "before" side shows at first, from 0 to 100. */
+  defaultValue?: number;
+  class?: string;
+}
+
+const MIN = 0;
+const MAX = 100;
+const DEFAULT_POSITION = 50;
+
+const { label, beforeLabel = "Before", afterLabel = "After", defaultValue = DEFAULT_POSITION, class: className } = Astro.props;
+const position = Math.min(MAX, Math.max(MIN, finite("CompareSlider defaultValue", defaultValue)));
+---
+
+<div class:list={["pz-compare", className]} style={`--pz-pos:${position}%`}>
+  <div class="pz-compare__after"><slot name="after" /></div>
+  <div class="pz-compare__clip">
+    <div class="pz-compare__before"><slot name="before" /></div>
+  </div>
+  <span class="pz-compare__tag" data-side="before" aria-hidden="true">{beforeLabel}</span>
+  <span class="pz-compare__tag" data-side="after" aria-hidden="true">{afterLabel}</span>
+  <span class="pz-compare__divider" aria-hidden="true"><span class="pz-compare__handle"></span></span>
+  <input
+    type="range"
+    class="pz-compare__range"
+    min={MIN}
+    max={MAX}
+    value={position}
+    aria-label={label}
+    aria-valuetext={`${position}% ${beforeLabel}, ${MAX - position}% ${afterLabel}`}
+  />
+</div>
+
+<script>
+  import "./behaviour/display";
+</script>

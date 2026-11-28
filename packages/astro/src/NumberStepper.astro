@@ -1,0 +1,77 @@
+---
+import { countDecimals, tidyNumber } from "./lib/forms-number";
+import { uid } from "./lib/uid";
+
+/**
+ * A small whole or stepped number, adjustable by typing, arrow keys, or the minus and plus
+ * buttons. Fires `pz:valuechange` with `{ value }` (a number) on the root.
+ */
+interface Props {
+  label: string;
+  min?: number;
+  /** Highest value allowed. No limit when omitted. */
+  max?: number;
+  step?: number;
+  /** Number shown at first. Defaults to `min`. */
+  defaultValue?: number;
+  hint?: string;
+  /** When set, replaces the hint and marks the input invalid. */
+  error?: string;
+  /** Form field name. */
+  name?: string;
+  isDisabled?: boolean;
+  class?: string;
+}
+
+const DEFAULT_MIN = 0;
+const DEFAULT_STEP = 1;
+
+const {
+  label,
+  min = DEFAULT_MIN,
+  max,
+  step = DEFAULT_STEP,
+  defaultValue,
+  hint,
+  error,
+  name,
+  isDisabled = false,
+  class: className,
+} = Astro.props;
+const inputId = uid("pz-numstep");
+const highest = max ?? Number.MAX_SAFE_INTEGER;
+const current = tidyNumber(defaultValue ?? min, { min, max: highest, step });
+const note = error ?? hint;
+const noteId = note ? `${inputId}-note` : undefined;
+---
+
+<div class:list={["pz-numstep", className]}>
+  <label class="pz-label" for={inputId}>{label}</label>
+  <div class="pz-numstep__row" data-invalid={error ? "" : undefined}>
+    <button type="button" class="pz-numstep__button" aria-label={`Decrease ${label}`} disabled={isDisabled || current <= min}>
+      <span class="pz-numstep__glyph" aria-hidden="true"></span>
+    </button>
+    <input
+      id={inputId}
+      class="pz-numstep__input"
+      type="number"
+      inputmode={countDecimals(step) > 0 ? "decimal" : "numeric"}
+      name={name}
+      min={min}
+      max={max}
+      step={step}
+      value={current}
+      disabled={isDisabled}
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={noteId}
+    />
+    <button type="button" class="pz-numstep__button" aria-label={`Increase ${label}`} disabled={isDisabled || current >= highest}>
+      <span class="pz-numstep__glyph" data-plus="" aria-hidden="true"></span>
+    </button>
+  </div>
+  {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+</div>
+
+<script>
+  import "./behaviour/forms";
+</script>

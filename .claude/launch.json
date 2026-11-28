@@ -1,7 +1,8 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "gallery", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "3210"], "port": 3210 },
-    { "name": "prism-html", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "3220", "--directory", "packages"], "port": 3220 }
+    {"name": "gallery", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "3210"], "port": 3210},
+    {"name": "prism-html", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "3220", "--directory", "packages"], "port": 3220},
+    {"name": "prism-astro", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--workspace", "@prism/astro"], "port": 3230}
   ]
 }

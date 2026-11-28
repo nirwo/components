@@ -1,0 +1,17 @@
+---
+/** The scope every Prism component must sit inside: it defines the tokens for one hue. */
+interface Props {
+  /** OKLCH hue angle, 0 to 360. Default 265. */
+  hue?: number;
+  /** Forces light or dark. Unset follows the page's color-scheme. */
+  scheme?: "light" | "dark";
+  class?: string;
+  style?: string;
+}
+
+const DEFAULT_HUE = 265;
+const { hue = DEFAULT_HUE, scheme, class: className, style } = Astro.props;
+const scopeStyle = [`--pz-hue: ${Number(hue)}`, scheme ? `color-scheme: ${scheme}` : null, style].filter(Boolean).join("; ");
+---
+
+<div class:list={["pz", className]} style={scopeStyle}><slot /></div>

@@ -1,0 +1,78 @@
+---
+import Button from "./Button.astro";
+import { headingTag } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Notifications with unread markers, a running count, per-item dismiss and "Mark all read".
+ * `items` is the first render; the behaviour removes and marks rows itself. Instead of React's
+ * `onDismiss` and `onMarkAllRead` it fires `pz:dismiss` with `{ id, item }` and `pz:markallread`
+ * with `{ count }`. Add one from script with `pushNotification(widget, note)` from `@prism/html` widgets.
+ */
+export interface StackNotification {
+  id: string;
+  title: string;
+  body?: string;
+  /** Time as shown, e.g. "12 min ago". */
+  time: string;
+  /** Machine-readable time for the same moment. */
+  dateTime?: string;
+  isUnread: boolean;
+}
+
+interface Props {
+  title: string;
+  items: ReadonlyArray<StackNotification>;
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
+  /** Shown when the list is empty, at first or after the last item is dismissed. Default "You are all caught up." */
+  emptyText?: string;
+  class?: string;
+}
+
+const DEFAULT_EMPTY_TEXT = "You are all caught up.";
+
+const { title, items, headingLevel = 3, emptyText, class: className } = Astro.props;
+const titleId = uid("pz-notes-title");
+const Heading = headingTag(headingLevel);
+const unreadCount = items.filter((item) => item.isUnread).length;
+---
+
+<div
+  class:list={["pz-surface", "pz-widget", className]}
+  data-tone="raised"
+  role="group"
+  aria-labelledby={titleId}
+  data-pz-empty-text={emptyText}
+>
+  <div class="pz-widget__head">
+    <Heading id={titleId} tabindex="-1" class="pz-widget__title">{title}</Heading>
+    <span class="pz-badge" data-tone={unreadCount ? "primary" : "neutral"} aria-live="polite">
+      {unreadCount ? `${unreadCount} unread` : "None unread"}
+    </span>
+  </div>
+  {items.length === 0 ? <p class="pz-widget__empty">{emptyText ?? DEFAULT_EMPTY_TEXT}</p> : null}
+  <ul class="pz-notes__list">
+    {
+      items.map((item) => (
+        <li class="pz-notes__item" data-pz-id={item.id} data-unread={item.isUnread ? "" : undefined}>
+          <span class="pz-notes__mark" aria-hidden="true" />
+          <div>
+            <p class="pz-notes__title" dir="auto">{item.isUnread ? <span class="pz-sr">{"Unread: "}</span> : null}{item.title}</p>
+            {item.body ? <p class="pz-widget__note" dir="auto">{item.body}</p> : null}
+            <time class="pz-notes__time" datetime={item.dateTime}>{item.time}</time>
+          </div>
+          <button type="button" class="pz-notes__dismiss" aria-label={`Dismiss: ${item.title}`} />
+        </li>
+      ))
+    }
+  </ul>
+  {
+    items.length > 0 ? (
+      <Button variant="quiet" class="pz-widget__action" aria-disabled={unreadCount === 0 ? "true" : "false"}>Mark all read</Button>
+    ) : null
+  }
+</div>
+
+<script>
+  import "./behaviour/widgets";
+</script>

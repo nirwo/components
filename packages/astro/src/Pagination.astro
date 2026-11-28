@@ -1,0 +1,73 @@
+---
+import Button from "./Button.astro";
+import { FIRST_PAGE, GAP, pageEntries } from "./lib/navigation-pages";
+
+/**
+ * Move through a long list one page at a time, or jump to a page. The pages are buttons, not
+ * links: the behaviour redraws the list and fires `pz:valuechange` with `{ value }` (the page
+ * number, from 1). Move from script with `setPage(paginationElement, page)`.
+ * Renders nothing when `count` is below 1.
+ */
+interface Props {
+  /** Total number of pages. */
+  count: number;
+  /** Page shown at first, starting at 1. Clamped to the available pages. */
+  defaultValue?: number;
+  /** Pages shown on each side of the current one. */
+  siblingCount?: number;
+  /** Accessible name for the landmark. */
+  label?: string;
+  class?: string;
+}
+
+const DEFAULT_SIBLING_COUNT = 1;
+const {
+  count,
+  defaultValue = FIRST_PAGE,
+  siblingCount = DEFAULT_SIBLING_COUNT,
+  label = "Pagination",
+  class: className,
+} = Astro.props;
+const current = Math.min(Math.max(defaultValue, FIRST_PAGE), count);
+const entries = count < FIRST_PAGE ? [] : pageEntries(count, current, siblingCount);
+/** The behaviour reads this when it redraws; the attribute is left out at the default. */
+const siblingsAttribute = siblingCount === DEFAULT_SIBLING_COUNT ? undefined : siblingCount;
+---
+
+{
+  count >= FIRST_PAGE && (
+    <nav aria-label={label} class:list={["pz-pagination", className]} data-pz-siblings={siblingsAttribute}>
+      <Button variant="quiet" size="sm" aria-disabled={current === FIRST_PAGE ? "true" : "false"}>
+        Previous
+      </Button>
+      <ol class="pz-pagination__list">
+        {entries.map((entry) => (
+          <li>
+            {entry === GAP ? (
+              <span class="pz-pagination__gap">
+                <span aria-hidden="true">…</span>
+                <span class="pz-sr">More pages</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                class="pz-pagination__page"
+                aria-label={`Page ${entry}`}
+                aria-current={entry === current ? "page" : undefined}
+              >
+                {entry}
+              </button>
+            )}
+          </li>
+        ))}
+      </ol>
+      <Button variant="quiet" size="sm" aria-disabled={current === count ? "true" : "false"}>
+        Next
+      </Button>
+    </nav>
+  )
+}
+
+<script>
+  import "./behaviour/navigation";
+</script>

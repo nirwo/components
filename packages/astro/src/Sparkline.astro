@@ -1,0 +1,48 @@
+---
+import { sparklineGeometry } from "./lib/core-sparkline";
+import { uid } from "./lib/uid";
+
+/**
+ * A small trend line with the latest reading called out, drawn on the server. Renders nothing
+ * for an empty `values`. No events. Redraw at runtime with
+ * `setSparklineValues(figure, numbers, format)` from `@prism/html`.
+ */
+interface Props {
+  label: string;
+  /** Oldest first. */
+  values: ReadonlyArray<number>;
+  /** Turns a number into the text shown and announced. Runs on the server. */
+  format?: (value: number) => string;
+  class?: string;
+}
+
+const { label, values, format = String, class: className } = Astro.props;
+const gradientId = uid("pz-spark");
+const chart = values.length > 0 ? sparklineGeometry(values) : null;
+const latest = chart ? format(chart.latest) : "";
+const summary = chart ? `${label}: latest ${latest}, low ${format(chart.low)}, high ${format(chart.high)}` : "";
+---
+
+{
+  chart && (
+    <figure class:list={["pz-spark-chart", className]} style="margin: 0">
+      <figcaption class="pz-spark-chart__head">
+        <span class="pz-label">{label}</span>
+        <span class="pz-spark-chart__latest">{latest}</span>
+      </figcaption>
+      <div class="pz-spark-chart__plot" role="img" aria-label={summary}>
+        <svg viewBox={chart.viewBox} preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style="stop-color: var(--pz-primary); stop-opacity: 0.35" />
+              <stop offset="1" style="stop-color: var(--pz-primary); stop-opacity: 0" />
+            </linearGradient>
+          </defs>
+          <path d={chart.area} fill={`url(#${gradientId})`} />
+          <path d={chart.line} class="pz-spark-chart__line" />
+        </svg>
+        <span class="pz-spark-chart__dot" style={`inset-inline-start: ${chart.dotX}%; inset-block-start: ${chart.dotY}%`} />
+      </div>
+    </figure>
+  )
+}

@@ -1,0 +1,34 @@
+---
+/** The details of one record as label and value pairs. Side by side when there is room, stacked when not. Static. */
+export interface KeyValueItem {
+  label: string;
+  value: string | number | null | undefined;
+}
+
+interface Props {
+  /** Names the list for screen readers, e.g. "Episode details". */
+  label?: string;
+  items: ReadonlyArray<KeyValueItem>;
+  /** Shown in place of a value that is null, undefined or an empty string. */
+  emptyValue?: string;
+  class?: string;
+}
+
+const { label, items, emptyValue = "Not set", class: className } = Astro.props;
+const isMissing = (value: KeyValueItem["value"]) => value === null || value === undefined || value === "";
+---
+
+<div class:list={["pz-kv", className]}>
+  <dl class="pz-kv__list" aria-label={label}>
+    {
+      items.map((item) => (
+        <div class="pz-kv__row">
+          <dt class="pz-kv__label">{item.label}</dt>
+          <dd class="pz-kv__value" data-missing={isMissing(item.value) ? "" : undefined}>
+            {isMissing(item.value) ? emptyValue : item.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>

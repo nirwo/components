@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Copies Prism into a project so it deploys anywhere, with no link back to this repo.
-// Usage: node add-prism.mjs <target-dir> [--html | --elements] [--update]
+// Usage: node add-prism.mjs <target-dir> [--html | --elements | --astro] [--update]
 //   <target-dir>  e.g. /path/to/site/src/prism (created if missing)
 //   --html        framework-free build: one flattened prism.css plus the behaviour modules
 //   --elements    custom elements build: prism.css plus the <pz-*> element modules
+//   --astro       Astro build: prism.css plus the .astro components and their behaviours
 //   --update      overwrite an existing copy with the current kit
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -13,9 +14,11 @@ const args = process.argv.slice(2);
 const targetArg = args.find((arg) => !arg.startsWith("--"));
 const isHtml = args.includes("--html");
 const isElements = args.includes("--elements");
+const isAstro = args.includes("--astro");
 const isUpdate = args.includes("--update");
-if (!targetArg || (isHtml && isElements)) {
-  console.error("Usage: node add-prism.mjs <target-dir> [--html | --elements] [--update]");
+const buildCount = [isHtml, isElements, isAstro].filter(Boolean).length;
+if (!targetArg || buildCount > 1) {
+  console.error("Usage: node add-prism.mjs <target-dir> [--html | --elements | --astro] [--update]");
   process.exit(1);
 }
 
@@ -25,6 +28,7 @@ const componentSource = join(repoRoot, "packages", "react", "src");
 const tokensFile = join(repoRoot, "packages", "tokens", "tokens.css");
 const htmlPackage = join(repoRoot, "packages", "html");
 const elementsPackage = join(repoRoot, "packages", "elements");
+const astroPackage = join(repoRoot, "packages", "astro");
 const target = resolve(targetArg);
 
 if (!existsSync(componentSource) || !existsSync(tokensFile) || !existsSync(htmlPackage)) {
@@ -46,7 +50,17 @@ function flattenCss(file) {
 
 mkdirSync(target, { recursive: true });
 
-if (isElements) {
+if (isAstro) {
+  // The components import the behaviours by relative path, so both keep their folder layout.
+  writeFileSync(join(target, "prism.css"), flattenCss(join(htmlPackage, "prism.css")));
+  cpSync(join(htmlPackage, "src"), join(target, "html", "src"), { recursive: true });
+  cpSync(join(astroPackage, "src"), join(target, "astro", "src"), { recursive: true });
+  console.log(`Prism for Astro copied to ${target}`);
+  console.log("Once, in the site's layout frontmatter:");
+  console.log(`  import "<path>/prism.css";`);
+  console.log("Then in any page or component:");
+  console.log(`  import Hero from "<path>/astro/src/Hero.astro";`);
+} else if (isElements) {
   // The element modules import the behaviours by relative path, so both keep their folder layout.
   writeFileSync(join(target, "prism.css"), flattenCss(join(htmlPackage, "prism.css")));
   cpSync(join(htmlPackage, "src"), join(target, "html", "src"), { recursive: true });

@@ -1,0 +1,229 @@
+---
+import Button from "../../../src/Button.astro";
+import ComparisonTable from "../../../src/ComparisonTable.astro";
+import type { ComparisonRow } from "../../../src/ComparisonTable.astro";
+import CtaBand from "../../../src/CtaBand.astro";
+import FaqSection from "../../../src/FaqSection.astro";
+import FeatureGrid from "../../../src/FeatureGrid.astro";
+import Hero from "../../../src/Hero.astro";
+import LogoRow from "../../../src/LogoRow.astro";
+import NewsletterForm from "../../../src/NewsletterForm.astro";
+import PricingTable from "../../../src/PricingTable.astro";
+import SiteFooter from "../../../src/SiteFooter.astro";
+import StatBand from "../../../src/StatBand.astro";
+import TestimonialWall from "../../../src/TestimonialWall.astro";
+import Page from "../layouts/Page.astro";
+
+const DEMO_HEADING_LEVEL = 3;
+const AVATAR_STYLE =
+  "flex: none; display: grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--pz-sunken); font: 700 0.8125rem/1 var(--pz-font-body)";
+const ICON = { viewBox: "0 0 24 24", width: "22", height: "22", fill: "none", stroke: "currentColor", "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" } as const;
+
+const features = [
+  { id: "record", title: "Record everyone on their own track", body: "Send a guest one link. Tideline records each voice locally at full quality and syncs the tracks when the call ends, so a bad connection never ends up in the episode." },
+  { id: "edit", title: "Edit by deleting words", body: "Cut a sentence from the transcript and the audio follows." },
+  { id: "publish", title: "Publish everywhere at once", body: "One schedule sends the episode to every podcast directory you use." },
+  { id: "stats", title: "See who stays to the end", body: "Listener stats show where people drop off, episode by episode." },
+  { id: "notes", title: "Show notes drafted for you", body: "Chapters, links and a summary, ready for you to correct." },
+];
+
+const planFeatures = (tracks: string, hosting: string, hasStats: boolean, hasTeam: boolean) => [
+  { label: tracks, isIncluded: true },
+  { label: hosting, isIncluded: true },
+  { label: "Transcript editing", isIncluded: true },
+  { label: "Listener drop-off stats", isIncluded: hasStats },
+  { label: "Shared team workspace", isIncluded: hasTeam },
+];
+const plans = [
+  { id: "solo", name: "Solo", description: "One show, one host, the occasional guest.", price: { monthly: "$12", yearly: "$10" }, features: planFeatures("Record up to 2 tracks", "Hosting for 5 hours a month", false, false) },
+  { id: "studio", name: "Studio", description: "A weekly show with an editor and regular guests.", price: { monthly: "$29", yearly: "$24" }, features: planFeatures("Record up to 8 tracks", "Hosting for 30 hours a month", true, false), isRecommended: true },
+  { id: "network", name: "Network", description: "Several shows that share people, music and sponsors.", price: { monthly: "$79", yearly: "$66" }, features: planFeatures("Record up to 16 tracks", "Unlimited hosting", true, true) },
+];
+
+const testimonials = [
+  { id: "tobias", initials: "TR", quote: "Deleting a sentence in the transcript and hearing it gone is the first editing tool my co-host was willing to learn.", name: "Tobias Reuel", role: "Host, Margin Notes" },
+  { id: "ines", initials: "IV", quote: "We used to lose a day to syncing tracks. Now the edit starts ten minutes after the guest hangs up.", name: "Ines Varga", role: "Producer, The Long Harbour", isFeatured: true },
+  { id: "dalia", initials: "DM", quote: "The drop-off chart told us our intro was two minutes too long. We cut it and completion went up.", name: "Dalia Moreno", role: "Editor, Kettle Hours" },
+  { id: "okon", initials: "OB", quote: "Guests click one link and they are in. Nobody has asked me how to install anything since we switched.", name: "Okon Bassey", role: "Host, Low Signal" },
+  { id: "hanne", initials: "HS", quote: "Five shows, one music library, one sponsor calendar. It finally feels like a network and not five folders.", name: "Hanne Solberg", role: "Head of audio, Fieldwork Radio" },
+];
+
+const faqItems = [
+  { question: "Do my guests need an account?", answer: "No. You send a link, they open it in a browser and allow the microphone. Their track uploads while you talk." },
+  { question: "What happens if a guest loses their connection?", answer: "Their audio keeps recording on their own device and finishes uploading when they are back online. You will see the track fill in." },
+  { id: "move", question: "Can I move an existing show to Tideline?" },
+  { question: "Can I change plans later?", answer: "Any time, from Settings. Moving up takes effect straight away; moving down applies from your next billing date." },
+];
+
+const footerColumns = [
+  { heading: "Product", links: [{ label: "Recording", href: "#recording" }, { label: "Editing", href: "#editing" }, { label: "Publishing", href: "#publishing" }, { label: "Pricing", href: "#pricing", isCurrent: true }] },
+  { heading: "Learn", links: [{ label: "Start a show", href: "#start" }, { label: "Microphone guide", href: "#microphones" }, { label: "Help centre", href: "#help" }] },
+  { heading: "Company", links: [{ label: "About", href: "#about" }, { label: "Careers", href: "#careers" }, { label: "Contact", href: "#contact" }] },
+];
+
+const stats = [
+  { label: "Episodes published last year", value: "41,000" },
+  { label: "Median time from hang-up to first edit", value: "9 min" },
+  { label: "Feed uptime over twelve months", value: "99.98%" },
+  { label: "Countries with active shows", value: "63" },
+];
+
+const comparePlans = [{ id: "solo", name: "Solo" }, { id: "studio", name: "Studio", isRecommended: true }, { id: "network", name: "Network" }];
+const compareRows: ReadonlyArray<ComparisonRow> = [
+  { feature: "Shows", values: { solo: "1", studio: "3", network: "Unlimited" } },
+  { feature: "Separate tracks per recording", values: { solo: "2", studio: "8", network: "16" } },
+  { feature: "Transcript editing", values: { solo: true, studio: true, network: true } },
+  { feature: "Scheduled publishing", values: { solo: true, studio: true, network: true } },
+  { feature: "Listener drop-off stats", values: { solo: false, studio: true, network: true } },
+  { feature: "Guest reminders by email", values: { studio: true, network: true } },
+  { feature: "Shared music and sponsor library", values: { solo: false, studio: false, network: true } },
+];
+---
+
+<Page title="Sections" hue={265}>
+  <section>
+    <h2>Hero</h2>
+    <Hero
+      headline="Your podcast, from first take to published"
+      lede="Tideline records every voice on its own track, lets you edit by deleting words, and sends the finished episode to every directory on schedule."
+      note="Free for your first three episodes. No card needed."
+      headingLevel={DEMO_HEADING_LEVEL}
+    >
+      <Button slot="primary-action">Start recording free</Button>
+      <Button slot="secondary-action" variant="quiet">Hear a sample episode</Button>
+      <div slot="media" style="display: grid; gap: 18px; padding: 22px">
+        <div>
+          <p style="margin: 0; font: 700 1.125rem/1.25 var(--pz-font-display)">Episode 48: The shop that closes at noon</p>
+          <p style="margin: 4px 0 0; font-size: 0.875rem; color: var(--pz-ink-soft)">Two tracks, 41 minutes after the edit</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+          <span class="pz-badge" data-tone="primary">Mastered</span>
+          <span class="pz-badge" data-tone="neutral">Goes out Thursday 07:00</span>
+        </div>
+      </div>
+    </Hero>
+  </section>
+
+  <section>
+    <h2>FeatureGrid</h2>
+    <FeatureGrid heading="Everything between the microphone and the listener" lede="Five jobs that used to need five tools." features={features} headingLevel={DEMO_HEADING_LEVEL}>
+      <svg slot="record" {...ICON}><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+      <svg slot="edit" {...ICON}><path d="M4 6h16M4 12h10M4 18h13"></path></svg>
+      <svg slot="publish" {...ICON}><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+      <svg slot="stats" {...ICON}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
+      <svg slot="notes" {...ICON}><path d="M6 3h9l4 4v14H6zM9 12h6M9 16h6"></path></svg>
+    </FeatureGrid>
+  </section>
+
+  <section>
+    <h2>PricingTable</h2>
+    <PricingTable
+      heading="Pick the plan that fits your show"
+      lede="Every plan includes recording, editing and hosting."
+      plans={plans}
+      yearlyNote="Yearly billing saves about two months."
+      headingLevel={DEMO_HEADING_LEVEL}
+    >
+      <Button slot="solo" variant="quiet">Choose Solo</Button>
+      <Button slot="studio">Choose Studio</Button>
+      <Button slot="network" variant="quiet">Choose Network</Button>
+    </PricingTable>
+    <p id="billing-log" class="pz-hint" role="status">No pz:billingchange event yet.</p>
+  </section>
+
+  <section>
+    <h2>TestimonialWall</h2>
+    <TestimonialWall heading="Producers who got their evenings back" testimonials={testimonials} headingLevel={DEMO_HEADING_LEVEL}>
+      {testimonials.map((testimonial) => <span slot={testimonial.id} aria-hidden="true" style={AVATAR_STYLE}>{testimonial.initials}</span>)}
+    </TestimonialWall>
+  </section>
+
+  <section>
+    <h2>FaqSection</h2>
+    <FaqSection heading="Questions before you press record" lede="Anything else, write to us from the help centre." items={faqItems} isExclusive headingLevel={DEMO_HEADING_LEVEL}>
+      <Fragment slot="move">Yes. Paste your current feed address and we <strong>import every episode</strong>, then redirect the old feed so subscribers stay subscribed.</Fragment>
+    </FaqSection>
+  </section>
+
+  <section>
+    <h2>CtaBand</h2>
+    <CtaBand headline="Record your next episode on Tideline" body="Your first three episodes are free, and your existing feed moves over in one step." headingLevel={DEMO_HEADING_LEVEL}>
+      <Fragment slot="actions">
+        <Button>Start recording free</Button>
+        <Button variant="quiet">Import a show</Button>
+      </Fragment>
+    </CtaBand>
+  </section>
+
+  <section>
+    <h2>SiteFooter</h2>
+    <SiteFooter
+      description="A podcast studio for recording, editing, publishing and listener stats."
+      columns={footerColumns}
+      legal="© 2026 Tideline Audio. All rights reserved."
+      headingLevel={DEMO_HEADING_LEVEL}
+    >
+      <span slot="brand" style="font: 750 1.375rem/1 var(--pz-font-display); letter-spacing: -0.03em">Tideline</span>
+      <span slot="meta" class="pz-badge" data-tone="primary">All systems normal</span>
+    </SiteFooter>
+  </section>
+
+  <section>
+    <h2>StatBand</h2>
+    <StatBand stats={stats} />
+  </section>
+
+  <section>
+    <h2>LogoRow</h2>
+    <LogoRow
+      caption="Shows made with Tideline every week"
+      items={["The Long Harbour", "Margin Notes", "Kettle Hours", "Low Signal", "Fieldwork Radio", { id: "nine-rooms", name: "Nine Rooms" }]}
+    >
+      <svg slot="nine-rooms" viewBox="0 0 120 24" width="120" height="24" role="img" aria-label="Nine Rooms">
+        <rect x="1" y="5" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"></rect>
+        <text x="22" y="17" fill="currentColor" font-size="14" font-weight="700">Nine Rooms</text>
+      </svg>
+    </LogoRow>
+  </section>
+
+  <section>
+    <h2>NewsletterForm</h2>
+    <NewsletterForm
+      label="Get the Tideline production letter"
+      placeholder="you@yourshow.example"
+      hint="One email a month on making better episodes. Unsubscribe from any issue."
+    />
+    <p class="pz-hint">Any address subscribes after a moment; one ending in @full.example is refused.</p>
+  </section>
+
+  <section>
+    <h2>ComparisonTable</h2>
+    <ComparisonTable heading="Compare plans in detail" plans={comparePlans} rows={compareRows} headingLevel={DEMO_HEADING_LEVEL} />
+  </section>
+</Page>
+
+<script>
+  const SUBSCRIBE_DELAY_MS = 900;
+  const FULL_LIST_DOMAIN = "@full.example";
+
+  // Stands in for a real request: resolves after a moment, or rejects for the "full list" domain.
+  function subscribe(email: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (email.endsWith(FULL_LIST_DOMAIN)) reject(new Error("The list is full"));
+        else resolve();
+      }, SUBSCRIBE_DELAY_MS);
+    });
+  }
+
+  type SubscribeDetail = { email: string; waitUntil: (work: Promise<unknown>) => void };
+
+  document.addEventListener("pz:subscribe", (event) => {
+    const { email, waitUntil } = (event as CustomEvent<SubscribeDetail>).detail;
+    waitUntil(subscribe(email));
+  });
+  document.addEventListener("pz:billingchange", (event) => {
+    const log = document.getElementById("billing-log");
+    if (log) log.textContent = `pz:billingchange: ${(event as CustomEvent<{ value: string }>).detail.value}`;
+  });
+</script>

@@ -1,0 +1,55 @@
+---
+import { headingTag } from "./lib/heading";
+import type { HeadingLevel } from "./lib/heading";
+import { uid } from "./lib/uid";
+
+/**
+ * Opening section of a page: what the product is, the first action to take, and something to look at.
+ * Actions are the slots `primary-action` and `secondary-action` (put a `<Button>` in each); the
+ * picture, player or product shot is the `media` slot. Static: no script, no events.
+ */
+interface Props {
+  headline: string;
+  /** Supporting paragraph under the headline. For markup use the `lede` slot instead. */
+  lede?: string;
+  /** One short reassurance under the actions. For markup use the `note` slot instead. */
+  note?: string;
+  /** Where the `media` slot sits beside the text. It stacks under the text when narrow. */
+  mediaPosition?: "start" | "end";
+  headingLevel?: HeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_HEADING_LEVEL = 2;
+const { headline, lede, note, mediaPosition = "end", headingLevel = DEFAULT_HEADING_LEVEL, class: className } = Astro.props;
+const titleId = uid("pz-hero-title");
+const Title = headingTag(headingLevel);
+const hasLede = Boolean(lede) || Astro.slots.has("lede");
+const hasNote = Boolean(note) || Astro.slots.has("note");
+const hasActions = Astro.slots.has("primary-action") || Astro.slots.has("secondary-action");
+---
+
+<section class:list={["pz-section", "pz-hero", className]} aria-labelledby={titleId}>
+  <div class="pz-hero__layout">
+    <div class="pz-hero__text">
+      <Title id={titleId} class="pz-section__title pz-hero__title">{headline}</Title>
+      {hasLede && <p class="pz-section__lede"><slot name="lede">{lede}</slot></p>}
+      {
+        hasActions && (
+          <div class="pz-hero__actions">
+            <slot name="primary-action" />
+            <slot name="secondary-action" />
+          </div>
+        )
+      }
+      {hasNote && <p class="pz-hero__note"><slot name="note">{note}</slot></p>}
+    </div>
+    {
+      Astro.slots.has("media") && (
+        <div class="pz-hero__media" data-position={mediaPosition}>
+          <div class="pz-hero__screen"><slot name="media" /></div>
+        </div>
+      )
+    }
+  </div>
+</section>

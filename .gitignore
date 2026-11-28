@@ -5,3 +5,7 @@ out
 *.log
 .DS_Store
 tsconfig.tsbuildinfo
+
+# Astro demo site
+packages/astro/demo/dist
+packages/astro/demo/.astro

@@ -1,0 +1,72 @@
+---
+import { uid } from "./lib/uid";
+
+/**
+ * A 1 to N star score. Arrow keys change it; `isReadOnly` displays an existing score, fractions
+ * included, and needs no script. Fires `pz:valuechange` with `{ value }` (a number) on the root.
+ */
+interface Props {
+  label: string;
+  /** Number of stars. */
+  max?: number;
+  /** Score shown at first. 0 means not rated yet. */
+  defaultValue?: number;
+  /** Show a score, fractions included, instead of asking for one. */
+  isReadOnly?: boolean;
+  /** Form field name. Generated when omitted. */
+  name?: string;
+  class?: string;
+}
+
+const DEFAULT_MAX = 5;
+const STAR_PATH = "M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z";
+const PERCENT = 100;
+/** Enough for any fraction of a star, without the noise of binary division (88.00000000000001). */
+const FILL_DECIMALS = 2;
+
+const { label, max = DEFAULT_MAX, defaultValue = 0, isReadOnly = false, name, class: className } = Astro.props;
+const clamped = Math.min(max, Math.max(0, defaultValue));
+// Only a read-only rating can show part of a star; an interactive one picks whole stars.
+const current = isReadOnly ? clamped : Math.round(clamped);
+const counts = Array.from({ length: max }, (_, index) => index + 1);
+const groupName = name ?? uid("pz-rating");
+const fill = Number(((current / max) * PERCENT).toFixed(FILL_DECIMALS));
+const starWord = (count: number) => (count === 1 ? "star" : "stars");
+---
+
+{
+  isReadOnly ? (
+    <div class:list={["pz-rating", className]} data-readonly="">
+      <span class="pz-sr">{`${label}: ${current} out of ${max} stars`}</span>
+      <span class="pz-rating__stars" aria-hidden="true" style={`--pz-rating-fill: ${fill}%`}>
+        {counts.map(() => (
+          <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR_PATH} /></svg>
+        ))}
+        <span class="pz-rating__fill">
+          {counts.map(() => (
+            <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR_PATH} /></svg>
+          ))}
+        </span>
+      </span>
+      <span class="pz-rating__value" aria-hidden="true">{current}</span>
+    </div>
+  ) : (
+    <fieldset class:list={["pz-rating", className]}>
+      <legend class="pz-label">{label}</legend>
+      <div class="pz-rating__row">
+        {counts.map((count) => (
+          <label class="pz-rating__star" data-filled={count <= current ? "" : undefined}>
+            <input type="radio" class="pz-rating__input" name={groupName} value={count} checked={count === current} />
+            <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d={STAR_PATH} /></svg>
+            <span class="pz-sr">{`${count} ${starWord(count)}`}</span>
+          </label>
+        ))}
+        <output class="pz-rating__value">{current > 0 ? `${current} of ${max}` : "Not rated yet"}</output>
+      </div>
+    </fieldset>
+  )
+}
+
+<script>
+  import "./behaviour/forms";
+</script>

@@ -1,0 +1,71 @@
+---
+/**
+ * Shows progress through a short, ordered flow: what is done, where you are, and what is left.
+ * It never advances by itself: call `setStep(stepperElement, id)` from script. With
+ * `isSelectable`, each step is a button and a click fires `pz:select` with `{ value, index }`
+ * (and changes nothing until you call `setStep`).
+ */
+export interface StepperStep {
+  id: string;
+  label: string;
+  description?: string;
+}
+
+interface Props {
+  /** Accessible name for the flow, e.g. "Publish an episode". */
+  label: string;
+  /** Steps in the order the user completes them. */
+  steps: ReadonlyArray<StepperStep>;
+  /** Id of the step in progress at first. Steps before it count as done. */
+  value: string;
+  /** Makes each step a button that reports its id. Stands in for React's `onStepSelect`. */
+  isSelectable?: boolean;
+  class?: string;
+}
+
+type StepStatus = "done" | "current" | "upcoming";
+
+const STATUS_TEXT: Record<StepStatus, string> = { done: "Done", current: "In progress", upcoming: "Not started" };
+
+function statusOf(index: number, currentIndex: number): StepStatus {
+  if (index < currentIndex) return "done";
+  if (index === currentIndex) return "current";
+  return "upcoming";
+}
+
+const { label, steps, value, isSelectable = false, class: className } = Astro.props;
+const currentIndex = steps.findIndex((step) => step.id === value);
+const Item = isSelectable ? "button" : "div";
+const rows = steps.map((step, index) => ({ step, number: index + 1, status: statusOf(index, currentIndex) }));
+---
+
+<div role="group" aria-label={label} class:list={["pz-stepper", className]}>
+  <ol class="pz-stepper__list">
+    {
+      rows.map(({ step, number, status }) => (
+        <li
+          class="pz-stepper__step"
+          data-status={status}
+          aria-current={status === "current" ? "step" : undefined}
+          data-pz-value={step.id}
+        >
+          <Item type={isSelectable ? "button" : undefined} class="pz-stepper__item">
+            <span class="pz-stepper__marker" aria-hidden="true">
+              {status === "done" ? <span class="pz-stepper__check" /> : number}
+            </span>
+            <span class="pz-stepper__text">
+              <span class="pz-stepper__label">{step.label}</span>
+              <span class="pz-sr">{`(${STATUS_TEXT[status]})`}</span>
+              {step.description && <span class="pz-stepper__detail">{step.description}</span>}
+            </span>
+          </Item>
+          <span class="pz-stepper__line" aria-hidden="true" />
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  import "./behaviour/navigation";
+</script>

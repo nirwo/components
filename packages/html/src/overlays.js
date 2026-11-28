@@ -5,6 +5,7 @@ export { configureToasts, toast } from "./overlays-2.js";
 
 const DRAWER_OPEN_ATTRIBUTE = "data-pz-drawer-open";
 const DRAWER_CLOSE_SELECTOR = ".pz-drawer__head > .pz-close, [data-pz-drawer-close]";
+const DRAWER_START_OPEN_ATTRIBUTE = "data-pz-open";
 
 const POPOVER_GAP_PX = 8;
 /** Must match max-inline-size of .pz-popover__panel. */
@@ -59,6 +60,8 @@ function setupDrawer(drawer) {
     if (isBackdrop || isOwnCloser) drawer.close();
   });
   drawer.addEventListener("close", () => emit(drawer, "close", null));
+  // Markup cannot open a dialog as a modal, so a drawer that should start open says so with this attribute.
+  if (drawer.hasAttribute(DRAWER_START_OPEN_ATTRIBUTE)) openDrawer(drawer);
 }
 
 /** @param {MouseEvent} event */

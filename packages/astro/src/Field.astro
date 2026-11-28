@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { uid } from "./lib/uid";
+
+/**
+ * A labelled text input. Any input attribute (type, name, required, placeholder, value) passes
+ * through. Native `input` / `change` events. To show or clear an error at runtime call
+ * `setFieldError(field, message)` from `@prism/html` (`packages/html/src/core.js`).
+ */
+interface Props extends Omit<HTMLAttributes<"input">, "class"> {
+  label: string;
+  hint?: string;
+  /** When set, replaces the hint and marks the input invalid. */
+  error?: string;
+  /** Goes on the wrapper, not the input. */
+  class?: string;
+}
+
+const { label, hint, error, id, class: className, ...rest } = Astro.props;
+const inputId = id ?? uid("pz-field");
+const note = error ?? hint;
+const noteId = note ? `${inputId}-note` : undefined;
+---
+
+<div class:list={["pz-field", className]}>
+  <label class="pz-label" for={inputId}>{label}</label>
+  <input id={inputId} class="pz-field__input" aria-invalid={error ? "true" : undefined} aria-describedby={noteId} {...rest} />
+  {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+</div>

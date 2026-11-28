@@ -1,0 +1,257 @@
+---
+import BarChart from "../../../src/BarChart.astro";
+import Button from "../../../src/Button.astro";
+import CodeBlock from "../../../src/CodeBlock.astro";
+import CompareSlider from "../../../src/CompareSlider.astro";
+import DataTable from "../../../src/DataTable.astro";
+import DonutChart from "../../../src/DonutChart.astro";
+import KeyValueList from "../../../src/KeyValueList.astro";
+import MediaCard from "../../../src/MediaCard.astro";
+import StatCard from "../../../src/StatCard.astro";
+import Tag from "../../../src/Tag.astro";
+import Timeline from "../../../src/Timeline.astro";
+import Page from "../layouts/Page.astro";
+
+import type { DataTableColumn } from "../../../src/DataTable.astro";
+
+interface Episode {
+  number: number;
+  title: string;
+  guest: string;
+  published: string;
+  listens: number;
+  completion: number;
+}
+
+interface Draft {
+  title: string;
+  guest: string;
+  length: string;
+}
+
+const HOSTILE_TEXT = "<img src=x onerror=alert(1)>";
+
+const formatCount = (value: number) => new Intl.NumberFormat("en-US").format(value);
+const formatDay = (isoDate: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(isoDate));
+
+const episodes: Episode[] = [
+  { number: 44, title: "Listener mail, the long edition", guest: "Priya Nair", published: "2026-10-22", listens: 7760, completion: 82 },
+  { number: 45, title: "Recording in a room that fights back", guest: "Rafael Souza", published: "2026-10-29", listens: 5120, completion: 58 },
+  { number: 46, title: "Cold opens that earn the next minute", guest: "Mei Tanaka", published: "2026-11-05", listens: 9340, completion: 78 },
+  { number: 47, title: "What a two-person edit really costs", guest: "Jonas Lindqvist", published: "2026-11-12", listens: 6890, completion: 64 },
+  { number: 48, title: "Pricing a show nobody asked for", guest: `Amara Okafor ${HOSTILE_TEXT}`, published: "2026-11-19", listens: 4210, completion: 71 },
+];
+
+const episodeColumns: DataTableColumn<Episode>[] = [
+  { id: "number", header: "No.", cell: (row) => row.number, sortValue: (row) => row.number, isNumeric: true },
+  { id: "title", header: "Episode", cell: (row) => row.title, sortValue: (row) => row.title, isRowHeader: true },
+  { id: "guest", header: "Guest", cell: (row) => row.guest },
+  { id: "published", header: "Published", cell: (row) => formatDay(row.published), sortValue: (row) => row.published },
+  { id: "listens", header: "Listens", cell: (row) => formatCount(row.listens), sortValue: (row) => row.listens, isNumeric: true },
+  { id: "completion", header: "Finished", cell: (row) => `${row.completion}%`, sortValue: (row) => row.completion, isNumeric: true },
+];
+
+const draftColumns: DataTableColumn<Draft>[] = [
+  { id: "title", header: "Episode", cell: (row) => row.title },
+  { id: "guest", header: "Guest", cell: (row) => row.guest },
+  { id: "length", header: "Length", cell: (row) => row.length, isNumeric: true },
+];
+const drafts: Draft[] = [];
+
+const embedCode = `<iframe
+  src="https://tideline.example/embed/the-long-edit/48?theme=auto&autoplay=false"
+  title="The Long Edit, episode 48"
+  width="100%"
+  height="180"
+  loading="lazy"
+></iframe>`;
+---
+
+<Page title="Display">
+  <p id="event-log" class="demo-log" role="status">Events fired by the components on this page show up here.</p>
+
+  <section>
+    <h2>DataTable</h2>
+    <DataTable caption="Recent episodes of The Long Edit" columns={episodeColumns} rows={episodes} defaultSort={{ columnId: "listens", direction: "descending" }} />
+    <DataTable caption="Drafts waiting for a guest" isCaptionHidden columns={draftColumns} rows={drafts} emptyMessage="No drafts are waiting for a guest." />
+  </section>
+
+  <section>
+    <h2>BarChart</h2>
+    <BarChart
+      label="Listens this week"
+      categoryHeader="Day"
+      valueHeader="Listens"
+      currentLabel="today, so far"
+      format={formatCount}
+      data={[
+        { label: "Mon", value: 1840 },
+        { label: "Tue", value: 2310 },
+        { label: "Wed", value: 1990 },
+        { label: "Thu", value: 3420 },
+        { label: "Fri", value: 2760 },
+        { label: "Sat", value: 1480 },
+        { label: "Sun", value: 920, isCurrent: true },
+      ]}
+    />
+    <BarChart label="Listens next week" data={[]} />
+  </section>
+
+  <section>
+    <h2>DonutChart</h2>
+    <DonutChart
+      label="Listens by app, November"
+      totalLabel="listens"
+      format={formatCount}
+      segments={[
+        { label: "Tideline player", value: 18400 },
+        { label: "Phone podcast apps", value: 14900 },
+        { label: "Smart speakers", value: 6200 },
+        { label: "Web embeds", value: 3700 },
+      ]}
+    />
+    <DonutChart
+      label="Subscribers by plan"
+      totalLabel="subscribers"
+      format={formatCount}
+      otherLabel="Other plans"
+      segments={[
+        { label: "Studio, yearly", value: 142 },
+        { label: "Studio, monthly", value: 88 },
+        { label: "Solo, yearly", value: 51 },
+        { label: "Solo, monthly", value: 24 },
+        { label: "Team", value: 9 },
+        { label: "Education", value: 4 },
+      ]}
+    />
+  </section>
+
+  <section>
+    <h2>StatCard</h2>
+    <div class="demo-grid">
+      <StatCard label="Listens this week" value="14,720" change={{ direction: "up", amount: "12%", comparison: "on last week" }}>
+        <p class="pz-hint" style="margin:0">Daily listens, last 14 days: low 820, high 1,840.</p>
+      </StatCard>
+      <StatCard label="Average time listened" value="27 min" change={{ direction: "down", amount: "2 min", comparison: "on last week" }} />
+      <StatCard label="Paying subscribers" value={318} change={{ direction: "flat", amount: "0", comparison: "since last week" }} />
+    </div>
+  </section>
+
+  <section>
+    <h2>MediaCard</h2>
+    <div class="demo-grid">
+      <MediaCard
+        title="Pricing a show nobody asked for"
+        href="#episode-48"
+        description="Amara Okafor on charging for a podcast before it has an audience, and the three numbers she watched instead of downloads."
+        meta="41 minutes, out 19 November"
+      >
+        <span slot="media" class="demo-cover">48</span>
+        <Fragment slot="action"><Button id="save-episode" variant="quiet" size="sm" aria-pressed="false">Save for later</Button></Fragment>
+      </MediaCard>
+      <MediaCard
+        title="What a two-person edit really costs"
+        href="#episode-47"
+        description="Jonas Lindqvist adds up the hours behind one finished episode."
+        meta="36 minutes, out 12 November"
+      />
+    </div>
+  </section>
+
+  <section>
+    <h2>CompareSlider</h2>
+    <CompareSlider label="Compare the raw recording with the mastered version" beforeLabel="Raw" afterLabel="Mastered" defaultValue={45}>
+      <svg slot="after" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-surface)">
+        <path d="M5 13v18M15 11v22M25 8v28M35 12v20M45 14v16M55 9v26M65 8v28M75 13v18M85 14v16M95 11v22M105 8v28M115 13v18" style="fill:none;stroke:var(--pz-primary);stroke-width:5;stroke-linecap:round"></path>
+      </svg>
+      <svg slot="before" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-sunken)">
+        <path d="M5 20v4M15 16v12M25 5v34M35 18v8M45 21v2M55 12v20M65 4v36M75 19v6M85 21v2M95 17v10M105 6v32M115 20v4" style="fill:none;stroke:var(--pz-ink-soft);stroke-width:5;stroke-linecap:round"></path>
+      </svg>
+    </CompareSlider>
+  </section>
+
+  <section>
+    <h2>Timeline</h2>
+    <Timeline
+      label="Episode 48 history"
+      currentLabel="Now"
+      items={[
+        { id: "sent", title: "Sent to the guest for review", date: "Today, 09:12", dateTime: "2026-11-27T09:12", isCurrent: true },
+        { id: "mastered", title: "Mastered and levelled", date: "25 November", dateTime: "2026-11-25", description: "Loudness set to match the rest of the season." },
+        { id: "edited", title: "Edit finished at 41 minutes", date: "24 November", dateTime: "2026-11-24" },
+        { id: "recorded", title: "Recorded with two tracks", date: "20 November", dateTime: "2026-11-20", description: "54 minutes of tape, one retake of the intro." },
+      ]}
+    >
+      <Fragment slot="sent">Amara has until <strong>Monday</strong> to ask for changes.</Fragment>
+    </Timeline>
+    <Timeline label="Episode 49 history" items={[]} />
+  </section>
+
+  <section>
+    <h2>Tag</h2>
+    <ul class="demo-tags" aria-label="Topics on episode 48">
+      <li><Tag label="Pricing" hasDot isRemovable /></li>
+      <li><Tag label="Small teams" isRemovable /></li>
+      <li><Tag label={HOSTILE_TEXT} isRemovable /></li>
+      <li><Tag label="Season 3" /></li>
+    </ul>
+    <p id="topic-count" class="pz-hint" aria-live="polite">3 topics can be removed.</p>
+  </section>
+
+  <section>
+    <h2>KeyValueList</h2>
+    <KeyValueList
+      label="Episode 48 details"
+      emptyValue="No sponsor yet"
+      items={[
+        { label: "Title", value: "Pricing a show nobody asked for" },
+        { label: "Guest", value: "Amara Okafor" },
+        { label: "Length", value: "41 minutes" },
+        { label: "Plan", value: "Studio, billed yearly" },
+        { label: "Feed address", value: "tideline.example/shows/the-long-edit/feed.xml" },
+        { label: "Sponsor", value: null },
+      ]}
+    />
+  </section>
+
+  <section>
+    <h2>CodeBlock</h2>
+    <CodeBlock filename="embed.html" copyLabel="Copy code" code={embedCode} />
+    <CodeBlock code="https://tideline.example/shows/the-long-edit/feed.xml" />
+  </section>
+</Page>
+
+<script>
+  const log = document.getElementById("event-log");
+  const topicCount = document.getElementById("topic-count");
+
+  for (const name of ["pz:sortchange", "pz:valuechange", "pz:remove"]) {
+    document.addEventListener(name, (event) => {
+      if (log && event instanceof CustomEvent) log.textContent = `${name} ${JSON.stringify(event.detail)}`;
+    });
+  }
+
+  document.addEventListener("pz:remove", () => {
+    // The event fires before the tag leaves the page, so count once it has gone.
+    queueMicrotask(() => {
+      const count = document.querySelectorAll(".demo-tags .pz-tag[data-removable]").length;
+      if (topicCount) topicCount.textContent = `${count} topics can be removed.`;
+    });
+  });
+
+  document.getElementById("save-episode")?.addEventListener("click", (event) => {
+    const button = event.currentTarget as HTMLButtonElement;
+    const isSaved = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(isSaved));
+    button.textContent = isSaved ? "Saved" : "Save for later";
+  });
+</script>
+
+<style is:global>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; align-items: start; }
+  .demo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .demo-cover { display: grid; place-items: center; background: color-mix(in oklch, var(--pz-primary) 18%, var(--pz-sunken)); color: var(--pz-ink); font: 700 2.5rem/1 var(--pz-font-display); }
+  .demo-log { margin: 0; min-block-size: 1.5em; color: var(--pz-ink-soft); font: 13px/1.5 ui-monospace, monospace; }
+</style>
