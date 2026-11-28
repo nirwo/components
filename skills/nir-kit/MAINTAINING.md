@@ -38,6 +38,21 @@ after editing `SKILL.md` or anything in `references/`:
 node tools/build-plugin.mjs
 ```
 
+## Pinned kit version
+
+An installed plugin downloads the kit from one pinned commit and checks the archive's SHA-256
+(SKILL.md, section 0); the plugin directory refuses a set-up step without both. The pin does not
+move by itself. After kit changes reach `main`, pin the new commit, rebuild the plugin and raise
+`version` in `plugins/nir-kit/.claude-plugin/plugin.json`:
+
+```bash
+node tools/pin-kit.mjs <full commit sha on main>
+node tools/build-plugin.mjs
+```
+
+The script rewrites the pin in SKILL.md, the plugin README and privacy policy, and
+`docs/install.md`.
+
 The same pre-commit hook runs `node tools/build-plugin.mjs --check` and stops the commit when the
 plugin copy is stale.
 
