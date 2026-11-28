@@ -1,0 +1,175 @@
+/* StickyStory. Stacked by default; the pinned layout needs width, and the cross-fade needs script. */
+
+.pz-sticky-story {
+  --pz-story-top: 0px;
+  /* How far below the top edge the media is pinned. */
+  --pz-story-inset: clamp(24px, 10dvh, 96px);
+  --pz-story-step: 72dvh;
+  --pz-story-gap: clamp(24px, 5cqi, 64px);
+  container-type: inline-size;
+}
+.pz-sticky-story__grid {
+  display: grid;
+  gap: 40px;
+}
+.pz-sticky-story__step {
+  display: grid;
+  gap: 20px;
+}
+.pz-sticky-story__text {
+  position: relative;
+  padding-inline-start: 24px;
+}
+/* The rail: a quiet line beside every step, and a lit one that grows down the current step. */
+.pz-sticky-story__text::before,
+.pz-sticky-story__text::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: var(--pz-radius-pill);
+  background: var(--pz-line);
+}
+.pz-sticky-story__text::after {
+  background: linear-gradient(to bottom, var(--pz-primary), oklch(from var(--pz-primary) l c calc(h + 40)));
+  transform-origin: top;
+  scale: 1 0;
+  transition: scale var(--pz-duration-fast) var(--pz-ease-out);
+}
+.pz-sticky-story[data-enhanced] [data-active] > .pz-sticky-story__text::after {
+  scale: 1 1;
+  transition: scale var(--pz-duration-slow) var(--pz-spring);
+}
+.pz-sticky-story__eyebrow {
+  margin: 0 0 8px;
+  font: 700 0.8125rem/1.2 var(--pz-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pz-ink-soft);
+}
+.pz-sticky-story[data-enhanced] [data-active] .pz-sticky-story__eyebrow {
+  color: var(--pz-primary);
+}
+.pz-sticky-story__title {
+  margin: 0;
+  font: 700 clamp(1.375rem, 1.1rem + 1.2cqi, 2rem) / 1.12 var(--pz-font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pz-sticky-story__body {
+  max-inline-size: 46ch;
+  margin-block-start: 12px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--pz-ink-soft);
+}
+.pz-sticky-story__body > :first-child {
+  margin-block-start: 0;
+}
+.pz-sticky-story__body > :last-child {
+  margin-block-end: 0;
+}
+.pz-sticky-story__media {
+  min-inline-size: 0;
+}
+
+@container (min-width: 720px) {
+  .pz-sticky-story__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 0 var(--pz-story-gap);
+  }
+  .pz-sticky-story[data-media-side="start"] .pz-sticky-story__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+  /* The step's box dissolves so its text and its media can sit in different columns of one grid. */
+  .pz-sticky-story__step {
+    display: contents;
+  }
+  .pz-sticky-story__text {
+    grid-row: var(--pz-story-row);
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-block-size: var(--pz-story-step);
+    padding-block: 32px;
+  }
+  /* Without script each media simply keeps its own step company, pinned while that step passes. */
+  .pz-sticky-story__media {
+    position: sticky;
+    inset-block-start: calc(var(--pz-story-top) + var(--pz-story-inset));
+    grid-row: var(--pz-story-row);
+    grid-column: 2;
+    align-self: start;
+  }
+  .pz-sticky-story[data-media-side="start"] .pz-sticky-story__text {
+    grid-column: 2;
+  }
+  .pz-sticky-story[data-media-side="start"] .pz-sticky-story__media {
+    grid-column: 1;
+  }
+
+  /* With script: every media takes the first one's place, pinned for the whole section, and they
+     cross-fade. Only the rows it may travel change, so the first step's media is exactly where it
+     was without script and nothing moves when the page hydrates. */
+  .pz-sticky-story[data-enhanced] .pz-sticky-story__media {
+    grid-row: 1 / span var(--pz-story-steps);
+    pointer-events: none;
+  }
+  .pz-sticky-story[data-enhanced] .pz-sticky-story__frame {
+    opacity: 0;
+    scale: 0.96;
+    translate: 0 16px;
+    transition:
+      opacity var(--pz-duration-fast) var(--pz-ease-out),
+      scale var(--pz-duration-fast) var(--pz-ease-out),
+      translate var(--pz-duration-fast) var(--pz-ease-out);
+  }
+  .pz-sticky-story[data-enhanced] [data-active] > .pz-sticky-story__media {
+    z-index: 1;
+    pointer-events: auto;
+  }
+  .pz-sticky-story[data-enhanced] [data-active] .pz-sticky-story__frame {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--pz-duration) var(--pz-ease-out),
+      scale var(--pz-duration) var(--pz-spring),
+      translate var(--pz-duration) var(--pz-spring);
+  }
+}
+
+/* On paper every step keeps its own media beside it, all of them visible, and carousel slides
+   (motion-scroll.css) are at full strength wherever they sat in the scroller. */
+@media print {
+  .pz-sticky-story .pz-sticky-story__text {
+    min-block-size: 0;
+  }
+  .pz-sticky-story[data-enhanced] .pz-sticky-story__media {
+    position: static;
+    grid-row: auto;
+    pointer-events: auto;
+  }
+  .pz-sticky-story[data-enhanced] .pz-sticky-story__frame {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+    transition: none;
+  }
+  .pz-carousel__slide {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-sticky-story .pz-sticky-story__text::after {
+    transition: none;
+  }
+  .pz-sticky-story[data-enhanced] .pz-sticky-story__frame {
+    scale: 1;
+    translate: 0 0;
+    transition: opacity var(--pz-duration-fast) var(--pz-ease-out);
+  }
+}

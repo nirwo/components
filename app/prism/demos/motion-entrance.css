@@ -1,0 +1,103 @@
+.pzp-entrance-stack {
+  display: grid;
+  gap: 20px;
+}
+.pzp-entrance-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.pzp-entrance-headline {
+  max-inline-size: 18ch;
+  margin: 0;
+  font: 750 clamp(1.9rem, 5vw, 3.25rem) / 1.04 var(--pz-font-display);
+  letter-spacing: -0.03em;
+}
+.pzp-entrance-stats {
+  display: grid;
+  gap: 16px;
+}
+.pzp-entrance-stat {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+}
+.pzp-entrance-stat__label {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--pz-ink-soft);
+}
+.pzp-entrance-stat__figure {
+  margin: 0;
+  font: 750 clamp(2.25rem, 6vw, 3rem) / 1.1 var(--pz-font-display);
+  letter-spacing: -0.02em;
+}
+.pzp-entrance-stat__unit {
+  font: 500 1rem/1 var(--pz-font-body);
+  letter-spacing: 0;
+  color: var(--pz-ink-soft);
+}
+.pzp-entrance-episode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 12px 12px 16px;
+}
+.pzp-entrance-episode__slot {
+  display: grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--pz-radius-pill);
+  background: color-mix(in oklch, var(--pz-primary) 16%, var(--pz-sunken));
+  font: 700 0.875rem/1 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+}
+.pzp-entrance-episode__text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.pzp-entrance-episode__text span {
+  font-size: 0.875rem;
+  color: var(--pz-ink-soft);
+}
+.pzp-entrance-notes,
+.pzp-entrance-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pzp-entrance-note,
+.pzp-entrance-variant {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  justify-items: start;
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+}
+.pzp-entrance-note span:last-child,
+.pzp-entrance-variant span {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--pz-ink-soft);
+}
+.pzp-entrance-episode__actions {
+  display: flex;
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .pzp-entrance-episode {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pzp-entrance-episode__actions {
+    grid-column: 1 / -1;
+  }
+}

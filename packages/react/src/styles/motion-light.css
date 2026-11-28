@@ -1,0 +1,233 @@
+/* Motion family "light": light and pointer. Aurora, BeamBorder, Magnetic and TiltCard are here;
+   FlipCard and ConfettiBurst are in motion-light-2.css. Only transform, opacity and custom
+   properties animate. */
+
+@property --pz-beam-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* The spark is pale by design. On a light surface a thin line of it needs more depth to be seen. */
+.pz-beam {
+  --pz-spark-deep: light-dark(oklch(76% 0.17 var(--pz-spark-hue)), var(--pz-spark));
+}
+
+/* Aurora. Ray lightness stays near the ground's, which is what keeps text on top readable. */
+.pz-aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.pz-aurora__light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--pz-aurora-intensity, 0.7);
+}
+.pz-aurora__ray {
+  position: absolute;
+  inline-size: max(62%, 340px);
+  aspect-ratio: 1.5;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--pz-ray), transparent);
+  animation: pz-aurora-drift var(--pz-ray-time) ease-in-out infinite alternate;
+}
+.pz-aurora__ray[data-ray="hue"] {
+  --pz-ray: light-dark(oklch(87% 0.11 var(--pz-hue)), oklch(34% 0.17 var(--pz-hue)));
+  --pz-ray-time: 19s;
+  --pz-ray-from: -12% -8%;
+  --pz-ray-to: 22% 14%;
+  inset-block-start: -30%;
+  inset-inline-start: -8%;
+}
+.pz-aurora__ray[data-ray="warm"] {
+  --pz-ray: light-dark(oklch(88% 0.1 calc(var(--pz-hue) + 40)), oklch(33% 0.15 calc(var(--pz-hue) + 40)));
+  --pz-ray-time: 23s;
+  --pz-ray-from: 14% 10%;
+  --pz-ray-to: -24% -12%;
+  inset-block-start: -10%;
+  inset-inline-end: -14%;
+}
+.pz-aurora__ray[data-ray="cool"] {
+  --pz-ray: light-dark(oklch(88% 0.09 calc(var(--pz-hue) - 40)), oklch(32% 0.14 calc(var(--pz-hue) - 40)));
+  --pz-ray-time: 29s;
+  --pz-ray-from: -18% 12%;
+  --pz-ray-to: 26% -10%;
+  inset-block-end: -42%;
+  inset-inline-start: 16%;
+}
+.pz-aurora__ray[data-ray="spark"] {
+  --pz-ray: light-dark(oklch(90% 0.1 var(--pz-spark-hue)), oklch(34% 0.08 var(--pz-spark-hue)));
+  --pz-ray-time: 31s;
+  --pz-ray-from: 30% 0%;
+  --pz-ray-to: -40% 18%;
+  inline-size: max(36%, 220px);
+  opacity: 0.75;
+  inset-block-end: -6%;
+  inset-inline-end: 12%;
+}
+.pz-aurora[data-paused] .pz-aurora__ray {
+  animation-play-state: paused;
+}
+.pz-aurora__content {
+  position: relative;
+}
+@keyframes pz-aurora-drift {
+  from {
+    translate: var(--pz-ray-from);
+    scale: 1;
+    rotate: -8deg;
+  }
+  to {
+    translate: var(--pz-ray-to);
+    scale: 1.22;
+    rotate: 10deg;
+  }
+}
+
+/* BeamBorder. One conic gradient, turned by a registered angle and masked to the border. */
+.pz-beam {
+  --pz-beam-width: 2px;
+  --pz-beam-light: conic-gradient(
+    from var(--pz-beam-angle),
+    transparent 0 60%,
+    color-mix(in oklch, var(--pz-primary) 55%, transparent) 80%,
+    var(--pz-spark-deep) 95%,
+    transparent
+  );
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--pz-beam-radius, var(--pz-radius-container));
+}
+.pz-beam[data-active] {
+  animation: pz-beam-lap var(--pz-beam-duration, 6s) linear infinite;
+}
+.pz-beam[data-paused] {
+  animation-play-state: paused;
+}
+.pz-beam__body {
+  position: relative;
+  block-size: 100%;
+  box-sizing: border-box;
+  border-radius: inherit;
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+}
+.pz-beam__ring,
+.pz-beam__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--pz-beam-light);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--pz-duration-fast) var(--pz-ease-out);
+}
+.pz-beam__ring {
+  padding: var(--pz-beam-width);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.pz-beam__glow {
+  z-index: -1;
+  filter: blur(9px);
+}
+.pz-beam[data-active] > .pz-beam__ring {
+  opacity: 1;
+  transition-duration: var(--pz-duration);
+}
+.pz-beam[data-active] > .pz-beam__glow {
+  opacity: 0.6;
+  transition-duration: var(--pz-duration);
+}
+@keyframes pz-beam-lap {
+  to {
+    --pz-beam-angle: 360deg;
+  }
+}
+
+/* Magnetic. The outer box keeps the layout; only the inner one leans. */
+.pz-magnetic,
+.pz-magnetic__pull {
+  display: inline-flex;
+}
+.pz-magnetic__pull {
+  translate: var(--pz-pull-x, 0) var(--pz-pull-y, 0);
+  transition: translate var(--pz-duration) var(--pz-spring);
+}
+.pz-magnetic[data-pulled] > .pz-magnetic__pull {
+  transition: translate var(--pz-duration-fast) var(--pz-ease-out);
+}
+
+/* TiltCard. The outer box takes the pointer and never turns, so the edges do not flicker. */
+.pz-tilt {
+  --pz-tilt-max: 7deg;
+  --pz-tilt-lift: 12px;
+  --pz-tilt-glare: light-dark(
+    color-mix(in oklch, var(--pz-spark) 45%, transparent),
+    color-mix(in oklch, var(--pz-spark) 16%, transparent)
+  );
+  perspective: 900px;
+  border-radius: var(--pz-radius-container);
+}
+.pz-tilt__card {
+  position: relative;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--pz-surface);
+  box-shadow: var(--pz-shadow);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--pz-tilt-y, 0) * var(--pz-tilt-max) * -1))
+    rotateY(calc(var(--pz-tilt-x, 0) * var(--pz-tilt-max)));
+  transition: transform var(--pz-duration) var(--pz-spring), translate var(--pz-duration) var(--pz-spring);
+}
+.pz-tilt__content {
+  position: relative;
+  transition: transform var(--pz-duration) var(--pz-spring);
+}
+.pz-tilt__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle 280px at var(--pz-mx, 50%) var(--pz-my, 50%), var(--pz-tilt-glare), transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--pz-duration-fast) var(--pz-ease-out);
+}
+.pz-tilt[data-tilting] > .pz-tilt__card {
+  transition: transform var(--pz-duration-fast) var(--pz-ease-out);
+}
+.pz-tilt[data-tilting] .pz-tilt__content {
+  transform: translateZ(var(--pz-tilt-lift));
+}
+.pz-tilt[data-tilting] .pz-tilt__glare {
+  opacity: 1;
+  transition-duration: var(--pz-duration);
+}
+.pz-tilt:has(:focus-visible):not([data-tilting]) > .pz-tilt__card {
+  translate: 0 -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz .pz-aurora__ray,
+  .pz .pz-beam[data-active] {
+    animation: none;
+  }
+  .pz .pz-beam {
+    --pz-beam-angle: 300deg;
+  }
+  .pz .pz-magnetic__pull {
+    translate: none;
+    transition: none;
+  }
+  .pz .pz-tilt__card,
+  .pz .pz-tilt__content,
+  .pz .pz-tilt[data-tilting] .pz-tilt__content {
+    transform: none;
+    transition: none;
+  }
+  .pz .pz-tilt__glare {
+    display: none;
+  }
+}
