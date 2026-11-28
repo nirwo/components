@@ -1,14 +1,31 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (95 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (95 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
 
-nir-kit is the skill for Prism, a component kit written by the user, with React as its reference build. One number, the hue, sets every colour. The
-source lives in the `componentsreact` repository, three folders above this file
-(`packages/react/src`, `packages/tokens/tokens.css`, `packages/vue`, `packages/astro`, `packages/elements` and `packages/html`). It is not published
-to npm.
+nir-kit is the skill for Prism, a component kit with React as its reference build. One number,
+the hue, sets every colour. The kit is not published to npm and is not inside this skill: it lives
+in a public repository, and the skill copies what a project needs out of it.
+
+## 0. Find the kit
+
+`<kit>` in this skill and its references means the root folder of the kit's repository. Work out
+where it is before anything else:
+
+- **This skill sits inside the repository.** If `<this-skill>/../../packages/react/src` exists,
+  `<kit>` is that folder two levels above the skill folder. Use it; fetch nothing.
+- **This skill was installed as a plugin.** Use `~/.cache/nir-kit` if it already holds the kit.
+  Otherwise tell the user that the kit will be downloaded from
+  `https://github.com/nirwo/components` into that folder, then get it with
+  `git clone --depth 1 https://github.com/nirwo/components ~/.cache/nir-kit`. To pick up newer
+  components later, `git -C ~/.cache/nir-kit pull --ff-only`. This needs git, and Node 18 or later
+  for the copy script. Nothing is installed from npm.
+
+The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
+`<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
+and the scripts this skill runs are in `<kit>/skills/nir-kit/scripts`.
 
 **Pick the build first.** There are five, with the same components and the same stylesheet:
 
@@ -39,7 +56,7 @@ Copy the source into the project. A copy deploys anywhere; a link back to the us
 breaks on any host or CI.
 
 ```bash
-node <this-skill>/scripts/add-prism.mjs <project>/src/prism
+node <kit>/skills/nir-kit/scripts/add-prism.mjs <project>/src/prism
 ```
 
 Use `--update` to refresh an existing copy. Then import the two stylesheets once, in the root
@@ -162,7 +179,7 @@ Read the API file for a group before using its components. Props are specific (f
 | Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
 | Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
-| Motion (React only) | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
+| Motion | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
 
 Each API file starts with a linked list of its source files, then for each one: what the
 component is for, its props type and default values, whether it is a client component, and its
@@ -187,8 +204,10 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
 
 ### Motion
 
-The motion group exists in the React build only so far. In Vue, Astro, custom elements and plain
-HTML, say so and leave the animation out rather than hand-roll it.
+The motion group exists in React, Vue, Astro and plain HTML. It is not in the custom elements
+build yet: there, use the plain HTML motion recipes inside the page, or leave the animation out
+and say so. Per-build docs are `<kit>/packages/vue/docs/motion-*.md`,
+`<kit>/packages/astro/docs/motion-*.md` and the recipes `<kit>/packages/html/recipes/motion-*.html`.
 
 Motion is seasoning. A page where everything moves has no emphasis left, the same way spark
 everywhere has none. Per page, pick at most one hero moment (`SplitText` on the headline, or an
@@ -236,11 +255,11 @@ anything a user must read to complete a task.
 The repository's showcase page uses every component with realistic content. When the API types
 do not make the usage obvious, read the matching demo rather than guessing:
 
-- `app/prism/demos/NavigationDemo.tsx`, `FormsDemo.tsx`, `OverlaysDemo.tsx`, `DisplayDemo.tsx`,
+- `<kit>/app/prism/demos/NavigationDemo.tsx`, `FormsDemo.tsx`, `OverlaysDemo.tsx`, `DisplayDemo.tsx`,
   `WidgetsDemo.tsx`, `SectionsDemo.tsx`, with their data in the neighbouring files
-- `app/prism/PrismShowcase.tsx` and `app/prism/StudioCells.tsx` for the core components
+- `<kit>/app/prism/PrismShowcase.tsx` and `<kit>/app/prism/StudioCells.tsx` for the core components
 
-Paths are relative to the repository root, three folders above this file.
+Paths are relative to `<kit>`.
 
 ## 6. Known gaps
 
@@ -257,10 +276,10 @@ Say so rather than working around these silently:
 After components are added or their props change, regenerate the API references:
 
 ```bash
-node <this-skill>/scripts/generate-api.mjs <repo>/packages/react/src
+node <kit>/skills/nir-kit/scripts/generate-api.mjs <kit>/packages/react/src
 ```
 
 New components also need a line in the table in section 4. The custom element reference is
-written by hand in `packages/elements/docs/<group>.md`, and the Astro and Vue ones in
-`packages/astro/docs/<group>.md` and `packages/vue/docs/<group>.md`; update the matching entries
+written by hand in `<kit>/packages/elements/docs/<group>.md`, and the Astro and Vue ones in
+`<kit>/packages/astro/docs/<group>.md` and `<kit>/packages/vue/docs/<group>.md`; update the matching entries
 there too.
