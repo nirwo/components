@@ -38,5 +38,8 @@ after editing `SKILL.md` or anything in `references/`:
 node tools/build-plugin.mjs
 ```
 
+The same pre-commit hook runs `node tools/build-plugin.mjs --check` and stops the commit when the
+plugin copy is stale.
+
 `skills/nir-kit/scripts/add-prism.mjs` does the same copies as the commands in the skill, plus
 safety checks, for use from a terminal in this repository.
