@@ -7,8 +7,13 @@ them over the custom elements in Vue.
 ## Set up
 
 ```bash
-node <this-skill>/scripts/add-prism.mjs <project>/src/prism --vue
+mkdir -p <project>/src/prism
+cp <kit>/prebuilt/prism.css <project>/src/prism/prism.css
+cp -R <kit>/packages/vue/src <project>/src/prism/vue
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` and a `vue/` folder with the components (`vue/*.vue`),
 their types, composables and an `index.ts`. Import the stylesheet once, in the app's entry:
@@ -55,14 +60,14 @@ const tab = ref("notes");
 ## Find a component
 
 File names match the React names; `Switch`, `Checkbox` and `BentoCell` are their own files. Each
-component is documented in the repository at `packages/vue/docs/<group>.md` (repository root is
-three folders above the skill), under a heading such as ``## `<Tabs>` ``: a copy-ready example,
+component is documented in the repository at `<kit>/packages/vue/docs/<group>.md` (`<kit>` is the kit's repository; see
+"Find the kit" in SKILL.md), under a heading such as ``## `<Tabs>` ``: a copy-ready example,
 props, `v-model`, emits and slots. Find one with
-`grep -n -A30 '^## .<\?Tabs' packages/vue/docs/*.md`. Groups match the table in SKILL.md. Read
+`grep -n -A30 '^## .<\?Tabs' <kit>/packages/vue/docs/*.md`. Groups match the table in SKILL.md. Read
 the entry before using a component; a working page per group is in
-`packages/vue/demo/src/pages/`.
+`<kit>/packages/vue/demo/src/pages/`.
 
-The docs name paths inside the kit's repository (`packages/vue/src/Tabs.vue`,
+The docs name paths inside the kit's repository (`<kit>/packages/vue/src/Tabs.vue`,
 `@prism/vue/composables/useToast`). In a project, use the copied folder instead:
 `<prism>/vue/Tabs.vue`, and `useToast` from `<prism>/vue`.
 

@@ -8,7 +8,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:css": "node tools/build-css.mjs",
+    "check:css": "node tools/build-css.mjs --check",
+    "build:plugin": "node tools/build-plugin.mjs",
+    "check:plugin": "node tools/build-plugin.mjs --check",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@prism/react": "*",

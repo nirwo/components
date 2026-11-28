@@ -8,8 +8,13 @@ behaviour React state provided.
 ## Set up
 
 ```bash
-node <this-skill>/scripts/add-prism.mjs <project>/assets/prism --html
+mkdir -p <project>/assets/prism
+cp <kit>/prebuilt/prism.css <project>/assets/prism/prism.css
+cp -R <kit>/packages/html/src <project>/assets/prism/js
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` (tokens and every component, no bundler needed) and a `js/`
 folder. Then in every page:
@@ -32,8 +37,8 @@ folder. Then in every page:
 
 ## Find the markup for a component
 
-Recipes live in the repository at `packages/html/recipes/<group>.html` (repository root is three
-folders above the skill), one block per component:
+Recipes live in the repository at `<kit>/packages/html/recipes/<group>.html` (`<kit>` is the kit's repository; see "Find the kit" in
+SKILL.md), one block per component:
 
 ```html
 <!-- pz:Tabs
@@ -43,9 +48,9 @@ What to change, which attributes carry state, which events fire, related JS func
 <!-- /pz:Tabs -->
 ```
 
-Find one with `grep -n "pz:Tabs" packages/html/recipes/*.html` and read just that block; the
+Find one with `grep -n "pz:Tabs" <kit>/packages/html/recipes/*.html` and read just that block; the
 files are long. Groups match the table in SKILL.md: `core`, `navigation`, `forms`, `overlays`,
-`display`, `widgets`, `sections`. A working page for each group is in `packages/html/demo/`.
+`display`, `widgets`, `sections`. A working page for each group is in `<kit>/packages/html/demo/`.
 
 Copy the markup exactly. The stylesheet depends on the classes, attributes and element order, so
 change text, ids, counts and the documented `data-pz-*` values and nothing else. Ids referenced by
@@ -107,7 +112,7 @@ claims success for an address nobody saved.
   `selectRevenueRange`, `appendChatMessage`, `setChatWriting`, `areaChartPaths`,
   `goalRingGeometry`, `heatmapLayout`, `numberFormatOf`
 
-Each function's parameters are documented in JSDoc above it in `packages/html/src/<group>*.js`
+Each function's parameters are documented in JSDoc above it in `<kit>/packages/html/src/<group>*.js`
 and summarised in the matching recipe comment. Dialogs and drawers open from any element with
 `data-pz-dialog-open="<dialog id>"` or `data-pz-drawer-open="<dialog id>"`, with no script.
 

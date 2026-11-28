@@ -7,9 +7,11 @@
 //   --astro       Astro build: prism.css plus the .astro components and their behaviours
 //   --vue         Vue 3 build: prism.css plus the single-file components
 //   --update      overwrite an existing copy with the current kit
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { flattenCss } from "./flatten-css.mjs";
 
 const args = process.argv.slice(2);
 const targetArg = args.find((arg) => !arg.startsWith("--"));
@@ -43,12 +45,6 @@ const hasExistingCopy = existsSync(target) && readdirSync(target).length > 0;
 if (hasExistingCopy && !isUpdate) {
   console.error(`${target} is not empty. Pass --update to overwrite it with the current kit.`);
   process.exit(1);
-}
-
-/** Inlines every relative @import so the result is one file that needs no bundler. */
-function flattenCss(file) {
-  const css = readFileSync(file, "utf8");
-  return css.replace(/^@import "(\.[^"]+)";\s*$/gm, (_, path) => flattenCss(join(dirname(file), path)));
 }
 
 mkdirSync(target, { recursive: true });

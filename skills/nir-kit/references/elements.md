@@ -9,8 +9,14 @@ choose plain HTML instead when the page must work before any script loads.
 ## Set up
 
 ```bash
-node <this-skill>/scripts/add-prism.mjs <project>/assets/prism --elements
+mkdir -p <project>/assets/prism/html <project>/assets/prism/elements
+cp <kit>/prebuilt/prism.css <project>/assets/prism/prism.css
+cp -R <kit>/packages/html/src <project>/assets/prism/html/src
+cp -R <kit>/packages/elements/src <project>/assets/prism/elements/src
 ```
+
+These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+delete the folder and copy again.
 
 This writes one flattened `prism.css` plus `elements/src/` and `html/src/` (the elements reuse
 the plain HTML behaviours, so keep both folders together). Then in every page:
@@ -45,11 +51,11 @@ the plain HTML behaviours, so keep both folders together). Then in every page:
 
 The tag is `pz-` plus the React name in kebab-case: `PricingTable` is `<pz-pricing-table>`,
 `Switch` is `<pz-switch>`. Every tag is documented in the repository at
-`packages/elements/docs/<group>.md` (repository root is three folders above the skill), under a
+`<kit>/packages/elements/docs/<group>.md` (`<kit>` is the kit's repository; see "Find the kit" in SKILL.md), under a
 heading such as ``## `<pz-tabs>` ``: a copy-ready example, its attributes, children and events.
-Find one with `grep -n -A30 '^## .<pz-tabs>' packages/elements/docs/*.md`. Groups match the table
+Find one with `grep -n -A30 '^## .<pz-tabs>' <kit>/packages/elements/docs/*.md`. Groups match the table
 in SKILL.md. Read the entry before using a tag; a working page per group is in
-`packages/elements/demo/`, and `demo/index.html` mixes groups in one page.
+`<kit>/packages/elements/demo/`, and `demo/index.html` mixes groups in one page.
 
 ## How every tag works
 

@@ -29,6 +29,12 @@
   --pz-font-body: ui-sans-serif, system-ui, sans-serif;
 
   --pz-spring: linear(0, 0.36 9%, 0.83 19%, 1.05 28%, 1.1 35%, 1.04 48%, 0.99 62%, 1);
+  /* Motion: things arrive on the spring and leave quickly on the ease, without a bounce. */
+  --pz-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --pz-duration-fast: 0.15s;
+  --pz-duration: 0.45s;
+  --pz-duration-slow: 0.9s;
+  --pz-stagger: 60ms;
 
   color: var(--pz-ink);
   font-family: var(--pz-font-body);
