@@ -2,7 +2,7 @@
   "name": "nir-kit",
   "description": "Prism, a hue-driven component kit, as a Claude skill.",
   "owner": {
-    "name": "nirwo"
+    "name": "nirwo-vibecoder"
   },
   "plugins": [
     {
