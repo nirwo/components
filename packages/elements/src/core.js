@@ -38,8 +38,8 @@ class PrismScopeElement extends PrismElement {
     const scheme = this.getProp("scheme");
     if (hue !== undefined && hue !== null) this.style.setProperty("--pz-hue", String(hue));
     else if (isClearing) this.style.removeProperty("--pz-hue");
-    if (scheme) this.style.colorScheme = scheme;
-    else if (isClearing) this.style.colorScheme = "";
+    if (scheme) this.dataset.scheme = scheme;
+    else if (isClearing) delete this.dataset.scheme;
   }
 }
 

@@ -11,10 +11,9 @@ const props = defineProps<{
 
 const scopeStyle = computed(() => ({
   "--pz-hue": props.hue === undefined ? undefined : String(props.hue),
-  colorScheme: props.scheme,
 }));
 </script>
 
 <template>
-  <div class="pz" :style="scopeStyle"><slot /></div>
+  <div class="pz" :style="scopeStyle" :data-scheme="props.scheme"><slot /></div>
 </template>

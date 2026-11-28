@@ -42,3 +42,27 @@
   color: var(--pz-ink);
   font-family: var(--pz-font-body);
 }
+
+/* A forced scheme is a rule, not an inline style, so bundlers that rewrite light-dark() see it. */
+.pz[data-scheme="light"] {
+  color-scheme: light;
+}
+.pz[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+/* Vite's CSS minifier (Lightning CSS) rewrites light-dark() into two variables that it only sets
+   where a stylesheet rule declares color-scheme. A page that sets color-scheme in a style
+   attribute or a meta tag gets neither, and every colour token goes blank. These defaults follow
+   the system setting instead; any processed color-scheme rule on the page still wins. Browsers
+   that read light-dark() directly ignore them. */
+:where(:root) {
+  --lightningcss-light: initial;
+  --lightningcss-dark: ;
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root) {
+    --lightningcss-light: ;
+    --lightningcss-dark: initial;
+  }
+}
