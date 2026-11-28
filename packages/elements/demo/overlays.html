@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: overlays</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/overlays.js"></script>
+<style>
+  /* Page layout for this demo only; not part of Prism. */
+  main { max-inline-size: 720px; margin-inline: auto; font-family: var(--pz-font-body); color: var(--pz-ink); }
+  h1, h2 { margin: 0 0 16px; font-family: var(--pz-font-display); }
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .demo-stack, .demo-form { display: grid; gap: 12px; }
+  .demo-note { margin: 12px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--pz-ink-soft); }
+  .demo-popover { display: grid; gap: 12px; justify-items: start; }
+  .demo-popover p, .demo-guest p { margin: 0; }
+  .demo-guest { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-block-size: 64px; margin-block-end: 16px; }
+  .demo-keys { display: grid; gap: 4px; margin: 0; }
+  .demo-keys div { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 40px; }
+  .demo-keys dd { margin: 0; }
+  .demo-url { flex: 1 1 20ch; min-inline-size: 0; padding: 12px 14px; border-radius: var(--pz-radius-control); background: var(--pz-sunken); font: 500 0.875rem/1.4 ui-monospace, monospace; overflow-wrap: anywhere; }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main>
+  <h1>overlays</h1>
+
+  <section style="margin-block-end: 48px">
+    <h2>Banner</h2>
+    <div id="banner-slot">
+      <pz-banner label="Tideline announcement">
+        Uploads pause for maintenance this Sunday morning. Episodes already scheduled will still go out on time.
+        <button slot="action" type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-expanded="false" id="schedule-toggle">See the maintenance window</button>
+      </pz-banner>
+    </div>
+    <p class="demo-note" id="schedule" hidden>Sunday, 06:00 to 06:40 UTC. Recording and editing stay available.</p>
+    <p class="demo-note" id="banner-status" aria-live="polite"></p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Toast</h2>
+    <pz-toast-region label="Tideline notifications" dismiss-label="Dismiss"></pz-toast-region>
+    <div class="demo-row">
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md" id="toast-publish">Publish episode</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="toast-delete">Delete draft</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="toast-interrupt">Interrupt upload</button>
+    </div>
+    <p class="demo-note" id="toast-status" aria-live="polite">Hover or focus a toast to keep it on screen.</p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Alert</h2>
+    <div class="demo-stack">
+      <pz-alert title="Transcripts take about ten minutes">You can keep editing while we work on this one.</pz-alert>
+      <pz-alert tone="primary" title="Guest release form signed">Mei Tanaka approved the final cut, so the episode is clear to publish.</pz-alert>
+      <pz-alert tone="danger" title="Audio is clipping on track 2">
+        Peaks reach 0 dB between 14:32 and 15:10. Lower the gain or re-record that section.
+        <button slot="actions" type="button" class="pz-btn" data-variant="danger" data-size="sm">Lower the gain</button>
+        <button slot="actions" type="button" class="pz-btn" data-variant="quiet" data-size="sm">Listen at 14:32</button>
+      </pz-alert>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Drawer</h2>
+    <div class="demo-row">
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md" data-pz-drawer-open="episode-details">Edit episode details</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="drawer-open-prop">Open with the open property</button>
+    </div>
+    <pz-drawer id="episode-details" title="Episode details" close-label="Close episode details">
+      <div class="demo-form">
+        <div class="pz-field"><label class="pz-label" for="episode-title">Title</label><input id="episode-title" class="pz-field__input" dir="auto" value="The small hours"/></div>
+        <div class="pz-field"><label class="pz-label" for="episode-guest">Guest</label><input id="episode-guest" class="pz-field__input" dir="auto" value="Mei Tanaka"/></div>
+        <div class="pz-field"><label class="pz-label" for="episode-date">Publish date</label><input id="episode-date" class="pz-field__input" aria-describedby="episode-date-note" type="date" value="2026-12-03"/><p id="episode-date-note" class="pz-hint">Episodes go out at 07:00 in your time zone.</p></div>
+      </div>
+      <button slot="footer" type="button" class="pz-btn" data-variant="quiet" data-size="md" data-pz-drawer-close>Cancel</button>
+      <button slot="footer" type="button" class="pz-btn" data-variant="primary" data-size="md" data-pz-drawer-close>Save details</button>
+    </pz-drawer>
+    <p class="demo-note" id="drawer-status" aria-live="polite"></p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Popover</h2>
+    <div class="demo-row">
+      <pz-popover label="Who can listen">
+        <div class="demo-popover">
+          <p>Episode 48 is open to everyone. Supporters hear new episodes two days early.</p>
+          <button type="button" class="pz-btn" data-variant="primary" data-size="sm">Change access</button>
+        </div>
+      </pz-popover>
+      <pz-popover label="Share (aligned to the end)" align="end">
+        <div class="demo-popover">
+          <p>Anyone with the link can hear episode 48. The link stops working if you unpublish.</p>
+          <button type="button" class="pz-btn" data-variant="primary" data-size="sm">Create a link</button>
+        </div>
+      </pz-popover>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Skeleton</h2>
+    <div class="demo-guest" id="guest" aria-busy="true">
+      <pz-skeleton variant="circle" width="52"></pz-skeleton>
+      <pz-skeleton lines="2"></pz-skeleton>
+    </div>
+    <div id="guest-block"><pz-skeleton variant="block" height="72"></pz-skeleton></div>
+    <p class="demo-note"><button type="button" class="pz-btn" data-variant="quiet" data-size="sm" id="guest-toggle">Show the loaded guest</button></p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>ProgressRing</h2>
+    <div class="demo-row">
+      <pz-progress-ring id="upload-ring" label="Upload progress for episode 49" value="43" max="86" size="112"></pz-progress-ring>
+      <div>
+        <p class="demo-note" id="upload-status" aria-live="polite">Uploading episode 49: 43 of 86 MB</p>
+        <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" id="upload-next">Upload the next part</button>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>EmptyState</h2>
+    <pz-empty-state title="No episodes yet">
+      <svg slot="illustration" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"></path></svg>
+      Record or upload your first episode and it will appear here.
+      <button slot="action" type="button" class="pz-btn" data-variant="primary" data-size="md">Record an episode</button>
+    </pz-empty-state>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Kbd</h2>
+    <dl class="demo-keys">
+      <div><dt>Close the drawer</dt><dd><pz-kbd>Esc</pz-kbd></dd></div>
+      <div><dt>Open commands</dt><dd><pz-kbd keys='["Ctrl", "K"]'></pz-kbd></dd></div>
+      <div><dt>Publish now</dt><dd><pz-kbd id="publish-keys"><script type="application/json" data-prop="keys">["Ctrl", "Shift", "P"]</script></pz-kbd></dd></div>
+    </dl>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>CopyButton</h2>
+    <div class="demo-row">
+      <code class="demo-url" dir="ltr">https://tideline.example/feeds/small-hours.xml</code>
+      <pz-copy-button value="https://tideline.example/feeds/small-hours.xml" label="Copy feed link"></pz-copy-button>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  // Page glue for this demo: what a site would write itself around the elements.
+  import { toast } from "../src/overlays.js";
+
+  const UPLOAD_TOTAL_MB = 86;
+  const UPLOAD_STEP_MB = 21.5;
+  const byId = (id) => document.getElementById(id);
+
+  byId("schedule-toggle").addEventListener("click", (event) => {
+    const isShown = byId("schedule").toggleAttribute("hidden") === false;
+    event.currentTarget.setAttribute("aria-expanded", String(isShown));
+  });
+  byId("banner-slot").addEventListener("pz:dismiss", () => {
+    byId("schedule").hidden = true;
+    byId("banner-status").textContent = "pz:dismiss received. Reload the page to see the announcement again.";
+  });
+
+  let restoredCount = 0;
+  byId("toast-publish").addEventListener("click", () =>
+    toast({ tone: "success", title: "Episode 48 is live", description: "It reaches podcast apps within the hour." }),
+  );
+  byId("toast-delete").addEventListener("click", () =>
+    toast({
+      title: "Draft moved to the bin",
+      action: {
+        label: "Undo",
+        onSelect: () => {
+          restoredCount += 1;
+          byId("toast-status").textContent = `Drafts restored with Undo: ${restoredCount}.`;
+        },
+      },
+    }),
+  );
+  byId("toast-interrupt").addEventListener("click", () =>
+    toast({
+      tone: "danger",
+      title: "Upload stopped at 61%",
+      description: "The connection dropped. Your recording is safe on this device.",
+      duration: 0,
+    }),
+  );
+
+  // The id written on <pz-drawer> lives on its <dialog>, so the host is reached from there.
+  const drawer = byId("episode-details").closest("pz-drawer");
+  byId("drawer-open-prop").addEventListener("click", () => {
+    drawer.open = true;
+  });
+  drawer.addEventListener("pz:close", () => {
+    byId("drawer-status").textContent = "pz:close received from the drawer.";
+  });
+
+  const placeholders = [...byId("guest").children];
+  const loadedGuest = document.createElement("p");
+  loadedGuest.textContent = "Amara Okafor. Sound designer, guest on episodes 12 and 31.";
+  byId("guest-toggle").addEventListener("click", (event) => {
+    const isLoading = byId("guest").getAttribute("aria-busy") !== "true";
+    byId("guest").setAttribute("aria-busy", String(isLoading));
+    byId("guest").replaceChildren(...(isLoading ? placeholders : [loadedGuest]));
+    byId("guest-block").hidden = !isLoading;
+    event.currentTarget.textContent = isLoading ? "Show the loaded guest" : "Show the placeholder";
+  });
+
+  let uploaded = UPLOAD_STEP_MB * 2;
+  byId("upload-next").addEventListener("click", (event) => {
+    uploaded = uploaded >= UPLOAD_TOTAL_MB ? 0 : Math.min(UPLOAD_TOTAL_MB, uploaded + UPLOAD_STEP_MB);
+    const isDone = uploaded >= UPLOAD_TOTAL_MB;
+    byId("upload-ring").value = uploaded;
+    byId("upload-status").textContent = isDone
+      ? "Episode 49 is uploaded"
+      : `Uploading episode 49: ${Math.round(uploaded)} of ${UPLOAD_TOTAL_MB} MB`;
+    event.currentTarget.textContent = isDone ? "Start again" : "Upload the next part";
+  });
+</script>
+</body></html>

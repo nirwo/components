@@ -1,0 +1,11 @@
+{
+  "name": "@prism/elements",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prism as custom elements: <pz-*> tags that work in any framework or none.",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "sideEffects": true
+}

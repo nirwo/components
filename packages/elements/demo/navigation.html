@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: navigation</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/navigation.js"></script></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main>
+<h1>Navigation</h1>
+<section style="margin-block-end: 48px">
+<h2>SiteNav</h2>
+<pz-site-nav brand="Tideline" links='[{"label":"Episodes","href":"#episodes","isCurrent":true},{"label":"Guests","href":"#guests"},{"label":"Listeners","href":"#listeners"},{"label":"Plans","href":"#plans"}]'>
+  <button slot="actions" type="button" class="pz-btn" data-variant="quiet" data-size="md">Sign in</button>
+  <button slot="actions" type="button" class="pz-btn" data-variant="primary" data-size="md">Start a show</button>
+</pz-site-nav>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Tabs</h2>
+<pz-tabs id="episode-tabs" label="Episode 48">
+  <pz-tab value="notes" label="Show notes">Amara explains how a four-person studio ships a weekly show without anyone working weekends.</pz-tab>
+  <pz-tab value="guests" label="Guests">
+    <ul>
+      <li>Amara Okafor, producer</li>
+      <li>Jonas Lindqvist, sound engineer</li>
+    </ul>
+  </pz-tab>
+  <pz-tab value="transcript" label="Transcript">The transcript is ready. 6,412 words, 41 minutes of audio.</pz-tab>
+  <pz-tab value="clips" label="Clips" is-disabled>Clips unlock on the Studio plan.</pz-tab>
+</pz-tabs>
+<p id="tabs-note" aria-live="polite" style="margin: 12px 0 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body)">Showing: notes.</p>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Accordion</h2>
+<pz-accordion is-single-open>
+  <pz-accordion-item title="How many hours can I upload each month?" is-default-open>Starter includes 10 hours. Studio includes 40, and unused hours roll over for one month.</pz-accordion-item>
+  <pz-accordion-item title="Do guests need their own account?">No. Send a guest link and they join the recording from their browser.</pz-accordion-item>
+  <pz-accordion-item title="What happens to my episodes if I cancel?">Published episodes stay online for 90 days, and you can export everything at any time.</pz-accordion-item>
+</pz-accordion>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Breadcrumbs</h2>
+<pz-breadcrumbs>
+  <script type="application/json" data-prop="items">
+    [
+      { "label": "Shows", "href": "#shows" },
+      { "label": "Low Tide Talks", "href": "#low-tide-talks" },
+      { "label": "Season 3", "href": "#season-3" },
+      { "label": "Episode 48: Small teams" }
+    ]
+  </script>
+</pz-breadcrumbs>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Pagination</h2>
+<pz-pagination id="episode-pages" label="Episode pages" count="24" default-value="7"></pz-pagination>
+<p id="pagination-note" aria-live="polite" style="margin: 12px 0 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body)">Showing episodes 61 to 70 of 240.</p>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Stepper</h2>
+<pz-stepper id="publish-stepper" label="Publish an episode" value="notes" steps='[{"id":"record","label":"Record","description":"Two tracks"},{"id":"edit","label":"Edit","description":"Cut and level"},{"id":"notes","label":"Show notes","description":"Summary and links"},{"id":"schedule","label":"Schedule","description":"Pick a release time"}]'></pz-stepper>
+<div style="display: flex; gap: 8px; margin-block: 16px 32px">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" id="stepper-back">Back</button>
+  <button type="button" class="pz-btn" data-variant="primary" data-size="sm" id="stepper-continue">Continue</button>
+</div>
+<pz-stepper id="setup-stepper" label="Set up a show" value="artwork" is-selectable steps='[{"id":"name","label":"Name"},{"id":"artwork","label":"Artwork"},{"id":"hosts","label":"Hosts"}]'></pz-stepper>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Menu</h2>
+<pz-menu id="episode-menu" label="Episode actions">
+  <script type="application/json" data-prop="items">
+    [
+      { "id": "rename", "label": "Rename episode" },
+      { "id": "duplicate", "label": "Duplicate as draft" },
+      { "id": "transcript", "label": "Download transcript" },
+      { "id": "unpublish", "label": "Unpublish", "isDisabled": true },
+      { "id": "delete", "label": "Delete episode", "isDanger": true }
+    ]
+  </script>
+</pz-menu>
+<p id="menu-note" aria-live="polite" style="margin: 12px 0 0; color: var(--pz-ink-soft); font: 400 14px/1.5 var(--pz-font-body)">Nothing chosen yet.</p>
+</section>
+<section style="margin-block-end: 48px">
+<h2>Tooltip</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 16px">
+<pz-tooltip content="Listeners can hear this episode from Thursday 07:00."><button type="button" class="pz-btn" data-variant="quiet" data-size="md">Scheduled</button></pz-tooltip>
+<pz-tooltip content="Copies a private link that works for 7 days." side="bottom"><button type="button" class="pz-btn" data-variant="quiet" data-size="md">Share preview</button></pz-tooltip>
+</div>
+</section>
+</main>
+<script type="module">
+  const EPISODES_PER_PAGE = 10;
+  const PUBLISH_STEPS = ["record", "edit", "notes", "schedule"];
+  const publishStepper = document.getElementById("publish-stepper");
+  const setupStepper = document.getElementById("setup-stepper");
+  const backButton = document.getElementById("stepper-back");
+  const continueButton = document.getElementById("stepper-continue");
+  let stepIndex = PUBLISH_STEPS.indexOf("notes");
+
+  function showStep(index) {
+    stepIndex = index;
+    publishStepper.value = PUBLISH_STEPS[stepIndex];
+    backButton.disabled = stepIndex === 0;
+    continueButton.disabled = stepIndex === PUBLISH_STEPS.length - 1;
+  }
+
+  backButton.addEventListener("click", () => showStep(stepIndex - 1));
+  continueButton.addEventListener("click", () => showStep(stepIndex + 1));
+  setupStepper.addEventListener("pz:select", (event) => setupStepper.setAttribute("value", event.detail.value));
+
+  document.getElementById("episode-tabs").addEventListener("pz:valuechange", (event) => {
+    document.getElementById("tabs-note").textContent = `Showing: ${event.detail.value}.`;
+  });
+  document.getElementById("episode-pages").addEventListener("pz:valuechange", (event) => {
+    const firstEpisode = (event.detail.value - 1) * EPISODES_PER_PAGE + 1;
+    const lastEpisode = firstEpisode + EPISODES_PER_PAGE - 1;
+    document.getElementById("pagination-note").textContent = `Showing episodes ${firstEpisode} to ${lastEpisode} of 240.`;
+  });
+  document.getElementById("episode-menu").addEventListener("pz:select", (event) => {
+    document.getElementById("menu-note").textContent = `You chose: ${event.detail.value}.`;
+  });
+</script>
+</body></html>

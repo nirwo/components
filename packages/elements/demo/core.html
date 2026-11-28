@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: core</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/core.js"></script>
+<style>
+  main { display: grid; gap: 40px; max-inline-size: 760px; margin-inline: auto; }
+  section { display: grid; gap: 16px; justify-items: start; }
+  section > :is(pz-surface, pz-spotlight-surface, pz-field, pz-segmented, pz-slider, pz-meter, pz-prompt-box, pz-orbit-timeline, pz-marquee, pz-bento, pz-sparkline) > * { justify-self: stretch; }
+  #demo-log { position: sticky; inset-block-start: 0; z-index: 1; margin: 0; padding: 12px 0; background: var(--pz-ground); }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main>
+  <h1>core</h1>
+  <p id="demo-log" role="status">Events appear here. Press Ctrl K or ⌘K for the command palette; drag "Brand hue" to recolour the scope below.</p>
+  <section style="margin-block-end: 48px"><h2>PrismScope</h2>
+    <pz-scope id="demo-scope" hue="265"><p>Tideline Studio</p></pz-scope>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Surface</h2>
+    <pz-surface><p>Episode 48 is ready to publish.</p></pz-surface>
+    <pz-surface tone="sunken"><p>Drafts are only visible to your team.</p></pz-surface>
+  </section>
+  <section style="margin-block-end: 48px"><h2>SpotlightSurface</h2>
+    <pz-spotlight-surface><p>Move the pointer across this panel.</p></pz-spotlight-surface>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Button</h2>
+    <pz-button>Publish</pz-button>
+    <pz-button variant="spark">Go live</pz-button>
+    <pz-button variant="quiet">Save draft</pz-button>
+    <pz-button variant="glass">Open commands</pz-button>
+    <pz-button variant="danger">Delete episode</pz-button>
+    <pz-button size="sm">Add guest</pz-button>
+    <pz-button disabled>Publishing</pz-button>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Badge</h2>
+    <pz-badge>Draft</pz-badge>
+    <pz-badge tone="primary">Scheduled</pz-badge>
+    <pz-badge tone="spark">Live</pz-badge>
+    <pz-badge tone="danger">Failed</pz-badge>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Field</h2>
+    <pz-field id="demo-title" label="Title" hint="Shown in podcast apps." value="Why small teams ship faster"></pz-field>
+    <pz-field label="Web address" error="Use letters, numbers and dashes only." value="small teams"></pz-field>
+    <pz-button id="demo-field-error" variant="quiet" size="sm">Toggle title error</pz-button>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Switch</h2>
+    <pz-switch label="Trim silences" checked></pz-switch>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Checkbox</h2>
+    <pz-checkbox label="Contains explicit language" name="explicit"></pz-checkbox>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Segmented</h2>
+    <pz-segmented label="Who can listen" value="members"
+      options='[{"value":"public","label":"Public"},{"value":"members","label":"Members"},{"value":"private","label":"Private"}]'></pz-segmented>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Slider</h2>
+    <pz-slider label="Loudness target" min="-24" max="-12" value="-16" format="{value} LUFS"></pz-slider>
+    <pz-slider id="demo-hue" label="Brand hue" min="0" max="360" value="265" format="{value}°"
+      track="linear-gradient(to right in oklch longer hue, oklch(62% 0.2 0), oklch(62% 0.2 360))"></pz-slider>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Meter</h2>
+    <pz-meter label="Storage" value="462" max="500" value-text="462 of 500 MB"></pz-meter>
+    <pz-meter id="demo-upload" label="Upload" value="38"></pz-meter>
+    <pz-button id="demo-meter-add" variant="quiet" size="sm">Upload 12% more</pz-button>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Dialog</h2>
+    <pz-dialog title="Delete episode 48?">
+      <pz-button slot="trigger" variant="quiet">Delete episode</pz-button>
+      The audio and its listener stats are removed for everyone. This cannot be undone.
+      <pz-button slot="actions" variant="quiet" data-pz-dialog-close>Keep episode</pz-button>
+      <pz-button slot="actions" variant="danger" data-pz-dialog-close>Delete episode</pz-button>
+    </pz-dialog>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Dock</h2>
+    <pz-dock label="Studio" active-id="episodes">
+      <pz-dock-item id="episodes" label="Episodes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path></svg></pz-dock-item>
+      <pz-dock-item id="record" label="Record"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></pz-dock-item>
+      <pz-dock-item id="listeners" label="Listeners"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></pz-dock-item>
+      <pz-dock-item id="guests" label="Guests"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></pz-dock-item>
+      <pz-dock-item id="settings" label="Settings"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg></pz-dock-item>
+    </pz-dock>
+  </section>
+  <section style="margin-block-end: 48px"><h2>PromptBox</h2>
+    <pz-prompt-box label="Ask about this episode" placeholder="Draft show notes for episode 48"></pz-prompt-box>
+  </section>
+  <section style="margin-block-end: 48px"><h2>CommandPalette</h2>
+    <pz-command-palette id="demo-palette" label="Commands" placeholder="Search commands">
+      <pz-button slot="trigger" variant="glass">Open commands</pz-button>
+      <script type="application/json" data-prop="commands">[
+        { "id": "new", "label": "New episode", "hint": "N" },
+        { "id": "publish", "label": "Publish episode 48" },
+        { "id": "notes", "label": "Draft show notes" },
+        { "id": "invite", "label": "Invite a guest" },
+        { "id": "export", "label": "Export listener stats" },
+        { "id": "theme", "label": "Switch light and dark" }
+      ]</script>
+    </pz-command-palette>
+  </section>
+  <section style="margin-block-end: 48px"><h2>OrbitTimeline</h2>
+    <pz-orbit-timeline label="Episode pipeline" value="master" size="280">
+      <script type="application/json" data-prop="steps">[
+        { "id": "record", "label": "Record", "detail": "Two tracks, 54 minutes." },
+        { "id": "edit", "label": "Edit", "detail": "Cut to 41 minutes." },
+        { "id": "master", "label": "Master", "detail": "Levelled to -16 LUFS." },
+        { "id": "review", "label": "Review", "detail": "Waiting on the guest." },
+        { "id": "publish", "label": "Publish", "detail": "Goes out Thursday 07:00." }
+      ]</script>
+    </pz-orbit-timeline>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Marquee</h2>
+    <pz-marquee duration="36">
+      <pz-badge tone="primary">Small teams</pz-badge>
+      <pz-badge tone="primary">Pricing</pz-badge>
+      <pz-badge tone="primary">Hiring</pz-badge>
+      <pz-badge tone="primary">Design systems</pz-badge>
+      <pz-badge tone="primary">Remote work</pz-badge>
+      <pz-badge tone="primary">Fundraising</pz-badge>
+      <pz-badge tone="primary">Burnout</pz-badge>
+      <pz-badge tone="primary">Open source</pz-badge>
+    </pz-marquee>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Bento</h2>
+    <pz-bento>
+      <pz-bento-cell span="4"><pz-surface><p>Episode 48: Why small teams ship faster</p></pz-surface></pz-bento-cell>
+      <pz-bento-cell><pz-surface tone="sunken"><p>41 minutes</p></pz-surface></pz-bento-cell>
+      <pz-bento-cell span="3"><pz-surface><p>1,840 listens yesterday</p></pz-surface></pz-bento-cell>
+      <pz-bento-cell span="3"><pz-surface><p>Next recording: Thursday 14:00</p></pz-surface></pz-bento-cell>
+    </pz-bento>
+  </section>
+  <section style="margin-block-end: 48px"><h2>AvatarStack</h2>
+    <pz-avatar-stack label="Guests this season"
+      people='[{"name":"Amara Okafor"},{"name":"Jonas Lindqvist"},{"name":"Mei Tanaka"},{"name":"Rafael Souza"},{"name":"Priya Nair"},{"name":"Tom Becker"}]'></pz-avatar-stack>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Spinner</h2>
+    <pz-spinner label="Syncing stats"></pz-spinner>
+    <pz-spinner label="Uploading audio" is-label-visible="false"></pz-spinner>
+  </section>
+  <section style="margin-block-end: 48px"><h2>Sparkline</h2>
+    <pz-sparkline label="Listens per day, last 14 days" values="[820,910,880,1040,1010,1190,1150,1320,1280,1460,1390,1580,1710,1840]"></pz-sparkline>
+    <pz-sparkline id="demo-spark" label="Average listening time, last 7 episodes" values="[41,38,44,52,47,58,63]" format="{value} min"></pz-sparkline>
+    <pz-button id="demo-spark-add" variant="quiet" size="sm">Add an episode</pz-button>
+  </section>
+</main>
+<script type="module">
+  const METER_STEP = 12;
+  const METER_FULL = 100;
+  const NEXT_LISTENING_MINUTES = 66;
+  const EVENT_NAMES = ["pz:valuechange", "pz:select", "pz:send", "pz:run"];
+  const log = document.getElementById("demo-log");
+
+  for (const name of EVENT_NAMES) {
+    document.addEventListener(name, (event) => {
+      log.textContent = `${name} from ${event.target.className}: ${JSON.stringify(event.detail)}`;
+    });
+  }
+
+  document.getElementById("demo-hue").addEventListener("pz:valuechange", (event) => {
+    document.getElementById("demo-scope").hue = event.detail.value;
+  });
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return;
+    event.preventDefault();
+    document.getElementById("demo-palette").open = true;
+  });
+
+  document.getElementById("demo-field-error").addEventListener("click", () => {
+    const field = document.getElementById("demo-title");
+    field.error = field.error ? null : "Add a title before you publish.";
+  });
+
+  document.getElementById("demo-meter-add").addEventListener("click", () => {
+    const meter = document.getElementById("demo-upload");
+    meter.value = (meter.value + METER_STEP) % METER_FULL;
+  });
+
+  document.getElementById("demo-spark-add").addEventListener("click", () => {
+    const chart = document.getElementById("demo-spark");
+    chart.values = [...chart.values, NEXT_LISTENING_MINUTES];
+  });
+</script>
+</body></html>

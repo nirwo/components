@@ -1,20 +1,26 @@
 ---
 name: prism-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, the user's own hue-driven component kit (80 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets), in React, as custom elements for Vue, Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # Prism kit
 
 Prism is a React 19 component kit written by the user. One number, the hue, sets every colour. The
 source lives in the `componentsreact` repository, three folders above this file
-(`packages/react/src`, `packages/tokens/tokens.css` and `packages/html`). It is not published
+(`packages/react/src`, `packages/tokens/tokens.css`, `packages/elements` and `packages/html`). It is not published
 to npm.
 
-**Pick the build first.** A React project (Next.js, Vite + React) uses the React components
-described below. Anything else, such as a static site, server-rendered templates or a page with
-no framework, uses the plain HTML build: read `references/html.md` for its setup, markup recipes,
-events and functions, then come back here for sections 2 to 4, which apply to both. There is no
-Vue, Svelte or Web Components build yet; in those projects use the plain HTML build and say so.
+**Pick the build first.** There are three, with the same components and the same stylesheet:
+
+- **React** (Next.js, Vite + React): the components described below.
+- **Custom elements** (`<pz-tabs>`, `<pz-hero>`): for Vue, Svelte, Angular, Astro, htmx, server
+  templates or hand-written pages. Read `references/elements.md`.
+- **Plain HTML**: markup recipes plus a small script, for pages that must render before any
+  script runs or where custom tags are not wanted. Read `references/html.md`.
+
+For the last two, read the reference for setup, then come back here for sections 2 to 4, which
+apply to every build. There are no native Vue or Svelte components; use the custom elements there
+and say so.
 
 Reach for a Prism component before writing markup by hand. The kit already handles keyboard
 support, focus, reduced motion, dark mode and narrow layouts, so hand-rolled equivalents are
@@ -211,4 +217,5 @@ After components are added or their props change, regenerate the API references:
 node <this-skill>/scripts/generate-api.mjs <repo>/packages/react/src
 ```
 
-New components also need a line in the table in section 4.
+New components also need a line in the table in section 4. The custom element reference is
+written by hand in `packages/elements/docs/<group>.md`; update the matching entry there too.

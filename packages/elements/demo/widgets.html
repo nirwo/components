@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: widgets</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/widgets.js"></script></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main style="max-inline-size: 460px; margin-inline: auto">
+  <h1>widgets</h1>
+  <section style="margin-block-end: 48px">
+    <h2>Last event</h2>
+    <p id="event-log" class="pz-widget__note">Pause the counter, dismiss a notification or switch the revenue period to see the event it fires.</p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>UptimeBars</h2>
+    <pz-uptime-bars title="Tideline status" uptime-percent="99.82" period-text="over the last 30 days">
+      <script type="application/json" data-prop="services">[{"id":"player","name":"Episode player","days":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"]},{"id":"uploads","name":"Audio uploads","days":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","degraded","down","degraded","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok"]},{"id":"feeds","name":"Podcast feeds","days":["ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","degraded","ok","ok","ok","ok","ok"]},{"id":"transcripts","name":"Transcripts","days":["ok","ok","ok","ok","down","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","ok","degraded","degraded","ok","ok","ok","ok","ok","ok","ok","ok","ok"]}]</script>
+    </pz-uptime-bars>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>LiveCounter</h2>
+    <pz-live-counter id="listeners" title="Listening right now" value="1284" unit="people across all episodes" locale="en-US"></pz-live-counter>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>PlanUsage</h2>
+    <pz-plan-usage title="This month on your plan" plan-name="Studio plan">
+      <script type="application/json" data-prop="lines">[
+        { "id": "storage", "label": "Audio storage", "used": 46.8, "limit": 50, "unit": "GB" },
+        { "id": "episodes", "label": "Episodes published this month", "used": 6, "limit": 12 },
+        { "id": "transcripts", "label": "Transcript minutes", "used": 568, "limit": 600 },
+        { "id": "seats", "label": "Team seats", "used": 3, "limit": 5 }
+      ]</script>
+      <button slot="action" type="button" class="pz-btn" data-variant="primary" data-size="md">Move to the Network plan</button>
+    </pz-plan-usage>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>NotificationStack</h2>
+    <pz-notification-stack id="inbox" title="Studio inbox">
+      <script type="application/json" data-prop="items">[
+        { "id": "n1", "title": "Mei Tanaka approved her episode", "body": "Episode 48 is cleared to publish on Thursday.", "time": "12 minutes ago", "dateTime": "2026-11-27T09:48:00Z", "isUnread": true },
+        { "id": "n2", "title": "Audio storage is 94% full", "body": "Remove old raw recordings or move to a larger plan.", "time": "1 hour ago", "dateTime": "2026-11-27T09:00:00Z", "isUnread": true },
+        { "id": "n3", "title": "Transcript ready for episode 47", "time": "Yesterday at 16:20", "dateTime": "2026-11-26T16:20:00Z", "isUnread": false },
+        { "id": "n4", "title": "Rafael Souza accepted your guest invitation", "body": "He suggested recording on 3 December.", "time": "Tuesday at 11:05", "dateTime": "2026-11-24T11:05:00Z", "isUnread": false }
+      ]</script>
+    </pz-notification-stack>
+    <button type="button" id="inbox-reset" class="pz-btn" data-variant="quiet" data-size="sm" style="margin-block-start: 16px" hidden>Bring the notifications back</button>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Leaderboard</h2>
+    <pz-leaderboard title="Hosts this season" score-unit="listens" locale="en-US">
+      <script type="application/json" data-prop="entries">[
+        { "id": "amara", "name": "Amara Okafor", "score": 61200, "movement": 1 },
+        { "id": "jonas", "name": "Jonas Lindqvist", "score": 58940, "movement": -1 },
+        { "id": "priya", "name": "Priya Nair", "score": 44310, "movement": 2, "isViewer": true },
+        { "id": "tom", "name": "Tom Becker", "score": 39875, "movement": 0 },
+        { "id": "mei", "name": "Mei Tanaka", "score": 31020, "movement": -2 }
+      ]</script>
+    </pz-leaderboard>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>RevenueCard</h2>
+    <pz-revenue-card id="revenue" title="Supporter revenue" value="30" locale="en-US"
+                     number-format='{"style":"currency","currency":"USD","maximumFractionDigits":0}'>
+      <script type="application/json" data-prop="ranges">[
+        { "value": "7", "label": "7 days", "amount": 1284, "previousAmount": 1190, "series": [162, 171, 158, 190, 204, 187, 212] },
+        { "value": "30", "label": "30 days", "amount": 5236, "previousAmount": 4610, "series": [140, 152, 149, 161, 158, 170, 166, 181, 175, 169, 184, 190, 178, 186, 199, 162, 171, 158, 190, 204, 187, 212] },
+        { "value": "90", "label": "90 days", "amount": 13870, "previousAmount": 14420, "series": [1210, 1180, 1250, 1140, 1090, 1020, 980, 1040, 1010, 1120, 1190, 1284] }
+      ]</script>
+    </pz-revenue-card>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>ActivityFeed</h2>
+    <pz-activity-feed title="Studio activity" locale="en-GB">
+      <script type="application/json" data-prop="events">[
+        { "id": "e1", "actor": "Priya Nair", "action": "scheduled", "target": "Episode 48 for Thursday 07:00", "at": "2026-11-27T09:52:00Z" },
+        { "id": "e2", "actor": "Mei Tanaka", "action": "approved the final cut of", "target": "Episode 48", "at": "2026-11-27T09:48:00Z" },
+        { "id": "e3", "actor": "Jonas Lindqvist", "action": "left 4 comments on the show notes for", "target": "Episode 48", "at": "2026-11-27T08:15:00Z" },
+        { "id": "e4", "actor": "Amara Okafor", "action": "uploaded the raw recording for", "target": "Episode 49", "at": "2026-11-26T17:31:00Z" },
+        { "id": "e5", "actor": "Tom Becker", "action": "invited", "target": "Rafael Souza as a guest", "at": "2026-11-26T10:04:00Z" },
+        { "id": "e6", "actor": "Priya Nair", "action": "published", "target": "Episode 47", "at": "2026-11-24T07:00:00Z" }
+      ]</script>
+    </pz-activity-feed>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>GoalRings</h2>
+    <pz-goal-rings title="November goals" locale="en-US">
+      <script type="application/json" data-prop="goals">[
+        { "id": "listens", "label": "Listens this month", "value": 41800, "target": 50000 },
+        { "id": "episodes", "label": "Episodes published", "value": 3, "target": 4, "unit": "episodes" },
+        { "id": "guests", "label": "Guests booked", "value": 5, "target": 5, "unit": "guests" }
+      ]</script>
+    </pz-goal-rings>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Heatmap</h2>
+    <pz-heatmap title="Daily listens" unit="listens" locale="en-GB">
+      <script type="application/json" data-prop="days">[{"date":"2026-08-31","value":180},{"date":"2026-09-01","value":219},{"date":"2026-09-02","value":258},{"date":"2026-09-03","value":467},{"date":"2026-09-04","value":246},{"date":"2026-09-05","value":65},{"date":"2026-09-06","value":78},{"date":"2026-09-07","value":273},{"date":"2026-09-08","value":222},{"date":"2026-09-09","value":261},{"date":"2026-09-10","value":470},{"date":"2026-09-11","value":249},{"date":"2026-09-12","value":96},{"date":"2026-09-13","value":0},{"date":"2026-09-14","value":276},{"date":"2026-09-15","value":225},{"date":"2026-09-16","value":264},{"date":"2026-09-17","value":563},{"date":"2026-09-18","value":252},{"date":"2026-09-19","value":97},{"date":"2026-09-20","value":80},{"date":"2026-09-21","value":279},{"date":"2026-09-22","value":228},{"date":"2026-09-23","value":267},{"date":"2026-09-24","value":566},{"date":"2026-09-25","value":255},{"date":"2026-09-26","value":98},{"date":"2026-09-27","value":81},{"date":"2026-09-28","value":282},{"date":"2026-09-29","value":321},{"date":"2026-09-30","value":270},{"date":"2026-10-01","value":569},{"date":"2026-10-02","value":258},{"date":"2026-10-03","value":99},{"date":"2026-10-04","value":112},{"date":"2026-10-05","value":285},{"date":"2026-10-06","value":0},{"date":"2026-10-07","value":273},{"date":"2026-10-08","value":572},{"date":"2026-10-09","value":261},{"date":"2026-10-10","value":100},{"date":"2026-10-11","value":113},{"date":"2026-10-12","value":288},{"date":"2026-10-13","value":327},{"date":"2026-10-14","value":276},{"date":"2026-10-15","value":575},{"date":"2026-10-16","value":354},{"date":"2026-10-17","value":101},{"date":"2026-10-18","value":114},{"date":"2026-10-19","value":291},{"date":"2026-10-20","value":330},{"date":"2026-10-21","value":369},{"date":"2026-10-22","value":578},{"date":"2026-10-23","value":357},{"date":"2026-10-24","value":102},{"date":"2026-10-25","value":115},{"date":"2026-10-26","value":294},{"date":"2026-10-27","value":333},{"date":"2026-10-28","value":372},{"date":"2026-10-29","value":0},{"date":"2026-10-30","value":360},{"date":"2026-10-31","value":103},{"date":"2026-11-01","value":116},{"date":"2026-11-02","value":387},{"date":"2026-11-03","value":336},{"date":"2026-11-04","value":375},{"date":"2026-11-05","value":584},{"date":"2026-11-06","value":363},{"date":"2026-11-07","value":134},{"date":"2026-11-08","value":117},{"date":"2026-11-09","value":390},{"date":"2026-11-10","value":339},{"date":"2026-11-11","value":378},{"date":"2026-11-12","value":587},{"date":"2026-11-13","value":366},{"date":"2026-11-14","value":135},{"date":"2026-11-15","value":118},{"date":"2026-11-16","value":393},{"date":"2026-11-17","value":342},{"date":"2026-11-18","value":381},{"date":"2026-11-19","value":680},{"date":"2026-11-20","value":369},{"date":"2026-11-21","value":0},{"date":"2026-11-22","value":119},{"date":"2026-11-23","value":396},{"date":"2026-11-24","value":435},{"date":"2026-11-25","value":384},{"date":"2026-11-26","value":683},{"date":"2026-11-27","value":372}]</script>
+    </pz-heatmap>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>ChatThread</h2>
+    <pz-chat-thread id="assistant" title="Ask about your show" assistant-name="Tideline assistant">
+      <script type="application/json" data-prop="messages">[
+        { "id": "m1", "role": "user", "text": "Which episode brought in the most new listeners this month?", "time": "10:02" },
+        { "id": "m2", "role": "assistant", "text": "Episode 47, Small teams, loud rooms. It brought in 2,140 first-time listeners, about a third of the month's total, and most of them arrived in the two days after release.", "time": "10:02" }
+      ]</script>
+      <div slot="composer" class="pz-prompt">
+        <label class="pz-sr" for="assistant-message">Message the assistant</label>
+        <textarea id="assistant-message" rows="1" placeholder="Try: draft show notes for episode 48"></textarea>
+        <button type="button" class="pz-btn" data-variant="spark" data-size="md" disabled>Send</button>
+      </div>
+    </pz-chat-thread>
+  </section>
+</main>
+<script type="module">
+  const TICK_MS = 2_000;
+  const DRIFT = [7, -3, 12, 4, -9, 6, -2, 15, -11, 3];
+  const WORD_MS = 90;
+  const WIDGET_EVENTS = ["pz:pausedchange", "pz:dismiss", "pz:markallread", "pz:rangechange"];
+  const CANNED_REPLY =
+    "Here is a first pass: three chapters at 00:00, 12:40 and 31:15, a two-sentence summary, and links for everything the guest mentioned. Tell me which part to tighten.";
+
+  const eventLog = document.getElementById("event-log");
+  for (const name of WIDGET_EVENTS) {
+    document.addEventListener(name, (event) => {
+      const { item, ...detail } = event.detail;
+      eventLog.textContent = `${name} ${JSON.stringify(detail)}`;
+    });
+  }
+
+  // A repeating drift so the number moves without a server: each reading is one property write.
+  const counter = document.getElementById("listeners");
+  let step = 0;
+  setInterval(() => {
+    step += 1;
+    counter.value += DRIFT[step % DRIFT.length];
+  }, TICK_MS);
+
+  // Assigning `items` again brings the dismissed notifications back.
+  const inbox = document.getElementById("inbox");
+  const inboxReset = document.getElementById("inbox-reset");
+  const notifications = inbox.items;
+  inbox.addEventListener("pz:dismiss", () => {
+    inboxReset.hidden = inbox.items.length > 0;
+  });
+  inboxReset.addEventListener("click", () => {
+    inbox.items = notifications;
+    inboxReset.hidden = true;
+    inbox.querySelector(".pz-notes__dismiss").focus();
+  });
+
+  // The canned reply is written out word by word, then lands as a real message.
+  const thread = document.getElementById("assistant");
+  let replyTimer;
+  const writeReply = () => {
+    const words = CANNED_REPLY.split(" ");
+    let written = 0;
+    clearInterval(replyTimer);
+    thread.draftText = "";
+    thread.isAssistantWriting = true;
+    replyTimer = setInterval(() => {
+      written += 1;
+      if (written <= words.length) {
+        thread.draftText = words.slice(0, written).join(" ");
+        return;
+      }
+      clearInterval(replyTimer);
+      thread.isAssistantWriting = false;
+      thread.messages = [...thread.messages, { id: `reply-${Date.now()}`, role: "assistant", text: CANNED_REPLY }];
+    }, WORD_MS);
+  };
+  thread.addEventListener("pz:send", (event) => {
+    thread.messages = [...thread.messages, { id: `sent-${Date.now()}`, role: "user", text: event.detail.text }];
+    writeReply();
+  });
+</script>
+</body></html>

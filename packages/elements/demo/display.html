@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: display</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/display.js"></script>
+<style>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  main { display: grid; gap: 40px; max-inline-size: 960px; margin-inline: auto; }
+  section { display: grid; gap: 16px; min-inline-size: 0; }
+  h1, h2 { margin: 0; color: var(--pz-ink); font-family: var(--pz-font-display); }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; align-items: start; }
+  .demo-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .demo-cover { display: grid; place-items: center; background: color-mix(in oklch, var(--pz-primary) 18%, var(--pz-sunken)); color: var(--pz-ink); font: 700 2.5rem/1 var(--pz-font-display); }
+  .demo-log { margin: 0; min-block-size: 1.5em; color: var(--pz-ink-soft); font: 13px/1.5 ui-monospace, monospace; }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main>
+  <h1>display</h1>
+  <p id="event-log" class="demo-log" role="status">Events fired by the elements on this page show up here.</p>
+
+  <section style="margin-block-end: 48px">
+    <h2>DataTable</h2>
+    <pz-data-table id="episodes" caption="Recent episodes of The Long Edit" default-sort='{"columnId":"listens","direction":"descending"}'>
+      <script type="application/json" data-prop="columns">
+        [
+          { "id": "number", "header": "No.", "isNumeric": true, "isSortable": true },
+          { "id": "title", "header": "Episode", "isRowHeader": true, "isSortable": true },
+          { "id": "guest", "header": "Guest" },
+          { "id": "published", "header": "Published", "isSortable": true },
+          { "id": "listens", "header": "Listens", "isNumeric": true, "isSortable": true },
+          { "id": "completion", "header": "Finished", "isNumeric": true, "isSortable": true }
+        ]
+      </script>
+      <script type="application/json" data-prop="rows">
+        [
+          { "number": 44, "title": "Listener mail, the long edition", "guest": "Priya Nair",
+            "published": { "text": "22 Oct", "sortValue": "2026-10-22", "dateTime": "2026-10-22" },
+            "listens": { "text": "7,760", "sortValue": 7760 }, "completion": { "text": "82%", "sortValue": 82 } },
+          { "number": 45, "title": "Recording in a room that fights back", "guest": "Rafael Souza",
+            "published": { "text": "29 Oct", "sortValue": "2026-10-29", "dateTime": "2026-10-29" },
+            "listens": { "text": "5,120", "sortValue": 5120 }, "completion": { "text": "58%", "sortValue": 58 } },
+          { "number": 46, "title": "Cold opens that earn the next minute", "guest": "Mei Tanaka",
+            "published": { "text": "5 Nov", "sortValue": "2026-11-05", "dateTime": "2026-11-05" },
+            "listens": { "text": "9,340", "sortValue": 9340 }, "completion": { "text": "78%", "sortValue": 78 } },
+          { "number": 47, "title": "What a two-person edit really costs", "guest": "Jonas Lindqvist",
+            "published": { "text": "12 Nov", "sortValue": "2026-11-12", "dateTime": "2026-11-12" },
+            "listens": { "text": "6,890", "sortValue": 6890 }, "completion": { "text": "64%", "sortValue": 64 } },
+          { "number": 48, "title": "Pricing a show nobody asked for", "guest": "Amara Okafor",
+            "published": { "text": "19 Nov", "sortValue": "2026-11-19", "dateTime": "2026-11-19" },
+            "listens": { "text": "4,210", "sortValue": 4210 }, "completion": { "text": "71%", "sortValue": 71 } }
+        ]
+      </script>
+    </pz-data-table>
+
+    <pz-data-table
+      caption="Drafts waiting for a guest"
+      is-caption-hidden
+      empty-message="No drafts are waiting for a guest."
+      columns='[{"id":"title","header":"Episode"},{"id":"guest","header":"Guest"},{"id":"length","header":"Length","isNumeric":true}]'
+      rows="[]"
+    ></pz-data-table>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>BarChart</h2>
+    <pz-bar-chart
+      id="week"
+      label="Listens this week"
+      category-header="Day"
+      value-header="Listens"
+      current-label="today, so far"
+      data='[{"label":"Mon","value":1840},{"label":"Tue","value":2310},{"label":"Wed","value":1990},{"label":"Thu","value":3420},{"label":"Fri","value":2760},{"label":"Sat","value":1480},{"label":"Sun","value":920,"isCurrent":true}]'
+    ></pz-bar-chart>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>DonutChart</h2>
+    <pz-donut-chart id="apps" label="Listens by app, November" total-label="listens">
+      <script type="application/json" data-prop="segments">
+        [
+          { "label": "Tideline player", "value": 18400 },
+          { "label": "Phone podcast apps", "value": 14900 },
+          { "label": "Smart speakers", "value": 6200 },
+          { "label": "Web embeds", "value": 3700 }
+        ]
+      </script>
+    </pz-donut-chart>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>StatCard</h2>
+    <div class="demo-grid">
+      <pz-stat-card label="Listens this week" value="14,720" change='{"direction":"up","amount":"12%","comparison":"on last week"}'>
+        <figure class="pz-spark-chart" style="margin:0"><figcaption class="pz-spark-chart__head"><span class="pz-label">Daily listens, last 14 days</span><span class="pz-spark-chart__latest">1,840</span></figcaption><div class="pz-spark-chart__plot" role="img" aria-label="Daily listens, last 14 days: latest 1,840, low 820, high 1,840"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="daily-listens-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pz-primary);stop-opacity:0.35"></stop><stop offset="1" style="stop-color:var(--pz-primary);stop-opacity:0"></stop></linearGradient></defs><path d="M0.00 29.00 L7.69 26.71 L15.38 27.47 L23.08 23.39 L30.77 24.16 L38.46 19.57 L46.15 20.59 L53.85 16.25 L61.54 17.27 L69.23 12.69 L76.92 14.47 L84.62 9.63 L92.31 6.31 L100.00 3.00 L100 32 L0 32 Z" fill="url(#daily-listens-fill)"></path><path d="M0.00 29.00 L7.69 26.71 L15.38 27.47 L23.08 23.39 L30.77 24.16 L38.46 19.57 L46.15 20.59 L53.85 16.25 L61.54 17.27 L69.23 12.69 L76.92 14.47 L84.62 9.63 L92.31 6.31 L100.00 3.00" class="pz-spark-chart__line"></path></svg><span class="pz-spark-chart__dot" style="inset-inline-start:100%;inset-block-start:9.375%"></span></div></figure>
+      </pz-stat-card>
+      <pz-stat-card label="Average time listened" value="27 min" change='{"direction":"down","amount":"2 min","comparison":"on last week"}'></pz-stat-card>
+      <pz-stat-card label="Paying subscribers" value="318" change='{"direction":"flat","amount":"","comparison":"since last week"}'></pz-stat-card>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>MediaCard</h2>
+    <div class="demo-grid">
+      <pz-media-card
+        title="Pricing a show nobody asked for"
+        href="#episode-48"
+        description="Amara Okafor on charging for a podcast before it has an audience, and the three numbers she watched instead of downloads."
+        meta="41 minutes, out 19 November"
+      >
+        <span slot="media" class="demo-cover">48</span>
+        <button slot="action" id="save-episode" type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-pressed="false">Save for later</button>
+      </pz-media-card>
+      <pz-media-card
+        title="What a two-person edit really costs"
+        href="#episode-47"
+        description="Jonas Lindqvist adds up the hours behind one finished episode."
+        meta="36 minutes, out 12 November"
+      >
+        <span slot="media" class="demo-cover">47</span>
+      </pz-media-card>
+    </div>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>CompareSlider</h2>
+    <pz-compare-slider id="master" label="Compare the raw recording with the mastered version" before-label="Raw" after-label="Mastered" default-value="45">
+      <svg slot="after" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-surface)">
+        <path d="M5 13v18M15 11v22M25 8v28M35 12v20M45 14v16M55 9v26M65 8v28M75 13v18M85 14v16M95 11v22M105 8v28M115 13v18" style="fill:none;stroke:var(--pz-primary);stroke-width:5;stroke-linecap:round"></path>
+      </svg>
+      <svg slot="before" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-sunken)">
+        <path d="M5 20v4M15 16v12M25 5v34M35 18v8M45 21v2M55 12v20M65 4v36M75 19v6M85 21v2M95 17v10M105 6v32M115 20v4" style="fill:none;stroke:var(--pz-ink-soft);stroke-width:5;stroke-linecap:round"></path>
+      </svg>
+    </pz-compare-slider>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Timeline</h2>
+    <pz-timeline label="Episode 48 history" current-label="Now">
+      <pz-timeline-item title="Sent to the guest for review" date="Today, 09:12" date-time="2026-11-27T09:12" is-current>Amara has until Monday to ask for changes.</pz-timeline-item>
+      <pz-timeline-item title="Mastered and levelled" date="25 November" date-time="2026-11-25">Loudness set to match the rest of the season.</pz-timeline-item>
+      <pz-timeline-item title="Edit finished at 41 minutes" date="24 November" date-time="2026-11-24"></pz-timeline-item>
+      <pz-timeline-item title="Recorded with two tracks" date="20 November" date-time="2026-11-20">54 minutes of tape, one retake of the intro.</pz-timeline-item>
+    </pz-timeline>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>Tag</h2>
+    <ul class="demo-tags" aria-label="Topics on episode 48">
+      <li><pz-tag label="Pricing" has-dot removable></pz-tag></li>
+      <li><pz-tag label="Small teams" removable></pz-tag></li>
+      <li><pz-tag label="Season 3"></pz-tag></li>
+    </ul>
+    <p id="topic-count" class="pz-hint" aria-live="polite">2 topics can be removed.</p>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>KeyValueList</h2>
+    <pz-key-value-list
+      label="Episode 48 details"
+      empty-value="No sponsor yet"
+      items='[{"label":"Title","value":"Pricing a show nobody asked for"},{"label":"Guest","value":"Amara Okafor"},{"label":"Length","value":"41 minutes"},{"label":"Plan","value":"Studio, billed yearly"},{"label":"Feed address","value":"tideline.example/shows/the-long-edit/feed.xml"},{"label":"Sponsor","value":null}]'
+    ></pz-key-value-list>
+  </section>
+
+  <section style="margin-block-end: 48px">
+    <h2>CodeBlock</h2>
+    <pz-code-block filename="embed.html" copy-label="Copy code">
+&lt;iframe
+  src="https://tideline.example/embed/the-long-edit/48?theme=auto&amp;autoplay=false"
+  title="The Long Edit, episode 48"
+  width="100%"
+  height="180"
+  loading="lazy"
+&gt;&lt;/iframe&gt;
+    </pz-code-block>
+    <pz-code-block code="https://tideline.example/shows/the-long-edit/feed.xml"></pz-code-block>
+  </section>
+</main>
+<script type="module">
+  const formatCount = (value) => new Intl.NumberFormat("en-US").format(value);
+  const log = document.getElementById("event-log");
+  const topicCount = document.getElementById("topic-count");
+
+  // `format` is a function, so it is set as a property; the charts redraw when it changes.
+  document.getElementById("week").format = formatCount;
+  document.getElementById("apps").format = formatCount;
+
+  for (const name of ["pz:sortchange", "pz:valuechange", "pz:remove"]) {
+    document.addEventListener(name, (event) => {
+      log.textContent = `${name} ${JSON.stringify(event.detail)}`;
+    });
+  }
+
+  document.addEventListener("pz:remove", () => {
+    // The event fires before the tag leaves the page, so count once it has gone.
+    queueMicrotask(() => {
+      topicCount.textContent = `${document.querySelectorAll(".demo-tags .pz-tag[data-removable]").length} topics can be removed.`;
+    });
+  });
+
+  document.getElementById("save-episode").addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const isSaved = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(isSaved));
+    button.textContent = isSaved ? "Saved" : "Save for later";
+  });
+</script>
+</body></html>
