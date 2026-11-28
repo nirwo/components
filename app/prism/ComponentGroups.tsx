@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { DisplayDemo } from "./demos/DisplayDemo";
 import { FormsDemo } from "./demos/FormsDemo";
+import { MonitoringDemo } from "./demos/MonitoringDemo";
 import { MotionEntranceDemo } from "./demos/MotionEntranceDemo";
 import { MotionLightDemo } from "./demos/MotionLightDemo";
 import { MotionScrollDemo } from "./demos/MotionScrollDemo";
@@ -18,6 +19,7 @@ const GROUPS: ReadonlyArray<{ id: string; title: string; demo: ReactNode }> = [
   { id: "overlays", title: "Overlays and feedback", demo: <OverlaysDemo /> },
   { id: "display", title: "Data display", demo: <DisplayDemo /> },
   { id: "widgets", title: "Dashboard widgets", demo: <WidgetsDemo /> },
+  { id: "monitoring", title: "System monitoring", demo: <MonitoringDemo /> },
   { id: "sections", title: "Website sections", demo: <SectionsDemo /> },
   { id: "motion-entrance", title: "Motion: entrances and text", demo: <MotionEntranceDemo /> },
   { id: "motion-light", title: "Motion: light and pointer", demo: <MotionLightDemo /> },
