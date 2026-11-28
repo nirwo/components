@@ -131,6 +131,15 @@ changing things later: `setOdometerValue`, `setRotatorPaused`, `splitText`, `ani
 `setFlipped`, `burst`, `setCarouselIndex`, `setCarouselPaused`. A confetti burst can also be
 fired from any element with `data-pz-confetti-burst="<id of the confetti element>"`.
 
+## Monitoring
+
+The system monitoring group has its recipes in `<kit>/packages/html/recipes/monitoring.html`,
+wired by the same `js/index.js`. The markup is the finished picture; script adds the chart
+readout, map tracing, the traffic pause and Acknowledge buttons (`pz:acknowledge` with `{ id }`).
+Functions for new data: `setStatusGlyph`, `setStatusHeadline`, `setHealthTile`, `setTimeSeries`,
+`setMetricGauge`, `setResourceMeters`, `setServiceMap`, `setServiceMapPaused`,
+`setIncidentTimeline`, `setAlertFeed`, `acknowledgeAlert`.
+
 ## Differences from the React kit
 
 - Components that React kept controlled change themselves here and then fire their event

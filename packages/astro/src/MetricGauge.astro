@@ -1,0 +1,66 @@
+---
+import { gaugeModel } from "../../html/src/monitoring-3.js";
+import type { MonitorThresholds } from "./lib/monitoring-types";
+
+/**
+ * A dial for one reading against its limits, drawn on the server: warning and danger bands, an
+ * arc and a needle. Static, no events. Move it to a new reading with `setMetricGauge(gauge, props)`
+ * from `@prism/html` monitoring; the arc and needle glide there (CSS).
+ */
+interface Props {
+  /** What is measured, e.g. "CPU". Also the accessible name. */
+  label: string;
+  value: number;
+  min?: number;
+  max?: number;
+  unit?: string;
+  /** Prints the reading. Runs on the server. Defaults to a rounded number. */
+  format?: (value: number) => string;
+  /** Draws the warning and danger bands on the dial and colours the reading. */
+  thresholds?: MonitorThresholds;
+  /** One line under the dial, e.g. "8 cores, 3 throttled". */
+  note?: string;
+  class?: string;
+}
+
+// The dial geometry of gaugeModel (GAUGE in packages/html/src/monitoring-3.js), for the needle.
+const CENTRE_X = 50;
+const CENTRE_Y = 52;
+const NEEDLE_TIP_Y = 21;
+const HUB_RADIUS = 3.5;
+const PATH_LENGTH = 100;
+
+const { label, value, min, max, unit, format, thresholds, note, class: className } = Astro.props;
+const model = gaugeModel({ value, min, max, unit, format, thresholds });
+---
+
+<figure class:list={["pz-gauge", className]} data-status={model.status} style={`--pz-gauge-turn:${model.turn}`}>
+  <div
+    class="pz-gauge__dial"
+    role="meter"
+    aria-label={label}
+    aria-valuemin={model.low}
+    aria-valuemax={model.high}
+    aria-valuenow={model.now ?? undefined}
+    aria-valuetext={model.valueText}
+  >
+    <svg viewBox="0 0 100 82" aria-hidden="true" focusable="false">
+      {model.bands.map((band) => <path class="pz-gauge__band" data-status={band.status} d={band.d} />)}
+      <path class="pz-gauge__track" d={model.track} />
+      <path class="pz-gauge__fill" d={model.track} pathLength={PATH_LENGTH} style={`stroke-dasharray:${model.dash}`} />
+      <g class="pz-gauge__needle">
+        <line x1={CENTRE_X} y1={CENTRE_Y} x2={CENTRE_X} y2={NEEDLE_TIP_Y} />
+        <circle cx={CENTRE_X} cy={CENTRE_Y} r={HUB_RADIUS} />
+      </g>
+    </svg>
+    <div class="pz-gauge__readout" aria-hidden="true">
+      <span class="pz-gauge__value">{model.shown}</span>
+      {model.unit ? <span class="pz-gauge__unit">{model.unit}</span> : null}
+    </div>
+  </div>
+  <figcaption class="pz-gauge__caption">
+    <span class="pz-label">{label}</span>
+    <span class="pz-gauge__state">{model.state}</span>
+    {note ? <span class="pz-widget__note">{note}</span> : null}
+  </figcaption>
+</figure>

@@ -1,0 +1,135 @@
+---
+import { seriesModel } from "./lib/monitoring-models";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import { formatterFor, numberFormatAttributes } from "./lib/widgets-format";
+
+/**
+ * A line over time with an optional limit and an earlier period behind it, drawn on the server,
+ * with the story in one line: the peak and how long the limit was crossed. Renders nothing when
+ * no reading is finite. The script adds the readout (pointer, or focus and the arrow keys). No
+ * events. Redraw it with `setTimeSeries(figure, props)` from `@prism/html` monitoring.
+ */
+export interface TimeSeriesPoint {
+  /** Axis and readout label, e.g. "14:05". */
+  label: string;
+  value: number;
+}
+
+interface Props {
+  title: string;
+  /** Readings, oldest first. */
+  points: ReadonlyArray<TimeSeriesPoint>;
+  /** Readings for the same moments in an earlier period, drawn faint and dashed. Same count as `points`. */
+  baseline?: ReadonlyArray<number>;
+  /** e.g. "last week". Names the baseline in the readout and the legend. Default "earlier". */
+  baselineLabel?: string;
+  /** A limit drawn across the chart. Stretches above it are shaded and counted in the summary. */
+  limit?: number;
+  limitLabel?: string;
+  unit?: string;
+  /** Locale for printing readings, e.g. "en-US". Replaces React's `format`: the browser redraws the chart too. */
+  locale?: string;
+  /** Options for Intl.NumberFormat, used on the server and in the browser. */
+  numberFormat?: Intl.NumberFormatOptions;
+  /** Minutes between readings. With it, the summary says how long the limit was crossed. */
+  stepMinutes?: number;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const STOP_OPACITY = 0.3;
+// The plot box of seriesModel (SERIES_BOX in packages/html/src/monitoring-3.js); keep them in step.
+const VIEW_WIDTH = 300;
+const VIEW_HEIGHT = 120;
+
+const {
+  title,
+  points,
+  baseline,
+  baselineLabel,
+  limit,
+  limitLabel,
+  unit,
+  locale,
+  numberFormat,
+  stepMinutes,
+  headingLevel = 3,
+  class: className,
+} = Astro.props;
+const titleId = uid("pz-series-title");
+const gradientId = uid("pz-series-fill");
+const Heading = headingTag(headingLevel);
+const formatAttributes = numberFormatAttributes(locale, numberFormat);
+const format = formatterFor(formatAttributes);
+const model = seriesModel({ title, points, baseline, baselineLabel, limit, limitLabel, unit, format, stepMinutes });
+// The behaviour redraws the chart from these on load, so they carry exactly the props drawn here.
+const dataAttributes = {
+  "data-pz-points": JSON.stringify(points.map((point) => ({ label: point.label, value: point.value }))),
+  "data-pz-baseline": baseline?.join(","),
+  "data-pz-baseline-label": baselineLabel,
+  "data-pz-limit": limit === undefined ? undefined : String(limit),
+  "data-pz-limit-label": limitLabel,
+  "data-pz-unit": unit || undefined,
+  "data-pz-step-minutes": stepMinutes === undefined ? undefined : String(stepMinutes),
+  ...formatAttributes,
+};
+---
+
+{
+  model && (
+    <figure role="group" aria-labelledby={titleId} class:list={["pz-surface", "pz-series", className]} {...dataAttributes}>
+      <div class="pz-series__head">
+        <div>
+          <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+          <p class="pz-series__story">{model.story}</p>
+        </div>
+        <div class="pz-series__now">
+          <span class="pz-series__now-value">{model.latestValue}</span>
+          <span class="pz-widget__note">{model.latestAt}</span>
+        </div>
+      </div>
+      <div class="pz-series__plot" tabindex="0" role="img" aria-label={model.plotLabel}>
+        <svg class="pz-series__svg" viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" style={`stop-color:var(--pz-primary);stop-opacity:${STOP_OPACITY}`} />
+              <stop offset="1" style="stop-color:var(--pz-primary);stop-opacity:0" />
+            </linearGradient>
+          </defs>
+          {model.breaches.map((breach) => <rect class="pz-series__breach" x={breach.x} width={breach.width} y="0" height={VIEW_HEIGHT} />)}
+          {model.ghost ? <path class="pz-series__ghost" d={model.ghost} /> : null}
+          <g class="pz-series__ink">
+            <path d={model.area} fill={`url(#${gradientId})`} />
+            <path class="pz-series__line" d={model.line} />
+          </g>
+          {model.limit ? <line class="pz-series__limit" x1="0" x2={VIEW_WIDTH} y1={model.limit.y} y2={model.limit.y} /> : null}
+        </svg>
+        {model.limit ? <span class="pz-series__limit-label" style={`inset-block-start:${model.limit.top}`}>{model.limit.text}</span> : null}
+        <span
+          class="pz-series__dot"
+          data-over={model.dot.isOver ? "" : undefined}
+          style={`inset-inline-start:${model.dot.start};inset-block-start:${model.dot.top}`}
+        />
+      </div>
+      <div class="pz-series__axis" aria-hidden="true">
+        {model.axis.map((label) => <span>{label}</span>)}
+      </div>
+      {
+        model.legend ? (
+          <ul class="pz-series__legend">
+            <li data-key="now">Now</li>
+            {model.legend.ghost ? <li data-key="ghost">{model.legend.ghost}</li> : null}
+            {model.legend.hasBreach ? <li data-key="breach">Over the limit</li> : null}
+          </ul>
+        ) : null
+      }
+      <p class="pz-sr" aria-live="polite"></p>
+    </figure>
+  )
+}
+
+<script>
+  import "./behaviour/monitoring";
+</script>

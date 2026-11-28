@@ -4,13 +4,14 @@ import { init as initForms } from "./forms.js";
 import { init as initMotionEntrance } from "./motion-entrance.js";
 import { init as initMotionLight } from "./motion-light.js";
 import { init as initMotionScroll } from "./motion-scroll.js";
+import { init as initMonitoring } from "./monitoring.js";
 import { init as initNavigation } from "./navigation.js";
 import { init as initOverlays } from "./overlays.js";
 import { init as initSections } from "./sections.js";
 import { init as initWidgets } from "./widgets.js";
 
 const MOTION_INITIALISERS = [initMotionEntrance, initMotionLight, initMotionScroll];
-const GROUP_INITIALISERS = [initCore, initNavigation, initForms, initOverlays, initDisplay, initWidgets, initSections, ...MOTION_INITIALISERS];
+const GROUP_INITIALISERS = [initCore, initNavigation, initForms, initOverlays, initDisplay, initWidgets, initSections, initMonitoring, ...MOTION_INITIALISERS];
 
 /**
  * Wires up every Prism component inside `root`. Safe to call again after adding markup:
@@ -24,6 +25,7 @@ export function init(root = document) {
 export * from "./core.js";
 export * from "./display.js";
 export * from "./forms.js";
+export * from "./monitoring.js";
 export * from "./motion-entrance.js";
 export * from "./motion-light.js";
 export * from "./motion-scroll.js";

@@ -1,0 +1,193 @@
+---
+import AlertFeed from "../../../src/AlertFeed.astro";
+import type { MonitorAlert } from "../../../src/AlertFeed.astro";
+import Button from "../../../src/Button.astro";
+import HealthTile from "../../../src/HealthTile.astro";
+import IncidentTimeline from "../../../src/IncidentTimeline.astro";
+import type { TimelineIncident } from "../../../src/IncidentTimeline.astro";
+import MetricGauge from "../../../src/MetricGauge.astro";
+import ResourceMeters from "../../../src/ResourceMeters.astro";
+import ServiceMap from "../../../src/ServiceMap.astro";
+import type { ServiceLink } from "../../../src/ServiceMap.astro";
+import StatusGlyph from "../../../src/StatusGlyph.astro";
+import type { MonitorStatus } from "../../../src/StatusGlyph.astro";
+import StatusHeadline from "../../../src/StatusHeadline.astro";
+import TimeSeries from "../../../src/TimeSeries.astro";
+import Page from "../layouts/Page.astro";
+
+// The data of the React showcase (app/prism/demos/monitoring-data.ts), during the incident:
+// the payments provider fails and checkout goes with it.
+const HUE = 265;
+const MINUTES_PER_HOUR = 60;
+const FIRST_READING = 13 * MINUTES_PER_HOUR;
+const STEP_MINUTES = 5;
+const WOBBLE_STEP = 7;
+const WOBBLE_RANGE = 11;
+const WOBBLE_MIDDLE = 5;
+const THOUSAND = 1000;
+const TENTHS = 10;
+const METRIC_BASE_MS = 18;
+const METRIC_SPREAD_MS = 30;
+const CLOCK_DIGITS = 2;
+
+const SERVICE_NAMES: ReadonlyArray<[string, string]> = [
+  ["web", "Web app"], ["mobile", "Mobile API"], ["gateway", "API gateway"], ["auth", "Auth"], ["catalog", "Catalog"], ["checkout", "Checkout"],
+  ["search", "Search"], ["payments", "Payments provider"], ["db", "Primary database"], ["cache", "Cache"], ["queue", "Job queue"], ["cdn", "CDN"],
+];
+const NAME = new Map(SERVICE_NAMES);
+const FAILING: Record<string, MonitorStatus> = { checkout: "critical", search: "warn", payments: "critical", queue: "warn" };
+const statusOf = (id: string): MonitorStatus => FAILING[id] ?? "ok";
+const services = SERVICE_NAMES.map(([id, name]) => ({ id, name, status: statusOf(id) }));
+
+const MAP_LAYOUT: ReadonlyArray<[string, number]> = [
+  ["web", 0], ["mobile", 0], ["gateway", 1], ["auth", 2], ["catalog", 2], ["checkout", 2], ["db", 3], ["payments", 3],
+];
+const MAP_METRIC: Record<string, string> = { payments: "503s", checkout: "21% errors" };
+const mapNodes = MAP_LAYOUT.map(([id, column]) => ({
+  id,
+  column,
+  label: NAME.get(id) ?? id,
+  status: statusOf(id),
+  metric: MAP_METRIC[id] ?? `${METRIC_BASE_MS + ((id.length * WOBBLE_STEP) % METRIC_SPREAD_MS)} ms`,
+}));
+const mapLinks: ServiceLink[] = [
+  ["web", "gateway"], ["mobile", "gateway"], ["gateway", "auth"], ["gateway", "catalog"], ["gateway", "checkout"],
+  ["auth", "db"], ["catalog", "db"], ["checkout", "db"], ["checkout", "payments"],
+].map(([from, to]) => ({ from, to }));
+
+const LATENCY_SHAPE = [182, 176, 190, 185, 171, 168, 179, 194, 188, 201, 196, 187, 180, 176, 183, 192, 205, 199, 188, 181, 178, 186, 193, 189];
+const LATENCY_SPIKE = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 40, 160, 280, 340, 390, 360, 310, 290, 330, 350, 320];
+const LAST_WEEK = [170, 172, 181, 179, 168, 165, 171, 183, 180, 188, 185, 181, 175, 172, 176, 181, 190, 187, 182, 176, 174, 179, 184, 180];
+const clock = (minutes: number) =>
+  `${String(Math.floor(minutes / MINUTES_PER_HOUR)).padStart(CLOCK_DIGITS, "0")}:${String(minutes % MINUTES_PER_HOUR).padStart(CLOCK_DIGITS, "0")}`;
+const latency = LATENCY_SHAPE.map((base, index) => ({
+  label: clock(FIRST_READING + index * STEP_MINUTES),
+  value: base + (((index * WOBBLE_STEP) % WOBBLE_RANGE) - WOBBLE_MIDDLE) + LATENCY_SPIKE[index],
+}));
+
+const incidents: TimelineIncident[] = [
+  { id: "dns", title: "DNS resolution slow in eu-west", status: "warn", startMinutes: 190, endMinutes: 232 },
+  { id: "deploy", title: "Bad deploy rolled back", status: "critical", startMinutes: 565, endMinutes: 581 },
+  { id: "payments", title: "Card payments failing", status: "critical", startMinutes: 845 },
+];
+const alerts: MonitorAlert[] = [
+  { id: "pay-5xx", severity: "critical", title: "Payments provider returning 503 on 38% of requests", source: "Payments provider · upstream", timeText: "just now" },
+  { id: "checkout-err", severity: "critical", title: "Checkout error rate 21%, limit 2%", source: "Checkout · eu-west-1", timeText: "1 min ago" },
+  { id: "queue-lag", severity: "warn", title: "Job queue lag 4 min and rising", source: "Job queue · workers", timeText: "2 min ago" },
+  { id: "disk", severity: "warn", title: "Disk 81% full on db-replica-2", source: "Primary database · eu-west-1", timeText: "12 min ago" },
+  { id: "cert", severity: "info", title: "TLS certificate renews in 14 days", source: "CDN", timeText: "1 h ago", isAcknowledged: true },
+];
+const meterLines = [
+  { id: "disk", label: "Database disk", used: 84, capacity: 100, unit: "TB" },
+  { id: "conn", label: "Connections", used: 1880, capacity: 2000 },
+  { id: "queue", label: "Queue depth", used: 46000, capacity: 50000 },
+  { id: "bandwidth", label: "Egress", used: 3.1, capacity: 10, unit: "Gbps" },
+];
+const roundToTenths = (value: number) => Math.round(value * TENTHS) / TENTHS;
+const shortNumber = (value: number) => (value >= THOUSAND ? `${roundToTenths(value / THOUSAND)}k` : String(roundToTenths(value)));
+const oneDecimal = (value: number) => value.toFixed(1);
+const glyphStatuses: MonitorStatus[] = ["ok", "warn", "critical", "unknown"];
+---
+
+<Page title="Monitoring" hue={HUE}>
+  <section>
+    <h2>StatusGlyph</h2>
+    <div class="demo-row">
+      {glyphStatuses.map((status) => <StatusGlyph status={status} isLabelShown />)}
+    </div>
+  </section>
+  <section>
+    <h2>StatusHeadline</h2>
+    <StatusHeadline services={services} updatedText="Checked 2 seconds ago" headingLevel={3} />
+  </section>
+  <section>
+    <h2>HealthTile</h2>
+    <div class="demo-tiles">
+      <HealthTile
+        name="Checkout"
+        value={21.4}
+        format={oneDecimal}
+        unit="% errors"
+        thresholds={{ warn: 1, critical: 2 }}
+        history={[0.3, 0.4, 0.3, 0.5, 2.8, 9.6, 15.2, 18.9, 21.4]}
+        note="Card payments failing since 14:05"
+      />
+      <HealthTile
+        name="Search"
+        value={640}
+        unit="ms p95"
+        thresholds={{ warn: 300, critical: 900 }}
+        history={[90, 94, 101, 180, 320, 480, 560, 610, 640]}
+        note="Queries per second 2.3k"
+      />
+      <HealthTile name="Auth" value={42} unit="ms p95" thresholds={{ warn: 150, critical: 400 }} history={[44, 41, 45, 43, 40, 42, 46, 43, 42]} note="Sign-ins 312 a minute" />
+      <HealthTile name="Edge cache" value={null} unit="ms p95" note="Agent stopped reporting at 14:51" />
+    </div>
+  </section>
+  <section>
+    <h2>TimeSeries</h2>
+    <TimeSeries
+      title="Checkout latency, p95"
+      points={latency}
+      baseline={LAST_WEEK}
+      baselineLabel="Same time last week"
+      limit={300}
+      limitLabel="SLO"
+      unit="ms"
+      stepMinutes={STEP_MINUTES}
+    />
+  </section>
+  <section>
+    <h2>MetricGauge</h2>
+    <div class="demo-gauges">
+      <MetricGauge label="CPU" value={88} unit="%" thresholds={{ warn: 70, critical: 90 }} note="32 cores" />
+      <MetricGauge label="Free memory" value={9} max={64} unit="GB" thresholds={{ warn: 16, critical: 8, direction: "below" }} note="of 64 GB" />
+    </div>
+  </section>
+  <section>
+    <h2>ResourceMeters</h2>
+    <ResourceMeters title="Cluster capacity" lines={meterLines} format={shortNumber} isSortedByUse />
+  </section>
+  <section>
+    <h2>ServiceMap</h2>
+    <div class="demo-row">
+      <Button variant="quiet" size="sm" id="map-pause" aria-pressed="false">Pause traffic</Button>
+    </div>
+    <ServiceMap title="Request path" nodes={mapNodes} links={mapLinks} />
+  </section>
+  <section>
+    <h2>IncidentTimeline</h2>
+    <IncidentTimeline title="Today" startMinutes={0} endMinutes={895} incidents={incidents} />
+  </section>
+  <section>
+    <h2>AlertFeed</h2>
+    <AlertFeed title="Alerts" alerts={alerts} canAcknowledge />
+    <p id="event-log" class="demo-log">Acknowledge an alert to see the event it fires.</p>
+  </section>
+</Page>
+
+<style is:global>
+  /* Page layout for this demo only; none of it is part of Prism. */
+  .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+  .demo-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+  .demo-gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 20px; }
+  .demo-log { margin: 0; min-block-size: 1.5em; color: var(--pz-ink-soft); font: 13px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+</style>
+
+<script>
+  // Page-level logic a site would write itself: a pause control for the map, and the event log.
+  import { setServiceMapPaused } from "../../../../html/src/monitoring.js";
+
+  const pause = document.getElementById("map-pause");
+  const map = document.querySelector<HTMLElement>(".pz-map");
+  pause?.addEventListener("click", () => {
+    const isPaused = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(isPaused));
+    if (map) setServiceMapPaused(map, isPaused);
+  });
+
+  const log = document.getElementById("event-log");
+  document.addEventListener("pz:acknowledge", (event) => {
+    if (log && event instanceof CustomEvent) log.textContent = `pz:acknowledge ${JSON.stringify(event.detail)}`;
+  });
+</script>

@@ -28,6 +28,8 @@ export type ServiceMapProps = {
   title: string;
   nodes: ReadonlyArray<ServiceNode>;
   links: ReadonlyArray<ServiceLink>;
+  /** Stops the traffic flowing along the lines. It also stops on its own while off screen. */
+  isPaused?: boolean;
   headingLevel?: 2 | 3 | 4 | 5 | 6;
   className?: string;
 };
@@ -53,12 +55,16 @@ function callersOf(id: string, links: ReadonlyArray<ServiceLink>): Set<string> {
  * lines red and the summary names who it takes down with it. Point at or focus a node to trace
  * its connections.
  */
-export function ServiceMap({ title, nodes, links, headingLevel = 3, className }: ServiceMapProps) {
+export function ServiceMap({ title, nodes: rawNodes, links, isPaused = false, headingLevel = 3, className }: ServiceMapProps) {
   const titleId = useId();
   const ref = useRef<HTMLDivElement>(null);
   const isOnScreen = useIsOnScreen(ref);
   const [activeId, setActiveId] = useState<string | null>(null);
   const Heading = `h${headingLevel}` as const;
+  const nodes = rawNodes.map((node) => ({
+    ...node,
+    column: Number.isFinite(node.column) && node.column > 0 ? Math.floor(node.column) : 0,
+  }));
 
   const columnCount = Math.max(1, ...nodes.map((node) => node.column + 1));
   const columns = Array.from({ length: columnCount }, (_, column) => nodes.filter((node) => node.column === column));
@@ -90,7 +96,7 @@ export function ServiceMap({ title, nodes, links, headingLevel = 3, className }:
       role="group"
       aria-labelledby={titleId}
       className={cx("pz-surface pz-widget pz-map", className)}
-      data-paused={isOnScreen ? undefined : ""}
+      data-paused={isPaused || !isOnScreen ? "" : undefined}
       data-focus={activeId ? "" : undefined}
     >
       <div className="pz-widget__head">

@@ -1,0 +1,202 @@
+/* ServiceMap. */
+.pz-map__story {
+  margin: 0;
+  font: 500 15px/1.4 var(--pz-font-body);
+}
+.pz-map__canvas {
+  position: relative;
+  block-size: var(--pz-map-height, 240px);
+  min-inline-size: 0;
+}
+.pz-map__links {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.pz-map__wire,
+.pz-map__flow {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.pz-map__wire {
+  stroke: color-mix(in oklch, var(--pz-tone) 35%, var(--pz-line));
+  stroke-width: 2;
+  transition: stroke var(--pz-duration) var(--pz-ease-out), opacity var(--pz-duration) var(--pz-ease-out);
+}
+.pz-map__flow {
+  stroke: var(--pz-tone);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 14;
+  animation: pz-map-flow 1.1s linear infinite;
+  animation-delay: calc(var(--pz-index, 0) * -170ms);
+}
+.pz-map__link[data-status="ok"] .pz-map__flow {
+  --pz-tone: var(--pz-primary);
+}
+.pz-map__link[data-status="warn"] .pz-map__flow {
+  animation-duration: 2.6s;
+}
+.pz-map__link[data-status="critical"] .pz-map__wire {
+  stroke: var(--pz-danger);
+  stroke-dasharray: 5 5;
+}
+.pz-map__link[data-status="critical"] .pz-map__flow {
+  stroke-dasharray: 2 26;
+  animation: pz-map-flow 3s steps(6) infinite;
+}
+.pz-map__link[data-status="unknown"] .pz-map__flow {
+  animation: none;
+  opacity: 0;
+}
+.pz-map[data-focus] .pz-map__link:not([data-active]) {
+  opacity: 0.2;
+}
+.pz-map[data-focus] .pz-map__link[data-active] .pz-map__wire {
+  stroke-width: 3;
+}
+.pz-map__link {
+  transition: opacity var(--pz-duration) var(--pz-ease-out);
+}
+.pz-map__nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-map__node {
+  position: absolute;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 8px;
+  inline-size: max-content;
+  max-inline-size: calc(100% / var(--pz-map-columns, 3) - 12px);
+  padding: 8px 12px;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-surface);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--pz-tone) 55%, var(--pz-line)), var(--pz-shadow-sm);
+  translate: -50% -50%;
+  cursor: default;
+  outline: none;
+  transition: opacity var(--pz-duration) var(--pz-ease-out), scale var(--pz-duration-fast) var(--pz-ease-out);
+  animation: pz-map-node-in var(--pz-duration) var(--pz-spring) both;
+  animation-delay: calc(var(--pz-index, 0) * var(--pz-stagger));
+}
+.pz-map__node:dir(rtl) {
+  translate: 50% -50%;
+}
+.pz-map__node:focus-visible {
+  box-shadow: 0 0 0 2.5px var(--pz-primary), var(--pz-shadow-sm);
+}
+.pz-map__node[data-status="critical"] {
+  background: color-mix(in oklch, var(--pz-danger) 12%, var(--pz-surface));
+  animation: pz-map-node-in var(--pz-duration) var(--pz-spring) both, pz-map-alarm 1.8s var(--pz-ease-out) 0.6s 2;
+}
+.pz-map[data-focus] .pz-map__node:not([data-near]) {
+  opacity: 0.4;
+}
+.pz-map[data-focus] .pz-map__node[data-near] {
+  scale: 1.04;
+}
+.pz-map__label {
+  font: 600 13px/1.2 var(--pz-font-body);
+  overflow-wrap: anywhere;
+}
+.pz-map__metric {
+  grid-column: 2;
+  color: var(--pz-ink-soft);
+  font: 500 12px/1.2 var(--pz-font-body);
+  font-variant-numeric: tabular-nums;
+}
+.pz-map__node .pz-glyph {
+  grid-row: span 2;
+}
+@keyframes pz-map-flow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+@keyframes pz-map-node-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes pz-map-alarm {
+  from {
+    box-shadow: inset 0 0 0 1.5px var(--pz-danger), 0 0 0 0 color-mix(in oklch, var(--pz-danger) 55%, transparent);
+  }
+  to {
+    box-shadow: inset 0 0 0 1.5px var(--pz-danger), 0 0 0 14px transparent;
+  }
+}
+
+/* Pulses run a few times when a state appears, then rest. The map's traffic is the only loop:
+   it stops while off screen or paused, and never runs for anyone who asked for less motion. */
+.pz .pz-map[data-paused] .pz-map__flow {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pz .pz-glyph__mark::before,
+  .pz .pz-series__breach,
+  .pz .pz-headline__sweep,
+  .pz .pz-tile__dot,
+  .pz .pz-series__dot,
+  .pz .pz-incidents__span[data-ongoing],
+  .pz .pz-incidents__now::after,
+  .pz .pz-alerts__item::before,
+  .pz .pz-map__flow,
+  .pz .pz-map__node[data-status="critical"],
+  .pz .pz-gauge[data-status="critical"] .pz-gauge__state::before,
+  .pz .pz-meters li[data-status="critical"] .pz-meters__fill {
+    animation: none;
+  }
+  .pz .pz-headline__sweep {
+    display: none;
+  }
+}
+
+/* Narrow panels: the map becomes a list and alert actions drop under their text. */
+.pz-map,
+.pz-alerts {
+  container-type: inline-size;
+}
+@container (max-width: 520px) {
+  .pz-map__links {
+    display: none;
+  }
+  .pz-map__canvas {
+    block-size: auto;
+  }
+  .pz-map__nodes {
+    display: grid;
+    gap: 8px;
+  }
+  .pz-map__node {
+    position: static;
+    inline-size: auto;
+    max-inline-size: none;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    translate: none;
+  }
+  .pz-map__node:dir(rtl) {
+    translate: none;
+  }
+  .pz-map__node .pz-glyph {
+    grid-row: auto;
+  }
+  .pz-map__metric {
+    grid-column: 3;
+  }
+}
+@container (max-width: 420px) {
+  .pz-alerts__item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .pz-alerts__item > .pz-btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

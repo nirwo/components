@@ -1,0 +1,71 @@
+---
+import { headlineModel } from "../../html/src/monitoring-2.js";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel, MonitorStatus } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import StatusGlyph from "./StatusGlyph.astro";
+
+/**
+ * One line that tells the whole story: all fine, or what is broken, with the affected services
+ * under it and a dot per service behind it. No events. The script only pauses the pulses while
+ * the headline is off screen. Update it with `setStatusHeadline(element, props)` from
+ * `@prism/html` monitoring.
+ */
+export interface HeadlineService {
+  id: string;
+  name: string;
+  status: MonitorStatus;
+}
+
+interface Props {
+  /** Every service being watched. The headline is written from these. */
+  services: ReadonlyArray<HeadlineService>;
+  /** Replaces the written headline, e.g. "Checkout is failing for card payments". */
+  headline?: string;
+  /** e.g. "Checked 20 seconds ago". */
+  updatedText?: string;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const { services, headline, updatedText, headingLevel = 2, class: className } = Astro.props;
+const titleId = uid("pz-headline-title");
+const Heading = headingTag(headingLevel);
+const model = headlineModel({ services, headline, updatedText });
+---
+
+<div role="group" aria-labelledby={titleId} class:list={["pz-headline", className]} data-status={model.overall}>
+  <span class="pz-headline__sweep" aria-hidden="true"></span>
+  <div class="pz-headline__main">
+    <StatusGlyph status={model.overall} label={model.glyphLabel} />
+    <div>
+      <Heading id={titleId} class="pz-headline__title" aria-live="polite">{model.title}</Heading>
+      {model.updatedText ? <p class="pz-widget__note">{model.updatedText}</p> : null}
+    </div>
+  </div>
+  {
+    model.affected.length > 0 ? (
+      <ul class="pz-headline__affected" aria-label="Affected services">
+        {
+          model.affected.map((service) => (
+            <li data-pz-id={service.id}>
+              <StatusGlyph status={service.status} isPulsing={false} />
+              <span>{service.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    ) : null
+  }
+  {
+    model.dots.length > 0 ? (
+      <ol class="pz-headline__dots" aria-hidden="true">
+        {model.dots.map((dot, index) => <li data-status={dot.status} title={dot.title} style={`--pz-index:${index}`} data-pz-id={dot.id} />)}
+      </ol>
+    ) : null
+  }
+</div>
+
+<script>
+  import "./behaviour/monitoring";
+</script>

@@ -1,0 +1,70 @@
+---
+import { tileModel } from "../../html/src/monitoring-2.js";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel, MonitorStatus, MonitorThresholds } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import StatusGlyph from "./StatusGlyph.astro";
+
+/**
+ * A service at a glance: its state as shape and colour, one figure, and the recent trend, drawn
+ * on the server. No events. The script only pauses the line and dot animation while the tile is
+ * off screen. Update it with `setHealthTile(tile, props)` from `@prism/html` monitoring.
+ */
+interface Props {
+  /** Service or host name. */
+  name: string;
+  /** The reading shown large, e.g. 182. `null` when nothing arrived. */
+  value: number | null;
+  /** e.g. "ms p95". */
+  unit?: string;
+  /** Prints the reading. Runs on the server. */
+  format?: (value: number) => string;
+  /** Recent readings, oldest first, drawn as a trace under the figure (two or more needed). */
+  history?: ReadonlyArray<number>;
+  /** Works the status out from the value. Ignored when `status` is passed. */
+  thresholds?: MonitorThresholds;
+  status?: MonitorStatus;
+  /** One line under the figure, e.g. "Error rate 0.4%". */
+  note?: string;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const STOP_OPACITY = 0.32;
+
+const { name, value, unit, format, history, thresholds, status, note, headingLevel = 3, class: className } = Astro.props;
+const titleId = uid("pz-tile-title");
+const gradientId = uid("pz-tile-fill");
+const Heading = headingTag(headingLevel);
+const model = tileModel({ value, unit, format, history, thresholds, status, note });
+---
+
+<div role="group" aria-labelledby={titleId} class:list={["pz-surface", "pz-tile", className]} data-status={model.status}>
+  <div class="pz-tile__head">
+    <Heading id={titleId} class="pz-widget__title">{name}</Heading>
+    <StatusGlyph status={model.status} isLabelShown />
+  </div>
+  <p class="pz-tile__figure">{model.figure}{model.unitText ? <span class="pz-tile__unit">{model.unitText}</span> : null}</p>
+  {model.note ? <p class="pz-widget__note">{model.note}</p> : null}
+  {
+    model.trace ? (
+      <div class="pz-tile__trace" aria-hidden="true">
+        <svg viewBox={model.trace.viewBox} preserveAspectRatio="none">
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" class="pz-tile__stop" style={`stop-opacity:${STOP_OPACITY}`} />
+              <stop offset="1" class="pz-tile__stop" style="stop-opacity:0" />
+            </linearGradient>
+          </defs>
+          <path class="pz-tile__area" d={model.trace.area} fill={`url(#${gradientId})`} />
+          <path class="pz-tile__line" d={model.trace.line} />
+        </svg>
+        <span class="pz-tile__dot" style={`inset-inline-start:${model.trace.dotStart};inset-block-start:${model.trace.dotTop}`} />
+      </div>
+    ) : null
+  }
+</div>
+
+<script>
+  import "./behaviour/monitoring";
+</script>

@@ -1,0 +1,27 @@
+---
+import { glyphModel } from "../../html/src/monitoring-2.js";
+import type { MonitorStatus, MonitorThresholds } from "./lib/monitoring-types";
+
+/**
+ * Health state as a shape and a colour: a ticked circle, a triangle, a diamond or a dashed ring,
+ * so the state still reads without colour. The words are always in the markup. Static, no events.
+ * Change it at runtime with `setStatusGlyph(glyph, props)` from `@prism/html` monitoring.
+ */
+export type { MonitorStatus, MonitorThresholds };
+
+interface Props {
+  status: MonitorStatus;
+  /** Words for the state. Defaults to Healthy, Degraded, Down or No data. */
+  label?: string;
+  /** Show the words beside the shape. When hidden they are still read out. */
+  isLabelShown?: boolean;
+  /** A down glyph sends out a ring a few times. Turn it off in dense lists. */
+  isPulsing?: boolean;
+  class?: string;
+}
+
+const { status, label, isLabelShown = false, isPulsing = true, class: className } = Astro.props;
+const glyph = glyphModel({ status, label, isLabelShown, isPulsing });
+---
+
+<span class:list={["pz-glyph", className]} data-status={glyph.status} data-pulse={glyph.isPulsing ? "" : undefined}><span class="pz-glyph__mark" aria-hidden="true"></span><span class={glyph.isLabelShown ? "pz-glyph__label" : "pz-sr"}>{glyph.words}</span></span>

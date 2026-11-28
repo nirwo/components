@@ -1,0 +1,103 @@
+---
+import { alertsModel, SEVERITY_LABEL, SEVERITY_STATUS } from "./lib/monitoring-models";
+import Button from "./Button.astro";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import StatusGlyph from "./StatusGlyph.astro";
+
+/**
+ * Alerts as they fire: open ones first, critical on top with a pulsing edge, acknowledged ones
+ * last. With `canAcknowledge`, open alerts get an Acknowledge button; a click marks the alert,
+ * moves focus on and fires the bubbling `pz:acknowledge` event with `{ id }` (React's
+ * `onAcknowledge`). Update it with `setAlertFeed(feed, alerts)` or `acknowledgeAlert(feed, id)`
+ * from `@prism/html` monitoring.
+ */
+export type AlertSeverity = "critical" | "warn" | "info";
+
+export interface MonitorAlert {
+  id: string;
+  severity: AlertSeverity;
+  title: string;
+  /** Where it fired, e.g. "payments-api · eu-west-1". */
+  source: string;
+  /** e.g. "2 min ago". */
+  timeText: string;
+  isAcknowledged?: boolean;
+}
+
+interface Props {
+  title: string;
+  /** Any order; the feed puts open alerts first, most severe on top. */
+  alerts: ReadonlyArray<MonitorAlert>;
+  /** Shows an Acknowledge button on each open alert. Replaces React's `onAcknowledge`. */
+  canAcknowledge?: boolean;
+  /** Shown when there are no alerts. Default "No alerts. Everything is quiet." */
+  emptyText?: string;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const DEFAULT_EMPTY_TEXT = "No alerts. Everything is quiet.";
+const ACKNOWLEDGED_NOTE = " · Acknowledged";
+
+const { title, alerts, canAcknowledge = false, emptyText, headingLevel = 3, class: className } = Astro.props;
+const titleId = uid("pz-alerts-title");
+const Heading = headingTag(headingLevel);
+const { sorted, counts, openText } = alertsModel(alerts);
+---
+
+<div
+  role="group"
+  aria-labelledby={titleId}
+  class:list={["pz-surface", "pz-widget", "pz-alerts", className]}
+  data-pz-acknowledge={canAcknowledge ? "" : undefined}
+  data-pz-empty-text={emptyText}
+>
+  <div class="pz-widget__head">
+    <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+    <ul class="pz-alerts__counts" aria-hidden="true">
+      {
+        counts.map(({ severity, count }) => (
+          <li data-severity={severity} data-zero={count === 0 ? "" : undefined}><StatusGlyph status={SEVERITY_STATUS[severity]} isPulsing={false} />{count}</li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="pz-sr" aria-live="polite" aria-atomic="true">{openText}</p>
+  {sorted.length === 0 ? <p class="pz-widget__empty">{emptyText ?? DEFAULT_EMPTY_TEXT}</p> : null}
+  <ul class="pz-alerts__list" tabindex="-1" aria-label="Alerts, open first">
+    {
+      sorted.map((alert, index) => (
+        <li
+          class="pz-alerts__item"
+          data-severity={alert.severity}
+          data-acknowledged={alert.isAcknowledged ? "" : undefined}
+          style={`--pz-index:${index}`}
+          data-pz-id={alert.id}
+        >
+          <StatusGlyph
+            status={SEVERITY_STATUS[alert.severity]}
+            label={SEVERITY_LABEL[alert.severity]}
+            isPulsing={alert.severity === "critical" && !alert.isAcknowledged}
+          />
+          <div class="pz-alerts__body">
+            <p class="pz-alerts__title">{alert.title}</p>
+            <p class="pz-widget__note">{`${alert.source} · ${alert.timeText}${alert.isAcknowledged ? ACKNOWLEDGED_NOTE : ""}`}</p>
+          </div>
+          {
+            canAcknowledge && !alert.isAcknowledged ? (
+              <Button variant="quiet" size="sm" aria-label={`Acknowledge: ${alert.title}`}>
+                Acknowledge
+              </Button>
+            ) : null
+          }
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  import "./behaviour/monitoring";
+</script>

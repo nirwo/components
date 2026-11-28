@@ -49,6 +49,7 @@ function useTick(): number {
 export function MonitoringDemo() {
   const tick = useTick();
   const [isIncident, setIsIncident] = useState(false);
+  const [isMapPaused, setIsMapPaused] = useState(false);
   const [acknowledged, setAcknowledged] = useState<ReadonlySet<string>>(new Set());
   const wave = WAVE[tick % WAVE.length];
   const statuses = statusesFor(isIncident);
@@ -177,8 +178,12 @@ export function MonitoringDemo() {
               id === "payments" && isIncident ? "503s" : id === "checkout" && isIncident ? "21% errors" : `${18 + ((id.length * 7 + tick) % 30)} ms`,
           }))}
           links={MAP_LINKS}
+          isPaused={isMapPaused}
           headingLevel={4}
         />
+        <Button variant="quiet" className="pzd-monitor__pause" onClick={() => setIsMapPaused((previous) => !previous)}>
+          {isMapPaused ? "Resume traffic" : "Pause traffic"}
+        </Button>
       </DemoBlock>
 
       <DemoBlock title="IncidentTimeline" note="Today on one track. Incidents are numbered and listed; one still going on pulses at the now end.">

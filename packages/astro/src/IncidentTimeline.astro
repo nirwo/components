@@ -1,0 +1,84 @@
+---
+import { timelineModel } from "./lib/monitoring-models";
+import { headingTag } from "./lib/heading";
+import type { MonitorHeadingLevel } from "./lib/monitoring-types";
+import { uid } from "./lib/uid";
+import StatusGlyph from "./StatusGlyph.astro";
+
+/**
+ * One track across a window of time, healthy unless an incident sits on it. Incidents are
+ * numbered on the track and listed underneath; one still going on glows at the "now" end.
+ * Static, no events. Update it with `setIncidentTimeline(timeline, props)` from `@prism/html`
+ * monitoring.
+ */
+export interface TimelineIncident {
+  id: string;
+  title: string;
+  status: "warn" | "critical";
+  /** Minutes since midnight, on the same clock as `startMinutes`. */
+  startMinutes: number;
+  /** Leave out while it is still going on; it then runs to the end of the window. */
+  endMinutes?: number;
+}
+
+interface Props {
+  title: string;
+  /** Start of the window in minutes since midnight. May be negative for the previous day. */
+  startMinutes: number;
+  /** End of the window, which is "now" on the track. */
+  endMinutes: number;
+  incidents: ReadonlyArray<TimelineIncident>;
+  headingLevel?: MonitorHeadingLevel;
+  class?: string;
+}
+
+const { title, startMinutes, endMinutes, incidents, headingLevel = 3, class: className } = Astro.props;
+const titleId = uid("pz-incidents-title");
+const Heading = headingTag(headingLevel);
+const model = timelineModel({ startMinutes, endMinutes, incidents });
+---
+
+<div role="group" aria-labelledby={titleId} class:list={["pz-surface", "pz-widget", "pz-incidents", className]}>
+  <div class="pz-widget__head">
+    <Heading id={titleId} class="pz-widget__title">{title}</Heading>
+    <StatusGlyph status={model.glyph.status} label={model.glyph.label} isLabelShown />
+  </div>
+  <div>
+    <p class="pz-widget__figure">{model.figure}</p>
+    <p class="pz-widget__note">{model.note}</p>
+  </div>
+  <div class="pz-incidents__track" aria-hidden="true">
+    {
+      model.incidents.map((incident) => (
+        <span
+          class="pz-incidents__span"
+          data-status={incident.status}
+          data-ongoing={incident.isOngoing ? "" : undefined}
+          style={`inset-inline-start:${incident.start};inline-size:${incident.size};--pz-index:${incident.index}`}
+          data-pz-id={incident.id}
+        >
+          <span class="pz-incidents__pin">{incident.number}</span>
+        </span>
+      ))
+    }
+    <span class="pz-incidents__now"></span>
+  </div>
+  <div class="pz-incidents__ticks" aria-hidden="true">
+    {model.ticks.map((tick) => <span>{tick}</span>)}
+  </div>
+  {
+    model.incidents.length > 0 ? (
+      <ol class="pz-incidents__list">
+        {
+          model.incidents.map((incident) => (
+            <li data-status={incident.status} data-pz-id={incident.id}>
+              <span class="pz-incidents__number" aria-hidden="true">{incident.number}</span>
+              <span class="pz-incidents__title">{incident.title}</span>
+              <span class="pz-widget__note">{incident.detail}</span>
+            </li>
+          ))
+        }
+      </ol>
+    ) : null
+  }
+</div>

@@ -234,13 +234,12 @@ The skill treats motion as seasoning: one hero moment per page, quiet entrances,
 still. Every motion component stops under reduced motion, keeps its content readable without
 script and can be paused where it loops.
 
-Motion is complete in the React build. The Vue, Astro and plain HTML versions are being
-finished and are not yet in this repository, and the custom elements build has no motion yet.
-Until they land, ask for motion in React, or the skill will tell you what it left out.
+Motion is in every build: React, Vue, Astro, the custom elements and plain HTML (recipes in
+`packages/html/recipes/motion-*.html`, behaviours wired in by the shared `index.js`).
 
 ### System monitoring
 
-Nine components for status pages and ops dashboards, React only for now:
+Nine components for status pages and ops dashboards, in every build:
 
 - `StatusHeadline`: one line that says all is fine or what is broken, with a dot per service.
 - `HealthTile`: one service at a glance, its state, a figure and the recent trend.
@@ -285,4 +284,3 @@ Nine components for status pages and ops dashboards, React only for now:
 | The checksum check fails | The download is not the reviewed commit. Delete it and try again; if it still fails, open an issue. |
 | claude.ai rejects the ZIP | The ZIP must hold the `nir-kit` folder with `SKILL.md` inside it, not `SKILL.md` at the top. |
 | Components have no colours | They must sit inside a `PrismScope` (React) or an element with the `pz` class and `prism.css` loaded. |
-| Motion missing in Vue, Astro or HTML | Those versions are not in the repository yet; see [Motion](#motion). |
