@@ -25,7 +25,9 @@ HTML, custom element, Astro and Vue projects. Regenerate it after any change und
 node tools/build-css.mjs
 ```
 
-`node tools/build-css.mjs --check` exits with an error when the committed file is stale.
+`node tools/build-css.mjs --check` exits with an error when the committed file is stale. A pre-commit hook
+in `.githooks` runs that check and stops the commit; `npm install` switches it on (it sets
+`core.hooksPath`), or run `git config core.hooksPath .githooks` once.
 
 ## Plugin folder
 
