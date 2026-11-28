@@ -16,11 +16,11 @@ where it is before anything else:
 
 - **This skill sits inside the repository.** If `<this-skill>/../../packages/react/src` exists,
   `<kit>` is that folder two levels above the skill folder. Use it; fetch nothing.
-- **This skill was installed as a plugin.** Use `~/.cache/nir-kit` if it already holds the kit.
+- **This skill was installed as a plugin.** Use `<cache>/nir-kit` if it already holds the kit.
   Otherwise tell the user that the kit will be downloaded from
   `https://github.com/nirwo/components` into that folder, then get it with
-  `git clone --depth 1 https://github.com/nirwo/components ~/.cache/nir-kit`. To pick up newer
-  components later, `git -C ~/.cache/nir-kit pull --ff-only`. This needs git only. Nothing is
+  `git clone --depth 1 https://github.com/nirwo/components <cache>/nir-kit`. To pick up newer
+  components later, `git -C <cache>/nir-kit pull --ff-only`. This needs git only. Nothing is
   installed from npm and nothing from the kit is run: the skill only copies files out of it.
 
 The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
