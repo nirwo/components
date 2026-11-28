@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
 import { controlAttrs, describedBy, invalidState, rootAttrs } from "./lib/attrs";
 import type { PasswordStrength, PasswordStrengthLabels } from "./types/forms";
 
@@ -27,24 +29,29 @@ const props = defineProps<{
   defaultValue?: string;
   /** Id of the `<input>`. Generated when omitted. */
   id?: string;
+  /** The password, as bound by `v-model`. While it is bound it is always what shows. */
+  modelValue?: string;
 }>();
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** The password was edited. */
+  "update:modelValue": [password: string];
+}>();
 const autoId = useId();
-const inner = ref(props.defaultValue ?? "");
 const isVisible = ref(false);
 
 const inputId = computed(() => props.id ?? autoId);
-const current = computed(() => model.value ?? inner.value);
+const current = useControlled(() => props.modelValue, props.defaultValue ?? "", (next) => emit("update:modelValue", next));
+const control = ref<HTMLInputElement | null>(null);
+const resync = useNativeSync(control, () => current.value);
 const note = computed(() => props.error ?? props.hint);
 const levels = computed(() => props.strengthLabels ?? DEFAULT_STRENGTH_LABELS);
 const noteId = computed(() => (note.value ? `${inputId.value}-note` : undefined));
 const strengthId = computed(() => (props.strength === undefined ? undefined : `${inputId.value}-strength`));
 
 function onInput(event: Event) {
-  const next = (event.target as HTMLInputElement).value;
-  inner.value = next;
-  model.value = next;
+  current.value = (event.target as HTMLInputElement).value;
+  resync();
 }
 </script>
 
@@ -54,6 +61,7 @@ function onInput(event: Event) {
     <div class="pz-password__wrap">
       <input
         :id="inputId"
+        ref="control"
         class="pz-password__input"
         :type="isVisible ? 'text' : 'password'"
         dir="ltr"

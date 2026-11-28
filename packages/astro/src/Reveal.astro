@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes, HTMLTag } from "astro/types";
+
+import { finite } from "./lib/guard";
+
+/**
+ * Content that enters as it scrolls into view. Without script, or with reduced motion, it is
+ * simply there. With `stagger` every direct child must be an element, not bare text.
+ * No events and no runtime functions.
+ */
+interface Props extends Omit<HTMLAttributes<"div">, "class"> {
+  /** Element to render. Use `ul`, `section`, `li` and so on to keep the markup meaningful. */
+  as?: HTMLTag;
+  /** How the content arrives. `rise` lifts 16px, `blur` clears a soft blur, `scale` grows from 94%. */
+  variant?: "rise" | "fade" | "blur" | "scale";
+  /** Animate each direct child in turn instead of the wrapper. A number is the gap in milliseconds. */
+  stagger?: boolean | number;
+  /** Milliseconds to wait before a timed entrance. Ignored where the entrance is linked to scroll. */
+  delay?: number;
+  /** Reveal once and stay. When false the content leaves again as it scrolls out. */
+  once?: boolean;
+  class?: string;
+}
+
+const {
+  as: Tag = "div",
+  variant = "rise",
+  stagger = false,
+  delay = 0,
+  once = true,
+  class: className,
+  slot: _slot,
+  ...rest
+} = Astro.props;
+const staggerGap = typeof stagger === "number" ? finite("stagger", stagger) : undefined;
+---
+
+<Tag
+  class:list={["pz-reveal", className]}
+  data-variant={variant}
+  data-stagger={stagger === false ? undefined : ""}
+  data-pz-stagger={staggerGap}
+  data-pz-delay={delay ? finite("delay", delay) : undefined}
+  data-pz-once={once ? undefined : "false"}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<script>
+  import "./behaviour/motion-entrance";
+</script>

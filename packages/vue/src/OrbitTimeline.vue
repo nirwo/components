@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import type { OrbitStep } from "./types/core";
 
 const FULL_TURN_DEG = 360;
@@ -19,16 +20,22 @@ const props = withDefaults(
     defaultValue?: string;
     /** Diameter in pixels. */
     size?: number;
+    /** The chosen step's id, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: string;
   }>(),
   { size: 300 },
 );
 
-const model = defineModel<string>();
-const inner = ref(props.defaultValue ?? props.steps[0]?.id);
-const selectedIndex = computed(() => {
-  const selectedId = model.value ?? inner.value;
-  return Math.max(0, props.steps.findIndex((step) => step.id === selectedId));
-});
+const emit = defineEmits<{
+  /** A step was chosen. */
+  "update:modelValue": [id: string];
+}>();
+const chosen = useControlled(
+  () => props.modelValue,
+  props.defaultValue ?? props.steps[0]?.id,
+  (next: string) => emit("update:modelValue", next),
+);
+const selectedIndex = computed(() => Math.max(0, props.steps.findIndex((step) => step.id === chosen.value)));
 const selected = computed(() => props.steps[selectedIndex.value]);
 const orbitStyle = computed(() => ({
   "--pz-size": `${props.size}px`,
@@ -37,8 +44,7 @@ const orbitStyle = computed(() => ({
 }));
 
 function choose(id: string) {
-  inner.value = id;
-  model.value = id;
+  chosen.value = id;
 }
 </script>
 

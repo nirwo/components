@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
 import { headingTag } from "./lib/heading";
 import type { HeadingLevel } from "./lib/heading";
 import { subHeadingTag } from "./lib/sections-heading";
@@ -33,6 +35,8 @@ const props = withDefaults(
     includedLabel?: string;
     notIncludedLabel?: string;
     headingLevel?: HeadingLevel;
+    /** The billing period, as bound by `v-model:billing`. While it is bound it is always what shows. */
+    billing?: PricingBilling;
   }>(),
   {
     defaultValue: "monthly",
@@ -47,13 +51,17 @@ const props = withDefaults(
   },
 );
 
-const model = defineModel<PricingBilling>("billing");
+const emit = defineEmits<{
+  /** A billing period was chosen. */
+  "update:billing": [billing: PricingBilling];
+}>();
 const titleId = useId();
 const radioName = useId();
-const inner = ref(props.defaultValue);
 const hasSwitched = ref(false);
 
-const billing = computed(() => model.value ?? inner.value);
+const billing = useControlled(() => props.billing, props.defaultValue, (next) => emit("update:billing", next));
+const billingGroup = ref<HTMLElement | null>(null);
+const resync = useNativeSync(billingGroup, (radio) => radio.value === billing.value);
 const tag = computed(() => headingTag(props.headingLevel));
 const nameTag = computed(() => subHeadingTag(props.headingLevel));
 const optionLabels = computed(() => ({ monthly: props.monthlyLabel, yearly: props.yearlyLabel }));
@@ -63,9 +71,9 @@ const trackVars = computed(() => ({
 }));
 
 function choose(next: PricingBilling) {
-  inner.value = next;
   hasSwitched.value = true;
-  model.value = next;
+  billing.value = next;
+  resync();
 }
 </script>
 
@@ -79,7 +87,7 @@ function choose(next: PricingBilling) {
         </p>
       </div>
       <div class="pz-pricing__billing">
-        <fieldset class="pz-seg">
+        <fieldset ref="billingGroup" class="pz-seg">
           <legend class="pz-label">{{ billingLabel }}</legend>
           <div class="pz-seg__track" :style="trackVars">
             <span class="pz-seg__thumb" aria-hidden="true" />

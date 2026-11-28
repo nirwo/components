@@ -66,7 +66,7 @@ Differs from React: `FeatureItem` gains an optional `id`, `icon` is that slot, a
 | `recommendedLabel` / `includedLabel` / `notIncludedLabel` | `string` | `"Recommended"` / `"Included"` / `"Not included"` | Badge and screen reader texts. |
 | `headingLevel` | `1`-`6` | `2` | Heading tag. |
 
-v-model: `v-model:billing` (`"monthly" | "yearly"`), optional. Emits: `update:billing` with the new period.
+v-model: `v-model:billing` (`"monthly" | "yearly"`), optional. A bound value always wins: user input only emits `update:billing`, and what shows changes only when the parent changes the value. Emits: `update:billing` with the new period.
 Slots: `#lede` (inline); one slot per plan named after its `id` for the plan's action, receiving `{ item, billing }`.
 Differs from React: `value` / `onValueChange` are `v-model:billing`; `PricingPlan.action` is the plan's slot.
 

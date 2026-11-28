@@ -2,6 +2,9 @@
 import "./core.js";
 import "./display.js";
 import "./forms.js";
+import "./motion-entrance.js";
+import "./motion-light.js";
+import "./motion-scroll.js";
 import "./navigation.js";
 import "./overlays.js";
 import "./sections.js";

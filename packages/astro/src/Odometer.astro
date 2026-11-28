@@ -1,0 +1,49 @@
+---
+import { finite } from "./lib/guard";
+import { toColumns, WHEEL_FACES } from "./lib/motion-entrance-odometer";
+
+/**
+ * A number whose digits roll to their new value like a mechanical counter. The wheels are
+ * rendered on the server, so the number is readable before any script runs. No events.
+ * Change the number with `setOdometerValue(element, value)`.
+ */
+interface Props {
+  /** The number shown at first. */
+  value: number;
+  /** `Intl.NumberFormat` options: currency, unit, compact notation, fraction digits and so on. */
+  format?: Intl.NumberFormatOptions;
+  /** BCP 47 locale. Fixed by default so the server and the browser print the same string. */
+  locale?: string;
+  /** Set to `polite` to have screen readers announce each new value. Off by default. */
+  announce?: "off" | "polite";
+  class?: string;
+}
+
+const DEFAULT_LOCALE = "en-US";
+const { value, format, locale, announce = "off", class: className } = Astro.props;
+const formatter = new Intl.NumberFormat(locale ?? DEFAULT_LOCALE, format);
+const columns = toColumns(formatter.formatToParts(finite("value", value)));
+---
+
+<span
+  class:list={["pz-odometer", className]}
+  data-pz-value={value}
+  data-pz-format={format ? JSON.stringify(format) : undefined}
+  data-pz-locale={locale}
+  data-pz-announce={announce === "polite" ? "polite" : undefined}
+  ><span class="pz-sr" aria-live={announce} aria-atomic="true">{formatter.format(value)}</span><span
+    class="pz-odometer__visual"
+    aria-hidden="true"
+    >{
+      columns.map((column) =>
+        column.isDigit ? (
+          <span class="pz-odometer__digit"><span class="pz-odometer__rest">{column.char}</span><span class="pz-odometer__window"><span class="pz-odometer__wheel" style={`--pz-odo-turn:${column.char};--pz-odo-place:${column.place}`}>{WHEEL_FACES.map((face) => <span>{face}</span>)}</span></span></span>
+        ) : (
+          <span class="pz-odometer__symbol">{column.char}</span>
+        ),
+      )
+    }</span
+  ></span
+><script>
+  import "./behaviour/motion-entrance";
+</script>

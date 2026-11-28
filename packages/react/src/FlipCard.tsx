@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 import { cx } from "./cx";
@@ -22,11 +22,11 @@ export type FlipCardProps = {
   className?: string;
 };
 
-type FaceProps = { side: "front" | "back"; isShown: boolean; label: string; onFlip: () => void; children: ReactNode };
+type FaceProps = { side: "front" | "back"; isInert: boolean; label: string; onFlip: () => void; children: ReactNode };
 
-function Face({ side, isShown, label, onFlip, children }: FaceProps) {
+function Face({ side, isInert, label, onFlip, children }: FaceProps) {
   return (
-    <div className="pz-flip__face" data-side={side} inert={!isShown}>
+    <div className="pz-flip__face" data-side={side} inert={isInert}>
       <div className="pz-flip__content">{children}</div>
       <button type="button" className="pz-flip__button" onClick={onFlip}>
         {label}
@@ -57,6 +57,9 @@ export function FlipCard(props: FlipCardProps) {
   const isFlipped = props.isFlipped ?? ownFlipped;
   const ref = useRef<HTMLDivElement>(null);
   const takeStrandedFocus = useStrandedFocus(ref);
+  // A face only becomes inert once script runs: without script both faces are laid out to be read.
+  const [isEnhanced, setIsEnhanced] = useState(false);
+  useEffect(() => setIsEnhanced(true), []);
 
   // Nothing is remembered between flips: focus moves only when the face holding it has just gone inert.
   useLayoutEffect(() => {
@@ -73,10 +76,10 @@ export function FlipCard(props: FlipCardProps) {
   return (
     <div ref={ref} className={cx("pz-flip", className)} data-flipped={isFlipped ? "" : undefined}>
       <div className="pz-flip__turn">
-        <Face side="front" isShown={!isFlipped} label={flipLabel} onFlip={flip}>
+        <Face side="front" isInert={isEnhanced && isFlipped} label={flipLabel} onFlip={flip}>
           {front}
         </Face>
-        <Face side="back" isShown={isFlipped} label={returnLabel} onFlip={flip}>
+        <Face side="back" isInert={isEnhanced && !isFlipped} label={returnLabel} onFlip={flip}>
           {back}
         </Face>
       </div>

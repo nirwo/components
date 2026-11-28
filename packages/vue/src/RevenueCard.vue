@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
 import { headingTag } from "./lib/heading";
 import { CHART_HEIGHT, CHART_WIDTH, chartOf, describeRevenueChange } from "./lib/widgets-revenue";
 
@@ -24,6 +26,8 @@ const props = withDefaults(
     rangeLabel?: string;
     headingLevel?: WidgetHeadingLevel;
     emptyText?: string;
+    /** The selected range's value, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: string;
   }>(),
   {
     format: (amount: number) => String(amount),
@@ -33,15 +37,22 @@ const props = withDefaults(
   },
 );
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** A range was chosen. */
+  "update:modelValue": [value: string];
+}>();
 const titleId = useId();
 const switchName = useId();
-const inner = ref(props.defaultValue ?? props.ranges[0]?.value);
+const chosen = useControlled(
+  () => props.modelValue,
+  props.defaultValue ?? props.ranges[0]?.value,
+  (next: string) => emit("update:modelValue", next),
+);
 const heading = computed(() => headingTag(props.headingLevel));
 
-const range = computed(
-  () => props.ranges.find((candidate) => candidate.value === (model.value ?? inner.value)) ?? props.ranges[0],
-);
+const range = computed(() => props.ranges.find((candidate) => candidate.value === chosen.value) ?? props.ranges[0]);
+const rangeSwitch = ref<HTMLElement | null>(null);
+const resync = useNativeSync(rangeSwitch, (radio) => radio.value === range.value?.value);
 const change = computed(() => (range.value ? describeRevenueChange(range.value) : null));
 const chart = computed(() => (range.value && range.value.series.length >= MIN_POINTS ? chartOf(range.value.series) : null));
 const chartLabel = computed(() => {
@@ -55,8 +66,8 @@ const switchStyle = computed(() => ({
 }));
 
 function choose(next: string) {
-  inner.value = next;
-  model.value = next;
+  chosen.value = next;
+  resync();
 }
 </script>
 
@@ -80,7 +91,7 @@ function choose(next: string) {
       </figcaption>
     </figure>
     <p v-else class="pz-widget__empty">{{ emptyText }}</p>
-    <fieldset v-if="range" class="pz-seg">
+    <fieldset v-if="range" ref="rangeSwitch" class="pz-seg">
       <legend class="pz-label">{{ rangeLabel }}</legend>
       <div class="pz-seg__track" :style="switchStyle">
         <span class="pz-seg__thumb" aria-hidden="true" />

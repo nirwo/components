@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { finite } from "./lib/guard";
+
+/**
+ * Section whose `ParallaxLayer` children drift at different speeds as it scrolls past. The
+ * movement is CSS only (scroll timelines); without them, or with reduced motion, layers rest in
+ * place. Give the section its own size, padding and background. No script, events or functions.
+ */
+interface Props extends Omit<HTMLAttributes<"div">, "class" | "style"> {
+  /** Pixels a layer of speed 1 drifts either side of its resting place while the section crosses the viewport. */
+  depth?: number;
+  /** Cut layers off at the section's edge. Turn off to let them drift over neighbouring content. */
+  isClipped?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const DEFAULT_DEPTH_PX = 32;
+const { depth = DEFAULT_DEPTH_PX, isClipped = true, class: className, style, slot: _slot, ...rest } = Astro.props;
+const sectionStyle = [`--pz-parallax-depth:${finite("depth", depth)}px`, style].filter(Boolean).join("; ");
+---
+
+<div class:list={["pz-parallax", className]} data-clipped={isClipped ? "" : undefined} style={sectionStyle} {...rest}>
+  <slot />
+</div>

@@ -41,7 +41,7 @@ No v-model, emits or slots. Same as React.
 | `defaultIsPaused` | `boolean` | `false` | Starting state when `v-model:is-paused` is not bound. |
 | `announceEveryMs` | `number` | `10000` | Screen readers hear the value at most this often. |
 
-- v-model: `v-model:is-paused` (`boolean`), optional. Emits `update:isPaused` on every toggle.
+- v-model: `v-model:is-paused` (`boolean`), optional. A bound value always wins: user input only emits `update:isPaused`, and what shows changes only when the parent changes the value. Emits `update:isPaused` on every toggle.
 - Differs from React: `isPaused` + `onPausedChange` became `v-model:is-paused`. The announcement
   clock starts on mount, so nothing ticks during server rendering.
 
@@ -109,7 +109,7 @@ No v-model, emits or slots. Same as React.
 | `rangeLabel` | `string` | "Period" | Visible label of the range switch. |
 | `emptyText` | `string` | "No figures for this period yet." | Shown when the series has fewer than two points. |
 
-- v-model: the selected range's `value` (`string`), optional. Arrow keys move the selection.
+- v-model: the selected range's `value` (`string`), optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. Arrow keys move the selection.
 - Differs from React: `value` + `onValueChange` became `v-model`. The range switch is rendered
   inline with Segmented's markup rather than through the Segmented component.
 

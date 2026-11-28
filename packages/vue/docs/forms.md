@@ -38,7 +38,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `defaultValue` | `string` | | Starting value when `v-model` is unbound. |
 | `id` | `string` | generated | Id of the `<select>`. |
 
-- `v-model`: `string`. Stays `undefined` until a choice is made if nothing sets it.
+- `v-model`: `string`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. Stays `undefined` until a choice is made if nothing sets it.
 - Slots: default, for `<optgroup>` / `<option>` markup (React `children`).
 - Differs from React: `onValueChange` is `v-model`; native `onChange` is `@change`. With slotted
   options the starting value is applied on mount, not in server-rendered HTML.
@@ -59,7 +59,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `defaultValue` | `string` | `""` | Starting text when `v-model` is unbound. |
 | `id` | `string` | generated | Id of the `<textarea>`. |
 
-- `v-model`: `string`.
+- `v-model`: `string`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Differs from React: `maxLength` is spelled `maxlength`, as in a Vue template.
 
 ## `<RadioCards>`
@@ -76,7 +76,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `hint` | `string` | | Help text. |
 | `name` | `string` | generated | Form field name. |
 
-- `v-model`: `T` (generic over the option values).
+- `v-model`: `T` (generic over the option values). A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 
 ## `<NumberStepper>`
 
@@ -97,7 +97,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `isDisabled` | `boolean` | `false` | Disables the input and both buttons. A native `disabled` attribute does the same. |
 | `id` | `string` | generated | Id of the `<input>`. |
 
-- `v-model`: `number`. Updates only with usable numbers inside the range; the box reverts on blur.
+- `v-model`: `number`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value. Updates only with usable numbers inside the range; the box reverts on blur.
 
 ## `<OtpInput>`
 
@@ -116,7 +116,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `name` | `string` | | Submits the whole code in a hidden input of this name. |
 | `isDisabled` | `boolean` | `false` | Disables every box. |
 
-- `v-model`: `string`.
+- `v-model`: `string`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Emits: `complete` (`code: string`) once every box is filled.
 - Differs from React: the `name` prop and its hidden input are new.
 
@@ -137,7 +137,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `name` | `string` | | Submits the tags comma-separated in a hidden input of this name. |
 | `id` | `string` | generated | Id of the text `<input>`. |
 
-- `v-model`: `string[]` (a new array on every change).
+- `v-model`: `string[]` (a new array on every change). A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - `required` asks for at least one tag: the text box is required only while there are no tags.
 - `disabled` disables the text box and every remove button.
 - Differs from React: the `name` prop and its hidden input are new.
@@ -157,7 +157,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `isReadOnly` | `boolean` | `false` | Show a score, fractions included, instead of asking for one. |
 | `name` | `string` | generated | Form field name. |
 
-- `v-model`: `number`.
+- `v-model`: `number`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 
 ## `<FileDrop>`
 
@@ -191,7 +191,7 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `shortcut` | `string` | | Key hint shown while the field is empty. |
 | `id` | `string` | generated | Id of the `<input>`. |
 
-- `v-model`: `string`.
+- `v-model`: `string`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Slots: `shortcut`, which wins over the prop.
 
 ## `<PasswordField>`
@@ -210,5 +210,5 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 | `defaultValue` | `string` | `""` | Starting value when `v-model` is unbound. |
 | `id` | `string` | generated | Id of the `<input>`. |
 
-- `v-model`: `string`.
+- `v-model`: `string`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Differs from React: React passes native `value` / `onChange`; here it is `v-model` + `defaultValue`.

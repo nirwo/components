@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="T extends string">
 import { computed, ref, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useNativeSync } from "./composables/useNativeSync";
 import type { SegmentedOption } from "./types/core";
 
@@ -13,12 +14,20 @@ const props = defineProps<{
   options: ReadonlyArray<SegmentedOption<T>>;
   /** Value chosen at first when `v-model` is not bound. Defaults to the first option. */
   defaultValue?: T;
+  /** The chosen value, as bound by `v-model`. While it is bound it is always what shows. */
+  modelValue?: T;
 }>();
 
-const model = defineModel<T>();
+const emit = defineEmits<{
+  /** An option was chosen. */
+  "update:modelValue": [value: T];
+}>();
 const name = useId();
-const inner = ref<T | undefined>(props.defaultValue ?? props.options[0]?.value);
-const selected = computed(() => model.value ?? inner.value);
+const selected = useControlled(
+  () => props.modelValue,
+  props.defaultValue ?? props.options[0]?.value,
+  (next: T) => emit("update:modelValue", next),
+);
 const group = ref<HTMLElement | null>(null);
 const resync = useNativeSync(group, (radio) => radio.value === selected.value);
 const trackStyle = computed(() => ({
@@ -27,8 +36,7 @@ const trackStyle = computed(() => ({
 }));
 
 function choose(next: T) {
-  inner.value = next;
-  model.value = next;
+  selected.value = next;
   resync();
 }
 </script>

@@ -93,6 +93,10 @@ Import what is needed from `js/index.js`:
 | `pz:rangechange` | RevenueCard | `{ value, range }` |
 | `pz:billingchange` | PricingTable | `{ value }` |
 | `pz:subscribe` | NewsletterForm | `{ email, waitUntil }` |
+| `pz:valuechange` | Carousel | `{ value }` (index of the leading slide) |
+| `pz:pausedchange` | RotatingWords, Carousel | `{ isPaused }` |
+| `pz:flippedchange` | FlipCard | `{ isFlipped }` |
+| `pz:activechange` | StickyStory | `{ id, index }` |
 
 `NewsletterForm` needs a listener: call `event.detail.waitUntil(promise)` synchronously with the
 request that stores the address. With no listener the form reports an error, so that it never
@@ -115,6 +119,17 @@ claims success for an address nobody saved.
 Each function's parameters are documented in JSDoc above it in `<kit>/packages/html/src/<group>*.js`
 and summarised in the matching recipe comment. Dialogs and drawers open from any element with
 `data-pz-dialog-open="<dialog id>"` or `data-pz-drawer-open="<dialog id>"`, with no script.
+
+## Motion
+
+The motion group has its own recipes, `<kit>/packages/html/recipes/motion-entrance.html`,
+`motion-light.html` and `motion-scroll.html`, and is wired by the same `js/index.js`. Markup is
+written in its plain, readable form (a headline, a number, both faces of a card); the script
+adds the animation, and with scripting off the page still shows everything. Functions for
+changing things later: `setOdometerValue`, `setRotatorPaused`, `splitText`, `animateListChange`,
+`insertListItem`, `removeListItem`, `reorderListItems`, `setAuroraPaused`, `setBeamActive`,
+`setFlipped`, `burst`, `setCarouselIndex`, `setCarouselPaused`. A confetti burst can also be
+fired from any element with `data-pz-confetti-burst="<id of the confetti element>"`.
 
 ## Differences from the React kit
 

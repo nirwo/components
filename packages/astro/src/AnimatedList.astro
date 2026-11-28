@@ -1,0 +1,34 @@
+---
+/**
+ * A list whose items glide to their new places when it changes. `items` is the list of keys, in
+ * order; each item's content is the slot named after its key:
+ * `<AnimatedList items={["ep48"]}><span slot="ep48">...</span></AnimatedList>`.
+ * Nothing moves until you change the list from script: `animateListChange(list, mutate)`,
+ * `insertListItem(list, item, before)`, `removeListItem(list, item)` and
+ * `reorderListItems(list, keys)` from @prism/html's motion-entrance.js. No events, and no script
+ * of its own: those functions do all the work.
+ */
+interface Props {
+  /** A stable, unique key per item, in order. Becomes `data-key`; motion follows it, not the position. */
+  items: ReadonlyArray<string>;
+  /** `ol` when the order carries meaning (a queue, a ranking), `ul` otherwise. */
+  as?: "ul" | "ol";
+  /** Accessible name for the list. */
+  label?: string;
+  class?: string;
+  /** Extra class on every list item. */
+  itemClass?: string;
+}
+
+const { items, as: Tag = "ul", label, class: className, itemClass } = Astro.props;
+---
+
+<Tag class:list={["pz-alist", className]} aria-label={label} tabindex="-1">
+  {
+    items.map((key) => (
+      <li class:list={["pz-alist__item", itemClass]} data-key={key}>
+        <slot name={key} />
+      </li>
+    ))
+  }
+</Tag>

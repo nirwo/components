@@ -1,0 +1,36 @@
+---
+import { finite } from "./lib/guard";
+
+/**
+ * A card frame with a bead of spark light travelling round its border, for the one item that is
+ * live or selected. The default slot is the card's content. The frame follows the corner radius:
+ * set `border-radius` or `--pz-beam-radius` on it through `class`. The lap is CSS and runs
+ * without script; script only stops it while off-screen or in a hidden tab, and under reduced
+ * motion the lit edge stays put. Start or stop the bead later with
+ * `setBeamActive(beamElement, isActive)` from `motion-light.js`. Fires no event.
+ */
+interface Props {
+  /** Runs the bead of light. Off, the frame is a plain line. */
+  isActive?: boolean;
+  /** Seconds for one lap of the border. */
+  duration?: number;
+  class?: string;
+}
+
+const DEFAULT_DURATION_S = 6;
+const { isActive = true, duration = DEFAULT_DURATION_S, class: className } = Astro.props;
+---
+
+<div
+  class:list={["pz-beam", className]}
+  data-active={isActive ? "" : undefined}
+  style={`--pz-beam-duration:${finite("BeamBorder duration", duration)}s`}
+>
+  <span class="pz-beam__glow" aria-hidden="true"></span>
+  <div class="pz-beam__body"><slot /></div>
+  <span class="pz-beam__ring" aria-hidden="true"></span>
+</div>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

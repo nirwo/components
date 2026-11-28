@@ -1,0 +1,171 @@
+---
+import Aurora from "../../../src/Aurora.astro";
+import BeamBorder from "../../../src/BeamBorder.astro";
+import Button from "../../../src/Button.astro";
+import ConfettiBurst from "../../../src/ConfettiBurst.astro";
+import FlipCard from "../../../src/FlipCard.astro";
+import Magnetic from "../../../src/Magnetic.astro";
+import TiltCard from "../../../src/TiltCard.astro";
+import Page from "../layouts/Page.astro";
+
+const EPISODE_STATS = [
+  { label: "Listens in week one", value: "18,420" },
+  { label: "Finished the episode", value: "71%" },
+  { label: "Silence removed", value: "6 min 12 s" },
+];
+---
+
+<Page title="Motion: light" hue={265}>
+  <section>
+    <h2>Aurora</h2>
+    <p class="demo-note">Slow light behind a hero. It stays dim enough to read on, and it can be paused.</p>
+    <Aurora class="demo-hero">
+      <p class="demo-eyebrow">Tideline 3</p>
+      <h3 class="demo-headline">Cut the silence. Keep the conversation.</h3>
+      <p class="demo-lede">
+        Tideline finds the dead air, the false starts and the long breaths in a recording, and takes them out without
+        touching the rhythm of the people talking.
+      </p>
+      <div class="demo-actions">
+        <Button>Start editing free</Button>
+        <Button variant="quiet" id="aurora-pause" aria-pressed="false">Pause the light</Button>
+      </div>
+    </Aurora>
+  </section>
+
+  <section>
+    <h2>BeamBorder</h2>
+    <p class="demo-note">A bead of spark circling the one thing that is live. It follows any corner radius.</p>
+    <BeamBorder>
+      <div class="demo-export">
+        <div>
+          <p class="demo-title">Ep. 48 · The Night Ferry</p>
+          <p class="demo-text">Mastering, 64% done</p>
+        </div>
+        <Button variant="quiet" size="sm" id="beam-export-toggle">Pause export</Button>
+      </div>
+    </BeamBorder>
+  </section>
+
+  <section>
+    <h2>Magnetic</h2>
+    <p class="demo-note">
+      Move a mouse near the button and it leans in, then springs back. Touch and keyboard see no change.
+    </p>
+    <div class="demo-field">
+      <Magnetic>
+        <Button variant="spark">Publish episode</Button>
+      </Magnetic>
+    </div>
+  </section>
+
+  <section>
+    <h2>TiltCard</h2>
+    <p class="demo-note">
+      Tilts under the pointer with a glare on the surface. Tab to the button for the keyboard lift.
+    </p>
+    <TiltCard class="demo-card">
+      <div class="demo-episode">
+        <div class="demo-cover" aria-hidden="true">48</div>
+        <p class="demo-title">The Night Ferry</p>
+        <p class="demo-text">Harbour Lines · 38 min · mastered at -16 LUFS</p>
+        <Button size="sm" style="margin-block-start: 12px">Play the preview</Button>
+      </div>
+    </TiltCard>
+  </section>
+
+  <section>
+    <h2>FlipCard</h2>
+    <p class="demo-note">Two faces and a real button. The hidden face is inert and the height never changes.</p>
+    <FlipCard class="demo-card" flipLabel="Show the numbers" returnLabel="Back to the episode">
+      <Fragment slot="front">
+        <p class="demo-eyebrow">Episode 48</p>
+        <p class="demo-title" style="margin-block-start: 8px">The Night Ferry</p>
+        <p class="demo-text">
+          A deckhand, a fog bank and the last crossing of the season. Recorded on board, cleaned up in Tideline.
+        </p>
+      </Fragment>
+      <dl slot="back" class="demo-stats">
+        {
+          EPISODE_STATS.map((stat) => (
+            <div>
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </FlipCard>
+    <p class="demo-note" id="flip-note" aria-live="polite">Showing: the front.</p>
+  </section>
+
+  <section>
+    <h2>ConfettiBurst</h2>
+    <p class="demo-note">Fired by a click on the button. Nothing appears under reduced motion.</p>
+    <div class="demo-field">
+      <span class="demo-anchor">
+        <Button variant="spark" data-pz-confetti-burst="publish-confetti">Publish episode 48</Button>
+        <ConfettiBurst id="publish-confetti" />
+      </span>
+      <p role="status" id="publish-status" class="demo-text" style="margin-block-start: 16px">Ready when you are.</p>
+    </div>
+  </section>
+</Page>
+
+<style is:global>
+  /* Page layout for this demo only; not part of Prism. Global so the classes reach component roots. */
+  .demo-note { margin: 0; font: 400 15px/1.5 var(--pz-font-body); color: var(--pz-ink-soft); }
+  .demo-field { display: flex; flex-direction: column; align-items: center; justify-content: center; min-block-size: 180px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken); }
+  .demo-hero { padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px); border-radius: var(--pz-radius-container); background: var(--pz-ground); box-shadow: inset 0 0 0 1.5px var(--pz-line); }
+  .demo-card { inline-size: 100%; max-inline-size: 340px; margin-inline: auto; }
+  .demo-eyebrow { margin: 0; font: 600 0.8125rem/1.2 var(--pz-font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pz-ink-soft); }
+  .demo-headline { max-inline-size: 16ch; margin: 12px 0 0; font: 700 clamp(2rem, 5.5vw, 3.5rem) / 1.02 var(--pz-font-display); letter-spacing: -0.035em; text-wrap: balance; color: var(--pz-ink); }
+  .demo-lede { max-inline-size: 46ch; margin: 16px 0 0; font-size: 1.0625rem; line-height: 1.55; color: var(--pz-ink-soft); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block-start: 28px; }
+  .demo-export { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+  .demo-title { margin: 0; font: 700 1.0625rem/1.25 var(--pz-font-display); letter-spacing: -0.01em; color: var(--pz-ink); }
+  .demo-text { margin: 4px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft); }
+  .demo-episode { display: grid; justify-items: start; gap: 4px; padding: 18px; }
+  .demo-cover { display: grid; place-items: center; inline-size: 100%; aspect-ratio: 16 / 9; margin-block-end: 12px; border-radius: var(--pz-radius-control); background: linear-gradient(135deg, color-mix(in oklch, var(--pz-primary) 30%, var(--pz-sunken)), color-mix(in oklch, var(--pz-spark) 30%, var(--pz-sunken))); font: 700 3rem/1 var(--pz-font-display); letter-spacing: -0.04em; color: var(--pz-ink); }
+  .demo-stats { display: grid; gap: 10px; margin: 0; }
+  .demo-stats div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line); }
+  .demo-stats dt { font-size: 0.9375rem; color: var(--pz-ink-soft); }
+  .demo-stats dd { margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink); }
+  .demo-anchor { position: relative; display: inline-flex; }
+</style>
+
+<script>
+  // Page glue for this demo: what a site would write itself around the components.
+  import { setAuroraPaused, setBeamActive } from "../../../../html/src/motion-light.js";
+
+  function find(selector: string): HTMLElement {
+    const element = document.querySelector<HTMLElement>(selector);
+    if (!element) throw new Error(`Motion light demo: ${selector} is missing.`);
+    return element;
+  }
+
+  const aurora = find(".pz-aurora");
+  const auroraPause = find("#aurora-pause");
+  auroraPause.addEventListener("click", () => {
+    const isPaused = auroraPause.getAttribute("aria-pressed") !== "true";
+    auroraPause.setAttribute("aria-pressed", String(isPaused));
+    setAuroraPaused(aurora, isPaused);
+  });
+
+  const beam = find(".pz-beam");
+  const exportToggle = find("#beam-export-toggle");
+  exportToggle.addEventListener("click", () => {
+    const isExporting = !beam.hasAttribute("data-active");
+    setBeamActive(beam, isExporting);
+    exportToggle.textContent = isExporting ? "Pause export" : "Resume export";
+  });
+
+  find(".pz-flip").addEventListener("pz:flippedchange", (event) => {
+    const { isFlipped } = (event as CustomEvent<{ isFlipped: boolean }>).detail;
+    find("#flip-note").textContent = isFlipped ? "Showing: the back." : "Showing: the front.";
+  });
+
+  find("[data-pz-confetti-burst]").addEventListener("click", () => {
+    find("#publish-status").textContent = "The Night Ferry is live in every podcast app.";
+  });
+</script>

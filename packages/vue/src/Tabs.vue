@@ -14,9 +14,14 @@ const props = defineProps<{
   items: ReadonlyArray<TabItem>;
   /** Id selected at first when `v-model` is not bound. Defaults to the first enabled tab. */
   defaultValue?: string;
+  /** The selected id, as bound by `v-model`. While it is bound it is always what shows. */
+  modelValue?: string;
 }>();
 
-const model = defineModel<string>();
+const emit = defineEmits<{
+  /** A tab was chosen by click or key. */
+  "update:modelValue": [id: string];
+}>();
 const baseId = useId();
 const list = ref<HTMLElement | null>(null);
 const indicator = ref<{ offset: number; size: number } | null>(null);
@@ -26,7 +31,7 @@ const firstEnabledId = () => props.items.find((item) => !item.isDisabled)?.id;
 const inner = ref(props.defaultValue);
 /** Falls back to the first enabled tab when the chosen one is missing, removed or disabled. */
 const selectedId = computed(() => {
-  const chosen = model.value ?? inner.value;
+  const chosen = props.modelValue ?? inner.value;
   return isSelectable(chosen) ? chosen : firstEnabledId();
 });
 /** Changes whenever a tab is added, removed or relabelled, all of which can move the indicator. */
@@ -36,8 +41,9 @@ const indicatorStyle = computed(() =>
 );
 
 function select(id: string) {
-  inner.value = id;
-  model.value = id;
+  // A bound value belongs to the parent: only ask for the change, so a parent that ignores it stays in charge.
+  if (props.modelValue === undefined) inner.value = id;
+  emit("update:modelValue", id);
 }
 
 /** Index of the next enabled tab in the given direction, wrapping around. */

@@ -40,7 +40,7 @@ relative URL is dropped and logged.
 | `defaultValue` | `string` | first enabled tab | Selected id when `v-model` is not bound. |
 
 - When the selected id is missing, removed or disabled, the first enabled tab is shown instead.
-- v-model: selected tab id (`string`), optional.
+- v-model: selected tab id (`string`), optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Emits: `update:modelValue` (id).
 - Slots: one per item, named after its `id`, receiving `{ item }`.
 - Differs from React: panel content is a slot, not `item.content`; DOM ids use the item's index.
@@ -91,7 +91,7 @@ relative URL is dropped and logged.
 | `siblingCount` | `number` | `1` | Pages shown on each side of the current one. |
 | `label` | `string` | `"Pagination"` | Accessible name for the landmark. |
 
-- v-model: current page (`number`, from 1), optional.
+- v-model: current page (`number`, from 1), optional. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Emits: `update:modelValue` (page).
 - Slots: none.
 

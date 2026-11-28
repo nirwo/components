@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { ref } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { useNativeSync } from "./composables/useNativeSync";
 import { controlAttrs, rootAttrs } from "./lib/attrs";
 
@@ -11,22 +12,27 @@ import { controlAttrs, rootAttrs } from "./lib/attrs";
  */
 defineOptions({ inheritAttrs: false });
 
-const props = defineProps<{
-  label: string;
-  /** Checked at first when `v-model` is not bound. */
-  defaultChecked?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    label: string;
+    /** Checked at first when `v-model` is not bound. */
+    defaultChecked?: boolean;
+    /** The checked state, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: boolean;
+  }>(),
+  { modelValue: undefined },
+);
 
-const model = defineModel<boolean | undefined>({ default: undefined });
-const inner = ref(props.defaultChecked);
-const isChecked = computed(() => model.value ?? inner.value);
+const emit = defineEmits<{
+  /** The control was ticked or cleared. */
+  "update:modelValue": [isChecked: boolean];
+}>();
+const isChecked = useControlled(() => props.modelValue, props.defaultChecked, (next) => emit("update:modelValue", next));
 const control = ref<HTMLInputElement | null>(null);
 const resync = useNativeSync(control, () => isChecked.value);
 
 function onChange(event: Event) {
-  const next = (event.target as HTMLInputElement).checked;
-  inner.value = next;
-  model.value = next;
+  isChecked.value = (event.target as HTMLInputElement).checked;
   resync();
 }
 </script>

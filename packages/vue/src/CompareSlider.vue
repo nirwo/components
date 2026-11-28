@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 
+import { useControlled } from "./composables/useControlled";
+import { useNativeSync } from "./composables/useNativeSync";
+
 const MIN = 0;
 const MAX = 100;
 const DEFAULT_POSITION = 50;
@@ -18,22 +21,27 @@ const props = withDefaults(
     afterLabel?: string;
     /** How much of the "before" side shows at first, from 0 to 100, when `v-model` is not bound. */
     defaultValue?: number;
+    /** The position from 0 to 100, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: number;
   }>(),
   { beforeLabel: "Before", afterLabel: "After", defaultValue: DEFAULT_POSITION },
 );
 
-/** How much of the "before" side shows, from 0 to 100. */
-const model = defineModel<number>();
-const inner = ref(props.defaultValue);
-const position = computed(() => Math.min(MAX, Math.max(MIN, model.value ?? inner.value)));
+const emit = defineEmits<{
+  /** The divider was moved. */
+  "update:modelValue": [position: number];
+}>();
+const model = useControlled(() => props.modelValue, props.defaultValue, (next) => emit("update:modelValue", next));
+const position = computed(() => Math.min(MAX, Math.max(MIN, model.value)));
+const control = ref<HTMLInputElement | null>(null);
+const resync = useNativeSync(control, () => String(position.value));
 const valueText = computed(
   () => `${position.value}% ${props.beforeLabel}, ${MAX - position.value}% ${props.afterLabel}`,
 );
 
 function onInput(event: Event) {
-  const next = Number((event.target as HTMLInputElement).value);
-  inner.value = next;
-  model.value = next;
+  model.value = Number((event.target as HTMLInputElement).value);
+  resync();
 }
 </script>
 
@@ -49,6 +57,7 @@ function onInput(event: Event) {
       <span class="pz-compare__handle" />
     </span>
     <input
+      ref="control"
       type="range"
       class="pz-compare__range"
       :min="MIN"

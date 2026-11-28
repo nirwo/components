@@ -1,0 +1,57 @@
+---
+import { finite } from "./lib/guard";
+
+/**
+ * One slot in a sentence that cycles through phrases; put it inline in your sentence. The slot
+ * is a button: a press pauses or resumes, and under reduced motion shows the next phrase.
+ * Fires `pz:pausedchange` with `{ isPaused }` when the visitor presses it; pause or resume from
+ * script with `setRotatorPaused(element, isPaused)`.
+ */
+interface Props {
+  /** The phrases to cycle through, in order. The first one is what the server renders as current. */
+  words: ReadonlyArray<string>;
+  /** Milliseconds each phrase stays before the next rolls in. Defaults to 2600. */
+  interval?: number;
+  /** Start paused. */
+  defaultIsPaused?: boolean;
+  /** What assistive tech reads in place of the moving slot. Defaults to the phrases joined by commas. */
+  readAs?: string;
+  /** Name of the slot's button while it is rotating. */
+  pauseLabel?: string;
+  /** Name of the slot's button while it is paused. */
+  playLabel?: string;
+  /** Name of the slot's button under reduced motion, where a press shows the next phrase. */
+  nextLabel?: string;
+  class?: string;
+}
+
+const DEFAULT_PAUSE_LABEL = "Pause rotating text";
+const DEFAULT_PLAY_LABEL = "Resume rotating text";
+const { words, interval, defaultIsPaused = false, readAs, pauseLabel, playLabel, nextLabel, class: className } = Astro.props;
+const lastPosition = words.length - 1;
+const toggleLabel = defaultIsPaused ? (playLabel ?? DEFAULT_PLAY_LABEL) : (pauseLabel ?? DEFAULT_PAUSE_LABEL);
+
+/** The first phrase is showing; the last one is where it rolled in from. */
+function wordState(position: number): "current" | "prev" | "idle" {
+  if (position === 0) return "current";
+  return position === lastPosition ? "prev" : "idle";
+}
+---
+
+<span
+  class:list={["pz-rotator", className]}
+  data-pz-interval={interval === undefined ? undefined : finite("interval", interval)}
+  data-pz-paused={defaultIsPaused ? "" : undefined}
+  data-pz-pause-label={pauseLabel}
+  data-pz-play-label={playLabel}
+  data-pz-next-label={nextLabel}
+  ><span class="pz-sr">{readAs ?? words.join(", ")}</span><button
+    type="button"
+    class="pz-rotator__slot"
+    aria-label={toggleLabel}
+    data-paused={defaultIsPaused ? "" : undefined}
+    >{words.map((word, position) => <span class="pz-rotator__word" data-state={wordState(position)} aria-hidden="true">{word}</span>)}</button
+  ></span
+><script>
+  import "./behaviour/motion-entrance";
+</script>

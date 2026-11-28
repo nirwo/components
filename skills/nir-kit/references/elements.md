@@ -39,9 +39,9 @@ the plain HTML behaviours, so keep both folders together). Then in every page:
 
 - `<pz-scope>` is the scope (the React `PrismScope`); `class="pz"` on any element works too.
   Tokens exist only inside one. Everything in SKILL.md sections 2 and 3 applies unchanged.
-- `index.js` registers all 81 tags. To load less, import group files instead:
+- `index.js` registers all 97 tags. To load less, import group files instead:
   `elements/src/core.js`, `navigation.js`, `forms.js`, `overlays.js`, `display.js`, `widgets.js`,
-  `sections.js`.
+  `sections.js`, `motion-entrance.js`, `motion-light.js`, `motion-scroll.js`.
 - Put the script in `<head>`. Until it runs, the tags show their raw children.
 - With a bundler (Vite, SvelteKit, Nuxt) import the same file from the app's entry instead of
   using a script tag. In Vue, tell the compiler the tags are custom elements:

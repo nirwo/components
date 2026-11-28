@@ -1,0 +1,41 @@
+---
+import { finite } from "./lib/guard";
+
+/**
+ * Thin bar that fills as the page, or a scrolling container, is read. Browsers with CSS scroll
+ * timelines move it without script; the behaviour keeps `aria-valuenow` in step and feeds the
+ * bar elsewhere. No events and no runtime functions.
+ */
+interface Props {
+  /**
+   * What is measured. `"page"` pins the bar to the top of the viewport. `"container"` follows the
+   * nearest scrolling ancestor and sticks to its top: render the bar as that container's first child.
+   */
+  source?: "page" | "container";
+  /** Names the bar, e.g. "Reading progress", and makes it a real progressbar. Leave unset for decoration. */
+  label?: string;
+  /** Thickness in pixels. */
+  size?: number;
+  class?: string;
+}
+
+const DEFAULT_SIZE_PX = 3;
+const { source = "page", label, size = DEFAULT_SIZE_PX, class: className } = Astro.props;
+const semantics =
+  label === undefined
+    ? { "aria-hidden": "true" as const }
+    : { role: "progressbar" as const, "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": 0 };
+---
+
+<div
+  class:list={["pz-scroll-progress", className]}
+  data-source={source}
+  style={`--pz-scroll-progress-size:${finite("size", size)}px`}
+  {...semantics}
+>
+  <span class="pz-scroll-progress__track"><span class="pz-scroll-progress__fill"></span></span>
+</div>
+
+<script>
+  import "./behaviour/motion-scroll";
+</script>

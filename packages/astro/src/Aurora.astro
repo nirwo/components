@@ -1,0 +1,42 @@
+---
+import { clamp } from "../../html/src/motion-light-2.js";
+import { finite } from "./lib/guard";
+
+/**
+ * A slow backdrop of drifting light for a hero: the hue, its two neighbours and a trace of spark.
+ * The default slot sits in front of the light; leave it empty for a bare backdrop. Give the root
+ * its own padding, radius and background through `class`. The light is decorative and held near
+ * the ground's lightness, so `--pz-ink` text stays readable on it. The drift is CSS and runs
+ * without script; script only stops it while off-screen or in a hidden tab, and reduced motion
+ * stops it in CSS. The loop never ends, so give people a pause control that calls
+ * `setAuroraPaused(auroraElement, isPaused)` from `motion-light.js`. Fires no event.
+ */
+interface Props {
+  /** Starts with the drift stopped where it is. Change it later with `setAuroraPaused`. */
+  isPaused?: boolean;
+  /** Strength of the light from 0 (off) to 1 (full). It only fades the light. */
+  intensity?: number;
+  class?: string;
+}
+
+const DEFAULT_INTENSITY = 0.7;
+const RAYS = ["hue", "warm", "cool", "spark"] as const;
+const { isPaused = false, intensity = DEFAULT_INTENSITY, class: className } = Astro.props;
+const strength = clamp(finite("Aurora intensity", intensity), 0, 1);
+---
+
+<div
+  class:list={["pz-aurora", className]}
+  data-pz-paused={isPaused ? "" : undefined}
+  data-paused={isPaused ? "" : undefined}
+  style={`--pz-aurora-intensity:${strength}`}
+>
+  <div class="pz-aurora__light" aria-hidden="true">
+    {RAYS.map((ray) => <span class="pz-aurora__ray" data-ray={ray} />)}
+  </div>
+  {Astro.slots.has("default") && <div class="pz-aurora__content"><slot /></div>}
+</div>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useAttrs, useId } from "vue";
 
+import { useControlled } from "./composables/useControlled";
 import { controlAttrs, describedBy, hasFlag, invalidState, rootAttrs } from "./lib/attrs";
 
 const SEPARATOR = ",";
@@ -28,20 +29,28 @@ const props = withDefaults(
     name?: string;
     /** Id of the text `<input>`. Generated when omitted. */
     id?: string;
+    /** The list of tags, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: ReadonlyArray<string>;
   }>(),
   { maxTags: Number.POSITIVE_INFINITY },
 );
 
-const model = defineModel<ReadonlyArray<string>>();
+const emit = defineEmits<{
+  /** Tags were added or one was removed. The payload is a new array. */
+  "update:modelValue": [tags: ReadonlyArray<string>];
+}>();
 const attrs = useAttrs();
 const autoId = useId();
 const inputId = computed(() => props.id ?? autoId);
 const input = ref<HTMLInputElement | null>(null);
-const inner = ref<ReadonlyArray<string>>(props.defaultValue ?? []);
 const draft = ref("");
 const status = ref("");
 
-const tags = computed(() => model.value ?? inner.value);
+const tags = useControlled<ReadonlyArray<string>>(
+  () => props.modelValue,
+  props.defaultValue ?? [],
+  (next) => emit("update:modelValue", next),
+);
 const note = computed(() => props.error ?? props.hint);
 const noteId = computed(() => (note.value ? `${inputId.value}-note` : undefined));
 
@@ -53,9 +62,8 @@ const isRequired = () => hasFlag(attrs, "required") && tags.value.length === 0;
 const normalise = (tag: string) => tag.trim().toLocaleLowerCase();
 
 function commit(next: string[], message: string) {
-  inner.value = next;
   status.value = message;
-  model.value = next;
+  tags.value = next;
 }
 
 function setDraft(text: string) {

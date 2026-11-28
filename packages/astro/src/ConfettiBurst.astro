@@ -1,0 +1,42 @@
+---
+import { finite } from "./lib/guard";
+import { uid } from "./lib/uid";
+
+/**
+ * A celebratory burst of particles in the hue, its neighbours and the spark. Put it inside the
+ * thing being celebrated: a `position: relative` wrapper around the button works well, and the
+ * burst starts from that wrapper's centre. To fire it, give it an `id` and put
+ * `data-pz-confetti-burst="<id>"` on any element (a click on it fires a burst), or call
+ * `burst(confettiElement)` from `motion-light.js`. The particles are decorative, never in the way
+ * of a click, and removed when they land. Nothing appears without script or under reduced
+ * motion, so announce the success in text as well. Fires no event.
+ */
+interface Props {
+  /** The id that `data-pz-confetti-burst` points at. Generated when left out. */
+  id?: string;
+  /** Particles per burst, capped at 48. */
+  count?: number;
+  /** Roughly how far, in px, the particles travel. */
+  spread?: number;
+  class?: string;
+}
+
+const DEFAULT_COUNT = 28;
+const DEFAULT_SPREAD_PX = 120;
+/** How far around the anchor bits are painted, in spreads. The script rewrites it on each burst. */
+const REACH_PER_SPREAD = 2;
+const { id = uid("pz-confetti"), count = DEFAULT_COUNT, spread = DEFAULT_SPREAD_PX, class: className } = Astro.props;
+const safeSpread = finite("ConfettiBurst spread", spread);
+---
+
+<span
+  class:list={["pz-confetti", className]}
+  id={id}
+  data-pz-count={finite("ConfettiBurst count", count)}
+  data-pz-spread={safeSpread}
+  style={`--pz-confetti-reach:${Math.max(0, safeSpread) * REACH_PER_SPREAD}px`}
+  aria-hidden="true"></span>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

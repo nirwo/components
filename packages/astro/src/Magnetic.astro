@@ -1,0 +1,34 @@
+---
+import { finite } from "./lib/guard";
+
+/**
+ * Wraps ONE control (a button or a link, the default slot) so it leans toward a nearby mouse or
+ * pen and springs back when the pointer leaves. Touch, keyboard and reduced motion get the
+ * control exactly as it is, and without script nothing moves. The control never moves more than
+ * 16px. No events and no functions: `data-pz-strength` and `data-pz-radius` on the root are read
+ * live, so change those attributes to change the pull at runtime.
+ */
+interface Props {
+  /** Share of the pointer's offset the control travels, from 0 to 0.6. */
+  strength?: number;
+  /** How far outside the control, in px, the pull begins. */
+  radius?: number;
+  class?: string;
+}
+
+const DEFAULT_STRENGTH = 0.35;
+const DEFAULT_RADIUS_PX = 80;
+const { strength = DEFAULT_STRENGTH, radius = DEFAULT_RADIUS_PX, class: className } = Astro.props;
+---
+
+<span
+  class:list={["pz-magnetic", className]}
+  data-pz-strength={finite("Magnetic strength", strength)}
+  data-pz-radius={finite("Magnetic radius", radius)}
+>
+  <span class="pz-magnetic__pull"><slot /></span>
+</span>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

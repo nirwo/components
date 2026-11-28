@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 
 import Button from "./Button.vue";
+import { useControlled } from "./composables/useControlled";
 import { FIRST_PAGE, GAP, pageEntries } from "./lib/navigation-pages";
 
 /**
@@ -18,19 +19,23 @@ const props = withDefaults(
     siblingCount?: number;
     /** Accessible name for the landmark. */
     label?: string;
+    /** The current page, as bound by `v-model`. While it is bound it is always what shows. */
+    modelValue?: number;
   }>(),
   { defaultValue: FIRST_PAGE, siblingCount: 1, label: "Pagination" },
 );
 
-const model = defineModel<number>();
-const inner = ref(props.defaultValue);
-const current = computed(() => Math.min(Math.max(model.value ?? inner.value, FIRST_PAGE), props.count));
+const emit = defineEmits<{
+  /** Another page was asked for. */
+  "update:modelValue": [page: number];
+}>();
+const model = useControlled(() => props.modelValue, props.defaultValue, (next) => emit("update:modelValue", next));
+const current = computed(() => Math.min(Math.max(model.value, FIRST_PAGE), props.count));
 const entries = computed(() =>
   pageEntries({ count: props.count, current: current.value, siblingCount: props.siblingCount }),
 );
 
 function goTo(page: number) {
-  inner.value = page;
   model.value = page;
 }
 

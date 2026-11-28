@@ -1,0 +1,54 @@
+---
+import { finite } from "./lib/guard";
+import { splitWords } from "./lib/motion-entrance-split";
+
+/**
+ * A headline whose words, characters or lines land one after another. The finished markup is
+ * rendered on the server: one copy for assistive tech and the animated pieces, hidden from it.
+ * No events. `splitText(element, { by, text, stagger, delay })` rebuilds it and plays it again.
+ */
+interface Props {
+  /** Plain text. It is read out once as a whole; the animated pieces are hidden from assistive tech. */
+  text: string;
+  /** Element to render, usually the heading level that fits the page outline. */
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span" | "div";
+  /** What arrives one after another. Lines are measured in the browser, so they follow the real wrapping. */
+  by?: "word" | "char" | "line";
+  /** Milliseconds between pieces. Defaults to the kit's stagger (shorter for characters). */
+  stagger?: number;
+  /** Milliseconds before the first piece. */
+  delay?: number;
+  /** Play once. When false it plays again each time it scrolls back into view. */
+  once?: boolean;
+  class?: string;
+}
+
+const { text, as: Tag = "h2", by = "word", stagger, delay = 0, once = true, class: className } = Astro.props;
+const words = splitWords(text, by);
+const indexStyle = (index: number) => `--pz-i:${index}`;
+---
+
+<Tag
+  class:list={["pz-split", className]}
+  data-by={by}
+  data-pz-stagger={stagger === undefined ? undefined : finite("stagger", stagger)}
+  data-pz-delay={delay ? finite("delay", delay) : undefined}
+  data-pz-once={once ? undefined : "false"}
+  ><span class="pz-sr">{text}</span><span class="pz-split__visual" aria-hidden="true"
+    >{
+      words.map((word, index) => (
+        <Fragment>{index > 0 ? " " : ""}{
+          by === "char" ? (
+            <span class="pz-split__word">{word.chars.map((char, offset) => <span class="pz-split__piece" style={indexStyle(word.start + offset)}>{char}</span>)}</span>
+          ) : (
+            <span class="pz-split__word pz-split__piece" style={by === "word" ? indexStyle(word.start) : undefined}>{word.text}</span>
+          )
+        }</Fragment>
+      ))
+    }</span
+  ></Tag
+>
+
+<script>
+  import "./behaviour/motion-entrance";
+</script>
