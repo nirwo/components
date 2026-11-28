@@ -12,3 +12,6 @@ packages/astro/demo/.astro
 
 # Vue demo app
 packages/vue/demo/dist
+
+# Material UI demo app
+packages/mui/demo/dist

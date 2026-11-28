@@ -164,6 +164,7 @@ the components. Attach the files the build needs to the chat and ask Claude to u
 - Custom elements: `prebuilt/prism.css`, plus a ZIP of `packages/elements/src` and
   `packages/html/src`.
 - React: a ZIP of `packages/react/src` and `packages/tokens/tokens.css`.
+- Material UI: `prebuilt/prism.css`, plus a ZIP of `packages/mui/src`.
 
 ## Check that it works
 
@@ -188,11 +189,12 @@ claude plugin validate /path/to/components/plugins/nir-kit
 You do not need to name components. Describe the page and say "with nir-kit" or "using Prism";
 the skill also triggers on "my components" and "my kit".
 
-### Five builds, one stylesheet
+### Six builds, one stylesheet
 
 | Build | For | What gets copied |
 | --- | --- | --- |
 | React | Next.js, Vite + React (React 19) | `packages/react/src` and `tokens.css` into `src/prism` |
+| Material UI 9 | React apps on `@mui/material`: a Prism theme for stock MUI, plus the kit's components built on MUI | `packages/mui/src` and `prism.css` into `src/prism` |
 | Vue 3 | Vue and Nuxt, with `v-model`, emits and slots | Vue components and `prism.css` |
 | Astro | Astro sites, server-rendered, no script for static parts | `.astro` components and `prism.css` |
 | Custom elements | Svelte, Angular, htmx, server templates (`<pz-tabs>`, `<pz-hero>`) | the elements script and `prism.css` |
@@ -234,7 +236,7 @@ The skill treats motion as seasoning: one hero moment per page, quiet entrances,
 still. Every motion component stops under reduced motion, keeps its content readable without
 script and can be paused where it loops.
 
-Motion is in every build: React, Vue, Astro, the custom elements and plain HTML (recipes in
+Motion is in every build: React, Material UI, Vue, Astro, the custom elements and plain HTML (recipes in
 `packages/html/recipes/motion-*.html`, behaviours wired in by the shared `index.js`).
 
 ### System monitoring
@@ -260,6 +262,7 @@ Nine components for status pages and ops dashboards, in every build:
 - "Make a status page for our API, database and queue with my kit, showing an incident in
   progress."
 - "Add a settings form with a password field and two-factor code entry, in Vue."
+- "Theme our Material UI dashboard with Prism, hue 260, and add a pricing section."
 - "Give the hero an Aurora backdrop and reveal the sections as they scroll in."
 - "Turn this HTML page into Prism components, keeping the content."
 

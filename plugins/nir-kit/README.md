@@ -5,8 +5,9 @@ component kit where one number, the hue, sets every colour.
 
 - 104 components: navigation, forms, overlays, data display, dashboard widgets, system
   monitoring, website sections and animated motion.
-- Five builds of the same components and stylesheet: React, Vue 3, Astro, custom elements
-  (`<pz-*>`), and plain HTML with small behaviour scripts.
+- Six builds of the same components and stylesheet: React, Material UI 9 (with a Prism theme
+  for stock MUI components), Vue 3, Astro, custom elements (`<pz-*>`), and plain HTML with small
+  behaviour scripts.
 
 ## Install
 

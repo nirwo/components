@@ -2,6 +2,7 @@
 # Stops a commit when a generated copy no longer matches its source:
 #   prebuilt/prism.css   built from the component styles; the plugin copies it into projects
 #   plugins/nir-kit      built from skills/nir-kit; the folder submitted to the plugin directory
+#   packages/mui/src     the React components with no MUI version, copied from packages/react/src
 # Enabled by `npm install` (the "prepare" script) or: git config core.hooksPath .githooks
 set -e
 cd "$(git rev-parse --show-toplevel)"
@@ -21,3 +22,4 @@ check_generated() {
 
 check_generated tools/build-css.mjs prebuilt/prism.css
 check_generated tools/build-plugin.mjs plugins/nir-kit
+check_generated tools/build-mui.mjs packages/mui/src

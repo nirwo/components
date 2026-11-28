@@ -1,0 +1,32 @@
+{
+  "name": "@prism/mui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prism on Material UI 9: a Prism theme for MUI plus the kit's components built from MUI.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme": "./src/theme.ts"
+  },
+  "scripts": {
+    "dev": "vite demo --port 3250 --strictPort",
+    "build": "vite build demo",
+    "check": "tsc --noEmit -p demo/tsconfig.json",
+    "ssr": "node demo/ssr-check.mjs"
+  },
+  "dependencies": { "@prism/tokens": "*" },
+  "peerDependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/material": "^9.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@mui/material": "9.6.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "vite": "8.4.0"
+  }
+}
