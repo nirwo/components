@@ -72,7 +72,7 @@ import "./prism/styles/index.css";
 
 Requirements: React 19, a bundler that compiles TypeScript and imports CSS (Next.js, Vite), and
 current browsers (the CSS uses `oklch`, `light-dark()`, the `popover` attribute and
-`@starting-style`). Inside the `componentsreact` repo itself, import from `@prism/react`,
+`@starting-style`). Inside the kit's own repository, import from `@prism/react`,
 `@prism/tokens/tokens.css` and `@prism/react/styles.css` instead.
 
 ## 2. Wrap the UI in a scope
