@@ -1,0 +1,27 @@
+:root {
+  --font-bricolage: "Bricolage Grotesque";
+  --font-hanken: "Hanken Grotesk";
+}
+.tour {
+  --pz-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --pz-font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  background: var(--pz-ground);
+}
+.tour__inner {
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding: 40px clamp(16px, 4vw, 40px) 64px;
+  display: grid;
+  gap: 32px;
+}
+.tour__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+.tour__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}

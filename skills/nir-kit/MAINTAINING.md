@@ -29,6 +29,24 @@ node tools/build-css.mjs
 in `.githooks` runs that check and stops the commit; `npm install` switches it on (it sets
 `core.hooksPath`), or run `git config core.hooksPath .githooks` once.
 
+## Material UI build
+
+`packages/mui/src` holds two kinds of file. The components rebuilt on Material UI (the `OWN` list
+at the top of `tools/build-mui.mjs`, plus `theme.ts`, `PrismScope.tsx` and `index.ts`) are edited
+by hand and keep the React build's props. Every other file is a copy of `packages/react/src` with a
+header saying so. After any change under `packages/react/src`, refresh the copies:
+
+```bash
+node tools/build-mui.mjs
+```
+
+When a React component gains a prop, give its MUI version the same prop, and when the React index
+gains an export, add it to `packages/mui/src/index.ts`. `node tools/build-mui.mjs --check` reports
+stale copies, leftover files and missing exports; the pre-commit hook runs it too. To check the
+build, `cd packages/mui && npm install`, then `npm run check` (types, including the whole
+`app/prism` showcase against the MUI build), `npm run ssr` (server render) and `npm run dev` (the
+demo on port 3250).
+
 ## Plugin folder
 
 `plugins/nir-kit` is the copy submitted to the Claude plugin directory. Regenerate its skill files

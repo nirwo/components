@@ -1,0 +1,32 @@
+// Copied from packages/react/src/groups/motion.ts by tools/build-mui.mjs. Edit the React file, then run the tool.
+export { AnimatedList } from "../AnimatedList";
+export { Aurora } from "../Aurora";
+export { BeamBorder } from "../BeamBorder";
+export { Carousel } from "../Carousel";
+export { ConfettiBurst } from "../ConfettiBurst";
+export { FlipCard } from "../FlipCard";
+export { Magnetic } from "../Magnetic";
+export { Odometer } from "../Odometer";
+export { Parallax, ParallaxLayer } from "../Parallax";
+export { Reveal } from "../Reveal";
+export { RotatingWords } from "../RotatingWords";
+export { ScrollProgress } from "../ScrollProgress";
+export { SplitText } from "../SplitText";
+export { StickyStory } from "../StickyStory";
+export { TiltCard } from "../TiltCard";
+
+export type { AnimatedListProps } from "../AnimatedList";
+export type { AuroraProps } from "../Aurora";
+export type { BeamBorderProps } from "../BeamBorder";
+export type { CarouselProps } from "../Carousel";
+export type { ConfettiBurstHandle, ConfettiBurstProps } from "../ConfettiBurst";
+export type { FlipCardProps } from "../FlipCard";
+export type { MagneticProps } from "../Magnetic";
+export type { OdometerProps } from "../Odometer";
+export type { ParallaxLayerProps, ParallaxProps } from "../Parallax";
+export type { RevealProps } from "../Reveal";
+export type { RotatingWordsProps } from "../RotatingWords";
+export type { ScrollProgressProps } from "../ScrollProgress";
+export type { SplitTextProps } from "../SplitText";
+export type { StickyStoryProps, StickyStoryStep } from "../StickyStory";
+export type { TiltCardProps } from "../TiltCard";

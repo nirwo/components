@@ -1,6 +1,6 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (104 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (104 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Material UI 9, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
@@ -37,12 +37,15 @@ where it is before anything else:
   from npm and nothing from the kit is run: the skill only copies files out of it.
 
 The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
-`<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
+`<kit>/packages/mui/src`, `<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
 with the whole stylesheet as one ready-made file at `<kit>/prebuilt/prism.css`.
 
-**Pick the build first.** There are five, with the same components and the same stylesheet:
+**Pick the build first.** There are six, with the same components and the same stylesheet:
 
 - **React** (Next.js, Vite + React): the components described below.
+- **Material UI 9** (React with `@mui/material`): a Prism theme for MUI plus the same components
+  and props, the everyday ones rebuilt on MUI. Use it when the project already uses MUI or the
+  user asks for it. Read `references/mui.md`.
 - **Astro** (`.astro` components, server-rendered, no script for static ones): for Astro sites.
   Read `references/astro.md`.
 - **Vue** (single-file components with `v-model`, emits and slots): for Vue 3 and Nuxt. Read
@@ -52,7 +55,7 @@ with the whole stylesheet as one ready-made file at `<kit>/prebuilt/prism.css`.
 - **Plain HTML**: markup recipes plus a small script, for pages that must render before any
   script runs or where custom tags are not wanted. Read `references/html.md`.
 
-For the last four, read the reference for setup, then come back here for sections 2 to 4, which
+For the other five, read the reference for setup, then come back here for sections 2 to 4, which
 apply to every build. There are no native Svelte components; use the custom elements there and
 say so.
 
@@ -228,7 +231,8 @@ The motion group exists in every build. Per-build docs: `<kit>/packages/vue/docs
 The system monitoring group also exists in every build: `<kit>/packages/{vue,astro,elements}/docs/monitoring.md`
 and `<kit>/packages/html/recipes/monitoring.html`. Vue, Astro and the custom elements take
 `locale` and a number format instead of a `format` function, and an acknowledge event instead of
-`onAcknowledge`; the per-build docs list the props.
+`onAcknowledge`; the per-build docs list the props. The Material UI build uses the React
+components for both groups, with the React props.
 
 Motion is seasoning. A page where everything moves has no emphasis left, the same way spark
 everywhere has none. Per page, pick at most one hero moment (`SplitText` on the headline, or an
