@@ -217,3 +217,16 @@ stay. Any other change re-renders and hides the password again.
 ```js
 field.addEventListener("input", (event) => (field.strength = score(event.target.value)));
 ```
+
+
+## `<pz-combobox>`
+
+Searchable autocomplete select. Emits `pz:change` (`{ value, label }`).
+
+- **Attributes / properties:** `label`, `options` (JSON `ComboboxOption[]`), `value`, `placeholder`, `hint`, `error`, `empty-message`, `disabled`
+
+## `<pz-datepicker>`
+
+Calendar date picker (`YYYY-MM-DD`). Emits `pz:change` (`{ value }`).
+
+- **Attributes / properties:** `label`, `value`, `min`, `max`, `placeholder`, `hint`, `error`, `disabled`

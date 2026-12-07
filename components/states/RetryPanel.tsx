@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Phase = "error" | "loading" | "done";
 
 const shell =
   "w-full rounded-2xl border border-[#e4dcd0] bg-[#fffcf6] p-4 text-[#1d1a16] shadow-[0_12px_32px_-20px_rgba(70,42,20,0.5)] dark:border-[#34302a] dark:bg-[#1d1b17] dark:text-[#f4efe6]";
 const quiet = "text-[#4f4940] dark:text-[#c4baad]";
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]";
 
 export type RetryPanelProps = {
   message?: string;
@@ -16,12 +18,24 @@ export type RetryPanelProps = {
 export function RetryPanel({
   message = "The cedar lane did not answer. The last seal is still in place.",
 }: RetryPanelProps) {
+  const showErrorRef = useRef<HTMLButtonElement>(null);
+  const tryAgainRef = useRef<HTMLButtonElement>(null);
+  const didInteract = useRef(false);
   const [phase, setPhase] = useState<Phase>("error");
 
   useEffect(() => {
     if (phase !== "loading") return;
     const timer = window.setTimeout(() => setPhase("done"), 900);
     return () => window.clearTimeout(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    if (!didInteract.current) return;
+    if (phase === "done") {
+      showErrorRef.current?.focus();
+    } else if (phase === "error") {
+      tryAgainRef.current?.focus();
+    }
   }, [phase]);
 
   return (
@@ -37,18 +51,26 @@ export function RetryPanel({
       <div className="mt-4 flex gap-2">
         {phase === "done" ? (
           <button
+            ref={showErrorRef}
             type="button"
-            onClick={() => setPhase("error")}
-            className={`rounded-full border border-[#e4dcd0] px-3 py-1.5 text-xs font-medium dark:border-[#34302a] ${quiet}`}
+            onClick={() => {
+              didInteract.current = true;
+              setPhase("error");
+            }}
+            className={`rounded-full border border-[#e4dcd0] px-3 py-1.5 text-xs font-medium transition hover:bg-[#efeae0] active:scale-95 dark:border-[#34302a] dark:hover:bg-[#2a2723] ${quiet} ${focusRing}`}
           >
             Show the error
           </button>
         ) : (
           <button
+            ref={tryAgainRef}
             type="button"
             disabled={phase === "loading"}
-            onClick={() => setPhase("loading")}
-            className="rounded-full bg-[#8d3e1e] px-3 py-1.5 text-xs font-medium text-white disabled:opacity-60 dark:bg-[#e7a36f] dark:text-[#1d1a16]"
+            onClick={() => {
+              didInteract.current = true;
+              setPhase("loading");
+            }}
+            className={`rounded-full bg-[#8d3e1e] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#773318] active:scale-95 disabled:cursor-wait disabled:opacity-60 dark:bg-[#e7a36f] dark:text-[#1d1a16] dark:hover:bg-[#efb587] ${focusRing}`}
           >
             {phase === "loading" ? "Trying" : "Try again"}
           </button>

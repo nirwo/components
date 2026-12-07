@@ -30,7 +30,7 @@ export function FunnelSteps({ items = stages }: FunnelStepsProps) {
           return (
             <li key={stage.name}>
               {continued === null ? null : (
-                <p className={`pt-2 text-[11px] ${quiet}`}>{continued}% continued</p>
+                <p className={`pt-2 text-[11px] tabular-nums ${quiet}`}>{continued}% continued</p>
               )}
               <div className="mt-1 flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-medium">{stage.name}</span>

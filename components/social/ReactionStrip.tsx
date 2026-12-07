@@ -42,10 +42,10 @@ export function ReactionStrip({ items = seed }: ReactionStripProps) {
                 ),
               )
             }
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17] ${
               row.mine
-                ? "border-[#b5522a] bg-[#f8efe8] dark:border-[#e7a36f] dark:bg-[#2a211b]"
-                : "border-[#e4dcd0] dark:border-[#34302a]"
+                ? "border-[#b5522a] bg-[#f8efe8] hover:bg-[#f2e4d8] dark:border-[#e7a36f] dark:bg-[#2a211b] dark:hover:bg-[#352a23]"
+                : "border-[#e4dcd0] hover:border-[#b5522a]/50 hover:bg-[#efeae0]/60 dark:border-[#34302a] dark:hover:border-[#e7a36f]/50 dark:hover:bg-[#2a2723]/60"
             }`}
           >
             <span>{row.label}</span>

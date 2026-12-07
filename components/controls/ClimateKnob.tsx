@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 const modes = ["Heat", "Cool", "Off"] as const;
 type Mode = (typeof modes)[number];
@@ -8,6 +8,8 @@ type Mode = (typeof modes)[number];
 const shell =
   "w-full rounded-2xl border border-[#e4dcd0] bg-[#fffcf6] p-4 text-[#1d1a16] shadow-[0_12px_32px_-20px_rgba(70,42,20,0.5)] dark:border-[#34302a] dark:bg-[#1d1b17] dark:text-[#f4efe6]";
 const quiet = "text-[#4f4940] dark:text-[#c4baad]";
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]";
 
 function clamp(value: number) {
   return Math.min(30, Math.max(16, Math.round(value * 2) / 2));
@@ -30,6 +32,7 @@ export type ClimateKnobProps = {
 /** A room setpoint with heat, cool, and off. */
 export function ClimateKnob({ initial = 21, initialMode = "Heat" }: ClimateKnobProps) {
   const helpId = useId();
+  const radioRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [temp, setTemp] = useState(clamp(initial));
   const [mode, setMode] = useState<Mode>(initialMode);
   const off = mode === "Off";
@@ -47,9 +50,10 @@ export function ClimateKnob({ initial = 21, initialMode = "Heat" }: ClimateKnobP
       <div className="mt-3 flex items-center justify-center gap-4">
         <button
           type="button"
+          disabled={off}
           aria-label="Decrease setpoint"
           onClick={() => setTemp((value) => clamp(value - 0.5))}
-          className="h-9 w-9 rounded-full border border-[#e4dcd0] text-lg dark:border-[#34302a]"
+          className={`h-9 w-9 rounded-full border border-[#e4dcd0] text-lg transition hover:bg-[#efeae0] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#34302a] dark:hover:bg-[#2a2723] ${focusRing}`}
         >
           −
         </button>
@@ -60,18 +64,23 @@ export function ClimateKnob({ initial = 21, initialMode = "Heat" }: ClimateKnobP
           aria-valuemax={30}
           aria-valuenow={temp}
           aria-valuetext={`${temp} degrees Celsius`}
+          aria-disabled={off || undefined}
           aria-label="Room setpoint"
           aria-describedby={helpId}
-          className={`relative h-28 w-28 touch-none rounded-full ${off ? "opacity-45" : ""}`}
+          className={`relative h-28 w-28 touch-none rounded-full transition-opacity ${
+            off ? "cursor-not-allowed opacity-45" : "cursor-grab active:cursor-grabbing"
+          } ${focusRing}`}
           onPointerDown={(event) => {
+            if (off) return;
             event.currentTarget.setPointerCapture(event.pointerId);
             setTemp(fromPointer(event.currentTarget, event.clientX, event.clientY));
           }}
           onPointerMove={(event) => {
-            if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
+            if (off || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
             setTemp(fromPointer(event.currentTarget, event.clientX, event.clientY));
           }}
           onKeyDown={(event) => {
+            if (off) return;
             if (event.key === "ArrowRight" || event.key === "ArrowUp") {
               event.preventDefault();
               setTemp((value) => clamp(value + 0.5));
@@ -87,7 +96,7 @@ export function ClimateKnob({ initial = 21, initialMode = "Heat" }: ClimateKnobP
             }
           }}
         >
-          <svg viewBox="0 0 120 120" className="h-full w-full">
+          <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
             <path
               d="M28 86 A 42 42 0 1 1 92 86"
               fill="none"
@@ -110,27 +119,42 @@ export function ClimateKnob({ initial = 21, initialMode = "Heat" }: ClimateKnobP
         </div>
         <button
           type="button"
+          disabled={off}
           aria-label="Increase setpoint"
           onClick={() => setTemp((value) => clamp(value + 0.5))}
-          className="h-9 w-9 rounded-full border border-[#e4dcd0] text-lg dark:border-[#34302a]"
+          className={`h-9 w-9 rounded-full border border-[#e4dcd0] text-lg transition hover:bg-[#efeae0] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 dark:border-[#34302a] dark:hover:bg-[#2a2723] ${focusRing}`}
         >
           +
         </button>
       </div>
       <div role="radiogroup" aria-label="Climate mode" className="mt-3 grid grid-cols-3 gap-1.5">
-        {modes.map((item) => {
+        {modes.map((item, index) => {
           const active = item === mode;
           return (
             <button
               key={item}
+              ref={(el) => {
+                radioRefs.current[index] = el;
+              }}
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active ? 0 : -1}
               onClick={() => setMode(item)}
-              className={`rounded-full px-2 py-1.5 text-xs font-medium ${
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowRight" && event.key !== "ArrowDown" && event.key !== "ArrowLeft" && event.key !== "ArrowUp") {
+                  return;
+                }
+                event.preventDefault();
+                const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+                const next = (index + delta + modes.length) % modes.length;
+                setMode(modes[next]);
+                radioRefs.current[next]?.focus();
+              }}
+              className={`rounded-full px-2 py-1.5 text-xs font-medium transition active:scale-95 ${focusRing} ${
                 active
                   ? "bg-[#1d1a16] text-[#f4efe6] dark:bg-[#f4efe6] dark:text-[#1d1a16]"
-                  : "bg-[#efeae0] dark:bg-[#2a2723]"
+                  : "bg-[#efeae0] hover:bg-[#e5ded0] dark:bg-[#2a2723] dark:hover:bg-[#35312c]"
               }`}
             >
               {item}

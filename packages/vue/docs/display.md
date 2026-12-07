@@ -198,3 +198,11 @@ No v-model, emits or slots. Same as React.
 | `copyFailedLabel` | `string` | `"Could not copy. Select the text instead."` | Status when the browser refuses. |
 
 No v-model, emits or slots. Same as React.
+
+
+## TreeView
+
+Hierarchical expandable tree (`role="tree"` / `role="treeitem"`) with roving `tabindex` and arrow-key navigation.
+
+- **Props:** `nodes: TreeNode[]`, `modelValue?: string`, `defaultSelectedId?: string`, `defaultExpandedIds?: string[]`, `label?: string`
+- **Emits:** `update:modelValue(id: string)`, `select(node: TreeNode)`

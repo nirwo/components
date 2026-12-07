@@ -29,7 +29,7 @@ export type RetentionGridProps = {
 /** Weekly cohorts and how many came back. */
 export function RetentionGrid({ rows = cohorts }: RetentionGridProps) {
   return (
-    <section className={shell}>
+    <section className={shell} aria-label="Retention grid">
       <h3 className="text-sm font-medium tracking-tight">Retention grid</h3>
       <div className="mt-3">
         <table className="w-full table-fixed border-separate border-spacing-0.5 text-center text-[10px] tabular-nums">

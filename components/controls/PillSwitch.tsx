@@ -33,7 +33,7 @@ export function PillSwitch({ items = defaults }: PillSwitchProps) {
               onClick={() =>
                 setState((prev) => prev.map((row) => (row.id === item.id ? { ...row, on: !row.on } : row)))
               }
-              className="flex w-full items-center justify-between gap-3 text-left"
+              className="-mx-1.5 flex w-[calc(100%+0.75rem)] items-center justify-between gap-3 rounded-xl px-1.5 py-1 text-left transition hover:bg-[#efeae0]/50 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:hover:bg-[#2a2723]/50 dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]"
             >
               <span>
                 <span className="block text-sm font-medium">{item.name}</span>

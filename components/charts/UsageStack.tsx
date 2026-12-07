@@ -21,7 +21,7 @@ export function UsageStack({ items = meters, cautionAt = 80 }: UsageStackProps) 
     <section className={shell} aria-label="Usage stack">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-medium tracking-tight">Usage stack</h3>
-        <p className={`text-xs ${quiet}`}>Caution at {cautionAt}%</p>
+        <p className={`text-xs tabular-nums ${quiet}`}>Caution at {cautionAt}%</p>
       </div>
       <ul className="mt-4 space-y-3">
         {items.map((item) => {
@@ -31,7 +31,7 @@ export function UsageStack({ items = meters, cautionAt = 80 }: UsageStackProps) 
             <li key={item.name}>
               <div className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-medium">{item.name}</span>
-                <span className={`text-xs ${quiet}`}>{item.detail}</span>
+                <span className={`text-xs tabular-nums ${quiet}`}>{item.detail}</span>
               </div>
               <div
                 className="relative mt-1.5 h-2.5 rounded-full bg-[#efeae0] dark:bg-[#2a2723]"

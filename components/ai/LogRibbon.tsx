@@ -28,10 +28,10 @@ const upcoming: Array<Omit<Line, "id" | "time">> = [
 ];
 
 const levelClass: Record<Level, string> = {
-  info: "text-[#1f4e78] dark:text-[#a9cce6]",
-  warn: "text-[#8a6a3b] dark:text-[#e0c48a]",
-  error: "text-[#9d2c2c] dark:text-[#f0b0aa]",
-  ok: "text-[#1f6a4e] dark:text-[#8fd0b4]",
+  info: "text-[#a9cce6]",
+  warn: "text-[#e0c48a]",
+  error: "text-[#f0b0aa]",
+  ok: "text-[#8fd0b4]",
 };
 
 const shell =
@@ -78,7 +78,7 @@ export function LogRibbon({ title = "Log ribbon" }: LogRibbonProps) {
           type="button"
           aria-pressed={paused}
           onClick={() => setPaused((value) => !value)}
-          className="rounded-full border border-[#e4dcd0] px-3 py-1 text-xs font-medium transition-colors hover:border-[#b5522a] dark:border-[#34302a] dark:hover:border-[#e7a36f]"
+          className="rounded-full border border-[#e4dcd0] px-3 py-1 text-xs font-medium transition hover:border-[#b5522a] hover:bg-[#efeae0] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:border-[#34302a] dark:hover:border-[#e7a36f] dark:hover:bg-[#2a2723] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]"
         >
           {paused ? "Resume" : "Pause"}
         </button>
@@ -91,7 +91,7 @@ export function LogRibbon({ title = "Log ribbon" }: LogRibbonProps) {
       >
         {lines.map((line) => (
           <p key={line.id} className="border-b border-[#34302a] py-1 last:border-b-0">
-            <span className="text-[#a89884]">{line.time}</span>{" "}
+            <span className="tabular-nums text-[#a89884]">{line.time}</span>{" "}
             <span className={`uppercase ${levelClass[line.level]}`}>{line.level}</span>
             <span className="mt-0.5 block whitespace-normal break-words text-[#f4efe6]">{line.text}</span>
           </p>

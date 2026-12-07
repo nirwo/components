@@ -1,6 +1,6 @@
 "use client";
 
-import { FileDrop, NumberStepper, Rating, Select, Textarea } from "@prism/react";
+import { Combobox, DatePicker, FileDrop, NumberStepper, Rating, Select, Textarea } from "@prism/react";
 
 import { DemoBlock } from "./DemoBlock";
 import { EpisodeSearch, EpisodeTopics, GuestCode, PlanCards, StudioPassword } from "./forms-blocks";
@@ -17,6 +17,12 @@ const TIME_ZONES = [
   { value: "jerusalem", label: "Jerusalem (UTC+2)" },
   { value: "lisbon", label: "Lisbon (UTC+0)" },
   { value: "toronto", label: "Toronto (UTC-5)" },
+];
+const HOSTS = [
+  { value: "amara", label: "Amara Okafor", detail: "Producer · Lisbon" },
+  { value: "jonas", label: "Jonas Lindqvist", detail: "Sound engineer · Stockholm" },
+  { value: "nadia", label: "Nadia Haddad", detail: "Editor · Toronto" },
+  { value: "ren", label: "Ren Takahashi", detail: "Guest booker · Tokyo" },
 ];
 const SHOW_NOTES = "Amara explains how she priced her first product by asking ten customers what they would stop paying for.";
 const SHOW_NOTES_LIMIT = 280;
@@ -78,6 +84,21 @@ export function FormsDemo() {
       </DemoBlock>
       <DemoBlock title="Search field" note="Search with a clear button and a reminder of the shortcut.">
         <EpisodeSearch />
+      </DemoBlock>
+      <DemoBlock title="Combobox" note="Searchable autocomplete select with keyboard navigation and clearable value.">
+        <Combobox
+          label="Episode producer"
+          options={HOSTS}
+          defaultValue="amara"
+          hint="Type a name or city to filter."
+        />
+      </DemoBlock>
+      <DemoBlock title="Date picker" note="Calendar date chooser with month stepping, Today shortcut, and keyboard support.">
+        <DatePicker
+          label="Publish date"
+          defaultValue="2026-12-10"
+          hint="Listeners receive the episode at 07:00 UTC."
+        />
       </DemoBlock>
       <DemoBlock title="Password field" note="Show or hide what you typed, with a strength reading in words.">
         <StudioPassword />

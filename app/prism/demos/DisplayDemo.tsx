@@ -16,6 +16,7 @@ import {
   StatCard,
   Tag,
   Timeline,
+  TreeView,
 } from "@prism/react";
 
 import { DemoBlock } from "./DemoBlock";
@@ -108,6 +109,35 @@ function EpisodeCards() {
   );
 }
 
+const STUDIO_FILES = [
+  {
+    id: "season-3",
+    label: "Season 3",
+    meta: "3 folders",
+    children: [
+      {
+        id: "ep-48",
+        label: "ep-48-small-teams",
+        meta: "41 min",
+        children: [
+          { id: "ep-48-raw", label: "raw-tracks.wav", meta: "248 MB" },
+          { id: "ep-48-master", label: "master-48.mp3", meta: "58 MB" },
+          { id: "ep-48-notes", label: "show-notes.md", meta: "4 KB" },
+        ],
+      },
+      {
+        id: "ep-47",
+        label: "ep-47-two-person-edit",
+        meta: "36 min",
+        children: [
+          { id: "ep-47-master", label: "master-47.mp3", meta: "51 MB" },
+        ],
+      },
+    ],
+  },
+  { id: "brand-kit", label: "cover-art.svg", meta: "18 KB" },
+];
+
 /** Showcase blocks for the display group: tables, charts, cards and record details. */
 export function DisplayDemo() {
   return (
@@ -174,6 +204,15 @@ export function DisplayDemo() {
 
       <DemoBlock title="KeyValueList" note="Record details. Labels sit beside values when there is room and above them when there is not.">
         <KeyValueList label="Episode 48 details" items={EPISODE_DETAILS} emptyValue="No sponsor yet" />
+      </DemoBlock>
+
+      <DemoBlock title="TreeView" note="Hierarchical tree with full arrow-key navigation (Up, Down, Left, Right, Home, End).">
+        <TreeView
+          label="Studio files"
+          nodes={STUDIO_FILES}
+          defaultExpandedIds={["season-3", "ep-48"]}
+          defaultSelectedId="ep-48-master"
+        />
       </DemoBlock>
 
       <DemoBlock title="CodeBlock" note="The embed code for an episode. Long lines scroll inside the block.">

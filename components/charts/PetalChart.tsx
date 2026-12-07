@@ -24,7 +24,12 @@ export function PetalChart({ items = petals }: PetalChartProps) {
     <section className={shell} aria-label="Petal chart">
       <h3 className="text-sm font-medium tracking-tight">Petal chart</h3>
       <div className="mt-2 flex items-center gap-3">
-        <svg viewBox="0 0 200 200" className="h-36 w-36 shrink-0" role="img" aria-label="Petal comparison of six areas">
+        <svg
+          viewBox="0 0 200 200"
+          className="h-36 w-36 shrink-0"
+          role="img"
+          aria-label={`Petal comparison: ${slice.map((petal) => `${petal.name} ${petal.value}`).join(", ")}`}
+        >
           {slice.map((petal, index) => {
             const ry = 18 + petal.value * 0.42;
             const copper = index % 2 === 0;

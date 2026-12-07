@@ -193,3 +193,16 @@ Shared conventions:
 
 - Events: none; listen to the input's own `input` event.
 - Runtime: `setPasswordStrength(field, 0-4, labels?)` from `packages/html/src/forms.js`, where `field` is the `.pz-password` element. Pass `strength` first so the meter exists.
+
+
+## Combobox
+
+Searchable autocomplete select. Emits `pz:change` (`{ value, label }`) on selection or clear.
+
+- **Props:** `label: string`, `options: ComboboxOption[]`, `defaultValue?: string`, `placeholder?: string`, `hint?: string`, `error?: string`, `emptyMessage?: string`, `isDisabled?: boolean`
+
+## DatePicker
+
+Calendar date picker (`YYYY-MM-DD`). Emits `pz:change` (`{ value }`) on selection or clear.
+
+- **Props:** `label: string`, `defaultValue?: string`, `min?: string`, `max?: string`, `placeholder?: string`, `hint?: string`, `error?: string`, `isDisabled?: boolean`

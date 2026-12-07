@@ -182,3 +182,11 @@ Same as React.
 - Slots: `composer` (the message input; its wrapper is left out when empty).
 - The log scrolls to its end on mount and whenever a message, the writing state or the draft changes.
 - Differs from React: the `composer` node prop is the `#composer` slot.
+
+
+## KanbanBoard
+
+Multi-column task board with column counts, tone tags, and accessible left/right card movement.
+
+- **Props:** `columns: KanbanColumn[]`, `label?: string`
+- **Emits:** `move({ cardId, fromColumnId, toColumnId })`

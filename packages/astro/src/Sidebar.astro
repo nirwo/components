@@ -1,0 +1,106 @@
+---
+import { safeHref } from "./lib/url";
+
+export interface SidebarItem {
+  id: string;
+  label: string;
+  href?: string;
+  badge?: string | number;
+  isCurrent?: boolean;
+}
+
+export interface SidebarSection {
+  label?: string;
+  items: ReadonlyArray<SidebarItem>;
+}
+
+interface Props {
+  sections: ReadonlyArray<SidebarSection>;
+  defaultCollapsed?: boolean;
+  isCollapsible?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const {
+  sections,
+  defaultCollapsed = false,
+  isCollapsible = true,
+  label = "Workspace navigation",
+  class: className,
+} = Astro.props;
+---
+
+<aside class:list={["pz-sidebar", className]} data-collapsed={defaultCollapsed ? "" : undefined}>
+  {
+    (Astro.slots.has("header") || isCollapsible) && (
+      <div class="pz-sidebar__head">
+        {Astro.slots.has("header") && (
+          <div class="pz-sidebar__brand">
+            <slot name="header" />
+          </div>
+        )}
+        {isCollapsible && (
+          <button
+            type="button"
+            class="pz-sidebar__toggle"
+            aria-expanded={String(!defaultCollapsed)}
+            aria-label={defaultCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path
+                d={defaultCollapsed ? "M8 5l5 5-5 5" : "M12 5l-5 5 5 5"}
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        )}
+      </div>
+    )
+  }
+
+  <nav class="pz-sidebar__nav" aria-label={label}>
+    {
+      sections.map((section) => (
+        <div class="pz-sidebar__section">
+          {section.label && <p class="pz-sidebar__label">{section.label}</p>}
+          <ul class="pz-sidebar__list">
+            {section.items.map((item) => (
+              <li>
+                {item.href ? (
+                  <a href={safeHref(item.href)} class="pz-sidebar__item" aria-current={item.isCurrent ? "page" : undefined}>
+                    <span class="pz-sidebar__dot" aria-hidden="true" />
+                    <span class="pz-sidebar__text">{item.label}</span>
+                    {item.badge !== undefined && <span class="pz-sidebar__badge">{item.badge}</span>}
+                  </a>
+                ) : (
+                  <button type="button" class="pz-sidebar__item" aria-current={item.isCurrent ? "page" : undefined}>
+                    <span class="pz-sidebar__dot" aria-hidden="true" />
+                    <span class="pz-sidebar__text">{item.label}</span>
+                    {item.badge !== undefined && <span class="pz-sidebar__badge">{item.badge}</span>}
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </nav>
+
+  {
+    Astro.slots.has("footer") && (
+      <div class="pz-sidebar__foot">
+        <slot name="footer" />
+      </div>
+    )
+  }
+</aside>
+
+<script>
+  import "./behaviour/extensions";
+</script>

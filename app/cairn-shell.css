@@ -14,7 +14,7 @@
 }
 
 .cs-skip {
-  position: absolute;
+  position: fixed;
   inset-block-start: 12px;
   inset-inline-start: 12px;
   z-index: 50;
@@ -160,9 +160,9 @@
   margin-block: clamp(40px, 6vw, 64px) 8px;
   padding: 10px;
   border-radius: var(--pz-radius-container);
-  background: color-mix(in oklch, var(--pz-surface) 82%, transparent);
-  box-shadow: 0 0 0 1px var(--pz-line), var(--pz-shadow-sm);
-  backdrop-filter: blur(14px) saturate(1.2);
+  background: color-mix(in oklch, var(--pz-surface) 84%, transparent);
+  box-shadow: inset 0 1px 0 var(--pz-highlight), 0 0 0 1px var(--pz-line), var(--pz-shadow-sm);
+  backdrop-filter: blur(16px) saturate(1.25);
 }
 .cs-chips {
   display: flex;
@@ -186,18 +186,26 @@
   cursor: pointer;
   transition:
     background var(--pz-duration-fast) ease,
-    color var(--pz-duration-fast) ease;
+    color var(--pz-duration-fast) ease,
+    scale var(--pz-duration-fast) ease;
 }
 .cs-chip:hover {
   background: var(--pz-sunken);
 }
+.cs-chip:active {
+  scale: 0.97;
+}
 .cs-chip:focus-visible {
   outline: 2px solid var(--pz-primary);
   outline-offset: 2px;
+  box-shadow: none;
 }
 .cs-chip[aria-pressed="true"] {
   background: var(--pz-primary);
   color: var(--pz-on-primary);
+}
+.cs-chip[aria-pressed="true"]:hover {
+  background: color-mix(in oklch, var(--pz-primary) 90%, var(--pz-ink));
 }
 .cs-chip__count {
   min-inline-size: 22px;
@@ -254,8 +262,6 @@
 }
 .cs-grid__item {
   min-inline-size: 0;
-  content-visibility: auto;
-  contain-intrinsic-size: auto 30rem;
 }
 
 /* Card: a raised surface, the live demo on a sunken stage, then the name and one line. */
@@ -265,13 +271,14 @@
   block-size: 100%;
   border-radius: var(--pz-radius-container);
   background: var(--pz-surface);
-  box-shadow: 0 0 0 1px color-mix(in oklch, var(--pz-line) 70%, transparent), var(--pz-shadow-sm);
+  box-shadow: inset 0 1px 0 var(--pz-highlight), 0 0 0 1px var(--pz-line), var(--pz-shadow-sm);
   transition:
     box-shadow var(--pz-duration) var(--pz-ease-out),
     translate var(--pz-duration) var(--pz-spring);
 }
-.cs-card:hover {
-  box-shadow: 0 0 0 1px var(--pz-line), var(--pz-shadow);
+.cs-card:hover,
+.cs-card:focus-within {
+  box-shadow: inset 0 1px 0 var(--pz-highlight), 0 0 0 1px color-mix(in oklch, var(--pz-primary) 48%, var(--pz-line)), var(--pz-shadow);
   translate: 0 -2px;
 }
 .cs-card__stage {
@@ -280,7 +287,7 @@
   padding: clamp(12px, 2vw, 18px);
   border-radius: calc(var(--pz-radius-container) - 8px);
   background:
-    radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--pz-ink) 9%, transparent) 1px, transparent 0) 0 0 / 16px 16px,
+    radial-gradient(circle at 1px 1px, light-dark(oklch(22% 0.02 55 / 0.09), oklch(95% 0.01 55 / 0.06)) 1px, transparent 0) 0 0 / 16px 16px,
     var(--pz-sunken);
 }
 .cs-card__body {
@@ -325,6 +332,7 @@
   border-radius: 6px;
   outline: 2px solid var(--pz-primary);
   outline-offset: 3px;
+  box-shadow: none;
 }
 .cs-card__copy {
   margin: 4px 0 0;
@@ -363,7 +371,7 @@
   padding: clamp(20px, 5vw, 56px) clamp(12px, 4vw, 48px);
   border-radius: var(--pz-radius-container);
   background:
-    radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--pz-ink) 10%, transparent) 1px, transparent 0) 0 0 / 18px 18px,
+    radial-gradient(circle at 1px 1px, light-dark(oklch(22% 0.02 55 / 0.1), oklch(95% 0.01 55 / 0.06)) 1px, transparent 0) 0 0 / 18px 18px,
     var(--pz-sunken);
   box-shadow: inset 0 0 0 1px var(--pz-line);
 }
@@ -390,14 +398,18 @@
   color: var(--pz-ink);
   font: 650 1rem/1.3 var(--pz-font-display);
   text-decoration: none;
-  transition: box-shadow var(--pz-duration-fast) ease;
+  transition: box-shadow var(--pz-duration-fast) ease, translate var(--pz-duration-fast) ease;
 }
 .cs-pager__link:hover {
   box-shadow: 0 0 0 1.5px var(--pz-primary);
 }
+.cs-pager__link:active {
+  translate: 0 1px;
+}
 .cs-pager__link:focus-visible {
   outline: 2px solid var(--pz-primary);
   outline-offset: 2px;
+  box-shadow: 0 0 0 1px var(--pz-primary);
 }
 .cs-pager__link--next {
   grid-column: 2;
@@ -443,7 +455,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cs-card:hover {
+  .cs-card:hover,
+  .cs-card:focus-within,
+  .cs-pager__link:active {
+    translate: none;
+  }
+  .cs-chip:active {
+    scale: none;
+  }
+  .cs-card__link svg {
     translate: none;
   }
 }

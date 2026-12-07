@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Decision = "pending" | "accepted" | "declined";
 
@@ -15,6 +15,8 @@ const seed: Request[] = [
 const shell =
   "w-full rounded-2xl border border-[#e4dcd0] bg-[#fffcf6] p-4 text-[#1d1a16] shadow-[0_12px_32px_-20px_rgba(70,42,20,0.5)] dark:border-[#34302a] dark:bg-[#1d1b17] dark:text-[#f4efe6]";
 const quiet = "text-[#4f4940] dark:text-[#c4baad]";
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]";
 
 function initials(name: string) {
   return name
@@ -31,9 +33,18 @@ export type RequestListProps = {
 /** Accept or decline people waiting to join. */
 export function RequestList({ items = seed }: RequestListProps) {
   const [rows, setRows] = useState(items);
+  const undoRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const acceptRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   function decide(id: string, decision: Decision) {
     setRows((prev) => prev.map((row) => (row.id === id ? { ...row, decision } : row)));
+    requestAnimationFrame(() => {
+      if (decision === "pending") {
+        acceptRefs.current[id]?.focus();
+      } else {
+        undoRefs.current[id]?.focus();
+      }
+    });
   }
 
   return (
@@ -59,20 +70,30 @@ export function RequestList({ items = seed }: RequestListProps) {
                 <button
                   type="button"
                   onClick={() => decide(row.id, "declined")}
-                  className={`rounded-full px-2 py-1 text-xs ${quiet}`}
+                  className={`rounded-full px-2 py-1 text-xs transition hover:bg-[#efeae0] active:scale-95 dark:hover:bg-[#2a2723] ${quiet} ${focusRing}`}
                 >
                   Decline
                 </button>
                 <button
+                  ref={(el) => {
+                    acceptRefs.current[row.id] = el;
+                  }}
                   type="button"
                   onClick={() => decide(row.id, "accepted")}
-                  className="rounded-full bg-[#1f6a4e] px-2.5 py-1 text-xs font-medium text-white dark:bg-[#8fd0b4] dark:text-[#10241c]"
+                  className={`rounded-full bg-[#1f6a4e] px-2.5 py-1 text-xs font-medium text-white transition hover:bg-[#195740] active:scale-95 dark:bg-[#8fd0b4] dark:text-[#10241c] dark:hover:bg-[#a2dcc2] ${focusRing}`}
                 >
                   Accept
                 </button>
               </span>
             ) : (
-              <button type="button" onClick={() => decide(row.id, "pending")} className={`text-xs ${quiet}`}>
+              <button
+                ref={(el) => {
+                  undoRefs.current[row.id] = el;
+                }}
+                type="button"
+                onClick={() => decide(row.id, "pending")}
+                className={`rounded px-1.5 py-0.5 text-xs transition hover:bg-[#efeae0] active:scale-95 dark:hover:bg-[#2a2723] ${quiet} ${focusRing}`}
+              >
                 Undo
               </button>
             )}

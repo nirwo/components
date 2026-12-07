@@ -1,0 +1,98 @@
+---
+import { uid } from "./lib/uid";
+
+export interface ComboboxOption {
+  value: string;
+  label: string;
+  detail?: string;
+  isDisabled?: boolean;
+}
+
+interface Props {
+  label: string;
+  options: ReadonlyArray<ComboboxOption>;
+  defaultValue?: string;
+  placeholder?: string;
+  hint?: string;
+  error?: string;
+  emptyMessage?: string;
+  isDisabled?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const {
+  label,
+  options,
+  defaultValue = "",
+  placeholder = "Search or choose…",
+  hint,
+  error,
+  emptyMessage = "No matching options",
+  isDisabled = false,
+  id,
+  class: className,
+} = Astro.props;
+
+const inputId = id ?? uid("pz-combo");
+const listId = `${inputId}-list`;
+const note = error ?? hint;
+const noteId = note ? `${inputId}-note` : undefined;
+const initialOption = options.find((opt) => opt.value === defaultValue);
+---
+
+<div class:list={["pz-combobox", className]} data-value={defaultValue || undefined}>
+  <label class="pz-label" for={inputId}>{label}</label>
+  <div class="pz-combobox__control">
+    <input
+      id={inputId}
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      disabled={isDisabled}
+      aria-expanded="false"
+      aria-controls={listId}
+      aria-autocomplete="list"
+      aria-invalid={error ? "true" : undefined}
+      aria-describedby={noteId}
+      placeholder={placeholder}
+      value={initialOption?.label ?? ""}
+      class="pz-combobox__input"
+    />
+    <button
+      type="button"
+      class="pz-combobox__clear"
+      aria-label="Clear selection"
+      tabindex="-1"
+      hidden={!initialOption}
+    >
+      ×
+    </button>
+    <span class="pz-combobox__chevron" aria-hidden="true" />
+  </div>
+  <ul id={listId} role="listbox" aria-label={label} class="pz-combobox__list" hidden>
+    {
+      options.map((opt, index) => (
+        <li
+          id={`${listId}-opt-${index}`}
+          role="option"
+          data-value={opt.value}
+          aria-selected={opt.value === defaultValue ? "true" : "false"}
+          aria-disabled={opt.isDisabled ? "true" : undefined}
+          class="pz-combobox__option"
+        >
+          <span class="pz-combobox__opt-main">
+            <span class="pz-combobox__opt-label">{opt.label}</span>
+            {opt.detail && <span class="pz-combobox__opt-detail">{opt.detail}</span>}
+          </span>
+        </li>
+      ))
+    }
+    <li class="pz-combobox__empty" role="presentation" hidden>{emptyMessage}</li>
+  </ul>
+  {note && <p id={noteId} class="pz-hint" data-error={error ? "" : undefined}>{note}</p>}
+</div>
+
+<script>
+  import "./behaviour/extensions";
+</script>

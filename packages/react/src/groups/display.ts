@@ -8,6 +8,7 @@ export { MediaCard } from "../MediaCard";
 export { StatCard } from "../StatCard";
 export { Tag } from "../Tag";
 export { Timeline } from "../Timeline";
+export { TreeView } from "../TreeView";
 
 export type { BarChartItem, BarChartProps } from "../BarChart";
 export type { CodeBlockProps } from "../CodeBlock";
@@ -19,3 +20,4 @@ export type { MediaCardProps } from "../MediaCard";
 export type { StatCardProps, StatChange, StatChangeDirection } from "../StatCard";
 export type { TagProps } from "../Tag";
 export type { TimelineItem, TimelineProps } from "../Timeline";
+export type { TreeNode, TreeViewProps } from "../TreeView";

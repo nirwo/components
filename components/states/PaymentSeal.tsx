@@ -48,13 +48,20 @@ export function PaymentSeal({ amount = 128.4 }: PaymentSealProps) {
           </div>
         ))}
       </dl>
-      <details className="mt-3 text-sm">
-        <summary className="cursor-pointer list-none text-xs font-medium underline-offset-2 hover:underline [&::-webkit-details-marker]:hidden">
-          View receipt lines
+      <details className="group mt-3 text-sm">
+        <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded text-xs font-medium underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17] [&::-webkit-details-marker]:hidden">
+          <span>View receipt lines</span>
+          <svg
+            viewBox="0 0 12 12"
+            className="h-3 w-3 transition-transform group-open:rotate-180"
+            aria-hidden="true"
+          >
+            <path d="M2.5 4.5 L6 8 L9.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </summary>
         <ul className={`mt-2 space-y-1 text-xs ${quiet}`}>
-          <li className="flex justify-between"><span>Lane seat</span><span>{money.format(120)}</span></li>
-          <li className="flex justify-between"><span>Linen pin</span><span>{money.format(8.4)}</span></li>
+          <li className="flex justify-between"><span>Lane seat</span><span className="tabular-nums">{money.format(120)}</span></li>
+          <li className="flex justify-between"><span>Linen pin</span><span className="tabular-nums">{money.format(8.4)}</span></li>
         </ul>
       </details>
     </section>

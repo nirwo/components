@@ -206,6 +206,11 @@
 .pz-pagination__page:active {
   scale: 0.94;
 }
+@media (prefers-reduced-motion: reduce) {
+  .pz-pagination__page:active {
+    scale: none;
+  }
+}
 
 /* Tooltip */
 .pz-tip {

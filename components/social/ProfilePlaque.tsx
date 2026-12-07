@@ -49,10 +49,10 @@ export function ProfilePlaque({
           type="button"
           aria-pressed={following}
           onClick={() => setFollowing((value) => !value)}
-          className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium ${
+          className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17] ${
             following
-              ? "bg-[#efeae0] text-[#1d1a16] dark:bg-[#2a2723] dark:text-[#f4efe6]"
-              : "bg-[#8d3e1e] text-white dark:bg-[#e7a36f] dark:text-[#1d1a16]"
+              ? "bg-[#efeae0] text-[#1d1a16] hover:bg-[#e5ded0] dark:bg-[#2a2723] dark:text-[#f4efe6] dark:hover:bg-[#35312c]"
+              : "bg-[#8d3e1e] text-white hover:bg-[#773318] dark:bg-[#e7a36f] dark:text-[#1d1a16] dark:hover:bg-[#efb587]"
           }`}
         >
           {following ? "Following" : "Follow"}

@@ -63,12 +63,12 @@ export function DayRing({ startHour = 9, endHour = 17, nowHour = 14 }: DayRingPr
           <circle cx={nx} cy={ny} r="6" className="fill-[#1d1a16] dark:fill-[#f4efe6]" />
         </svg>
         <div>
-          <p className="font-serif text-2xl leading-tight">
+          <p className="font-serif text-2xl tabular-nums leading-tight">
             {clock(start)}
             <span className={`mx-1 font-sans text-sm ${quiet}`}>to</span>
             {clock(end)}
           </p>
-          <p className={`mt-1 text-xs ${quiet}`}>Now {clock(nowHour % 24)}. The arc is the focus span.</p>
+          <p className={`mt-1 text-xs tabular-nums ${quiet}`}>Now {clock(nowHour % 24)}. The arc is the focus span.</p>
         </div>
       </div>
     </section>

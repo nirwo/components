@@ -67,6 +67,7 @@ export function SearchField({
           type="search"
           dir="auto"
           enterKeyHint="search"
+          aria-keyshortcuts={typeof shortcut === "string" ? shortcut : undefined}
           value={current}
           onChange={(event) => {
             onChange?.(event);

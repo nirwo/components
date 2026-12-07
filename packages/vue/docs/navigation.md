@@ -147,3 +147,12 @@ relative URL is dropped and logged.
 - v-model: none. Emits: none.
 - Slots: default, exactly one focusable element (button, link or a component rendering one). It receives
   `aria-describedby` for the tooltip, added after any value it already has. Extra nodes are ignored.
+
+
+## Sidebar
+
+Collapsible workspace navigation rail with grouped sections, active `aria-current="page"` highlight, badges, and `#header` / `#footer` slots.
+
+- **Props:** `sections: SidebarSection[]`, `collapsed?: boolean`, `defaultCollapsed?: boolean`, `isCollapsible?: boolean`, `label?: string`
+- **Emits:** `update:collapsed(collapsed: boolean)`, `select(item: SidebarItem)`
+- **Slots:** `header`, `footer`

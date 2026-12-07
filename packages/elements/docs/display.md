@@ -212,3 +212,10 @@ values that need markup; an empty item counts as missing. No events.
 | `copy-failed-label` / `copyFailedLabel` | string | `Could not copy. Select the text instead.` | Status when the browser refuses. |
 
 No events.
+
+
+## `<pz-treeview>`
+
+Hierarchical expandable tree with arrow-key navigation. Emits `pz:select` (`{ id }`).
+
+- **Attributes / properties:** `nodes` (JSON `TreeNode[]`), `selected-id`, `expanded-ids` (JSON `string[]`), `label`

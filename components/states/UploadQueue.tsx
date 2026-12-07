@@ -57,9 +57,16 @@ export function UploadQueue({ files = seed }: UploadQueueProps) {
           <li key={row.id}>
             <div className="flex items-baseline justify-between gap-2 text-sm">
               <span className="min-w-0 truncate font-medium">{row.name}</span>
-              <span className={`shrink-0 text-xs ${quiet}`}>{row.size}</span>
+              <span className={`shrink-0 text-xs tabular-nums ${quiet}`}>{row.size}</span>
             </div>
-            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#efeae0] dark:bg-[#2a2723]">
+            <div
+              role="progressbar"
+              aria-valuenow={row.pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={`${row.name} upload progress`}
+              className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#efeae0] dark:bg-[#2a2723]"
+            >
               <div
                 className={`h-full rounded-full transition-[width] duration-500 ${
                   row.state === "error" ? "bg-[#9d2c2c] dark:bg-[#f0b0aa]" : "bg-[#1f6a4e] dark:bg-[#8fd0b4]"
@@ -68,11 +75,15 @@ export function UploadQueue({ files = seed }: UploadQueueProps) {
               />
             </div>
             <div className="mt-1 flex items-center justify-between text-xs">
-              <span className={row.state === "error" ? "text-[#9d2c2c] dark:text-[#f0b0aa]" : quiet}>
+              <span className={`tabular-nums ${row.state === "error" ? "text-[#9d2c2c] dark:text-[#f0b0aa]" : quiet}`}>
                 {row.state === "done" ? "Filed" : row.state === "error" ? "The transfer stopped" : `${row.pct}%`}
               </span>
               {row.state === "error" ? (
-                <button type="button" onClick={() => retry(row.id)} className="font-medium underline-offset-2 hover:underline">
+                <button
+                  type="button"
+                  onClick={() => retry(row.id)}
+                  className="rounded px-1 font-medium underline-offset-2 transition hover:underline active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]"
+                >
                   Retry
                 </button>
               ) : null}

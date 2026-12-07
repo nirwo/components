@@ -1,0 +1,83 @@
+---
+export type KanbanTone = "neutral" | "primary" | "ok" | "warn" | "danger";
+
+export interface KanbanCard {
+  id: string;
+  title: string;
+  tag?: string;
+  tone?: KanbanTone;
+  assignee?: string;
+}
+
+export interface KanbanColumn {
+  id: string;
+  title: string;
+  cards: ReadonlyArray<KanbanCard>;
+}
+
+interface Props {
+  columns: ReadonlyArray<KanbanColumn>;
+  label?: string;
+  class?: string;
+}
+
+const { columns, label = "Task board", class: className } = Astro.props;
+---
+
+<section class:list={["pz-kanban", className]} aria-label={label}>
+  <p class="pz-sr" aria-live="polite" />
+  <div class="pz-kanban__cols">
+    {
+      columns.map((col, colIndex) => (
+        <div class="pz-kanban__col" data-id={col.id} aria-label={`${col.title}, ${col.cards.length} items`}>
+          <header class="pz-kanban__head">
+            <h4 class="pz-kanban__title">{col.title}</h4>
+            <span class="pz-kanban__count">{col.cards.length}</span>
+          </header>
+          <ul class="pz-kanban__list">
+            {col.cards.map((card) => (
+              <li class="pz-kanban__card" data-id={card.id}>
+                <div class="pz-kanban__card-top">
+                  {card.tag && (
+                    <span class="pz-kanban__tag" data-tone={card.tone ?? "neutral"}>
+                      {card.tag}
+                    </span>
+                  )}
+                  {card.assignee && <span class="pz-kanban__assignee">{card.assignee}</span>}
+                </div>
+                <p class="pz-kanban__card-title">{card.title}</p>
+                <div class="pz-kanban__actions">
+                  <button
+                    type="button"
+                    class="pz-kanban__move"
+                    data-move="left"
+                    disabled={colIndex === 0}
+                    aria-label={`Move ${card.title} left`}
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    class="pz-kanban__move"
+                    data-move="right"
+                    disabled={colIndex === columns.length - 1}
+                    aria-label={`Move ${card.title} right`}
+                  >
+                    →
+                  </button>
+                </div>
+              </li>
+            ))}
+            <li class="pz-kanban__empty" hidden={col.cards.length > 0}>
+              Nothing in {col.title.toLowerCase()}
+            </li>
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import "./behaviour/extensions";
+</script>

@@ -199,6 +199,13 @@
   border-radius: 50%;
   background: var(--pz-spark);
   box-shadow: var(--pz-shadow-sm);
+  transition: scale 0.15s var(--pz-ease-out), box-shadow 0.15s;
+}
+.pz-slider input:hover::-webkit-slider-thumb {
+  scale: 1.08;
+}
+.pz-slider input:active::-webkit-slider-thumb {
+  scale: 0.96;
 }
 .pz-slider input::-moz-range-thumb {
   box-sizing: border-box;
@@ -208,4 +215,11 @@
   border-radius: 50%;
   background: var(--pz-spark);
   box-shadow: var(--pz-shadow-sm);
+  transition: scale 0.15s var(--pz-ease-out), box-shadow 0.15s;
+}
+.pz-slider input:hover::-moz-range-thumb {
+  scale: 1.08;
+}
+.pz-slider input:active::-moz-range-thumb {
+  scale: 0.96;
 }

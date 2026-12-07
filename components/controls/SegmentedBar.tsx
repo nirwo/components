@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const options = [
   { id: "day", label: "Day" },
@@ -28,6 +28,7 @@ export type SegmentedBarProps = {
 
 /** One choice among day, week, month, and year. */
 export function SegmentedBar({ initial = "week" }: SegmentedBarProps) {
+  const radioRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [selected, setSelected] = useState<OptionId>(initial);
   const index = Math.max(0, options.findIndex((item) => item.id === selected));
 
@@ -43,17 +44,33 @@ export function SegmentedBar({ initial = "week" }: SegmentedBarProps) {
             left: `calc(4px + ${index} * (100% - 8px) / 4)`,
           }}
         />
-        {options.map((item) => {
+        {options.map((item, idx) => {
           const active = item.id === selected;
           return (
             <button
               key={item.id}
+              ref={(el) => {
+                radioRefs.current[idx] = el;
+              }}
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active ? 0 : -1}
               onClick={() => setSelected(item.id)}
-              className={`relative z-10 rounded-full px-2 py-1.5 text-xs font-medium ${
-                active ? "text-[#1d1a16] dark:text-[#f4efe6]" : quiet
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowRight" && event.key !== "ArrowDown" && event.key !== "ArrowLeft" && event.key !== "ArrowUp") {
+                  return;
+                }
+                event.preventDefault();
+                const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+                const next = (idx + delta + options.length) % options.length;
+                setSelected(options[next].id);
+                radioRefs.current[next]?.focus();
+              }}
+              className={`relative z-10 rounded-full px-2 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#efeae0] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#2a2723] ${
+                active
+                  ? "text-[#1d1a16] dark:text-[#f4efe6]"
+                  : `${quiet} hover:text-[#1d1a16] dark:hover:text-[#f4efe6]`
               }`}
             >
               {item.label}

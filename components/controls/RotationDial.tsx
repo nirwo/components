@@ -43,7 +43,7 @@ export function RotationDial({ initial = 32 }: RotationDialProps) {
         aria-valuenow={value}
         aria-label="Rotation"
         aria-describedby={helpId}
-        className="relative mx-auto mt-3 h-36 w-36 touch-none rounded-full"
+        className="relative mx-auto mt-3 h-36 w-36 cursor-grab touch-none rounded-full active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17]"
         onPointerDown={(event) => {
           event.currentTarget.setPointerCapture(event.pointerId);
           setValue(angleFromPointer(event.currentTarget, event.clientX, event.clientY));
@@ -68,7 +68,7 @@ export function RotationDial({ initial = 32 }: RotationDialProps) {
           }
         }}
       >
-        <svg viewBox="0 0 120 120" className="h-full w-full">
+        <svg viewBox="0 0 120 120" className="h-full w-full" aria-hidden="true">
           <circle cx="60" cy="60" r="48" fill="none" strokeWidth="8" className="stroke-[#efeae0] dark:stroke-[#2a2723]" />
           <line
             x1="60"

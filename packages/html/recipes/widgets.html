@@ -606,3 +606,51 @@ No events of its own; the PromptBox composer fires pz:send, detail { text }.
   </div>
 </div>
 <!-- /pz:ChatThread -->
+
+
+<!-- KanbanBoard: multi-column board with accessible move buttons. Emits pz:move with { cardId, fromColumnId, toColumnId }. -->
+<section class="pz-kanban" aria-label="Episode production board">
+  <p class="pz-sr" aria-live="polite"></p>
+  <div class="pz-kanban__cols">
+    <div class="pz-kanban__col" data-id="edit">
+      <header class="pz-kanban__head">
+        <h4 class="pz-kanban__title">In edit</h4>
+        <span class="pz-kanban__count">1</span>
+      </header>
+      <ul class="pz-kanban__list">
+        <li class="pz-kanban__card" data-id="ep-49">
+          <div class="pz-kanban__card-top">
+            <span class="pz-kanban__tag" data-tone="primary">Audio</span>
+            <span class="pz-kanban__assignee">Jonas</span>
+          </div>
+          <p class="pz-kanban__card-title">Level guest track for Ep 49</p>
+          <div class="pz-kanban__actions">
+            <button type="button" class="pz-kanban__move" data-move="left" aria-label="Move Level guest track for Ep 49 left">←</button>
+            <button type="button" class="pz-kanban__move" data-move="right" aria-label="Move Level guest track for Ep 49 right">→</button>
+          </div>
+        </li>
+        <li class="pz-kanban__empty" hidden>Nothing in in edit</li>
+      </ul>
+    </div>
+    <div class="pz-kanban__col" data-id="ready">
+      <header class="pz-kanban__head">
+        <h4 class="pz-kanban__title">Scheduled</h4>
+        <span class="pz-kanban__count">1</span>
+      </header>
+      <ul class="pz-kanban__list">
+        <li class="pz-kanban__card" data-id="ep-48">
+          <div class="pz-kanban__card-top">
+            <span class="pz-kanban__tag" data-tone="ok">Live</span>
+            <span class="pz-kanban__assignee">Amara</span>
+          </div>
+          <p class="pz-kanban__card-title">Publish Ep 48 to RSS</p>
+          <div class="pz-kanban__actions">
+            <button type="button" class="pz-kanban__move" data-move="left" aria-label="Move Publish Ep 48 to RSS left">←</button>
+            <button type="button" class="pz-kanban__move" data-move="right" aria-label="Move Publish Ep 48 to RSS right">→</button>
+          </div>
+        </li>
+        <li class="pz-kanban__empty" hidden>Nothing in scheduled</li>
+      </ul>
+    </div>
+  </div>
+</section>

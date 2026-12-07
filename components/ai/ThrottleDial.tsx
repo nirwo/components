@@ -57,7 +57,7 @@ export function ThrottleDial({
           <span className="text-lg">%</span>
         </p>
       </div>
-      <p className={`mt-2 text-center text-xs ${quiet}`}>
+      <p className={`mt-2 text-center text-xs tabular-nums ${quiet}`}>
         {number.format(Math.max(0, used))} of {number.format(safeLimit)} requests
         {hot ? " · near the window cap" : ""}
       </p>

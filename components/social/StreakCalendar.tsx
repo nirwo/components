@@ -36,6 +36,7 @@ export function StreakCalendar({
             <li key={`${label}-${index}`} className="text-center">
               <span className={`block text-[10px] uppercase ${quiet}`}>{label}</span>
               <span
+                role="img"
                 className={`mx-auto mt-1 flex h-7 w-7 items-center justify-center rounded-full text-[10px] ${
                   marked
                     ? "bg-[#1f6a4e] text-white dark:bg-[#8fd0b4] dark:text-[#10241c]"

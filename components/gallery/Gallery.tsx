@@ -94,7 +94,7 @@ export function Gallery() {
       </header>
 
       <div className="cs-toolbar">
-        <div ref={chipsRef} role="toolbar" aria-label="Categories" className="cs-chips">
+        <div ref={chipsRef} role="group" aria-label="Categories" className="cs-chips">
           <Chip isPressed={category === "all"} count={catalog.length} onClick={() => selectCategory("all")}>
             All
           </Chip>
@@ -122,7 +122,7 @@ export function Gallery() {
       </div>
 
       <p className="pz-sr" aria-live="polite">
-        Showing {visible.length} instruments
+        Showing {visible.length} {visible.length === 1 ? "instrument" : "instruments"}
       </p>
 
       {visible.length === 0 ? (

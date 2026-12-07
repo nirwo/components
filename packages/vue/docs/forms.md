@@ -212,3 +212,18 @@ Types are exported from `src/types/forms.ts`: `SelectOption`, `RadioCardOption`,
 
 - `v-model`: `string`. A bound value always wins: user input only emits `update:modelValue`, and what shows changes only when the parent changes the value.
 - Differs from React: React passes native `value` / `onChange`; here it is `v-model` + `defaultValue`.
+
+
+## Combobox
+
+Searchable autocomplete select with live filtering, clear button, and keyboard navigation (`ArrowUp`/`ArrowDown`/`Home`/`End`/`Enter`/`Escape`).
+
+- **Props:** `label: string`, `options: ComboboxOption[]`, `modelValue?: string`, `defaultValue?: string`, `placeholder?: string`, `hint?: string`, `error?: string`, `emptyMessage?: string`, `isDisabled?: boolean`
+- **Emits:** `update:modelValue(value: string)`
+
+## DatePicker
+
+Calendar date picker with month stepping, `PageUp`/`PageDown`/`Escape` navigation, `min`/`max` bounds, and Today/Clear actions.
+
+- **Props:** `label: string`, `modelValue?: string` (`YYYY-MM-DD`), `defaultValue?: string`, `min?: string`, `max?: string`, `placeholder?: string`, `hint?: string`, `error?: string`, `isDisabled?: boolean`
+- **Emits:** `update:modelValue(value: string)`

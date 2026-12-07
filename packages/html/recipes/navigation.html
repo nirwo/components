@@ -192,3 +192,38 @@ on leave, blur or Escape. No events.
 <span class="pz-tip"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" aria-describedby="tip-scheduled">Scheduled</button><span id="tip-scheduled" role="tooltip" class="pz-tip__bubble" data-side="top" dir="auto">Listeners can hear this episode from Thursday 07:00.</span></span>
 <span class="pz-tip"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" aria-describedby="tip-share">Share preview</button><span id="tip-share" role="tooltip" class="pz-tip__bubble" data-side="bottom" dir="auto">Copies a private link that works for 7 days.</span></span>
 <!-- /pz:Tooltip -->
+
+
+<!-- Sidebar: collapsible workspace navigation. Collapse button toggles data-collapsed and emits pz:collapse. -->
+<aside class="pz-sidebar">
+  <div class="pz-sidebar__head">
+    <div class="pz-sidebar__brand">Tideline Studio</div>
+    <button type="button" class="pz-sidebar__toggle" aria-expanded="true" aria-label="Collapse sidebar">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+  <nav class="pz-sidebar__nav" aria-label="Workspace navigation">
+    <div class="pz-sidebar__section">
+      <p class="pz-sidebar__label">Studio</p>
+      <ul class="pz-sidebar__list">
+        <li>
+          <a href="#episodes" class="pz-sidebar__item" aria-current="page">
+            <span class="pz-sidebar__dot" aria-hidden="true"></span>
+            <span class="pz-sidebar__text">Episodes</span>
+            <span class="pz-sidebar__badge">48</span>
+          </a>
+        </li>
+        <li>
+          <a href="#guests" class="pz-sidebar__item">
+            <span class="pz-sidebar__dot" aria-hidden="true"></span>
+            <span class="pz-sidebar__text">Guests</span>
+            <span class="pz-sidebar__badge">12</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="pz-sidebar__foot">Studio plan · 4 seats</div>
+</aside>

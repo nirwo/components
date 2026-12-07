@@ -1,6 +1,7 @@
 // Registers every <pz-*> element. Import a single group file instead to load less.
 import "./core.js";
 import "./display.js";
+import "./extensions.js";
 import "./forms.js";
 import "./monitoring.js";
 import "./motion-entrance.js";

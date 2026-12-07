@@ -196,3 +196,10 @@ Static. Includes a per-week table for screen readers.
 - Events: none of its own. A `PromptBox` in the slot fires `pz:send`, detail `{ text }`.
 - Runtime: `appendChatMessage(widget, { role, text, time })`, `setChatWriting(widget, text | null)`.
 - Differs from React: new messages and the writing state after load go through those functions.
+
+
+## KanbanBoard
+
+Multi-column task board with accessible left/right card movement. Emits `pz:move` (`{ cardId, fromColumnId, toColumnId }`).
+
+- **Props:** `columns: KanbanColumn[]`, `label?: string`

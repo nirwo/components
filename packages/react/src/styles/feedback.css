@@ -55,9 +55,14 @@
     scale: 0.94;
   }
 }
+.pz-dialog:modal {
+  overscroll-behavior: contain;
+}
 .pz-dialog::backdrop {
-  background: oklch(18% 0.05 265 / 0.55);
+  background: oklch(18% 0.05 var(--pz-hue) / 0.55);
   backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .pz-dialog__title {
   margin: 0;

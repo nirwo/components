@@ -24,7 +24,7 @@ export function PromoBanner({
     <section className={shell} aria-label="Promo banner">
       <div className="flex items-center justify-between gap-3">
         <p className={`text-[11px] uppercase tracking-[0.16em] ${quiet}`}>{eyebrow}</p>
-        <p className="rounded-full bg-[#b5522a] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white dark:bg-[#e7a36f] dark:text-[#1d1a16]">
+        <p className="rounded-full bg-[#8d3e1e] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white dark:bg-[#e7a36f] dark:text-[#1d1a16]">
           New
         </p>
       </div>
@@ -34,7 +34,7 @@ export function PromoBanner({
         type="button"
         aria-pressed={claimed}
         onClick={() => setClaimed((value) => !value)}
-        className="mt-4 rounded-full bg-[#8d3e1e] px-4 py-2 text-sm font-medium text-white dark:bg-[#e7a36f] dark:text-[#1d1a16]"
+        className="mt-4 rounded-full bg-[#8d3e1e] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#773318] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8d3e1e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#f8efe8] dark:bg-[#e7a36f] dark:text-[#1d1a16] dark:hover:bg-[#efb587] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#2a211b]"
       >
         {claimed ? "Seat held" : "Claim a seat"}
       </button>

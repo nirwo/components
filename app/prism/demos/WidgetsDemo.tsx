@@ -5,6 +5,7 @@ import {
   Button,
   GoalRings,
   Heatmap,
+  KanbanBoard,
   Leaderboard,
   PlanUsage,
   RevenueCard,
@@ -20,6 +21,31 @@ import "./widgets.css";
 const thousands = new Intl.NumberFormat("en-US");
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const count = (value: number) => thousands.format(value);
+
+const PRODUCTION_BOARD = [
+  {
+    id: "edit",
+    title: "In edit",
+    cards: [
+      { id: "ep-49", title: "Level guest track for Ep 49", tag: "Audio", tone: "primary" as const, assignee: "Jonas" },
+      { id: "ep-50", title: "Trim silence & chapter marks", tag: "Notes", tone: "neutral" as const, assignee: "Nadia" },
+    ],
+  },
+  {
+    id: "review",
+    title: "In review",
+    cards: [
+      { id: "ep-48", title: "Approve sponsor read for Ep 48", tag: "Urgent", tone: "warn" as const, assignee: "Amara" },
+    ],
+  },
+  {
+    id: "ready",
+    title: "Scheduled",
+    cards: [
+      { id: "ep-47", title: "Publish Ep 47 to RSS & web", tag: "Live", tone: "ok" as const, assignee: "Amara" },
+    ],
+  },
+];
 
 /** Showcase blocks for the widgets group, filled with Tideline studio data. */
 export function WidgetsDemo() {
@@ -78,6 +104,10 @@ export function WidgetsDemo() {
 
       <DemoBlock title="Heatmap" note="One square per day, weeks as columns. Hover a square for its figure.">
         <Heatmap title="Daily listens" days={DAILY_LISTENS} unit="listens" format={count} locale="en-GB" headingLevel={4} />
+      </DemoBlock>
+
+      <DemoBlock title="KanbanBoard" note="Move cards across columns with the arrow buttons. Screen readers announce each move." isWide>
+        <KanbanBoard label="Episode production board" columns={PRODUCTION_BOARD} />
       </DemoBlock>
 
       <DemoBlock title="ChatThread" note="Your messages sit on the right, the assistant's on the left. Send one to see the writing state." isWide>

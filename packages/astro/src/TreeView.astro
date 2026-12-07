@@ -1,0 +1,82 @@
+---
+export interface TreeNode {
+  id: string;
+  label: string;
+  meta?: string;
+  children?: ReadonlyArray<TreeNode>;
+}
+
+interface Props {
+  nodes: ReadonlyArray<TreeNode>;
+  defaultSelectedId?: string;
+  defaultExpandedIds?: ReadonlyArray<string>;
+  label?: string;
+  class?: string;
+}
+
+const {
+  nodes,
+  defaultSelectedId,
+  defaultExpandedIds = [],
+  label = "Tree",
+  class: className,
+} = Astro.props;
+
+const expandedSet = new Set(defaultExpandedIds);
+const selectedId = defaultSelectedId ?? nodes[0]?.id ?? "";
+
+interface FlatNode {
+  node: TreeNode;
+  depth: number;
+  hasChildren: boolean;
+  isExpanded: boolean;
+}
+
+function flatten(list: ReadonlyArray<TreeNode>, depth = 1): FlatNode[] {
+  const out: FlatNode[] = [];
+  for (const node of list) {
+    const hasChildren = Boolean(node.children && node.children.length > 0);
+    const isExpanded = hasChildren && expandedSet.has(node.id);
+    out.push({ node, depth, hasChildren, isExpanded });
+    if (node.children) out.push(...flatten(node.children, depth + 1));
+  }
+  return out;
+}
+
+const flat = flatten(nodes);
+---
+
+<div class:list={["pz-tree", className]} role="tree" aria-label={label}>
+  {
+    flat.map((entry) => {
+      const isSelected = entry.node.id === selectedId;
+      return (
+        <button
+          type="button"
+          role="treeitem"
+          data-id={entry.node.id}
+          aria-level={entry.depth}
+          aria-selected={isSelected ? "true" : "false"}
+          aria-expanded={entry.hasChildren ? String(entry.isExpanded) : undefined}
+          tabindex={isSelected ? 0 : -1}
+          class="pz-tree__item"
+          style={`padding-inline-start: ${(entry.depth - 1) * 20 + 10}px`}
+        >
+          <span class="pz-tree__caret" data-open={entry.isExpanded ? "" : undefined} aria-hidden="true">
+            {entry.hasChildren && (
+              <svg viewBox="0 0 12 12" width="12" height="12">
+                <path d="M4 2.5L8 6l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            )}
+          </span>
+          <span class="pz-tree__label">{entry.node.label}</span>
+          {entry.node.meta && <span class="pz-tree__meta">{entry.node.meta}</span>}
+        </button>
+      );
+    })
+  }
+</div>
+
+<script>
+  import "./behaviour/extensions";
+</script>

@@ -148,3 +148,10 @@ it already has. When the child is another custom element, the first focusable el
 is described once it has rendered.
 Events: none.
 Differs from React: without `content` the control is still rendered, with no tooltip.
+
+
+## `<pz-sidebar>`
+
+Collapsible workspace navigation rail. Emits `pz:collapse` (`{ collapsed }`).
+
+- **Attributes / properties:** `sections` (JSON `SidebarSection[]`), `header`, `footer`, `label`, `collapsed` (boolean), `collapsible` (boolean, default `true`)

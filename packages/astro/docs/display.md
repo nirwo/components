@@ -202,3 +202,10 @@ Static. Differs from React: values are text, not nodes.
 | `class` | `string` | | Added to the root. |
 
 No events and no runtime function. The status clears after two seconds. Same props as React.
+
+
+## TreeView
+
+Expandable hierarchical tree with full arrow-key navigation. Emits `pz:select` (`{ id }`).
+
+- **Props:** `nodes: TreeNode[]`, `defaultSelectedId?: string`, `defaultExpandedIds?: string[]`, `label?: string`

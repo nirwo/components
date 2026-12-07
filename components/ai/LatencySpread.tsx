@@ -66,7 +66,7 @@ export function LatencySpread({
           />
         ))}
       </div>
-      <p className={`mt-3 text-xs ${quiet}`}>Dashed mark is the {target} ms p95 promise. Scale ends at {safeScale} ms.</p>
+      <p className={`mt-3 text-xs tabular-nums ${quiet}`}>Dashed mark is the {target} ms p95 promise. Scale ends at {safeScale} ms.</p>
     </section>
   );
 }

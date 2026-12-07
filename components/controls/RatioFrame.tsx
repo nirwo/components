@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const ratios = [
   { id: "square", label: "1:1", value: "1 / 1", wide: true },
@@ -21,6 +21,7 @@ export type RatioFrameProps = {
 
 /** Pick a frame and watch the stage reshape. */
 export function RatioFrame({ initial = "landscape" }: RatioFrameProps) {
+  const radioRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const [current, setCurrent] = useState<RatioId>(initial);
   const ratio = ratios.find((item) => item.id === current) ?? ratios[2];
 
@@ -43,19 +44,33 @@ export function RatioFrame({ initial = "landscape" }: RatioFrameProps) {
         </div>
       </div>
       <div role="radiogroup" aria-label="Aspect ratio" className="mt-3 grid grid-cols-4 gap-1.5">
-        {ratios.map((item) => {
+        {ratios.map((item, index) => {
           const active = item.id === current;
           return (
             <button
               key={item.id}
+              ref={(el) => {
+                radioRefs.current[index] = el;
+              }}
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active ? 0 : -1}
               onClick={() => setCurrent(item.id)}
-              className={`rounded-full px-2 py-1.5 text-xs font-medium ${
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowRight" && event.key !== "ArrowDown" && event.key !== "ArrowLeft" && event.key !== "ArrowUp") {
+                  return;
+                }
+                event.preventDefault();
+                const delta = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1;
+                const next = (index + delta + ratios.length) % ratios.length;
+                setCurrent(ratios[next].id);
+                radioRefs.current[next]?.focus();
+              }}
+              className={`rounded-full px-2 py-1.5 text-xs font-medium transition active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b5522a] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffcf6] dark:focus-visible:ring-[#e7a36f] dark:focus-visible:ring-offset-[#1d1b17] ${
                 active
                   ? "bg-[#1d1a16] text-[#f4efe6] dark:bg-[#f4efe6] dark:text-[#1d1a16]"
-                  : "bg-[#efeae0] dark:bg-[#2a2723]"
+                  : "bg-[#efeae0] hover:bg-[#e5ded0] dark:bg-[#2a2723] dark:hover:bg-[#35312c]"
               }`}
             >
               {item.label}

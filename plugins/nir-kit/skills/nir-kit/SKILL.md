@@ -1,6 +1,6 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (104 components - hero, pricing, nav, footer, forms, tables, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Material UI 9, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (109 components - hero, pricing, nav, sidebar, footer, forms, combobox, date picker, tables, tree views, kanban boards, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Material UI 9, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
@@ -192,11 +192,11 @@ Read the API file for a group before using its components. Props are specific (f
 | Group | Components | API reference |
 | --- | --- | --- |
 | Core | PrismScope, Surface, SpotlightSurface, Button, Badge, Field, Switch, Checkbox, Segmented, Slider, Meter, Dialog, Dock, PromptBox, CommandPalette, OrbitTimeline, Marquee, Bento, BentoCell, AvatarStack, Spinner, Sparkline | `references/api-core.md` |
-| Navigation | SiteNav, Tabs, Accordion, Breadcrumbs, Pagination, Stepper, Menu, Tooltip | `references/api-navigation.md` |
-| Forms | Select, Textarea, RadioCards, NumberStepper, OtpInput, TagInput, Rating, FileDrop, SearchField, PasswordField | `references/api-forms.md` |
+| Navigation | SiteNav, Sidebar, Tabs, Accordion, Breadcrumbs, Pagination, Stepper, Menu, Tooltip | `references/api-navigation.md` |
+| Forms | Select, Combobox, DatePicker, Textarea, RadioCards, NumberStepper, OtpInput, TagInput, Rating, FileDrop, SearchField, PasswordField | `references/api-forms.md` |
 | Overlays and feedback | ToastProvider, useToast, Alert, Banner, Drawer, Popover, Skeleton, ProgressRing, EmptyState, Kbd, CopyButton | `references/api-overlays.md` |
-| Data display | DataTable, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
-| Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, ChatThread | `references/api-widgets.md` |
+| Data display | DataTable, TreeView, BarChart, DonutChart, StatCard, MediaCard, CompareSlider, Timeline, Tag, KeyValueList, CodeBlock | `references/api-display.md` |
+| Dashboard widgets | UptimeBars, LiveCounter, PlanUsage, NotificationStack, Leaderboard, RevenueCard, ActivityFeed, GoalRings, Heatmap, KanbanBoard, ChatThread | `references/api-widgets.md` |
 | System monitoring | StatusHeadline, HealthTile, TimeSeries, MetricGauge, ResourceMeters, ServiceMap, IncidentTimeline, AlertFeed, StatusGlyph | `references/api-monitoring.md` |
 | Website sections | Hero, FeatureGrid, PricingTable, TestimonialWall, FaqSection, CtaBand, SiteFooter, StatBand, LogoRow, NewsletterForm, ComparisonTable | `references/api-sections.md` |
 | Motion | Reveal, SplitText, Odometer, RotatingWords, AnimatedList, Aurora, BeamBorder, Magnetic, TiltCard, FlipCard, ConfettiBurst, ScrollProgress, StickyStory, Carousel, Parallax, ParallaxLayer | `references/api-motion.md` |
@@ -216,9 +216,9 @@ out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `Bento
   the product has a single price, say so to the user and build the plans from `Surface`, `Badge`
   and `Button` instead of hiding the switch with CSS.
 - **Pricing page:** PricingTable, ComparisonTable, FaqSection.
-- **Dashboard:** `Bento` for the layout, then StatCard, RevenueCard, BarChart, DonutChart,
-  DataTable, ActivityFeed, plus widgets as the product needs.
-- **Settings or sign-up form:** Field, PasswordField, Select, RadioCards, Switch, Checkbox,
+- **Dashboard or SaaS app:** `Sidebar` for workspace navigation, `Bento` for the layout, then StatCard, RevenueCard, BarChart, DonutChart,
+  DataTable, TreeView, KanbanBoard, ActivityFeed, plus widgets as the product needs.
+- **Settings or sign-up form:** Field, PasswordField, Select, Combobox, DatePicker, RadioCards, Switch, Checkbox,
   Textarea, with `Stepper` for a multi-step flow and `OtpInput` for verification.
 - **Empty, loading and result states:** EmptyState, Skeleton, Spinner, Alert, toasts.
 
@@ -263,6 +263,8 @@ anything a user must read to complete a task.
   toast confirms something the user just did.
 - `Dialog` interrupts for a decision; `Drawer` holds a task while the page stays visible;
   `Popover` is a small non-modal panel; `Menu` is a list of actions.
+- `SiteNav` is a top header for marketing sites; `Sidebar` is a collapsible left rail for dashboards and app shells.
+- `Select` uses the native menu for short/medium lists; `Combobox` adds live search and detail lines for longer lists.
 - `Segmented` picks among two to five short options; `Tabs` switches panels of content;
   `RadioCards` is for options that each need a sentence; `Select` is for longer lists.
 - `Switch` applies immediately; `Checkbox` is submitted with a form.

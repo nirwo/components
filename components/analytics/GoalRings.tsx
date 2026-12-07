@@ -22,7 +22,15 @@ export function GoalRings({ items = goals }: GoalRingsProps) {
     <section className={shell} aria-label="Goal rings">
       <h3 className="text-sm font-medium tracking-tight">Goal rings</h3>
       <div className="mt-3 flex items-center gap-4">
-        <svg viewBox="0 0 140 140" className="h-32 w-32 shrink-0" role="img" aria-label="Nested goal progress">
+        <svg
+          viewBox="0 0 140 140"
+          className="h-32 w-32 shrink-0"
+          role="img"
+          aria-label={`Nested goal progress: ${items
+            .slice(0, 3)
+            .map((goal) => `${goal.name} ${goal.value}%`)
+            .join(", ")}`}
+        >
           {items.slice(0, 3).map((goal, index) => {
             const radius = radii[index] ?? 24;
             const length = 2 * Math.PI * radius;

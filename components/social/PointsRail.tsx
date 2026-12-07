@@ -51,7 +51,7 @@ export function PointsRail({
           <span key={mark}>{number.format(mark)}</span>
         ))}
       </div>
-      <p className={`mt-2 text-xs ${quiet}`}>
+      <p className={`mt-2 text-xs tabular-nums ${quiet}`}>
         {left === 0 ? `${reward} is unlocked.` : `${number.format(left)} points to the ${reward}.`}
       </p>
     </section>

@@ -151,3 +151,11 @@ Every `href` must be http, https, mailto, tel or relative; anything else stops t
 - Slot: default, one focusable control.
 - Events: none. Runtime functions: none.
 - The behaviour adds `aria-describedby` to the control when the page's script runs.
+
+
+## Sidebar
+
+Collapsible workspace navigation rail. Emits `pz:collapse` (`{ collapsed }`) when toggled.
+
+- **Props:** `sections: SidebarSection[]`, `defaultCollapsed?: boolean`, `isCollapsible?: boolean`, `label?: string`
+- **Slots:** `header`, `footer`

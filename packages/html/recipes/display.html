@@ -400,3 +400,25 @@ No events.
   <pre class="pz-code__pre" role="region" aria-label="Code" tabindex="0" dir="ltr"><code class="pz-code__code">https://tideline.example/shows/the-long-edit/feed.xml</code></pre>
 </div>
 <!-- /pz:CodeBlock -->
+
+
+<!-- TreeView: expandable hierarchical tree. Arrow keys navigate; emits pz:select with { id }. -->
+<div class="pz-tree" role="tree" aria-label="Studio files">
+  <button type="button" role="treeitem" data-id="season-3" aria-level="1" aria-expanded="true" aria-selected="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 10px">
+    <span class="pz-tree__caret" data-open aria-hidden="true">
+      <svg viewBox="0 0 12 12" width="12" height="12"><path d="M4 2.5L8 6l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+    <span class="pz-tree__label">Season 3</span>
+    <span class="pz-tree__meta">2 files</span>
+  </button>
+  <button type="button" role="treeitem" data-id="master-48" aria-level="2" aria-selected="true" tabindex="0" class="pz-tree__item" style="padding-inline-start: 30px">
+    <span class="pz-tree__caret" aria-hidden="true"></span>
+    <span class="pz-tree__label">master-48.mp3</span>
+    <span class="pz-tree__meta">58 MB</span>
+  </button>
+  <button type="button" role="treeitem" data-id="notes-48" aria-level="2" aria-selected="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 30px">
+    <span class="pz-tree__caret" aria-hidden="true"></span>
+    <span class="pz-tree__label">show-notes.md</span>
+    <span class="pz-tree__meta">4 KB</span>
+  </button>
+</div>

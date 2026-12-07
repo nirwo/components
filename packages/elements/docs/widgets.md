@@ -239,3 +239,10 @@ Children: `slot="composer"` (React's `composer`): a PromptBox recipe block as ab
 `<pz-prompt-box>`. Events: none of its own; the composer fires `pz:send`, detail `{ text }`.
 Assigning `messages` with new messages after the current ones appends them in place
 (`appendChatMessage`), so only those are read out; any other new list re-renders the log.
+
+
+## `<pz-kanban>`
+
+Multi-column task board with accessible left/right move controls. Emits `pz:move` (`{ cardId, fromColumnId, toColumnId }`).
+
+- **Attributes / properties:** `columns` (JSON `KanbanColumn[]`), `label`

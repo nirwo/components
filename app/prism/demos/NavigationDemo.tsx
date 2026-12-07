@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { Accordion, Breadcrumbs, Button, Menu, Pagination, SiteNav, Stepper, Tabs, Tooltip } from "@prism/react";
+import { Accordion, Breadcrumbs, Button, Menu, Pagination, Sidebar, SiteNav, Stepper, Tabs, Tooltip } from "@prism/react";
 
 import { DemoBlock } from "./DemoBlock";
 import "./navigation.css";
@@ -129,6 +129,28 @@ function MenuExample() {
   );
 }
 
+function SidebarExample() {
+  const [active, setActive] = useState("episodes");
+  const sections = [
+    {
+      label: "Studio",
+      items: [
+        { id: "episodes", label: "Episodes", badge: 48, isCurrent: active === "episodes", onSelect: () => setActive("episodes") },
+        { id: "guests", label: "Guests", badge: 12, isCurrent: active === "guests", onSelect: () => setActive("guests") },
+        { id: "analytics", label: "Listeners", isCurrent: active === "analytics", onSelect: () => setActive("analytics") },
+      ],
+    },
+    {
+      label: "Settings",
+      items: [
+        { id: "feed", label: "RSS feed", isCurrent: active === "feed", onSelect: () => setActive("feed") },
+        { id: "billing", label: "Plan & seats", isCurrent: active === "billing", onSelect: () => setActive("billing") },
+      ],
+    },
+  ];
+  return <Sidebar header="Tideline Studio" sections={sections} footer={<span className="pzd-nav-note">Studio plan · 4 seats</span>} />;
+}
+
 /** Showcase blocks for the navigation group. */
 export function NavigationDemo() {
   return (
@@ -168,6 +190,10 @@ export function NavigationDemo() {
 
       <DemoBlock title="Menu" note="A short list of actions behind one button.">
         <MenuExample />
+      </DemoBlock>
+
+      <DemoBlock title="Sidebar" note="Collapsible app rail with grouped sections, counts, and a footer slot.">
+        <SidebarExample />
       </DemoBlock>
 
       <DemoBlock title="Tooltip" note="A short description on hover or keyboard focus. Escape hides it.">
