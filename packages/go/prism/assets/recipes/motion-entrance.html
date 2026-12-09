@@ -1,0 +1,83 @@
+<!-- pz:Reveal
+Content that enters as it scrolls into view; without script or with reduced motion it is simply
+there. Use any element (ul, section, li...) and put anything inside. data-variant is rise, fade,
+blur or scale. Add data-stagger="" to bring in each direct child in turn instead of the wrapper
+(children must be elements, not bare text). Optional: data-pz-stagger="90" (gap between children,
+ms), data-pz-delay="120" (wait before a timed entrance, ms; ignored where the entrance is linked
+to scroll), data-pz-once="false" (leave again when scrolled out). Where the browser has
+scroll-linked animations CSS does the work and JS only sets data-reveal="done" once the element has
+passed mid-viewport; elsewhere JS sets data-reveal="waiting" on off-screen content and "in" when
+it shows. Never write data-reveal yourself. Once the element is taken off the page JS stops
+watching it and it keeps the state it had. No events, no functions.
+-->
+<ul class="pz-reveal" data-variant="rise" data-stagger="">
+  <li><div class="pz-surface" data-tone="raised"><span class="pz-badge" data-tone="primary">Cleanup</span> <strong>Silence, found for you</strong> <span>Dead air, false starts and long breaths are marked the moment a recording lands.</span></div></li>
+  <li><div class="pz-surface" data-tone="raised"><span class="pz-badge" data-tone="primary">Mastering</span> <strong>One loudness for every voice</strong> <span>Each speaker is levelled to the same target, so nobody reaches for the volume.</span></div></li>
+  <li><div class="pz-surface" data-tone="raised"><span class="pz-badge" data-tone="primary">Publishing</span> <strong>Out to every app at once</strong> <span>Chapters, transcript and artwork go to the feed in a single export.</span></div></li>
+</ul>
+<!-- /pz:Reveal -->
+
+<!-- pz:SplitText
+A headline whose words, characters or lines land one after another. Use the heading level that
+fits the page. The .pz-sr copy is what assistive tech reads; the pieces are aria-hidden and must
+spell the same text. data-by is word, char or line. Each piece carries its place as --pz-i: per
+word for word, per character for char (words are then <span class="pz-split__word"> wrapping one
+<span class="pz-split__piece" style="--pz-i:N"> per character); for line leave --pz-i off, JS
+measures the lines. Short form: write <h2 class="pz-split" data-pz-by="word">Plain headline</h2>
+and JS builds this markup (without script the plain headline shows). Optional: data-pz-stagger="40"
+(ms between pieces), data-pz-delay="200" (ms before the first), data-pz-once="false" (play again
+each time it scrolls back in). JS sets data-state="waiting" then "in" on headlines that start
+below the fold. No events. splitText(element, { by, text, stagger, delay }) builds or rebuilds
+the markup from code, which also plays it again.
+-->
+<h2 class="pz-split" data-by="word"><span class="pz-sr">Cut the silence. Keep the conversation.</span><span class="pz-split__visual" aria-hidden="true"><span class="pz-split__word pz-split__piece" style="--pz-i:0">Cut</span> <span class="pz-split__word pz-split__piece" style="--pz-i:1">the</span> <span class="pz-split__word pz-split__piece" style="--pz-i:2">silence.</span> <span class="pz-split__word pz-split__piece" style="--pz-i:3">Keep</span> <span class="pz-split__word pz-split__piece" style="--pz-i:4">the</span> <span class="pz-split__word pz-split__piece" style="--pz-i:5">conversation.</span></span></h2>
+<!-- /pz:SplitText -->
+
+<!-- pz:Odometer
+A number whose digits roll to their new value. data-pz-value is the number (required). Optional:
+data-pz-format (Intl.NumberFormat options as JSON, e.g. '{"style":"currency","currency":"USD"}'),
+data-pz-locale (default en-US), data-pz-announce="polite" to have screen readers announce each new
+value. Short form: write <span class="pz-odometer" data-pz-value="12847">12,847</span> and JS
+builds the wheels; the full markup below is what it builds, for server rendering: .pz-sr holds the
+formatted value, each digit is a .pz-odometer__digit whose wheel has --pz-odo-turn (the digit) and
+--pz-odo-place (0 for units and fraction digits, 1 for tens...), and anything else is a
+.pz-odometer__symbol. JS rebuilds the columns from data-pz-value on init. No events. To change the
+number: setOdometerValue(element, value).
+-->
+<span class="pz-odometer" data-pz-value="12847" data-pz-announce="polite"><span class="pz-sr" aria-live="polite" aria-atomic="true">12,847</span><span class="pz-odometer__visual" aria-hidden="true"><span class="pz-odometer__digit"><span class="pz-odometer__rest">1</span><span class="pz-odometer__window"><span class="pz-odometer__wheel" style="--pz-odo-turn:1;--pz-odo-place:4"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span><span class="pz-odometer__digit"><span class="pz-odometer__rest">2</span><span class="pz-odometer__window"><span class="pz-odometer__wheel" style="--pz-odo-turn:2;--pz-odo-place:3"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span><span class="pz-odometer__symbol">,</span><span class="pz-odometer__digit"><span class="pz-odometer__rest">8</span><span class="pz-odometer__window"><span class="pz-odometer__wheel" style="--pz-odo-turn:8;--pz-odo-place:2"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span><span class="pz-odometer__digit"><span class="pz-odometer__rest">4</span><span class="pz-odometer__window"><span class="pz-odometer__wheel" style="--pz-odo-turn:4;--pz-odo-place:1"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span><span class="pz-odometer__digit"><span class="pz-odometer__rest">7</span><span class="pz-odometer__window"><span class="pz-odometer__wheel" style="--pz-odo-turn:7;--pz-odo-place:0"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span></span></span></span></span></span>
+<!-- /pz:Odometer -->
+
+<!-- pz:RotatingWords
+One slot in a sentence that cycles through phrases. Put it inline in your sentence. Change the
+phrases (one .pz-rotator__word each, the first with data-state="current", the last with
+data-state="prev", the rest "idle") and the .pz-sr text, which is what assistive tech reads in
+place of the slot. Optional, on .pz-rotator: data-pz-interval="2600" (ms each phrase stays),
+data-pz-paused (start paused), data-pz-pause-label, data-pz-play-label, data-pz-next-label (the
+button's name while rotating, while paused, and under reduced motion). Pressing the slot pauses or
+resumes; it also holds still while hovered, focused from the keyboard, off-screen or in a hidden
+tab. Under reduced motion it never moves by itself and a press shows the next phrase. Fires
+pz:pausedchange on .pz-rotator with detail { isPaused } when the visitor presses it.
+setRotatorPaused(element, isPaused) pauses or resumes from code. Phrases can be added or removed
+later, and a rotator taken off the page and put back carries on.
+-->
+<p>Edit your podcast in <span class="pz-rotator"><span class="pz-sr">minutes, in one take, in your browser</span><button type="button" class="pz-rotator__slot" aria-label="Pause rotating text"><span class="pz-rotator__word" data-state="current" aria-hidden="true">minutes</span><span class="pz-rotator__word" data-state="idle" aria-hidden="true">one take</span><span class="pz-rotator__word" data-state="prev" aria-hidden="true">your browser</span></button></span></p>
+<!-- /pz:RotatingWords -->
+
+<!-- pz:AnimatedList
+A list whose items glide to their new places when it changes. Use ol when the order carries
+meaning, ul otherwise; change aria-label and put anything inside each item. Every item needs a
+unique data-key. Keep tabindex="-1": the list takes focus when its last item is removed. There is
+nothing to animate until you change it from code: animateListChange(list, mutate) measures the
+items, runs your mutate() (add, remove or reorder the li elements with ordinary DOM calls) and
+plays the motion. Shortcuts: insertListItem(list, item, before), removeListItem(list, item),
+reorderListItems(list, keys). A removed item stays for 200ms with data-leaving, aria-hidden and
+inert, then goes; focus inside it moves to the next item. An item your mutate() moves into another
+element is not removed: it stays where you put it. No events.
+-->
+<ol class="pz-alist" aria-label="Publishing queue" tabindex="-1">
+  <li class="pz-alist__item" data-key="ep48"><div class="pz-surface" data-tone="raised"><span><strong>The Night Ferry</strong> <span>with Ines Okafor · 42 min</span></span></div></li>
+  <li class="pz-alist__item" data-key="ep49"><div class="pz-surface" data-tone="raised"><span><strong>Salt and Static</strong> <span>with Tomas Reyes · 31 min</span></span></div></li>
+  <li class="pz-alist__item" data-key="ep50"><div class="pz-surface" data-tone="raised"><span><strong>A Room With No Echo</strong> <span>with Priya Nair · 57 min</span></span></div></li>
+  <li class="pz-alist__item" data-key="ep51"><div class="pz-surface" data-tone="raised"><span><strong>Field Notes From the Pier</strong> <span>solo episode · 24 min</span></span></div></li>
+</ol>
+<!-- /pz:AnimatedList -->

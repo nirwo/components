@@ -1,0 +1,371 @@
+<!--
+Prism for plain HTML: forms recipes.
+Behaviour lives in ../src/forms.js and is wired by init() from ../src/index.js.
+Every id below must be unique per page, and each for / aria-describedby / aria-labelledby
+must be renamed together with the id it points at.
+-->
+
+<!-- pz:Select
+Change the label, the options and the ids (select id, and "<id>-note" for the hint). Put `selected` on the
+current option. A placeholder is a first `<option value="" disabled selected>`. For an error, add
+aria-invalid="true" to the select and data-error="" to the hint (second example). Remove the hint paragraph
+and aria-describedby together if there is no hint.
+JS only reports changes: fires pz:valuechange on .pz-select with detail { value }.
+-->
+<div class="pz-select">
+  <label class="pz-label" for="episode-category">Episode category</label>
+  <div class="pz-select__wrap">
+    <select id="episode-category" class="pz-select__input" aria-describedby="episode-category-note">
+      <option value="business" selected>Business</option>
+      <option value="design">Design</option>
+      <option value="technology">Technology</option>
+      <option value="society">Society and culture</option>
+    </select>
+  </div>
+  <p id="episode-category-note" class="pz-hint">Used to place the episode in listener apps.</p>
+</div>
+
+<div class="pz-select">
+  <label class="pz-label" for="release-time-zone">Release time zone</label>
+  <div class="pz-select__wrap">
+    <select id="release-time-zone" class="pz-select__input" aria-invalid="true" aria-describedby="release-time-zone-note">
+      <option value="" disabled selected>Choose a time zone</option>
+      <option value="utc">UTC</option>
+      <option value="jerusalem">Jerusalem (UTC+2)</option>
+      <option value="lisbon">Lisbon (UTC+0)</option>
+      <option value="toronto">Toronto (UTC-5)</option>
+    </select>
+  </div>
+  <p id="release-time-zone-note" class="pz-hint" data-error="">Choose a time zone so we can schedule Thursday's release.</p>
+</div>
+<!-- /pz:Select -->
+
+<!-- pz:Textarea
+Change the label, text, rows, maxlength and the ids. The pz-textarea__count paragraph is only for fields with
+maxlength; delete it otherwise. JS keeps the "typed / limit" text current, sets data-full on the count at the
+limit, and announces "N characters left" from 20 down. Error state: aria-invalid="true" on the textarea and
+data-error="" on the hint. Fires pz:valuechange on .pz-textarea with detail { value }.
+-->
+<div class="pz-textarea">
+  <label class="pz-label" for="show-notes">Show notes</label>
+  <textarea id="show-notes" class="pz-textarea__input" dir="auto" rows="4" maxlength="280" aria-describedby="show-notes-note">Amara explains how she priced her first product by asking ten customers what they would stop paying for.</textarea>
+  <div class="pz-textarea__foot">
+    <p id="show-notes-note" class="pz-hint">Shown under the player. Plain text only.</p>
+    <p class="pz-textarea__count">
+      <span aria-hidden="true">104 / 280</span>
+      <span class="pz-sr" aria-live="polite"></span>
+    </p>
+  </div>
+</div>
+<!-- /pz:Textarea -->
+
+<!-- pz:RadioCards
+One label.pz-radio-cards__card per option; all radios share one `name` (unique per group on the page). Put
+`checked` on the current one and `disabled` on unavailable ones. The description and meta spans are optional.
+Change the hint id together with aria-describedby. Selection and arrow keys are native.
+JS only reports changes: fires pz:valuechange on .pz-radio-cards with detail { value }.
+-->
+<fieldset class="pz-radio-cards" aria-describedby="studio-plan-hint">
+  <legend class="pz-label">Plan for your studio</legend>
+  <div class="pz-radio-cards__grid">
+    <label class="pz-radio-cards__card">
+      <input type="radio" class="pz-radio-cards__input" name="studio-plan" value="solo">
+      <span class="pz-radio-cards__mark" aria-hidden="true"></span>
+      <span class="pz-radio-cards__text">
+        <span class="pz-radio-cards__title" dir="auto">Solo</span>
+        <span class="pz-radio-cards__description" dir="auto">One show and five hours of audio a month.</span>
+      </span>
+      <span class="pz-radio-cards__meta">Free</span>
+    </label>
+    <label class="pz-radio-cards__card">
+      <input type="radio" class="pz-radio-cards__input" name="studio-plan" value="studio" checked>
+      <span class="pz-radio-cards__mark" aria-hidden="true"></span>
+      <span class="pz-radio-cards__text">
+        <span class="pz-radio-cards__title" dir="auto">Studio</span>
+        <span class="pz-radio-cards__description" dir="auto">Three shows, guest invites and transcripts.</span>
+      </span>
+      <span class="pz-radio-cards__meta">$18 a month</span>
+    </label>
+    <label class="pz-radio-cards__card">
+      <input type="radio" class="pz-radio-cards__input" name="studio-plan" value="network">
+      <span class="pz-radio-cards__mark" aria-hidden="true"></span>
+      <span class="pz-radio-cards__text">
+        <span class="pz-radio-cards__title" dir="auto">Network</span>
+        <span class="pz-radio-cards__description" dir="auto">Unlimited shows with shared listener stats.</span>
+      </span>
+      <span class="pz-radio-cards__meta">$49 a month</span>
+    </label>
+  </div>
+  <p id="studio-plan-hint" class="pz-hint">Billed monthly. Your first 14 days are free.</p>
+</fieldset>
+<!-- /pz:RadioCards -->
+
+<!-- pz:NumberStepper
+Change the label, ids, and the input's min / max / step / value (min defaults to 0, step to 1, no max means
+unlimited). Repeat the label text in both aria-labels. Use inputmode="decimal" when step has decimals. Add
+`name` to submit it and `disabled` on the input to switch the whole control off. Error state: data-invalid=""
+on .pz-numstep__row, aria-invalid="true" on the input, data-error="" on the hint.
+JS clamps to the range, rounds to the step's precision, disables each button at its end of the range and
+restores the last good number on blur. Fires pz:valuechange on .pz-numstep with detail { value } (a number).
+-->
+<div class="pz-numstep">
+  <label class="pz-label" for="guest-seats">Guest seats</label>
+  <div class="pz-numstep__row">
+    <button type="button" class="pz-numstep__button" aria-label="Decrease Guest seats"><span class="pz-numstep__glyph" aria-hidden="true"></span></button>
+    <input id="guest-seats" class="pz-numstep__input" type="number" inputmode="numeric" min="1" max="8" step="1" aria-describedby="guest-seats-note" value="2">
+    <button type="button" class="pz-numstep__button" aria-label="Increase Guest seats"><span class="pz-numstep__glyph" data-plus="" aria-hidden="true"></span></button>
+  </div>
+  <p id="guest-seats-note" class="pz-hint">Up to 8 people can record together on the Studio plan.</p>
+</div>
+
+<div class="pz-numstep">
+  <label class="pz-label" for="intro-fade">Intro fade in seconds</label>
+  <div class="pz-numstep__row">
+    <button type="button" class="pz-numstep__button" aria-label="Decrease Intro fade in seconds"><span class="pz-numstep__glyph" aria-hidden="true"></span></button>
+    <input id="intro-fade" class="pz-numstep__input" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="1.5">
+    <button type="button" class="pz-numstep__button" aria-label="Increase Intro fade in seconds"><span class="pz-numstep__glyph" data-plus="" aria-hidden="true"></span></button>
+  </div>
+</div>
+<!-- /pz:NumberStepper -->
+
+<!-- pz:OtpInput
+One input.pz-otp__box per character; update "of 6" in every aria-label to the count. Only the first box has
+autocomplete="one-time-code". For letters as well as digits use inputmode="text" on every box. Pre-fill with
+value attributes. Add `disabled` to the fieldset to switch it off; for an error add aria-invalid="true" to
+every box and data-error="" to the hint. Change the hint id together with aria-describedby.
+JS: typing advances, Backspace goes back, arrows move, paste fills every box. Fires on .pz-otp:
+pz:valuechange with detail { value } on every change, and pz:complete with detail { value } once every box is filled.
+-->
+<fieldset class="pz-otp" aria-describedby="guest-code-note">
+  <legend class="pz-label">Code from your guest invite</legend>
+  <div class="pz-otp__row" dir="ltr">
+    <input class="pz-otp__box" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="characters" aria-label="Character 1 of 6">
+    <input class="pz-otp__box" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" aria-label="Character 2 of 6">
+    <input class="pz-otp__box" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" aria-label="Character 3 of 6">
+    <input class="pz-otp__box" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" aria-label="Character 4 of 6">
+    <input class="pz-otp__box" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" aria-label="Character 5 of 6">
+    <input class="pz-otp__box" type="text" inputmode="numeric" autocomplete="off" autocapitalize="characters" aria-label="Character 6 of 6">
+  </div>
+  <p id="guest-code-note" class="pz-hint">We emailed six digits to the address your host invited. Pasting works too.</p>
+</fieldset>
+<!-- /pz:OtpInput -->
+
+<!-- pz:TagInput
+Starting tags are the li.pz-tags__tag items; with no starting tags, delete the whole ul (JS creates it) and
+put the placeholder in a normal `placeholder` attribute. Keep "N added" and each "Remove <tag>" label in step
+with the tags; JS maintains them afterwards. Hooks with no markup equivalent: data-pz-placeholder on the input
+(placeholder shown whenever the list is empty) and data-pz-max-tags="5" on .pz-tags (limit; omit for none).
+Error state: data-invalid="" on .pz-tags__box, aria-invalid="true" on the input, data-error="" on the hint.
+JS: Enter, a comma or leaving the box adds; Backspace in the empty box removes the last; duplicates are
+skipped; the role="status" paragraph announces each change. Fires pz:valuechange on .pz-tags with
+detail { value } (array of strings).
+-->
+<div class="pz-tags">
+  <label class="pz-label" for="episode-topics">Episode topics</label>
+  <div class="pz-tags__box">
+    <ul class="pz-tags__list" aria-label="Episode topics, 2 added">
+      <li class="pz-tags__tag">
+        <span class="pz-tags__text" dir="auto">Pricing</span>
+        <button type="button" class="pz-tags__remove" aria-label="Remove Pricing"><span class="pz-tags__cross" aria-hidden="true"></span></button>
+      </li>
+      <li class="pz-tags__tag">
+        <span class="pz-tags__text" dir="auto">Small teams</span>
+        <button type="button" class="pz-tags__remove" aria-label="Remove Small teams"><span class="pz-tags__cross" aria-hidden="true"></span></button>
+      </li>
+    </ul>
+    <input id="episode-topics" class="pz-tags__input" type="text" dir="auto" enterkeyhint="done" aria-describedby="episode-topics-note" data-pz-placeholder="Add a topic">
+  </div>
+  <p id="episode-topics-note" class="pz-hint">Press Enter or type a comma to add one. Listeners can browse episodes by topic.</p>
+  <p class="pz-sr" role="status"></p>
+</div>
+<!-- /pz:TagInput -->
+
+<!-- pz:Rating
+Interactive (first example): one label.pz-rating__star per star, radios share one `name` (unique per rating),
+`checked` on the current score and data-filled="" on that star and every star before it; with no score yet,
+no `checked`, no data-filled and "Not rated yet" in the output. JS keeps data-filled and the output text
+("4 of 5") current and fires pz:valuechange on fieldset.pz-rating with detail { value } (a number).
+Read-only (second example) needs no JS: set --pz-rating-fill to score / stars as a percentage, repeat the
+stars once in .pz-rating__stars and once in .pz-rating__fill, and write the score in both text spans.
+-->
+<fieldset class="pz-rating">
+  <legend class="pz-label">How did the recording sound?</legend>
+  <div class="pz-rating__row">
+    <label class="pz-rating__star" data-filled="">
+      <input type="radio" class="pz-rating__input" name="recording-rating" value="1">
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <span class="pz-sr">1 star</span>
+    </label>
+    <label class="pz-rating__star" data-filled="">
+      <input type="radio" class="pz-rating__input" name="recording-rating" value="2">
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <span class="pz-sr">2 stars</span>
+    </label>
+    <label class="pz-rating__star" data-filled="">
+      <input type="radio" class="pz-rating__input" name="recording-rating" value="3">
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <span class="pz-sr">3 stars</span>
+    </label>
+    <label class="pz-rating__star" data-filled="">
+      <input type="radio" class="pz-rating__input" name="recording-rating" value="4" checked>
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <span class="pz-sr">4 stars</span>
+    </label>
+    <label class="pz-rating__star">
+      <input type="radio" class="pz-rating__input" name="recording-rating" value="5">
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <span class="pz-sr">5 stars</span>
+    </label>
+    <output class="pz-rating__value">4 of 5</output>
+  </div>
+</fieldset>
+
+<div class="pz-rating" data-readonly="">
+  <span class="pz-sr">Average listener rating for episode 48: 4.4 out of 5 stars</span>
+  <span class="pz-rating__stars" aria-hidden="true" style="--pz-rating-fill: 88%">
+    <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+    <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+    <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+    <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+    <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+    <span class="pz-rating__fill">
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+      <svg class="pz-rating__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"></path></svg>
+    </span>
+  </span>
+  <span class="pz-rating__value" aria-hidden="true">4.4</span>
+</div>
+<!-- /pz:Rating -->
+
+<!-- pz:FileDrop
+Change the title, the limits sentence at the end of the hint, `accept`, and the two ids. For a single file
+remove `multiple` and write "Drop a file here, or press to browse." Keep that opening sentence word for word:
+while files are dragged over the zone JS swaps it for "Let go to add" (if you reword it, the whole hint is
+swapped instead). Add `name` to submit the files. To switch it off put `disabled` on the input and
+data-disabled="" on the label. Leave the role="status" div empty: JS lists the chosen files there and says
+how many were skipped for the wrong type. Dropped files are copied into the real input.
+Fires pz:fileschange on .pz-filedrop with detail { files } (array of File).
+-->
+<div class="pz-filedrop">
+  <label class="pz-filedrop__zone">
+    <input class="pz-filedrop__input" type="file" accept=".mp3,.wav,audio/*" multiple aria-labelledby="raw-recording-title" aria-describedby="raw-recording-hint">
+    <svg class="pz-filedrop__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5l5 5M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"></path></svg>
+    <span id="raw-recording-title" class="pz-filedrop__title">Upload the raw recording</span>
+    <span id="raw-recording-hint" class="pz-filedrop__hint">Drop files here, or press to browse. MP3 or WAV, up to 500 MB each.</span>
+  </label>
+  <div role="status"></div>
+</div>
+<!-- /pz:FileDrop -->
+
+<!-- pz:SearchField
+Change the label, placeholder and id. The kbd is optional: it shows a shortcut while the field is empty
+(focusing the field on that key is up to your page). Second example hides the label: class pz-sr on the
+label and data-bare="" on .pz-search__wrap. Do not write the clear button: JS adds
+button.pz-search__clear once there is text, removes it when empty, and swaps it with the kbd.
+Fires pz:valuechange on .pz-search with detail { value }, on typing and on clear.
+-->
+<div class="pz-search">
+  <label class="pz-label" for="episode-search">Search episodes</label>
+  <div class="pz-search__wrap">
+    <svg class="pz-search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zm4.7-1.8L20 20"></path></svg>
+    <input id="episode-search" class="pz-search__input" type="search" dir="auto" enterkeyhint="search" placeholder="Title or number">
+    <kbd class="pz-search__shortcut">/</kbd>
+  </div>
+</div>
+
+<div class="pz-search">
+  <label class="pz-sr" for="guest-search">Search guests</label>
+  <div class="pz-search__wrap" data-bare="">
+    <svg class="pz-search__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zm4.7-1.8L20 20"></path></svg>
+    <input id="guest-search" class="pz-search__input" type="search" dir="auto" enterkeyhint="search" placeholder="Search guests by name">
+  </div>
+</div>
+<!-- /pz:SearchField -->
+
+<!-- pz:PasswordField
+Change the label, autocomplete and ids ("<id>-strength", "<id>-note"; list in aria-describedby only the ones
+you keep). The strength paragraph and the hint are each optional. Error state: aria-invalid="true" on the
+input and data-error="" on the hint. JS: the eye button switches the input between password and text, sets
+aria-pressed and crosses the eye out. No event; listen to the input's own `input` event.
+The meter is yours to score: call setPasswordStrength(field, 0-4, labels?) from ../src/forms.js, which sets
+data-strength, data-on on the bars and the "Strength: ..." text (announced politely).
+-->
+<div class="pz-password">
+  <label class="pz-label" for="studio-password">Studio password</label>
+  <div class="pz-password__wrap">
+    <input id="studio-password" class="pz-password__input" type="password" dir="ltr" autocapitalize="none" spellcheck="false" aria-describedby="studio-password-note studio-password-strength" autocomplete="new-password">
+    <button type="button" class="pz-password__toggle" aria-pressed="false" aria-label="Show password">
+      <svg class="pz-password__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"></path><circle cx="12" cy="12" r="2.75"></circle></svg>
+    </button>
+  </div>
+  <p id="studio-password-strength" class="pz-password__strength" data-strength="0">
+    <span class="pz-password__bars" aria-hidden="true"><span class="pz-password__bar"></span><span class="pz-password__bar"></span><span class="pz-password__bar"></span><span class="pz-password__bar"></span></span>
+    <span class="pz-password__level" aria-live="polite">Strength: Too easy to guess</span>
+  </p>
+  <p id="studio-password-note" class="pz-hint">Use at least 10 characters. A capital, a number and a symbol each make it stronger.</p>
+</div>
+<!-- /pz:PasswordField -->
+
+
+<!-- Combobox: searchable autocomplete select. Emits pz:change with { value, label }. -->
+<div class="pz-combobox">
+  <label class="pz-label" for="producer-combo">Episode producer</label>
+  <div class="pz-combobox__control">
+    <input
+      id="producer-combo"
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-expanded="false"
+      aria-controls="producer-combo-list"
+      aria-autocomplete="list"
+      placeholder="Search or choose…"
+      class="pz-combobox__input"
+    />
+    <button type="button" class="pz-combobox__clear" aria-label="Clear selection" tabindex="-1" hidden>×</button>
+    <span class="pz-combobox__chevron" aria-hidden="true"></span>
+  </div>
+  <ul id="producer-combo-list" role="listbox" aria-label="Episode producer" class="pz-combobox__list" hidden>
+    <li id="producer-opt-0" role="option" data-value="amara" aria-selected="false" class="pz-combobox__option">
+      <span class="pz-combobox__opt-main">
+        <span class="pz-combobox__opt-label">Amara Okafor</span>
+        <span class="pz-combobox__opt-detail">Producer · Lisbon</span>
+      </span>
+    </li>
+    <li id="producer-opt-1" role="option" data-value="jonas" aria-selected="false" class="pz-combobox__option">
+      <span class="pz-combobox__opt-main">
+        <span class="pz-combobox__opt-label">Jonas Lindqvist</span>
+        <span class="pz-combobox__opt-detail">Sound engineer · Stockholm</span>
+      </span>
+    </li>
+    <li class="pz-combobox__empty" role="presentation" hidden>No matching options</li>
+  </ul>
+</div>
+
+<!-- DatePicker: calendar date chooser. Emits pz:change with { value } (YYYY-MM-DD). -->
+<div class="pz-datepicker" data-value="2026-12-10" data-placeholder="Choose a date">
+  <label class="pz-label" for="publish-date">Publish date</label>
+  <button id="publish-date" type="button" class="pz-datepicker__trigger" aria-expanded="false" aria-haspopup="dialog" aria-controls="publish-date-cal">
+    <span class="pz-datepicker__value">Dec 10, 2026</span>
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" class="pz-datepicker__icon">
+      <rect x="3" y="4.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+      <path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  </button>
+  <div id="publish-date-cal" role="dialog" aria-label="Choose Publish date" class="pz-datepicker__panel" hidden>
+    <div class="pz-datepicker__head">
+      <button type="button" class="pz-datepicker__nav" data-dir="prev" aria-label="Previous month">‹</button>
+      <span class="pz-datepicker__month">December 2026</span>
+      <button type="button" class="pz-datepicker__nav" data-dir="next" aria-label="Next month">›</button>
+    </div>
+    <div class="pz-datepicker__weekdays" aria-hidden="true"></div>
+    <div class="pz-datepicker__grid" role="grid"></div>
+    <div class="pz-datepicker__foot">
+      <button type="button" class="pz-datepicker__today">Today</button>
+      <button type="button" class="pz-datepicker__clear">Clear</button>
+    </div>
+  </div>
+</div>
