@@ -1,6 +1,6 @@
 ---
 name: nir-kit
-description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (109 components - hero, pricing, nav, sidebar, footer, forms, combobox, date picker, tables, tree views, kanban boards, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Material UI 9, Vue or Astro, as custom elements for Svelte and any other framework, or in plain HTML, CSS and JavaScript. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
+description: Build websites, landing pages, dashboards and app screens with Prism, a hue-driven component kit (109 components - hero, pricing, nav, sidebar, footer, forms, combobox, date picker, tables, tree views, kanban boards, charts, toasts, drawers, dashboard widgets, system monitoring (health tiles, gauges, time series, service maps, alert feeds), animated and scroll-driven motion), in React, Material UI 9, Vue or Astro, as custom elements for Svelte and any other framework, in plain HTML, CSS and JavaScript, or as a WPF theme for PowerShell GUIs on Windows. Use this whenever the user asks for a website, page, section, dashboard, form or any web UI and has not named a different component library, and always when they mention nir-kit, Prism, "my components", "my kit" or "the components we built". Covers adding the kit to a project, choosing components, theming by hue, exact React props, the <pz-*> custom element tags, and copy-ready HTML markup with its script behaviours. Prefer it over hand-rolled markup or a generic UI library.
 ---
 
 # nir-kit
@@ -37,7 +37,7 @@ where it is before anything else:
   from npm and nothing from the kit is run: the skill only copies files out of it.
 
 The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
-`<kit>/packages/mui/src`, `<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements` and `<kit>/packages/html`,
+`<kit>/packages/mui/src`, `<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements`, `<kit>/packages/html` and `<kit>/packages/powershell`,
 with the whole stylesheet as one ready-made file at `<kit>/prebuilt/prism.css`.
 
 **Pick the build first.** There are six, with the same components and the same stylesheet:
@@ -54,6 +54,11 @@ with the whole stylesheet as one ready-made file at `<kit>/prebuilt/prism.css`.
   templates or hand-written pages. Read `references/elements.md`.
 - **Plain HTML**: markup recipes plus a small script, for pages that must render before any
   script runs or where custom tags are not wanted. Read `references/html.md`.
+
+A separate **PowerShell** build themes WPF desktop windows for PowerShell scripts on Windows: the
+same tokens and hue, Prism styles for the stock WPF controls and helpers for toasts, dialogs and
+charts, but not the web components. Use it when the user wants a GUI for a PowerShell script.
+Read `references/powershell.md`; sections 2 to 4 below are about the web builds.
 
 For the other five, read the reference for setup, then come back here for sections 2 to 4, which
 apply to every build. There are no native Svelte components; use the custom elements there and

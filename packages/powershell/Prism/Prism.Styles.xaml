@@ -1,0 +1,1139 @@
+<!--
+  Prism control styles for WPF. Every colour is a DynamicResource set by Set-PzTheme (Prism.psm1),
+  so a window re-themes live and a nested element can take its own hue. Values follow
+  packages/react/src/styles; comments name the CSS rule each style stands for.
+
+  Variants use Tag, the way the web build uses data-variant / data-tone:
+    <Button Tag="spark"/>  <ContentControl Style="{DynamicResource PzBadge}" Tag="ok"/>
+  Placeholders use AutomationProperties.HelpText, which screen readers also announce.
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Type and shape tokens. Set-PzTheme writes the colours; these never change with the hue. -->
+  <FontFamily x:Key="PzFontDisplay">Segoe UI Variable Display, Segoe UI, Arial</FontFamily>
+  <FontFamily x:Key="PzFontBody">Segoe UI Variable Text, Segoe UI, Arial</FontFamily>
+  <FontFamily x:Key="PzFontMono">Cascadia Mono, Consolas, Courier New</FontFamily>
+  <CornerRadius x:Key="PzRadiusContainer">22</CornerRadius>
+  <CornerRadius x:Key="PzRadiusControl">14</CornerRadius>
+  <CornerRadius x:Key="PzRadiusPill">999</CornerRadius>
+  <BackEase x:Key="PzSpring" EasingMode="EaseOut" Amplitude="0.4"/>
+  <SolidColorBrush x:Key="PzInsetShade" Color="#33000000"/>
+  <SolidColorBrush x:Key="PzHoverWash" Color="#14FFFFFF"/>
+
+  <!-- :focus-visible: a 2px ink outline with a spark halo. -->
+  <Style x:Key="PzFocusVisual">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Grid Margin="-4" SnapsToDevicePixels="True">
+            <Border CornerRadius="18" BorderThickness="4" BorderBrush="{DynamicResource PzSparkRingBrush}" Margin="-4"/>
+            <Border CornerRadius="16" BorderThickness="2" BorderBrush="{DynamicResource PzInkBrush}"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ===================================== Type ===================================== -->
+  <Style x:Key="PzH1" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontDisplay}"/>
+    <Setter Property="FontSize" Value="40"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style x:Key="PzH2" TargetType="TextBlock" BasedOn="{StaticResource PzH1}">
+    <Setter Property="FontSize" Value="28"/>
+  </Style>
+  <Style x:Key="PzH3" TargetType="TextBlock" BasedOn="{StaticResource PzH1}">
+    <Setter Property="FontSize" Value="20"/>
+  </Style>
+  <Style x:Key="PzBody" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="LineHeight" Value="22"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+  </Style>
+  <Style x:Key="PzMuted" TargetType="TextBlock" BasedOn="{StaticResource PzBody}">
+    <Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/>
+  </Style>
+  <Style x:Key="PzEyebrow" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzPrimaryBrush}"/>
+  </Style>
+  <!-- .pz-label / .pz-hint -->
+  <Style x:Key="PzLabel" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="Margin" Value="0,0,0,8"/>
+  </Style>
+  <Style x:Key="PzHint" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/>
+    <Setter Property="TextWrapping" Value="Wrap"/>
+    <Setter Property="Margin" Value="0,6,0,0"/>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="error">
+        <Setter Property="Foreground" Value="{DynamicResource PzDangerBrush}"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="PzMono" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontMono}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+  </Style>
+  <!-- .pz-stat__label / .pz-stat__value -->
+  <Style x:Key="PzStatLabel" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/>
+  </Style>
+  <Style x:Key="PzStatValue" TargetType="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontDisplay}"/>
+    <Setter Property="FontSize" Value="40"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="Margin" Value="0,6,0,0"/>
+  </Style>
+  <Style TargetType="Hyperlink">
+    <Setter Property="Foreground" Value="{DynamicResource PzPrimaryBrush}"/>
+  </Style>
+  <Style TargetType="Separator">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Separator">
+          <Border Height="1.5" Margin="0,12" Background="{DynamicResource PzLineBrush}"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================ Surface (.pz-surface) ================================
+       A ContentControl rather than a Border, so the drop shadow sits on a layer behind the
+       content and text keeps ClearType. Tag="sunken" is the flat, recessed tone. -->
+  <Style x:Key="PzSurface" TargetType="ContentControl">
+    <Setter Property="Padding" Value="24"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <Grid>
+            <Border x:Name="Bg" CornerRadius="{DynamicResource PzRadiusContainer}" Background="{DynamicResource PzSurfaceBrush}" Effect="{DynamicResource PzShadow}"/>
+            <Border x:Name="Rim" CornerRadius="{DynamicResource PzRadiusContainer}" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource PzHighlightBrush}"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Tag" Value="sunken">
+              <Setter TargetName="Bg" Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+              <Setter TargetName="Bg" Property="Effect" Value="{x:Null}"/>
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- =================================== Button (.pz-btn) ===================================
+       Tag: primary (default), spark (one per view), quiet, danger. PzButtonSm is data-size="sm". -->
+  <Style TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Background" Value="{DynamicResource PzPrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzOnPrimaryBrush}"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="Padding" Value="20,0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="SnapsToDevicePixels" Value="True"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5">
+            <Grid.RenderTransform><TranslateTransform x:Name="Press"/></Grid.RenderTransform>
+            <Border x:Name="Bg" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" Effect="{DynamicResource PzShadowSm}"/>
+            <Border x:Name="Inset" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="0,0,0,3" BorderBrush="{StaticResource PzInsetShade}"/>
+            <Border x:Name="Ring" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"/>
+            <Border x:Name="Wash" CornerRadius="{DynamicResource PzRadiusControl}" Background="{StaticResource PzHoverWash}" Opacity="0"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Wash" Property="Opacity" Value="1"/>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Press" Property="Y" Value="2"/>
+              <Setter TargetName="Inset" Property="Visibility" Value="Collapsed"/>
+              <Setter TargetName="Bg" Property="Effect" Value="{x:Null}"/>
+            </Trigger>
+            <Trigger Property="Tag" Value="quiet">
+              <Setter TargetName="Bg" Property="Effect" Value="{x:Null}"/>
+              <Setter TargetName="Inset" Property="Visibility" Value="Collapsed"/>
+              <Setter TargetName="Wash" Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Root" Property="Opacity" Value="0.5"/>
+              <Setter Property="Cursor" Value="No"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="spark">
+        <Setter Property="Background" Value="{DynamicResource PzSparkBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource PzOnSparkBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="danger">
+        <Setter Property="Background" Value="{DynamicResource PzDangerBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource PzOnDangerBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="quiet">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="PzButtonSm" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+    <Setter Property="MinHeight" Value="36"/>
+    <Setter Property="Padding" Value="14,0"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+
+  <!-- ================================== Badge (.pz-badge) ==================================
+       Tag: neutral (default), primary, spark, danger, ok, warn. -->
+  <Style x:Key="PzBadge" TargetType="ContentControl">
+    <Setter Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzInkSoftBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <Border CornerRadius="{DynamicResource PzRadiusPill}" Background="{TemplateBinding Background}" Padding="10,4">
+            <StackPanel Orientation="Horizontal">
+              <Ellipse Width="8" Height="8" Fill="{TemplateBinding BorderBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+              <ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="primary">
+        <Setter Property="Background" Value="{DynamicResource PzPrimarySoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="spark">
+        <Setter Property="Background" Value="{DynamicResource PzSparkBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource PzOnSparkBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzOnSparkBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="danger">
+        <Setter Property="Background" Value="{DynamicResource PzDangerSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzDangerBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="ok">
+        <Setter Property="Background" Value="{DynamicResource PzOkSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzOkBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="warn">
+        <Setter Property="Background" Value="{DynamicResource PzWarnSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzWarnBrush}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- ================================ Kbd (.pz-kbd) ================================ -->
+  <Style x:Key="PzKbd" TargetType="ContentControl">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <Border MinWidth="26" Height="26" CornerRadius="8" Background="{DynamicResource PzSurfaceBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5,1.5,1.5,3.5" Padding="6,0">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== Status glyph (.pz-glyph) ==============================
+       Tag: ok (ticked circle), warn (triangle), critical (diamond), unknown (dashed ring).
+       The shape repeats the state for anyone who can't tell the colours apart. -->
+  <Style x:Key="PzStatus" TargetType="ContentControl">
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzInkSoftBrush}"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <StackPanel Orientation="Horizontal">
+            <Grid Width="14" Height="14" Margin="0,0,8,0" VerticalAlignment="Center">
+              <Ellipse x:Name="Ok" Fill="{TemplateBinding BorderBrush}" Visibility="Collapsed"/>
+              <Path x:Name="Tick" Data="M3.5,7.2 L6,9.6 L10.6,4.6" Stroke="{DynamicResource PzSurfaceBrush}" StrokeThickness="2" StrokeEndLineCap="Round" StrokeStartLineCap="Round" StrokeLineJoin="Round" Visibility="Collapsed"/>
+              <Path x:Name="Warn" Data="M7,0.5 L13.8,13.2 L0.2,13.2 Z" Fill="{TemplateBinding BorderBrush}" Visibility="Collapsed"/>
+              <Path x:Name="Crit" Data="M7,0 L14,7 L7,14 L0,7 Z" Fill="{TemplateBinding BorderBrush}" Visibility="Collapsed"/>
+              <Ellipse x:Name="Unknown" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="2" StrokeDashArray="1.6,1.2"/>
+            </Grid>
+            <ContentPresenter VerticalAlignment="Center"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Tag" Value="ok">
+              <Setter TargetName="Ok" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="Tick" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="Unknown" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+            <Trigger Property="Tag" Value="warn">
+              <Setter TargetName="Warn" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="Unknown" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+            <Trigger Property="Tag" Value="critical">
+              <Setter TargetName="Crit" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="Unknown" Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="ok"><Setter Property="BorderBrush" Value="{DynamicResource PzOkBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="warn"><Setter Property="BorderBrush" Value="{DynamicResource PzWarnBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="critical"><Setter Property="BorderBrush" Value="{DynamicResource PzDangerBrush}"/></Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- ============================= Alert (.pz-alert) =============================
+       HeaderedContentControl: Header is the title, Content the body. Tag: primary (default),
+       ok, warn, danger. -->
+  <Style x:Key="PzAlert" TargetType="HeaderedContentControl">
+    <Setter Property="Background" Value="{DynamicResource PzPrimarySoftBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="HeaderedContentControl">
+          <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="5,0,0,0" Padding="16,14">
+            <StackPanel>
+              <ContentPresenter ContentSource="Header" TextElement.FontWeight="SemiBold" Margin="0,0,0,4"/>
+              <ContentPresenter>
+                <ContentPresenter.Resources>
+                  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+                </ContentPresenter.Resources>
+              </ContentPresenter>
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="ok">
+        <Setter Property="Background" Value="{DynamicResource PzOkSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzOkBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="warn">
+        <Setter Property="Background" Value="{DynamicResource PzWarnSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzWarnBrush}"/>
+      </Trigger>
+      <Trigger Property="Tag" Value="danger">
+        <Setter Property="Background" Value="{DynamicResource PzDangerSoftBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource PzDangerBrush}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- Toasts are made by Show-PzToast. Tag is the dot's tone. -->
+  <Style x:Key="PzToast" TargetType="ContentControl">
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+    <Setter Property="Margin" Value="0,10,0,0"/>
+    <Setter Property="MaxWidth" Value="380"/>
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ContentControl">
+          <Grid>
+            <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" Effect="{DynamicResource PzShadow}"/>
+            <Border CornerRadius="{DynamicResource PzRadiusControl}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5"/>
+            <StackPanel Orientation="Horizontal" Margin="16,14,20,14">
+              <Ellipse Width="10" Height="10" Fill="{TemplateBinding BorderBrush}" Margin="0,0,12,0" VerticalAlignment="Center"/>
+              <ContentPresenter VerticalAlignment="Center">
+                <ContentPresenter.Resources>
+                  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+                </ContentPresenter.Resources>
+              </ContentPresenter>
+            </StackPanel>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="neutral"><Setter Property="BorderBrush" Value="{DynamicResource PzInkSoftBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="ok"><Setter Property="BorderBrush" Value="{DynamicResource PzOkBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="warn"><Setter Property="BorderBrush" Value="{DynamicResource PzWarnBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="danger"><Setter Property="BorderBrush" Value="{DynamicResource PzDangerBrush}"/></Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- ============================ Field (.pz-field__input) ============================
+       Tag="invalid" paints the danger border. AutomationProperties.HelpText is the placeholder. -->
+  <Style TargetType="TextBox">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Background" Value="{DynamicResource PzSurfaceBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="SelectionBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="1.5"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="MinHeight" Value="48"/>
+    <Setter Property="Padding" Value="12,0"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TextBox">
+          <Border x:Name="Box" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <Grid Margin="{TemplateBinding Padding}">
+              <TextBlock x:Name="Placeholder" Text="{Binding (AutomationProperties.HelpText), RelativeSource={RelativeSource TemplatedParent}}" Foreground="{DynamicResource PzInkSoftBrush}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="2,0" IsHitTestVisible="False" Visibility="Collapsed"/>
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Text" Value="">
+              <Setter TargetName="Placeholder" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter Property="BorderBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+            </Trigger>
+            <Trigger Property="Tag" Value="invalid">
+              <Setter Property="BorderBrush" Value="{DynamicResource PzDangerBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Box" Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="AcceptsReturn" Value="True">
+        <Setter Property="VerticalContentAlignment" Value="Top"/>
+        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="MinHeight" Value="96"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style TargetType="PasswordBox">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Background" Value="{DynamicResource PzSurfaceBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="CaretBrush" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="SelectionBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="1.5"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="MinHeight" Value="48"/>
+    <Setter Property="Padding" Value="12,0"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="PasswordBox">
+          <Border x:Name="Box" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Focusable="False"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter Property="BorderBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+            </Trigger>
+            <Trigger Property="Tag" Value="invalid">
+              <Setter Property="BorderBrush" Value="{DynamicResource PzDangerBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Box" Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- =============================== Checkbox (.pz-check) =============================== -->
+  <Style TargetType="CheckBox">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CheckBox">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Grid Width="24" Height="24" VerticalAlignment="Center">
+              <Border x:Name="Box" CornerRadius="8" Background="{DynamicResource PzSunkenBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5"/>
+              <Path x:Name="Tick" Data="M6.5,12.5 L10.5,16.5 L17.5,8" Stroke="{DynamicResource PzOnPrimaryBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" RenderTransformOrigin="0.5,0.5">
+                <Path.RenderTransform><ScaleTransform x:Name="TickScale" ScaleX="0" ScaleY="0"/></Path.RenderTransform>
+              </Path>
+            </Grid>
+            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Box" Property="Background" Value="{DynamicResource PzPrimaryBrush}"/>
+              <Setter TargetName="Box" Property="BorderThickness" Value="0"/>
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.3" EasingFunction="{StaticResource PzSpring}"/>
+                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.3" EasingFunction="{StaticResource PzSpring}"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleX" To="0" Duration="0:0:0.1"/>
+                    <DoubleAnimation Storyboard.TargetName="TickScale" Storyboard.TargetProperty="ScaleY" To="0" Duration="0:0:0.1"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================ Switch (.pz-switch) ================================
+       A ToggleButton with this style. Applies immediately; use CheckBox for form values. -->
+  <Style x:Key="PzSwitch" TargetType="ToggleButton">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="HorizontalAlignment" Value="Left"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Grid Width="52" Height="32" VerticalAlignment="Center">
+              <Border x:Name="Track" CornerRadius="16" Background="{DynamicResource PzSunkenBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5"/>
+              <Ellipse x:Name="Thumb" Width="24" Height="24" HorizontalAlignment="Left" Margin="4,0,0,0" Fill="{DynamicResource PzSurfaceBrush}" Stroke="{DynamicResource PzLineBrush}" StrokeThickness="1.5" Effect="{DynamicResource PzShadowSm}">
+                <Ellipse.RenderTransform><TranslateTransform x:Name="ThumbMove"/></Ellipse.RenderTransform>
+              </Ellipse>
+            </Grid>
+            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Track" Property="Background" Value="{DynamicResource PzPrimaryBrush}"/>
+              <Setter TargetName="Track" Property="BorderThickness" Value="0"/>
+              <Setter TargetName="Thumb" Property="Fill" Value="{DynamicResource PzSparkBrush}"/>
+              <Setter TargetName="Thumb" Property="StrokeThickness" Value="0"/>
+              <Setter TargetName="Thumb" Property="Effect" Value="{x:Null}"/>
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="ThumbMove" Storyboard.TargetProperty="X" To="20" Duration="0:0:0.45" EasingFunction="{StaticResource PzSpring}"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="ThumbMove" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.45" EasingFunction="{StaticResource PzSpring}"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== Radio button (round) ============================== -->
+  <Style TargetType="RadioButton">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="FontWeight" Value="Medium"/>
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <StackPanel Orientation="Horizontal" Background="Transparent">
+            <Grid Width="24" Height="24" VerticalAlignment="Center">
+              <Ellipse x:Name="Ring" Fill="{DynamicResource PzSunkenBrush}" Stroke="{DynamicResource PzLineBrush}" StrokeThickness="1.5"/>
+              <Ellipse x:Name="Dot" Width="10" Height="10" Fill="{DynamicResource PzOnPrimaryBrush}" Visibility="Collapsed"/>
+            </Grid>
+            <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Ring" Property="Fill" Value="{DynamicResource PzPrimaryBrush}"/>
+              <Setter TargetName="Ring" Property="StrokeThickness" Value="0"/>
+              <Setter TargetName="Dot" Property="Visibility" Value="Visible"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================ Segmented (.pz-seg) ============================
+       Put RadioButtons with Style PzSegment (same GroupName) in a UniformGrid Rows="1", inside a
+       Border with Style PzSegmentTrack. The checked option takes the spark. -->
+  <Style x:Key="PzSegmentTrack" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+    <Setter Property="CornerRadius" Value="16"/>
+    <Setter Property="Padding" Value="4"/>
+  </Style>
+  <Style x:Key="PzSegment" TargetType="RadioButton">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="Padding" Value="12,0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Thumb" CornerRadius="12" Background="Transparent" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Thumb" Property="Background" Value="{DynamicResource PzSparkBrush}"/>
+              <Setter TargetName="Thumb" Property="Effect" Value="{DynamicResource PzShadowSm}"/>
+              <Setter Property="Foreground" Value="{DynamicResource PzOnSparkBrush}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================ Slider (.pz-slider) ================================
+       Track filled with primary up to the thumb; spark thumb with an ink ring. -->
+  <Style x:Key="PzSliderFill" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton">
+          <Border Height="10" CornerRadius="5,0,0,5" Background="{DynamicResource PzPrimaryBrush}"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="PzSliderRest" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton">
+          <Border Height="10" CornerRadius="0,5,5,0" Background="{DynamicResource PzSunkenBrush}"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="Slider">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="MinHeight" Value="32"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="IsMoveToPointEnabled" Value="True"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Slider">
+          <Track x:Name="PART_Track" VerticalAlignment="Center">
+            <Track.DecreaseRepeatButton>
+              <RepeatButton Style="{StaticResource PzSliderFill}" Command="Slider.DecreaseLarge"/>
+            </Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton>
+              <RepeatButton Style="{StaticResource PzSliderRest}" Command="Slider.IncreaseLarge"/>
+            </Track.IncreaseRepeatButton>
+            <Track.Thumb>
+              <Thumb x:Name="Thumb" Width="26" Height="26">
+                <Thumb.Template>
+                  <ControlTemplate TargetType="Thumb">
+                    <Ellipse Fill="{DynamicResource PzSparkBrush}" Stroke="{DynamicResource PzInkBrush}" StrokeThickness="4"/>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================= Meter (.pz-meter) =================================
+       ProgressBar. Tag: ok, warn or danger recolours the fill. -->
+  <Style TargetType="ProgressBar">
+    <Setter Property="Height" Value="12"/>
+    <Setter Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzPrimaryBrush}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ProgressBar">
+          <Grid>
+            <Border x:Name="PART_Track" CornerRadius="6" Background="{TemplateBinding Background}"/>
+            <Border x:Name="PART_Indicator" CornerRadius="6" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Tag" Value="ok"><Setter Property="Foreground" Value="{DynamicResource PzOkBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="warn"><Setter Property="Foreground" Value="{DynamicResource PzWarnBrush}"/></Trigger>
+      <Trigger Property="Tag" Value="danger"><Setter Property="Foreground" Value="{DynamicResource PzDangerBrush}"/></Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- ================================= Select (.pz-select) ================================= -->
+  <Style x:Key="PzComboToggle" TargetType="ToggleButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="ClickMode" Value="Press"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToggleButton">
+          <Border Background="Transparent">
+            <Path x:Name="Chevron" Data="M0,0 L5,5 L10,0" Stroke="{DynamicResource PzInkSoftBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0" RenderTransformOrigin="0.5,0.5">
+              <Path.RenderTransform><RotateTransform x:Name="Turn"/></Path.RenderTransform>
+            </Path>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Turn" Property="Angle" Value="180"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ComboBox">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Background" Value="{DynamicResource PzSurfaceBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="16"/>
+    <Setter Property="MinHeight" Value="48"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBox">
+          <Grid>
+            <Border x:Name="Box" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5"/>
+            <ContentPresenter Margin="14,0,40,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                              Content="{TemplateBinding SelectionBoxItem}"
+                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+            <ToggleButton Style="{StaticResource PzComboToggle}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+              <Grid Margin="8,4,8,16" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
+                <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" Effect="{DynamicResource PzShadow}"/>
+                <Border CornerRadius="{DynamicResource PzRadiusControl}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5" Padding="6">
+                  <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                  </ScrollViewer>
+                </Border>
+              </Grid>
+            </Popup>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+              <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource PzPrimaryBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ComboBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="Padding" Value="10,0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="Row" CornerRadius="10" Background="Transparent" Padding="{TemplateBinding Padding}">
+            <ContentPresenter VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{DynamicResource PzPrimarySoftBrush}"/>
+              <Setter Property="FontWeight" Value="SemiBold"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================ List (menu-like rows) ================================ -->
+  <Style TargetType="ListBox">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+  </Style>
+  <Style TargetType="ListBoxItem">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="MinHeight" Value="40"/>
+    <Setter Property="Padding" Value="12,6"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Row" CornerRadius="10" Background="Transparent" Padding="{TemplateBinding Padding}" Margin="0,1">
+            <ContentPresenter VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Row" Property="Background" Value="{DynamicResource PzPrimarySoftBrush}"/>
+              <Setter Property="FontWeight" Value="SemiBold"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource PzInkBrush}"/>
+              <Setter TargetName="Row" Property="BorderThickness" Value="2"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================== Tabs (.pz-tabs) ================================== -->
+  <Style TargetType="TabControl">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Padding" Value="0,16,0,0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabControl">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="0,0,0,1.5" Padding="0,0,0,8">
+              <TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/>
+            </Border>
+            <ContentPresenter ContentSource="SelectedContent" Margin="{TemplateBinding Padding}"/>
+          </DockPanel>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="TabItem">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="MinHeight" Value="44"/>
+    <Setter Property="Padding" Value="16,0"/>
+    <Setter Property="Margin" Value="0,0,4,0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+          <Border x:Name="Pill" CornerRadius="12" Background="Transparent" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
+            <ContentPresenter ContentSource="Header" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Pill" Property="Background" Value="{DynamicResource PzSparkBrush}"/>
+              <Setter Property="Foreground" Value="{DynamicResource PzOnSparkBrush}"/>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.5"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================ Accordion (.pz-accordion) ============================ -->
+  <Style TargetType="Expander">
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="Margin" Value="0,0,0,8"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Expander">
+          <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5">
+            <DockPanel>
+              <ToggleButton DockPanel.Dock="Top" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" FocusVisualStyle="{StaticResource PzFocusVisual}" Cursor="Hand">
+                <ToggleButton.Template>
+                  <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Summary" CornerRadius="{DynamicResource PzRadiusControl}" Background="Transparent" MinHeight="52" Padding="16,8">
+                      <DockPanel>
+                        <Path x:Name="Chevron" DockPanel.Dock="Right" Data="M0,0 L5,5 L10,0" Stroke="{DynamicResource PzInkSoftBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="16,0,6,0" RenderTransformOrigin="0.5,0.5">
+                          <Path.RenderTransform><RotateTransform x:Name="Turn"/></Path.RenderTransform>
+                        </Path>
+                        <ContentPresenter VerticalAlignment="Center" TextElement.FontWeight="SemiBold"/>
+                      </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                      <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Summary" Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+                      </Trigger>
+                      <Trigger Property="IsChecked" Value="True">
+                        <Trigger.EnterActions>
+                          <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Turn" Storyboard.TargetProperty="Angle" To="180" Duration="0:0:0.45" EasingFunction="{StaticResource PzSpring}"/></Storyboard></BeginStoryboard>
+                        </Trigger.EnterActions>
+                        <Trigger.ExitActions>
+                          <BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="Turn" Storyboard.TargetProperty="Angle" To="0" Duration="0:0:0.45" EasingFunction="{StaticResource PzSpring}"/></Storyboard></BeginStoryboard>
+                        </Trigger.ExitActions>
+                      </Trigger>
+                    </ControlTemplate.Triggers>
+                  </ControlTemplate>
+                </ToggleButton.Template>
+                <ContentPresenter RecognizesAccessKey="True" Content="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"/>
+              </ToggleButton>
+              <ContentPresenter x:Name="Body" Margin="16,0,16,16" Visibility="Collapsed">
+                <ContentPresenter.Resources>
+                  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/></Style>
+                </ContentPresenter.Resources>
+              </ContentPresenter>
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsExpanded" Value="True">
+              <Setter TargetName="Body" Property="Visibility" Value="Visible"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ============================== DataTable (.pz-table) ============================== -->
+  <Style TargetType="DataGrid">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="RowBackground" Value="Transparent"/>
+    <Setter Property="AlternatingRowBackground" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+    <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="HeadersVisibility" Value="Column"/>
+    <Setter Property="RowHeight" Value="44"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="CanUserAddRows" Value="False"/>
+    <Setter Property="CanUserResizeRows" Value="False"/>
+    <Setter Property="SelectionMode" Value="Single"/>
+    <Setter Property="IsReadOnly" Value="True"/>
+    <Setter Property="AutoGenerateColumns" Value="True"/>
+  </Style>
+  <Style TargetType="DataGridColumnHeader">
+    <Setter Property="Foreground" Value="{DynamicResource PzInkSoftBrush}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="DataGridColumnHeader">
+          <Border Background="Transparent" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="0,0,0,1.5" Padding="12,10">
+            <DockPanel>
+              <Path x:Name="Sort" DockPanel.Dock="Right" Data="M0,0 L4,4 L8,0" Stroke="{DynamicResource PzInkSoftBrush}" StrokeThickness="2" Margin="6,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
+                <Path.RenderTransform><RotateTransform x:Name="SortTurn"/></Path.RenderTransform>
+              </Path>
+              <ContentPresenter VerticalAlignment="Center"/>
+            </DockPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="SortDirection" Value="Ascending">
+              <Setter TargetName="Sort" Property="Visibility" Value="Visible"/>
+              <Setter TargetName="SortTurn" Property="Angle" Value="180"/>
+            </Trigger>
+            <Trigger Property="SortDirection" Value="Descending">
+              <Setter TargetName="Sort" Property="Visibility" Value="Visible"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="DataGridRow">
+    <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
+      </Trigger>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Background" Value="{DynamicResource PzPrimarySoftBrush}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style TargetType="DataGridCell">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="DataGridCell">
+          <Border Background="Transparent" Padding="12,0">
+            <ContentPresenter VerticalAlignment="Center"/>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+
+  <!-- ================================ Tooltip (.pz-tip) ================================ -->
+  <Style TargetType="ToolTip">
+    <Setter Property="Background" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="Foreground" Value="{DynamicResource PzSurfaceBrush}"/>
+    <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
+    <Setter Property="FontSize" Value="13"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="HasDropShadow" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ToolTip">
+          <Border CornerRadius="10" Background="{TemplateBinding Background}" Padding="12,8" MaxWidth="240" Margin="4">
+            <ContentPresenter>
+              <ContentPresenter.Resources>
+                <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+              </ContentPresenter.Resources>
+            </ContentPresenter>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- ================================ Scroll bars (thin) ================================ -->
+  <Style x:Key="PzScrollThumb" TargetType="Thumb">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Thumb">
+          <Border CornerRadius="4" Background="{DynamicResource PzLineBrush}"/>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="PzScrollPage" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/>
+    <Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+    <Setter Property="Width" Value="10"/>
+    <Setter Property="MinWidth" Value="10"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ScrollBar">
+          <Track x:Name="PART_Track" IsDirectionReversed="True" Margin="2">
+            <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource PzScrollPage}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+            <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource PzScrollPage}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+            <Track.Thumb><Thumb Style="{StaticResource PzScrollThumb}"/></Track.Thumb>
+          </Track>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="Orientation" Value="Horizontal">
+        <Setter Property="Width" Value="Auto"/>
+        <Setter Property="MinWidth" Value="0"/>
+        <Setter Property="Height" Value="10"/>
+        <Setter Property="MinHeight" Value="10"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ScrollBar">
+              <Track x:Name="PART_Track" IsDirectionReversed="False" Margin="2">
+                <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource PzScrollPage}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton>
+                <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource PzScrollPage}" Command="ScrollBar.PageRightCommand"/></Track.IncreaseRepeatButton>
+                <Track.Thumb><Thumb Style="{StaticResource PzScrollThumb}"/></Track.Thumb>
+              </Track>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

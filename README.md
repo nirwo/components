@@ -202,4 +202,8 @@ Both packages are npm workspaces that export TypeScript source, so the host bund
 
 `packages/go` renders Prism from Go with only the standard library: typed components that return `template.HTML`, the stylesheet and behaviours embedded, and `prism.Recipe(name)` for every other component. Run `cd packages/go && go run ./cmd/prism-demo` and see [packages/go/README.md](packages/go/README.md).
 
+### PowerShell
+
+`packages/powershell` brings Prism to PowerShell GUIs on Windows as a WPF theme: the same hue and tokens, Prism styles for stock WPF controls, and helpers for toasts, dialogs, sparklines, bar charts, rings and gauges. Run `.\packages\powershell\demo\Show-PrismDemo.ps1` and see [packages/powershell/README.md](packages/powershell/README.md).
+
 Prism needs a browser with `light-dark()`, `oklch()` and `color-mix()` (2024 and later).

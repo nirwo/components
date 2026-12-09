@@ -200,6 +200,9 @@ the skill also triggers on "my components" and "my kit".
 | Custom elements | Svelte, Angular, htmx, server templates (`<pz-tabs>`, `<pz-hero>`) | the elements script and `prism.css` |
 | Plain HTML | pages that must render before any script, or no custom tags | markup recipes, a small script, `prism.css` |
 
+A PowerShell build is also included: a WPF theme and helpers for PowerShell GUIs on Windows, with
+the same hue and tokens (the `packages/powershell/Prism` module folder is copied next to the script).
+
 The skill picks the build from the project, or asks. There are no native Svelte components;
 Svelte uses the custom elements.
 

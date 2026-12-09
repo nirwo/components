@@ -47,6 +47,21 @@ build, `cd packages/mui && npm install`, then `npm run check` (types, including 
 `app/prism` showcase against the MUI build), `npm run ssr` (server render) and `npm run dev` (the
 demo on port 3250).
 
+## PowerShell build
+
+`packages/powershell/Prism` is written by hand. Its colour table at the top of `Prism.psm1` mirrors
+`packages/tokens/tokens.css`, and `Prism.Styles.xaml` mirrors the component CSS for the controls it
+covers. After a token change, update the table and regenerate the fixture its tests compare with
+(needs Playwright with Chromium), then run the tests on any OS with Pester 5:
+
+```bash
+node packages/powershell/tools/palette-fixture.mjs
+pwsh -c "Invoke-Pester ./packages/powershell/tests"
+```
+
+`--check` on the fixture script reports a stale fixture. The WPF tests and the demo
+(`packages/powershell/demo/Show-PrismDemo.ps1`) run on Windows only.
+
 ## Plugin folder
 
 `plugins/nir-kit` is the copy submitted to the Claude plugin directory. Regenerate its skill files
