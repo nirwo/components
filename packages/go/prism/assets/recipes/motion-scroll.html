@@ -1,0 +1,248 @@
+<!-- pz:ScrollProgress
+Thin bar that fills as the page, or a scrolling container, is read. data-source="page" pins it to
+the top of the viewport; put it anywhere in the body. data-source="container" follows the nearest
+ancestor with overflow-y auto or scroll and sticks to its top: make it that container's first child
+(shown here; the wrapper is yours). --pz-scroll-progress-size is the thickness.
+As written it is a real progressbar: change aria-label. For a purely decorative bar replace role,
+aria-label and the three aria-value* attributes with aria-hidden="true".
+Browsers with CSS scroll timelines move the bar without script. JS keeps aria-valuenow (0 to 100)
+in step, and writes --pz-scroll-progress (0 to 1) where scroll timelines are missing. No events,
+no functions.
+-->
+<div role="region" aria-label="Show notes for episode 48" tabindex="0" style="block-size: 320px; overflow-y: auto; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+  <div class="pz-scroll-progress" data-source="container" style="--pz-scroll-progress-size:3px" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="pz-scroll-progress__track"><span class="pz-scroll-progress__fill"></span></span></div>
+  <div style="padding: 24px; line-height: 1.65; color: var(--pz-ink-soft)">
+    <span class="pz-badge" data-tone="primary">Episode 48</span>
+    <h3 style="margin: 12px 0 0; color: var(--pz-ink)">The four-day studio</h3>
+    <p>Amara Okafor runs a four-person studio that has shipped a weekly show for three years without anyone working a weekend. In this episode she walks through the calendar that makes it possible.</p>
+    <p>Monday is for recording. Every guest joins from a browser link and lands on their own track, so a barking dog on one side never costs the other side a take.</p>
+    <p>Tuesday is for the cut. Tideline trims the dead air first, then the team edits the transcript like a document: delete a sentence and the audio follows.</p>
+    <p>Wednesday is for listening. One person who was not in the room hears the whole episode at normal speed and writes down every moment their attention drifted.</p>
+    <p>Thursday at seven in the morning the episode goes out everywhere at once. Friday nobody edits. That rule, Amara says, is the one that saved the show.</p>
+    <p>Jonas Lindqvist joins for the second half to talk about loudness targets, why he stopped chasing a perfect noise floor, and the one plug-in he would keep if he had to give up the rest.</p>
+  </div>
+</div>
+<!-- /pz:ScrollProgress -->
+
+<!-- pz:Parallax
+Section whose layers drift at different speeds as it scrolls past. On .pz-parallax:
+--pz-parallax-depth is how many pixels a layer of speed 1 drifts either side of its resting place
+(default 32px); data-clipped cuts layers off at the section's edge, remove it to let them drift
+over neighbouring content. On each .pz-parallax__layer: --pz-parallax-speed, 0 stays put, positive
+runs ahead (foreground), negative lags behind (background), between -3 and 3. A backdrop layer
+takes data-decorative and aria-hidden="true": it fills the section and ignores the pointer.
+Content layers have neither. Give the section its own size, padding and background.
+The movement is CSS only (scroll timelines); without them, or with reduced motion, layers rest in
+place. JS only pulls an inline speed outside -3..3 back into range. No events, no functions.
+-->
+<div class="pz-parallax" data-clipped="" style="--pz-parallax-depth:36px; display: grid; align-items: center; min-block-size: 340px; padding: 88px 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken)">
+  <div class="pz-parallax__layer" data-decorative="" aria-hidden="true" style="--pz-parallax-speed:-1.6; background: radial-gradient(60% 55% at 18% 30%, oklch(70% 0.19 calc(var(--pz-hue) + 40) / 0.45), transparent 70%), radial-gradient(55% 60% at 85% 75%, oklch(65% 0.2 calc(var(--pz-hue) - 40) / 0.4), transparent 70%)"></div>
+  <div class="pz-parallax__layer" data-decorative="" aria-hidden="true" style="--pz-parallax-speed:-0.7; background: repeating-radial-gradient(circle at 50% 120%, transparent 0 38px, color-mix(in oklch, var(--pz-primary) 22%, transparent) 38px 40px); mask-image: linear-gradient(to top, #000, transparent 75%)"></div>
+  <div class="pz-parallax__layer" style="--pz-parallax-speed:0; display: grid; justify-items: start; gap: 14px">
+    <span class="pz-badge" data-tone="spark">New in Tideline 3</span>
+    <h3 style="max-inline-size: 14ch; margin: 0; font: 800 2.25rem/1.05 var(--pz-font-display); letter-spacing: -0.03em">Cut the silence. Keep the story.</h3>
+    <p style="max-inline-size: 40ch; margin: 0; line-height: 1.55; color: var(--pz-ink-soft)">Tideline trims dead air, levels every voice and hands you a transcript you can edit like a document.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <button type="button" class="pz-btn" data-variant="primary" data-size="md">Start a free show</button>
+      <button type="button" class="pz-btn" data-variant="quiet" data-size="md">Hear a sample</button>
+    </div>
+  </div>
+  <div class="pz-parallax__layer" data-decorative="" aria-hidden="true" style="--pz-parallax-speed:1.4">
+    <span class="pz-badge" data-tone="primary" style="position: absolute; inset-block-end: 56px; inset-inline-end: 16px">Transcript ready, 6,412 words</span>
+  </div>
+</div>
+<!-- /pz:Parallax -->
+
+<!-- pz:Carousel
+Slides on native scroll snapping, with buttons, position dots, arrow keys and optional autoplay.
+Change aria-label, the heading inside .pz-carousel__heading, and the slides: one
+.pz-carousel__slide per slide, each with its own aria-label ("2 of 6"), and one .pz-carousel__dot
+per slide, each with its own aria-label. The viewport's id must be unique per page and match every
+aria-controls. Slides per view: set --pz-carousel-per-view on .pz-carousel (style attribute or
+your own stylesheet, e.g. in a media or container query); --pz-carousel-gap is the space between.
+
+Attributes on .pz-carousel:
+  data-pz-value="2"           slide to lead with at the start, from 0
+  data-pz-autoplay            advance on its own. Needs the pause button, the first button in
+                              .pz-carousel__controls; delete that button when you delete this.
+                              Stops on hover, on focus, off screen and in a hidden tab; never
+                              runs under reduced motion, and the pause button is taken out then.
+  data-pz-interval="6000"     milliseconds each position is held while autoplaying
+  data-pz-paused              holds autoplay still from outside (may be added or removed later)
+  data-pz-play-label="..."    name of the pause button once paused (default "Start slide
+                              rotation"); its name while playing is the aria-label in the markup
+  data-pz-position-label="{position} of {total}"   text that stands in for the dots when there
+                              is no room for them
+  data-pz-dot-label="Go to slide {position}"       name for dots JS has to add (slides added later)
+
+Without JS every slide is reachable by scrolling. JS marks slides out of view inert, moves focus to
+the leading slide when a focused one scrolls away, keeps aria-disabled on Previous and Next and
+aria-current on the dots, shows one dot per resting position (fewer than slides when several fit),
+swaps the dots for <p class="pz-carousel__position">2 of 6</p> when they cannot all be 44px wide
+(write that <p> in place of .pz-carousel__dots to always show words), sets data-rotating on
+.pz-carousel and aria-live on the viewport, and handles ArrowLeft, ArrowRight, Home and End.
+Fires on .pz-carousel: pz:valuechange with detail { value } (index of the leading slide) once
+scrolling has come to rest; pz:pausedchange with detail { isPaused } when the pause button is pressed.
+From code: setCarouselIndex(carouselElement, index); setCarouselPaused(carouselElement, isPaused).
+Slides can be added or removed later: slides named by position ("2 of 6", the
+data-pz-position-label pattern) or not named at all are renamed, other names are kept. A carousel
+taken off the page stops its observers and autoplay, and works again once it is back and in view.
+-->
+<section class="pz-carousel" aria-roledescription="carousel" aria-label="Episode templates" data-pz-autoplay>
+  <div class="pz-carousel__bar">
+    <div class="pz-carousel__heading"><h3 style="margin: 0">Start from a template</h3></div>
+    <div class="pz-carousel__controls">
+      <button type="button" class="pz-carousel__btn" aria-label="Pause slide rotation"><svg class="pz-carousel__icon" data-icon="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></button>
+      <button type="button" class="pz-carousel__btn" aria-label="Previous slide" aria-controls="templates-slides" aria-disabled="true"><svg class="pz-carousel__icon" data-icon="prev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      <button type="button" class="pz-carousel__btn" aria-label="Next slide" aria-controls="templates-slides" aria-disabled="false"><svg class="pz-carousel__icon" data-icon="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+    </div>
+  </div>
+  <div id="templates-slides" class="pz-carousel__viewport" aria-live="polite">
+    <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label="1 of 6" tabindex="-1">
+      <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+        <h4 style="margin: 0">Interview</h4>
+        <p style="margin: 0; color: var(--pz-ink-soft)">Cold open, intro, three questions, outro</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>40 to 60 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+      </article>
+    </div>
+    <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label="2 of 6" tabindex="-1">
+      <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+        <h4 style="margin: 0">Solo essay</h4>
+        <p style="margin: 0; color: var(--pz-ink-soft)">Hook, argument, one story, sign-off</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>12 to 20 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+      </article>
+    </div>
+    <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label="3 of 6" tabindex="-1">
+      <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+        <h4 style="margin: 0">Roundtable</h4>
+        <p style="margin: 0; color: var(--pz-ink-soft)">Headlines, deep dive, listener mail</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>45 to 70 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+      </article>
+    </div>
+    <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label="4 of 6" tabindex="-1">
+      <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+        <h4 style="margin: 0">Narrative</h4>
+        <p style="margin: 0; color: var(--pz-ink-soft)">Scene, turn, tape, reflection, credits</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>25 to 35 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+      </article>
+    </div>
+    <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label="5 of 6" tabindex="-1">
+      <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+        <h4 style="margin: 0">Live call-in</h4>
+        <p style="margin: 0; color: var(--pz-ink-soft)">Welcome, queue, three calls, wrap</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>60 min</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+      </article>
+    </div>
+    <div class="pz-carousel__slide" role="group" aria-roledescription="slide" aria-label="6 of 6" tabindex="-1">
+      <article style="box-sizing: border-box; display: grid; align-content: start; gap: 10px; padding: 20px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: inset 0 0 0 1.5px var(--pz-line)">
+        <h4 style="margin: 0">Trailer</h4>
+        <p style="margin: 0; color: var(--pz-ink-soft)">Promise, best clip, date, subscribe</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--pz-ink-soft)"><span>90 seconds</span><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Use template</button></div>
+      </article>
+    </div>
+  </div>
+  <div class="pz-carousel__nav">
+    <div class="pz-carousel__dots" role="group" aria-label="Choose a slide" style="--pz-carousel-index:0">
+      <button type="button" class="pz-carousel__dot" aria-label="Go to slide 1" aria-controls="templates-slides" aria-current="true"></button>
+      <button type="button" class="pz-carousel__dot" aria-label="Go to slide 2" aria-controls="templates-slides"></button>
+      <button type="button" class="pz-carousel__dot" aria-label="Go to slide 3" aria-controls="templates-slides"></button>
+      <button type="button" class="pz-carousel__dot" aria-label="Go to slide 4" aria-controls="templates-slides"></button>
+      <button type="button" class="pz-carousel__dot" aria-label="Go to slide 5" aria-controls="templates-slides"></button>
+      <button type="button" class="pz-carousel__dot" aria-label="Go to slide 6" aria-controls="templates-slides"></button>
+      <span class="pz-carousel__mark" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+<!-- /pz:Carousel -->
+
+<!-- pz:StickyStory
+Scrollytelling: the steps scroll past while the media for the current step stays pinned. Change
+aria-label, and per .pz-sticky-story__step the eyebrow (optional), the title (any of h2 to h4),
+the body and whatever is inside .pz-sticky-story__frame. All steps and all media are in the markup,
+in reading order; on narrow screens and without JS it is a plain sequence, each step with its media.
+Keep in step with the number of steps: --pz-story-steps on the section, and on each step
+--pz-story-row (from 1) and data-index on its text (from 0). The first step carries data-active.
+data-media-side="end" or "start" picks the side the pinned media sits on, on wide screens.
+data-pz-id on a step is the id it reports (its element id is used if absent).
+JS sets data-enhanced on the section with its first reading of the scroll position, which switches
+on the cross-fade, and moves data-active to the step crossing the middle of the viewport or
+holding keyboard focus. Steps added or removed later are picked up, also when there were none at
+first. A story taken off the page stops watching, and starts again once it is back and in view.
+Fires pz:activechange on .pz-sticky-story with detail { id, index }. No functions.
+-->
+<section class="pz-sticky-story" aria-label="A week of making an episode" data-media-side="end" style="--pz-story-steps:4">
+  <div class="pz-sticky-story__grid">
+    <div class="pz-sticky-story__step" data-step="" data-active="" data-pz-id="monday" style="--pz-story-row:1">
+      <div class="pz-sticky-story__text" data-index="0">
+        <p class="pz-sticky-story__eyebrow">Monday</p>
+        <h3 class="pz-sticky-story__title">Everyone on their own track</h3>
+        <div class="pz-sticky-story__body">Send a link. Guests record in the browser, each on a separate track, with a local backup in case the call drops.</div>
+      </div>
+      <div class="pz-sticky-story__media">
+        <div class="pz-sticky-story__frame">
+          <div style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Episode 48 session</strong><span class="pz-badge" data-tone="primary">Recording 12:04</span></div>
+            <ul style="display: grid; gap: 8px; margin: 0; padding: 0; list-style: none">
+              <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Amara, track 1</li>
+              <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Jonas, track 2</li>
+              <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Room tone, track 3</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pz-sticky-story__step" data-step="" data-pz-id="tuesday" style="--pz-story-row:2">
+      <div class="pz-sticky-story__text" data-index="1">
+        <p class="pz-sticky-story__eyebrow">Tuesday</p>
+        <h3 class="pz-sticky-story__title">Cut the silence, keep the pauses</h3>
+        <div class="pz-sticky-story__body">Tideline finds the dead air and leaves the beats that carry meaning. You approve the trim in one pass.</div>
+      </div>
+      <div class="pz-sticky-story__media">
+        <div class="pz-sticky-story__frame">
+          <div style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Silence trim</strong><span class="pz-badge" data-tone="primary">4 min 12 s removed</span></div>
+            <p style="margin: 0; color: var(--pz-ink-soft)">Raw take, 41 minutes</p>
+            <p style="margin: 0">Cleaned, 36 min 48 s</p>
+            <p style="margin: 0"><button type="button" class="pz-btn" data-variant="quiet" data-size="sm">Review the trim</button></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pz-sticky-story__step" data-step="" data-pz-id="wednesday" style="--pz-story-row:3">
+      <div class="pz-sticky-story__text" data-index="2">
+        <p class="pz-sticky-story__eyebrow">Wednesday</p>
+        <h3 class="pz-sticky-story__title">Edit the words, not the waves</h3>
+        <div class="pz-sticky-story__body">Strike a sentence in the transcript and the audio follows. Filler words go with one click, and nothing is destroyed.</div>
+      </div>
+      <div class="pz-sticky-story__media">
+        <div class="pz-sticky-story__frame">
+          <div style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Transcript</strong><span class="pz-badge" data-tone="primary">6,412 words</span></div>
+            <p style="margin: 0; line-height: 1.55"><b>Amara</b> So the rule is simple. <del>Um, you know,</del> nobody edits on a Friday.</p>
+            <p style="margin: 0; line-height: 1.55"><b>Jonas</b> And the show still ships every single week, which surprised all of us.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pz-sticky-story__step" data-step="" data-pz-id="thursday" style="--pz-story-row:4">
+      <div class="pz-sticky-story__text" data-index="3">
+        <p class="pz-sticky-story__eyebrow">Thursday</p>
+        <h3 class="pz-sticky-story__title">Out everywhere at seven</h3>
+        <div class="pz-sticky-story__body">Schedule once. The episode, the show notes and the chapter marks reach every directory at the same minute.</div>
+      </div>
+      <div class="pz-sticky-story__media">
+        <div class="pz-sticky-story__frame">
+          <div style="display: grid; gap: 14px; padding: 22px; border-radius: var(--pz-radius-container); background: var(--pz-surface); box-shadow: var(--pz-shadow)">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px"><strong>Publish</strong><span class="pz-badge" data-tone="primary">Thursday 07:00</span></div>
+            <ul style="display: grid; gap: 8px; margin: 0; padding: 0; list-style: none">
+              <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Apple Podcasts</li>
+              <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Spotify</li>
+              <li style="padding: 10px 12px; border-radius: var(--pz-radius-control); background: var(--pz-sunken)">Your RSS feed</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /pz:StickyStory -->

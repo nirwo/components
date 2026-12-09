@@ -1,0 +1,229 @@
+<!-- pz:SiteNav
+Change the brand, the links (aria-current="page" on the link for the current page) and the action
+buttons; drop .pz-sitenav__actions if there are none. The toggle's id and aria-controls must match
+the panel's id, and ids must be unique per page. JS toggles data-open on .pz-sitenav__panel and
+aria-expanded on the toggle; Escape closes it and returns focus to the toggle; following a link
+closes it. No events.
+-->
+<header class="pz-sitenav">
+  <div class="pz-sitenav__bar">
+    <div class="pz-sitenav__brand">Tideline</div>
+    <button type="button" class="pz-btn pz-sitenav__toggle" data-variant="quiet" data-size="md" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav-panel"><span class="pz-sitenav__bars" aria-hidden="true"></span>Menu</button>
+    <div id="site-nav-panel" class="pz-sitenav__panel">
+      <nav aria-label="Main">
+        <ul class="pz-sitenav__links">
+          <li><a class="pz-sitenav__link" href="#episodes" aria-current="page">Episodes</a></li>
+          <li><a class="pz-sitenav__link" href="#guests">Guests</a></li>
+          <li><a class="pz-sitenav__link" href="#listeners">Listeners</a></li>
+          <li><a class="pz-sitenav__link" href="#plans">Plans</a></li>
+        </ul>
+      </nav>
+      <div class="pz-sitenav__actions">
+        <button type="button" class="pz-btn" data-variant="quiet" data-size="md">Sign in</button>
+        <button type="button" class="pz-btn" data-variant="primary" data-size="md">Start a show</button>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- /pz:SiteNav -->
+
+<!-- pz:Tabs
+Change aria-label, the tab labels and the panel content. Each tab's id and aria-controls pair with
+one panel's aria-labelledby and id; ids must be unique per page. The selected tab has
+aria-selected="true" and tabindex="0"; every other tab has tabindex="-1" and its panel has hidden.
+Add disabled to a tab to skip it. data-pz-value is the value a tab reports (its id is used if absent).
+JS adds the sliding <span class="pz-tabs__indicator"> itself, and handles click, Arrow keys, Home, End.
+Fires pz:valuechange on .pz-tabs with detail { value }. To switch from code: setTab(tabsElement, value).
+-->
+<div class="pz-tabs">
+  <div role="tablist" aria-label="Episode 48" class="pz-tabs__list">
+    <button type="button" role="tab" id="episode-tab-notes" class="pz-tabs__tab" aria-selected="true" aria-controls="episode-panel-notes" tabindex="0" data-pz-value="notes">Show notes</button>
+    <button type="button" role="tab" id="episode-tab-guests" class="pz-tabs__tab" aria-selected="false" aria-controls="episode-panel-guests" tabindex="-1" data-pz-value="guests">Guests</button>
+    <button type="button" role="tab" id="episode-tab-transcript" class="pz-tabs__tab" aria-selected="false" aria-controls="episode-panel-transcript" tabindex="-1" data-pz-value="transcript">Transcript</button>
+    <button type="button" role="tab" id="episode-tab-clips" class="pz-tabs__tab" aria-selected="false" aria-controls="episode-panel-clips" tabindex="-1" data-pz-value="clips" disabled>Clips</button>
+  </div>
+  <div role="tabpanel" id="episode-panel-notes" class="pz-tabs__panel" aria-labelledby="episode-tab-notes" tabindex="0">Amara explains how a four-person studio ships a weekly show without anyone working weekends.</div>
+  <div role="tabpanel" id="episode-panel-guests" class="pz-tabs__panel" aria-labelledby="episode-tab-guests" tabindex="0" hidden>
+    <ul>
+      <li>Amara Okafor, producer</li>
+      <li>Jonas Lindqvist, sound engineer</li>
+    </ul>
+  </div>
+  <div role="tabpanel" id="episode-panel-transcript" class="pz-tabs__panel" aria-labelledby="episode-tab-transcript" tabindex="0" hidden>The transcript is ready. 6,412 words, 41 minutes of audio.</div>
+  <div role="tabpanel" id="episode-panel-clips" class="pz-tabs__panel" aria-labelledby="episode-tab-clips" tabindex="0" hidden>Clips unlock on the Studio plan.</div>
+</div>
+<!-- /pz:Tabs -->
+
+<!-- pz:Accordion
+Change the titles and bodies; add open to any section that starts expanded. Giving every <details>
+the same name makes opening one close the others; use a name that is unique per page, or remove
+name to let several stay open. No JS: this is native details and summary (listen for the native
+toggle event on a <details> if you need to know).
+-->
+<div class="pz-accordion">
+  <details class="pz-accordion__item" name="plan-questions" open>
+    <summary class="pz-accordion__summary"><span dir="auto">How many hours can I upload each month?</span><span class="pz-accordion__chevron" aria-hidden="true"></span></summary>
+    <div class="pz-accordion__body">Starter includes 10 hours. Studio includes 40, and unused hours roll over for one month.</div>
+  </details>
+  <details class="pz-accordion__item" name="plan-questions">
+    <summary class="pz-accordion__summary"><span dir="auto">Do guests need their own account?</span><span class="pz-accordion__chevron" aria-hidden="true"></span></summary>
+    <div class="pz-accordion__body">No. Send a guest link and they join the recording from their browser.</div>
+  </details>
+  <details class="pz-accordion__item" name="plan-questions">
+    <summary class="pz-accordion__summary"><span dir="auto">What happens to my episodes if I cancel?</span><span class="pz-accordion__chevron" aria-hidden="true"></span></summary>
+    <div class="pz-accordion__body">Published episodes stay online for 90 days, and you can export everything at any time.</div>
+  </details>
+</div>
+<!-- /pz:Accordion -->
+
+<!-- pz:Breadcrumbs
+List the trail from the top level down. Every item but the last is an <a class="pz-crumbs__link">
+(or a <span class="pz-crumbs__text"> when it has nowhere to link); the last is a span with
+aria-current="page". No JS.
+-->
+<nav aria-label="Breadcrumb" class="pz-crumbs">
+  <ol class="pz-crumbs__list">
+    <li class="pz-crumbs__item"><a class="pz-crumbs__link" href="#shows" dir="auto">Shows</a></li>
+    <li class="pz-crumbs__item"><a class="pz-crumbs__link" href="#low-tide-talks" dir="auto">Low Tide Talks</a></li>
+    <li class="pz-crumbs__item"><a class="pz-crumbs__link" href="#season-3" dir="auto">Season 3</a></li>
+    <li class="pz-crumbs__item"><span class="pz-crumbs__text" aria-current="page" dir="auto">Episode 48: Small teams</span></li>
+  </ol>
+</nav>
+<!-- /pz:Breadcrumbs -->
+
+<!-- pz:Pagination
+Change aria-label. The last page button is the page count and aria-current="page" marks the current
+page; JS redraws the list from those two (first, last, the current page and its neighbours, with
+gaps), so you only need a valid starting list. data-pz-siblings on the nav sets how many pages show
+on each side of the current one (default 1). Previous and Next carry aria-disabled="true" at the
+ends. Fires pz:valuechange on .pz-pagination with detail { value } (the page number, from 1).
+To move from code: setPage(paginationElement, page).
+-->
+<nav aria-label="Episode pages" class="pz-pagination">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-disabled="false">Previous</button>
+  <ol class="pz-pagination__list">
+    <li><button type="button" class="pz-pagination__page" aria-label="Page 1">1</button></li>
+    <li><span class="pz-pagination__gap"><span aria-hidden="true">…</span><span class="pz-sr">More pages</span></span></li>
+    <li><button type="button" class="pz-pagination__page" aria-label="Page 6">6</button></li>
+    <li><button type="button" class="pz-pagination__page" aria-label="Page 7" aria-current="page">7</button></li>
+    <li><button type="button" class="pz-pagination__page" aria-label="Page 8">8</button></li>
+    <li><span class="pz-pagination__gap"><span aria-hidden="true">…</span><span class="pz-sr">More pages</span></span></li>
+    <li><button type="button" class="pz-pagination__page" aria-label="Page 24">24</button></li>
+  </ol>
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-disabled="false">Next</button>
+</nav>
+<!-- /pz:Pagination -->
+
+<!-- pz:Stepper
+Change aria-label, the labels and the optional .pz-stepper__detail lines. Each step carries
+data-status: "done" (marker holds <span class="pz-stepper__check">, hidden text "(Done)"),
+"current" (marker holds its number, aria-current="step", "(In progress)") or "upcoming" (number,
+"(Not started)"). data-pz-value names a step. The stepper never advances by itself: call
+setStep(stepperElement, value) and JS repaints every step. The second example makes steps
+clickable by using <button type="button" class="pz-stepper__item"> instead of the div; clicking
+one fires pz:select on .pz-stepper with detail { value, index } and changes nothing until you
+call setStep.
+-->
+<div role="group" aria-label="Publish an episode" class="pz-stepper">
+  <ol class="pz-stepper__list">
+    <li class="pz-stepper__step" data-status="done" data-pz-value="record">
+      <div class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true"><span class="pz-stepper__check"></span></span><span class="pz-stepper__text"><span class="pz-stepper__label">Record</span><span class="pz-sr">(Done)</span><span class="pz-stepper__detail">Two tracks</span></span></div>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+    <li class="pz-stepper__step" data-status="done" data-pz-value="edit">
+      <div class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true"><span class="pz-stepper__check"></span></span><span class="pz-stepper__text"><span class="pz-stepper__label">Edit</span><span class="pz-sr">(Done)</span><span class="pz-stepper__detail">Cut and level</span></span></div>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+    <li class="pz-stepper__step" data-status="current" aria-current="step" data-pz-value="notes">
+      <div class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true">3</span><span class="pz-stepper__text"><span class="pz-stepper__label">Show notes</span><span class="pz-sr">(In progress)</span><span class="pz-stepper__detail">Summary and links</span></span></div>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+    <li class="pz-stepper__step" data-status="upcoming" data-pz-value="schedule">
+      <div class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true">4</span><span class="pz-stepper__text"><span class="pz-stepper__label">Schedule</span><span class="pz-sr">(Not started)</span><span class="pz-stepper__detail">Pick a release time</span></span></div>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+  </ol>
+</div>
+
+<div role="group" aria-label="Set up a show" class="pz-stepper">
+  <ol class="pz-stepper__list">
+    <li class="pz-stepper__step" data-status="done" data-pz-value="name">
+      <button type="button" class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true"><span class="pz-stepper__check"></span></span><span class="pz-stepper__text"><span class="pz-stepper__label">Name</span><span class="pz-sr">(Done)</span></span></button>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+    <li class="pz-stepper__step" data-status="current" aria-current="step" data-pz-value="artwork">
+      <button type="button" class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true">2</span><span class="pz-stepper__text"><span class="pz-stepper__label">Artwork</span><span class="pz-sr">(In progress)</span></span></button>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+    <li class="pz-stepper__step" data-status="upcoming" data-pz-value="hosts">
+      <button type="button" class="pz-stepper__item"><span class="pz-stepper__marker" aria-hidden="true">3</span><span class="pz-stepper__text"><span class="pz-stepper__label">Hosts</span><span class="pz-sr">(Not started)</span></span></button>
+      <span class="pz-stepper__line" aria-hidden="true"></span>
+    </li>
+  </ol>
+</div>
+<!-- /pz:Stepper -->
+
+<!-- pz:Menu
+Change the button text and the items. The trigger's id pairs with the list's aria-labelledby, and
+the list's id with the trigger's popovertarget and aria-controls; ids must be unique per page.
+data-pz-value names an item, aria-disabled="true" makes it unavailable, data-danger marks a
+destructive one. Opening and light dismiss are the native popover; JS keeps aria-expanded in step,
+focuses the first item, moves with Arrow keys, Home and End, and closes on Tab or a choice,
+returning focus to the trigger. Fires pz:select on .pz-menu with detail { value }.
+-->
+<div class="pz-menu">
+  <button type="button" class="pz-btn" data-variant="quiet" data-size="md" id="episode-menu-trigger" popovertarget="episode-menu-list" aria-haspopup="menu" aria-expanded="false" aria-controls="episode-menu-list">Episode actions<span class="pz-menu__chevron" aria-hidden="true"></span></button>
+  <div id="episode-menu-list" popover="auto" role="menu" aria-labelledby="episode-menu-trigger" class="pz-menu__list">
+    <button type="button" role="menuitem" tabindex="-1" class="pz-menu__item" data-pz-value="rename">Rename episode</button>
+    <button type="button" role="menuitem" tabindex="-1" class="pz-menu__item" data-pz-value="duplicate">Duplicate as draft</button>
+    <button type="button" role="menuitem" tabindex="-1" class="pz-menu__item" data-pz-value="transcript">Download transcript</button>
+    <button type="button" role="menuitem" tabindex="-1" class="pz-menu__item" data-pz-value="unpublish" aria-disabled="true">Unpublish</button>
+    <button type="button" role="menuitem" tabindex="-1" class="pz-menu__item" data-pz-value="delete" data-danger>Delete episode</button>
+  </div>
+</div>
+<!-- /pz:Menu -->
+
+<!-- pz:Tooltip
+Wrap one focusable control. Change the bubble text, and data-side to "top" or "bottom". The
+control's aria-describedby must match the bubble's id; ids must be unique per page. JS sets
+data-open on .pz-tip__bubble on hover and on keyboard focus (not on mouse focus), and removes it
+on leave, blur or Escape. No events.
+-->
+<span class="pz-tip"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" aria-describedby="tip-scheduled">Scheduled</button><span id="tip-scheduled" role="tooltip" class="pz-tip__bubble" data-side="top" dir="auto">Listeners can hear this episode from Thursday 07:00.</span></span>
+<span class="pz-tip"><button type="button" class="pz-btn" data-variant="quiet" data-size="md" aria-describedby="tip-share">Share preview</button><span id="tip-share" role="tooltip" class="pz-tip__bubble" data-side="bottom" dir="auto">Copies a private link that works for 7 days.</span></span>
+<!-- /pz:Tooltip -->
+
+
+<!-- Sidebar: collapsible workspace navigation. Collapse button toggles data-collapsed and emits pz:collapse. -->
+<aside class="pz-sidebar">
+  <div class="pz-sidebar__head">
+    <div class="pz-sidebar__brand">Tideline Studio</div>
+    <button type="button" class="pz-sidebar__toggle" aria-expanded="true" aria-label="Collapse sidebar">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </div>
+  <nav class="pz-sidebar__nav" aria-label="Workspace navigation">
+    <div class="pz-sidebar__section">
+      <p class="pz-sidebar__label">Studio</p>
+      <ul class="pz-sidebar__list">
+        <li>
+          <a href="#episodes" class="pz-sidebar__item" aria-current="page">
+            <span class="pz-sidebar__dot" aria-hidden="true"></span>
+            <span class="pz-sidebar__text">Episodes</span>
+            <span class="pz-sidebar__badge">48</span>
+          </a>
+        </li>
+        <li>
+          <a href="#guests" class="pz-sidebar__item">
+            <span class="pz-sidebar__dot" aria-hidden="true"></span>
+            <span class="pz-sidebar__text">Guests</span>
+            <span class="pz-sidebar__badge">12</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="pz-sidebar__foot">Studio plan · 4 seats</div>
+</aside>

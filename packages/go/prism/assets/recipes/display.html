@@ -1,0 +1,424 @@
+<!-- pz:DataTable
+Change the caption, headers and rows. The caption id must be unique per page and match aria-labelledby;
+use class="pz-sr" on the caption to hide it visually. A column is sortable when its header holds a
+.pz-table__sort button and has aria-sort ("none", "ascending" or "descending"); a plain-text header is not
+sortable and has no aria-sort. State lives in aria-sort on the header and data-active on one of its two
+arrows; write the rows already in that order. data-numeric right-aligns a column (put it on the header and
+on every cell of the column); the row-header cell is a th with scope="row" and data-row-header.
+JS: clicking a header sorts ascending, clicking again descending. Rows are compared by the cell text, or by
+data-pz-sort-value when the text is formatted ("9,340", "5 Nov"); numbers compare as numbers, everything
+else as text. Fires pz:sortchange on .pz-table with detail { columnId, direction }; columnId is the header's
+data-pz-column, or its zero-based position when that is absent. sortDataTable(table, { columnId, direction })
+sorts from code. With no rows, keep the single .pz-table__empty row (colspan = number of columns).
+-->
+<div class="pz-table" role="region" aria-labelledby="recent-episodes-caption" tabindex="0">
+  <table class="pz-table__grid">
+    <caption id="recent-episodes-caption" class="pz-table__caption">Recent episodes of The Long Edit</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="pz-table__head" data-numeric="" aria-sort="none" data-pz-column="number">
+          <button type="button" class="pz-table__sort">No.<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+        </th>
+        <th scope="col" class="pz-table__head" aria-sort="none" data-pz-column="title">
+          <button type="button" class="pz-table__sort">Episode<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+        </th>
+        <th scope="col" class="pz-table__head">Guest</th>
+        <th scope="col" class="pz-table__head" aria-sort="none" data-pz-column="published">
+          <button type="button" class="pz-table__sort">Published<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+        </th>
+        <th scope="col" class="pz-table__head" data-numeric="" aria-sort="descending" data-pz-column="listens">
+          <button type="button" class="pz-table__sort">Listens<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" data-active="" d="M5 15 1 10h8Z"></path></svg></button>
+        </th>
+        <th scope="col" class="pz-table__head" data-numeric="" aria-sort="none" data-pz-column="completion">
+          <button type="button" class="pz-table__sort">Finished<svg class="pz-table__arrows" viewBox="0 0 10 16" aria-hidden="true"><path class="pz-table__arrow" d="M5 1 9 6H1Z"></path><path class="pz-table__arrow" d="M5 15 1 10h8Z"></path></svg></button>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="pz-table__row">
+        <td class="pz-table__cell" data-numeric="">46</td>
+        <th scope="row" class="pz-table__cell" data-row-header="">Cold opens that earn the next minute</th>
+        <td class="pz-table__cell">Mei Tanaka</td>
+        <td class="pz-table__cell" data-pz-sort-value="2026-11-05"><time datetime="2026-11-05">5 Nov</time></td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="9340">9,340</td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="78">78%</td>
+      </tr>
+      <tr class="pz-table__row">
+        <td class="pz-table__cell" data-numeric="">44</td>
+        <th scope="row" class="pz-table__cell" data-row-header="">Listener mail, the long edition</th>
+        <td class="pz-table__cell">Priya Nair</td>
+        <td class="pz-table__cell" data-pz-sort-value="2026-10-22"><time datetime="2026-10-22">22 Oct</time></td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="7760">7,760</td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="82">82%</td>
+      </tr>
+      <tr class="pz-table__row">
+        <td class="pz-table__cell" data-numeric="">47</td>
+        <th scope="row" class="pz-table__cell" data-row-header="">What a two-person edit really costs</th>
+        <td class="pz-table__cell">Jonas Lindqvist</td>
+        <td class="pz-table__cell" data-pz-sort-value="2026-11-12"><time datetime="2026-11-12">12 Nov</time></td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="6890">6,890</td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="64">64%</td>
+      </tr>
+      <tr class="pz-table__row">
+        <td class="pz-table__cell" data-numeric="">45</td>
+        <th scope="row" class="pz-table__cell" data-row-header="">Recording in a room that fights back</th>
+        <td class="pz-table__cell">Rafael Souza</td>
+        <td class="pz-table__cell" data-pz-sort-value="2026-10-29"><time datetime="2026-10-29">29 Oct</time></td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="5120">5,120</td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="58">58%</td>
+      </tr>
+      <tr class="pz-table__row">
+        <td class="pz-table__cell" data-numeric="">48</td>
+        <th scope="row" class="pz-table__cell" data-row-header="">Pricing a show nobody asked for</th>
+        <td class="pz-table__cell">Amara Okafor</td>
+        <td class="pz-table__cell" data-pz-sort-value="2026-11-19"><time datetime="2026-11-19">19 Nov</time></td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="4210">4,210</td>
+        <td class="pz-table__cell" data-numeric="" data-pz-sort-value="71">71%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pz-table" role="region" aria-labelledby="drafts-caption" tabindex="0">
+  <table class="pz-table__grid">
+    <caption id="drafts-caption" class="pz-sr">Drafts waiting for a guest</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="pz-table__head">Episode</th>
+        <th scope="col" class="pz-table__head">Guest</th>
+        <th scope="col" class="pz-table__head" data-numeric="">Length</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="pz-table__empty" colspan="3">No drafts are waiting for a guest.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- /pz:DataTable -->
+
+<!-- pz:BarChart
+No behaviour of its own. One .pz-bars__col, one .pz-bars__tick and one row of the screen reader table per
+bar, in the same order. Numbers to change:
+  --pz-n (on both .pz-bars__plot and .pz-bars__axis) = number of bars.
+  --pz-v (on each .pz-bars__bar) = max(0, value) / largest value, from 0 to 1. Here the largest is 3,420,
+  so Mon is 1840 / 3420 = 0.538. If every value is zero, use 0 for all of them.
+  .pz-bars__value and the table cell hold the value as text.
+data-current on one bar and its tick marks the period in progress; add what that means in brackets to its
+name in the table ("Sun (today, so far)"). With no data, replace everything after the figcaption with
+<p class="pz-hint">No data yet.</p>.
+JS (optional): computeBarHeights(values) returns the --pz-v numbers; barChartMarkup({ label, data, format,
+categoryHeader, valueHeader, currentLabel, emptyMessage }) returns this inner markup as a string;
+renderBarChart(figure, sameOptions) redraws a figure from data that arrives at runtime.
+-->
+<figure class="pz-bars">
+  <figcaption class="pz-label">Listens this week</figcaption>
+  <div class="pz-bars__plot" style="--pz-n:7" aria-hidden="true">
+    <div class="pz-bars__col"><span class="pz-bars__value">1,840</span><span class="pz-bars__bar" style="--pz-v:0.538"></span></div>
+    <div class="pz-bars__col"><span class="pz-bars__value">2,310</span><span class="pz-bars__bar" style="--pz-v:0.675"></span></div>
+    <div class="pz-bars__col"><span class="pz-bars__value">1,990</span><span class="pz-bars__bar" style="--pz-v:0.582"></span></div>
+    <div class="pz-bars__col"><span class="pz-bars__value">3,420</span><span class="pz-bars__bar" style="--pz-v:1"></span></div>
+    <div class="pz-bars__col"><span class="pz-bars__value">2,760</span><span class="pz-bars__bar" style="--pz-v:0.807"></span></div>
+    <div class="pz-bars__col"><span class="pz-bars__value">1,480</span><span class="pz-bars__bar" style="--pz-v:0.433"></span></div>
+    <div class="pz-bars__col"><span class="pz-bars__value">920</span><span class="pz-bars__bar" data-current="" style="--pz-v:0.269"></span></div>
+  </div>
+  <div class="pz-bars__axis" style="--pz-n:7" aria-hidden="true">
+    <span class="pz-bars__tick">Mon</span>
+    <span class="pz-bars__tick">Tue</span>
+    <span class="pz-bars__tick">Wed</span>
+    <span class="pz-bars__tick">Thu</span>
+    <span class="pz-bars__tick">Fri</span>
+    <span class="pz-bars__tick">Sat</span>
+    <span class="pz-bars__tick" data-current="">Sun</span>
+  </div>
+  <div class="pz-sr"><table>
+    <caption>Listens this week</caption>
+    <thead>
+      <tr><th scope="col">Day</th><th scope="col">Listens</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Mon</th><td>1,840</td></tr>
+      <tr><th scope="row">Tue</th><td>2,310</td></tr>
+      <tr><th scope="row">Wed</th><td>1,990</td></tr>
+      <tr><th scope="row">Thu</th><td>3,420</td></tr>
+      <tr><th scope="row">Fri</th><td>2,760</td></tr>
+      <tr><th scope="row">Sat</th><td>1,480</td></tr>
+      <tr><th scope="row">Sun (today, so far)</th><td>920</td></tr>
+    </tbody>
+  </table></div>
+</figure>
+<!-- /pz:BarChart -->
+
+<!-- pz:DonutChart
+No behaviour of its own. Two to five segments: one <circle> and one legend item each, in the same order.
+Leave out segments that are zero or less; if there are more than five, keep the first four and add the
+rest together as "Other". Only the numbers below change; cx, cy, r and pathLength stay as they are.
+For each segment, with total = sum of all values and gap = 1.5 (0 when there is only one segment):
+  share  = value / total * 100
+  length = max(0.5, share - gap)
+  start  = sum of the shares of the segments before it (0 for the first)
+  stroke-dasharray  = "length (100 - length)"
+  stroke-dashoffset = -(start + gap / 2)
+  --pz-i = position from 0 (on the circle and on its legend swatch; it picks the colour)
+  .pz-donut__share = round(value / total * 100) + "%"
+Here total = 43,200; Phone podcast apps: share 34.491, length 32.991, start 42.593, offset -43.343.
+.pz-donut__total holds the total as text. With no data, replace .pz-donut__body with
+<p class="pz-hint">No data yet.</p>.
+JS (optional): computeDonutArcs(segments) returns { total, arcs: [{ label, value, index, length, offset,
+percent }] }; donutChartMarkup({ label, segments, totalLabel, format, otherLabel, emptyMessage }) returns
+this inner markup as a string; renderDonutChart(figure, sameOptions) redraws a figure at runtime.
+-->
+<figure class="pz-donut">
+  <figcaption class="pz-label">Listens by app, November</figcaption>
+  <div class="pz-donut__body">
+    <div class="pz-donut__ring">
+      <svg class="pz-donut__svg" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="41.093 58.907" stroke-dashoffset="-0.75" style="--pz-i:0"></circle>
+        <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="32.991 67.009" stroke-dashoffset="-43.343" style="--pz-i:1"></circle>
+        <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="12.852 87.148" stroke-dashoffset="-77.833" style="--pz-i:2"></circle>
+        <circle class="pz-donut__arc" cx="50" cy="50" r="40" pathLength="100" stroke-dasharray="7.065 92.935" stroke-dashoffset="-92.185" style="--pz-i:3"></circle>
+      </svg>
+      <p class="pz-donut__centre">
+        <span class="pz-donut__total">43,200</span>
+        <span class="pz-donut__total-label">listens</span>
+      </p>
+    </div>
+    <ul class="pz-donut__legend">
+      <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:0" aria-hidden="true"></span><span class="pz-donut__name">Tideline player</span><span class="pz-donut__value">18,400</span><span class="pz-donut__share">43%</span></li>
+      <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:1" aria-hidden="true"></span><span class="pz-donut__name">Phone podcast apps</span><span class="pz-donut__value">14,900</span><span class="pz-donut__share">34%</span></li>
+      <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:2" aria-hidden="true"></span><span class="pz-donut__name">Smart speakers</span><span class="pz-donut__value">6,200</span><span class="pz-donut__share">14%</span></li>
+      <li class="pz-donut__item"><span class="pz-donut__swatch" style="--pz-i:3" aria-hidden="true"></span><span class="pz-donut__name">Web embeds</span><span class="pz-donut__value">3,700</span><span class="pz-donut__share">9%</span></li>
+    </ul>
+  </div>
+</figure>
+<!-- /pz:DonutChart -->
+
+<!-- pz:StatCard
+No JS. Change the label, the value and the change line. The direction is said in words next to the arrow,
+never by colour alone: "Up 12%", "Down 2 min", or just "No change" (no amount) when flat. Arrow path per
+direction: up "M8 2.5 14 11H2Z", down "M8 13.5 2 5h12Z", flat "M2 6.5h12v3H2Z". The second span (what it is
+compared with), the whole .pz-stat__change line and .pz-stat__chart are each optional. .pz-stat__chart
+holds a small chart; the one here is a Sparkline (see pz:Sparkline in the core recipes for its numbers),
+whose gradient id must be unique per page and match the fill="url(#...)" that points at it.
+-->
+<div class="pz-surface pz-stat" data-tone="raised">
+  <p class="pz-stat__label">Listens this week</p>
+  <p class="pz-stat__value">14,720</p>
+  <p class="pz-stat__change">
+    <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 14 11H2Z"></path></svg>Up 12%</span>
+    <span>on last week</span>
+  </p>
+  <div class="pz-stat__chart">
+    <figure class="pz-spark-chart" style="margin:0"><figcaption class="pz-spark-chart__head"><span class="pz-label">Daily listens, last 14 days</span><span class="pz-spark-chart__latest">1,840</span></figcaption><div class="pz-spark-chart__plot" role="img" aria-label="Daily listens, last 14 days: latest 1,840, low 820, high 1,840"><svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="daily-listens-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pz-primary);stop-opacity:0.35"></stop><stop offset="1" style="stop-color:var(--pz-primary);stop-opacity:0"></stop></linearGradient></defs><path d="M0.00 29.00 L7.69 26.71 L15.38 27.47 L23.08 23.39 L30.77 24.16 L38.46 19.57 L46.15 20.59 L53.85 16.25 L61.54 17.27 L69.23 12.69 L76.92 14.47 L84.62 9.63 L92.31 6.31 L100.00 3.00 L100 32 L0 32 Z" fill="url(#daily-listens-fill)"></path><path d="M0.00 29.00 L7.69 26.71 L15.38 27.47 L23.08 23.39 L30.77 24.16 L38.46 19.57 L46.15 20.59 L53.85 16.25 L61.54 17.27 L69.23 12.69 L76.92 14.47 L84.62 9.63 L92.31 6.31 L100.00 3.00" class="pz-spark-chart__line"></path></svg><span class="pz-spark-chart__dot" style="inset-inline-start:100%;inset-block-start:9.375%"></span></div></figure>
+  </div>
+</div>
+
+<div class="pz-surface pz-stat" data-tone="raised">
+  <p class="pz-stat__label">Average time listened</p>
+  <p class="pz-stat__value">27 min</p>
+  <p class="pz-stat__change">
+    <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5 2 5h12Z"></path></svg>Down 2 min</span>
+    <span>on last week</span>
+  </p>
+</div>
+
+<div class="pz-surface pz-stat" data-tone="raised">
+  <p class="pz-stat__label">Paying subscribers</p>
+  <p class="pz-stat__value">318</p>
+  <p class="pz-stat__change">
+    <span class="pz-stat__direction"><svg class="pz-stat__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5h12v3H2Z"></path></svg>No change</span>
+    <span>since last week</span>
+  </p>
+</div>
+<!-- /pz:StatCard -->
+
+<!-- pz:MediaCard
+No JS. Change the title, href, description and meta. The title link covers the whole card, so the card has
+one destination; .pz-media__action holds one separate control that sits above that link (never put it
+inside the link). Use h2, h3 or h4 for the title to fit the page outline. .pz-media__slot (artwork, treated
+as decoration: give images alt=""), the description, the meta line and the action are each optional; drop
+.pz-media__foot when it would hold neither meta nor action. The Save button here is a plain Button; flipping
+its aria-pressed and text is up to the page.
+-->
+<article class="pz-media">
+  <div class="pz-media__slot"><img src="/covers/the-long-edit-48.jpg" alt="" style="inline-size:100%;block-size:100%;object-fit:cover"></div>
+  <div class="pz-media__body">
+    <h3 class="pz-media__title"><a class="pz-media__link" href="/shows/the-long-edit/48" dir="auto">Pricing a show nobody asked for</a></h3>
+    <p class="pz-media__description" dir="auto">Amara Okafor on charging for a podcast before it has an audience, and the three numbers she watched instead of downloads.</p>
+    <div class="pz-media__foot">
+      <p class="pz-media__meta">41 minutes, out 19 November</p>
+      <div class="pz-media__action"><button type="button" class="pz-btn" data-variant="quiet" data-size="sm" aria-pressed="false">Save for later</button></div>
+    </div>
+  </div>
+</article>
+
+<article class="pz-media">
+  <div class="pz-media__body">
+    <h3 class="pz-media__title"><a class="pz-media__link" href="/shows/the-long-edit/47" dir="auto">What a two-person edit really costs</a></h3>
+    <p class="pz-media__description" dir="auto">Jonas Lindqvist adds up the hours behind one finished episode.</p>
+    <div class="pz-media__foot">
+      <p class="pz-media__meta">36 minutes, out 12 November</p>
+    </div>
+  </div>
+</article>
+<!-- /pz:MediaCard -->
+
+<!-- pz:CompareSlider
+Put the two versions in .pz-compare__after (it sets the height) and .pz-compare__before (drawn on top,
+clipped at the divider); neither can be interactive because the slider covers them. Change the two tag
+texts and the range's aria-label. Starting position, 0 to 100 = how much of "before" shows: write it in
+three places: --pz-pos (with %), the range's value, and aria-valuetext ("45% Raw, 55% Mastered", the
+second number being 100 minus the first, the words being the two tag texts).
+JS: dragging or the arrow keys on the range update --pz-pos and aria-valuetext, and fire pz:valuechange on
+.pz-compare with detail { value }. setCompareValue(compare, value) moves the divider from code.
+-->
+<div class="pz-compare" style="--pz-pos:45%">
+  <div class="pz-compare__after">
+    <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-surface)">
+      <path d="M5 13v18M15 11v22M25 8v28M35 12v20M45 14v16M55 9v26M65 8v28M75 13v18M85 14v16M95 11v22M105 8v28M115 13v18" style="fill:none;stroke:var(--pz-primary);stroke-width:5;stroke-linecap:round"></path>
+    </svg>
+  </div>
+  <div class="pz-compare__clip">
+    <div class="pz-compare__before">
+      <svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true" style="display:block;inline-size:100%;block-size:160px;background:var(--pz-sunken)">
+        <path d="M5 20v4M15 16v12M25 5v34M35 18v8M45 21v2M55 12v20M65 4v36M75 19v6M85 21v2M95 17v10M105 6v32M115 20v4" style="fill:none;stroke:var(--pz-ink-soft);stroke-width:5;stroke-linecap:round"></path>
+      </svg>
+    </div>
+  </div>
+  <span class="pz-compare__tag" data-side="before" aria-hidden="true">Raw</span>
+  <span class="pz-compare__tag" data-side="after" aria-hidden="true">Mastered</span>
+  <span class="pz-compare__divider" aria-hidden="true"><span class="pz-compare__handle"></span></span>
+  <input type="range" class="pz-compare__range" min="0" max="100" value="45" aria-label="Compare the raw recording with the mastered version" aria-valuetext="45% Raw, 55% Mastered">
+</div>
+<!-- /pz:CompareSlider -->
+
+<!-- pz:Timeline
+No JS. One li per event, in reading order; aria-label names the list. Each event has a time (datetime is the
+machine-readable form of the visible date), a title, and an optional .pz-timeline__description. Mark where
+things stand now on one item only, in three places: aria-current="true" on the li, data-current on its dot,
+and a spark Badge after the time. With no events, replace the list with
+<p class="pz-hint">Nothing has happened yet.</p>.
+-->
+<ol class="pz-timeline" aria-label="Episode 48 history">
+  <li class="pz-timeline__item" aria-current="true">
+    <span class="pz-timeline__dot" data-current="" aria-hidden="true"></span>
+    <p class="pz-timeline__when"><time datetime="2026-11-27T09:12">Today, 09:12</time><span class="pz-badge" data-tone="spark">Now</span></p>
+    <p class="pz-timeline__title" dir="auto">Sent to the guest for review</p>
+    <div class="pz-timeline__description">Amara has until Monday to ask for changes.</div>
+  </li>
+  <li class="pz-timeline__item">
+    <span class="pz-timeline__dot" aria-hidden="true"></span>
+    <p class="pz-timeline__when"><time datetime="2026-11-25">25 November</time></p>
+    <p class="pz-timeline__title" dir="auto">Mastered and levelled</p>
+    <div class="pz-timeline__description">Loudness set to match the rest of the season.</div>
+  </li>
+  <li class="pz-timeline__item">
+    <span class="pz-timeline__dot" aria-hidden="true"></span>
+    <p class="pz-timeline__when"><time datetime="2026-11-24">24 November</time></p>
+    <p class="pz-timeline__title" dir="auto">Edit finished at 41 minutes</p>
+  </li>
+  <li class="pz-timeline__item">
+    <span class="pz-timeline__dot" aria-hidden="true"></span>
+    <p class="pz-timeline__when"><time datetime="2026-11-20">20 November</time></p>
+    <p class="pz-timeline__title" dir="auto">Recorded with two tracks</p>
+    <div class="pz-timeline__description">54 minutes of tape, one retake of the intro.</div>
+  </li>
+</ol>
+<!-- /pz:Timeline -->
+
+<!-- pz:Tag
+Three variants: removable with a dot, removable, and read-only. Change the label, and repeat it in the
+remove button's aria-label ("Remove Pricing"). .pz-tag__dot is optional. A removable tag has data-removable
+and the .pz-tag__remove button; a read-only tag has neither.
+JS (removable tags only): the remove button fires pz:remove on the tag with detail { label }, just before
+the tag is taken off the page. If the tag is the only thing in an li, the li goes with it. Focus moves to
+the remove button of the next tag, or the previous one when there is no next. Read-only tags need no JS.
+-->
+<span class="pz-tag" data-removable="">
+  <span class="pz-tag__dot" aria-hidden="true"></span>
+  <span class="pz-tag__label" dir="auto">Pricing</span>
+  <button type="button" class="pz-tag__remove" aria-label="Remove Pricing"><svg class="pz-tag__cross" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg></button>
+</span>
+
+<span class="pz-tag" data-removable="">
+  <span class="pz-tag__label" dir="auto">Small teams</span>
+  <button type="button" class="pz-tag__remove" aria-label="Remove Small teams"><svg class="pz-tag__cross" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg></button>
+</span>
+
+<span class="pz-tag">
+  <span class="pz-tag__label" dir="auto">Season 3</span>
+</span>
+<!-- /pz:Tag -->
+
+<!-- pz:KeyValueList
+No JS. One .pz-kv__row per detail; aria-label names the list and is optional. For a value that is not set,
+add data-missing to the dd and write what to show instead ("Not set", "No sponsor yet").
+-->
+<div class="pz-kv">
+  <dl class="pz-kv__list" aria-label="Episode 48 details">
+    <div class="pz-kv__row"><dt class="pz-kv__label">Title</dt><dd class="pz-kv__value">Pricing a show nobody asked for</dd></div>
+    <div class="pz-kv__row"><dt class="pz-kv__label">Guest</dt><dd class="pz-kv__value">Amara Okafor</dd></div>
+    <div class="pz-kv__row"><dt class="pz-kv__label">Length</dt><dd class="pz-kv__value">41 minutes</dd></div>
+    <div class="pz-kv__row"><dt class="pz-kv__label">Plan</dt><dd class="pz-kv__value">Studio, billed yearly</dd></div>
+    <div class="pz-kv__row"><dt class="pz-kv__label">Feed address</dt><dd class="pz-kv__value">tideline.example/shows/the-long-edit/feed.xml</dd></div>
+    <div class="pz-kv__row"><dt class="pz-kv__label">Sponsor</dt><dd class="pz-kv__value" data-missing="">No sponsor yet</dd></div>
+  </dl>
+</div>
+<!-- /pz:KeyValueList -->
+
+<!-- pz:CodeBlock
+Put the snippet inside .pz-code__code with &lt; &gt; &amp; escaped, starting straight after the opening tag
+(whitespace inside pre is kept). Change the filename and repeat it in the pre's aria-label. Without a
+filename, drop .pz-code__name and name the pre aria-label="Code". Leave .pz-code__status empty with
+data-status="idle".
+JS: the copy button copies the text of .pz-code__code, then .pz-code__status shows "Copied"
+(data-status="copied") or "Could not copy. Select the text instead." (data-status="failed") for two
+seconds. To change those two messages, set data-pz-copied-label and data-pz-copy-failed-label on .pz-code.
+No events.
+-->
+<div class="pz-code">
+  <div class="pz-code__head">
+    <span class="pz-code__name" dir="ltr">embed.html</span>
+    <span class="pz-code__status" role="status" data-status="idle"></span>
+    <button type="button" class="pz-btn pz-code__copy" data-variant="quiet" data-size="sm">Copy code</button>
+  </div>
+  <pre class="pz-code__pre" role="region" aria-label="embed.html" tabindex="0" dir="ltr"><code class="pz-code__code">&lt;iframe
+  src="https://tideline.example/embed/the-long-edit/48?theme=auto&amp;autoplay=false"
+  title="The Long Edit, episode 48"
+  width="100%"
+  height="180"
+  loading="lazy"
+&gt;&lt;/iframe&gt;</code></pre>
+</div>
+
+<div class="pz-code">
+  <div class="pz-code__head">
+    <span class="pz-code__status" role="status" data-status="idle"></span>
+    <button type="button" class="pz-btn pz-code__copy" data-variant="quiet" data-size="sm">Copy</button>
+  </div>
+  <pre class="pz-code__pre" role="region" aria-label="Code" tabindex="0" dir="ltr"><code class="pz-code__code">https://tideline.example/shows/the-long-edit/feed.xml</code></pre>
+</div>
+<!-- /pz:CodeBlock -->
+
+
+<!-- TreeView: expandable hierarchical tree. Arrow keys navigate; emits pz:select with { id }. -->
+<div class="pz-tree" role="tree" aria-label="Studio files">
+  <button type="button" role="treeitem" data-id="season-3" aria-level="1" aria-expanded="true" aria-selected="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 10px">
+    <span class="pz-tree__caret" data-open aria-hidden="true">
+      <svg viewBox="0 0 12 12" width="12" height="12"><path d="M4 2.5L8 6l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </span>
+    <span class="pz-tree__label">Season 3</span>
+    <span class="pz-tree__meta">2 files</span>
+  </button>
+  <button type="button" role="treeitem" data-id="master-48" aria-level="2" aria-selected="true" tabindex="0" class="pz-tree__item" style="padding-inline-start: 30px">
+    <span class="pz-tree__caret" aria-hidden="true"></span>
+    <span class="pz-tree__label">master-48.mp3</span>
+    <span class="pz-tree__meta">58 MB</span>
+  </button>
+  <button type="button" role="treeitem" data-id="notes-48" aria-level="2" aria-selected="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 30px">
+    <span class="pz-tree__caret" aria-hidden="true"></span>
+    <span class="pz-tree__label">show-notes.md</span>
+    <span class="pz-tree__meta">4 KB</span>
+  </button>
+</div>
