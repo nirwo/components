@@ -198,4 +198,8 @@ Prism has 80 component files. Beyond the core set above, `@prism/react` exports 
 
 Both packages are npm workspaces that export TypeScript source, so the host bundler must transpile them (`transpilePackages` in `next.config.ts`). They have no build step and are not published. Set `--pz-font-display` and `--pz-font-body` on the scope to use your own fonts.
 
+### PowerShell
+
+`packages/powershell` brings Prism to PowerShell GUIs on Windows as a WPF theme: the same hue and tokens, Prism styles for stock WPF controls, and helpers for toasts, dialogs, sparklines, bar charts, rings and gauges. Run `.\packages\powershell\demo\Show-PrismDemo.ps1` and see [packages/powershell/README.md](packages/powershell/README.md).
+
 Prism needs a browser with `light-dark()`, `oklch()` and `color-mix()` (2024 and later).
