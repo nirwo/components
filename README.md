@@ -198,4 +198,8 @@ Prism has 80 component files. Beyond the core set above, `@prism/react` exports 
 
 Both packages are npm workspaces that export TypeScript source, so the host bundler must transpile them (`transpilePackages` in `next.config.ts`). They have no build step and are not published. Set `--pz-font-display` and `--pz-font-body` on the scope to use your own fonts.
 
+### Go
+
+`packages/go` renders Prism from Go with only the standard library: typed components that return `template.HTML`, the stylesheet and behaviours embedded, and `prism.Recipe(name)` for every other component. Run `cd packages/go && go run ./cmd/prism-demo` and see [packages/go/README.md](packages/go/README.md).
+
 Prism needs a browser with `light-dark()`, `oklch()` and `color-mix()` (2024 and later).
