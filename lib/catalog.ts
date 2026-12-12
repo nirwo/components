@@ -1,39 +1,93 @@
 export const categories = [
   {
+    id: "maritime",
+    label: "Maritime & Telemetry",
+    blurb: "Vessel tracking, GNSS jamming, radar sweeps, and threat meters.",
+    icon: "/icons/cat-maritime.jpg",
+  },
+  {
     id: "ai",
     label: "AI & Developer",
     blurb: "Budgets, lanes, and the machines that serve them.",
+    icon: "/icons/cat-ai.jpg",
   },
   {
     id: "analytics",
     label: "Analytics",
     blurb: "Quiet numbers for revenue, reach, and retention.",
+    icon: "/icons/cat-analytics.jpg",
   },
   {
     id: "charts",
     label: "Charts & Progress",
     blurb: "Gauges, rings, and time made visible.",
+    icon: "/icons/cat-charts.jpg",
   },
   {
     id: "controls",
     label: "Interactive Controls",
     blurb: "Knobs, ranges, and choices you can feel.",
+    icon: "/icons/cat-controls.jpg",
   },
   {
     id: "states",
     label: "Notifications & States",
     blurb: "Toasts, empties, and the moments between.",
+    icon: "/icons/cat-states.jpg",
   },
   {
     id: "social",
     label: "Social & Activity",
     blurb: "People, streaks, and the record of a team.",
+    icon: "/icons/cat-social.jpg",
   },
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];
 
 export const catalog = [
+  {
+    slug: "vessel-watch",
+    name: "Vessel watch",
+    category: "maritime",
+    description: "Tracked cargo, tanker, and patrol vessels with AIS lock and heading.",
+    file: "components/maritime/VesselWatch.tsx",
+  },
+  {
+    slug: "gps-jamming",
+    name: "GPS jamming",
+    category: "maritime",
+    description: "GNSS interference heatmap, L1/L2/L5 SNR bars, and spoofing drift.",
+    file: "components/maritime/GpsJamming.tsx",
+  },
+  {
+    slug: "threat-meter",
+    name: "Threat meter",
+    category: "maritime",
+    description: "Five-tier radial threat dial with interactive posture advisories.",
+    file: "components/maritime/ThreatMeter.tsx",
+  },
+  {
+    slug: "radar-sweep",
+    name: "Radar sweep",
+    category: "maritime",
+    description: "Maritime sector scope with range scaling and clickable echoes.",
+    file: "components/maritime/RadarSweep.tsx",
+  },
+  {
+    slug: "signal-spectrum",
+    name: "Signal spectrum",
+    category: "maritime",
+    description: "AIS, VHF, and GNSS noise floor telemetry across frequency bands.",
+    file: "components/maritime/SignalSpectrum.tsx",
+  },
+  {
+    slug: "corridor-status",
+    name: "Corridor status",
+    category: "maritime",
+    description: "Chokepoint transit queues, sea state, and escort posture.",
+    file: "components/maritime/CorridorStatus.tsx",
+  },
   {
     slug: "token-budget",
     name: "Token budget",

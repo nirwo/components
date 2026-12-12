@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { Badge, Breadcrumbs, CodeBlock } from "@prism/react";
@@ -35,8 +36,15 @@ export function DetailView({ slug, source }: { slug: CatalogSlug; source: string
       />
 
       <header className="cs-detail__head">
-        <h1 className="cs-h1 cs-h1--detail">{entry.name}</h1>
-        <p className="cs-lede">{entry.description}</p>
+        <div className="cs-detail__top">
+          <span className="cs-detail__icon" aria-hidden="true">
+            <Image src={category.icon} alt="" width={60} height={60} sizes="60px" priority />
+          </span>
+          <div>
+            <h1 className="cs-h1 cs-h1--detail">{entry.name}</h1>
+            <p className="cs-lede">{entry.description}</p>
+          </div>
+        </div>
         <div className="cs-detail__meta">
           <Badge tone="primary">{category.label}</Badge>
           <Badge>React + Tailwind</Badge>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -7,14 +8,19 @@ import { Button, SiteNav } from "@prism/react";
 
 import { useTheme } from "@/components/gallery/theme";
 
-/** Three stacked stones. Colours come from the Prism scope so they follow the theme. */
+/** Sculpted Cairn emblem tile for navigation and footer. */
 export function CairnMark() {
   return (
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" className="cs-mark">
-      <rect x="4" y="21" width="24" height="4.5" rx="2.25" fill="var(--pz-primary)" />
-      <rect x="8" y="14" width="16" height="4.5" rx="2.25" fill="var(--pz-ink-soft)" />
-      <rect x="11" y="7" width="10" height="4.5" rx="2.25" fill="var(--pz-ink)" />
-    </svg>
+    <span className="cs-mark-tile" aria-hidden="true">
+      <Image
+        src="/icons/cairn-emblem.jpg"
+        alt=""
+        width={36}
+        height={36}
+        sizes="36px"
+        className="cs-mark-tile__img"
+      />
+    </span>
   );
 }
 

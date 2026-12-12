@@ -33,6 +33,12 @@ import { RatioFrame } from "@/components/controls/RatioFrame";
 import { RotationDial } from "@/components/controls/RotationDial";
 import { SegmentedBar } from "@/components/controls/SegmentedBar";
 import { SwatchPicker } from "@/components/controls/SwatchPicker";
+import { CorridorStatus } from "@/components/maritime/CorridorStatus";
+import { GpsJamming } from "@/components/maritime/GpsJamming";
+import { RadarSweep } from "@/components/maritime/RadarSweep";
+import { SignalSpectrum } from "@/components/maritime/SignalSpectrum";
+import { ThreatMeter } from "@/components/maritime/ThreatMeter";
+import { VesselWatch } from "@/components/maritime/VesselWatch";
 import { ActivityFeed } from "@/components/social/ActivityFeed";
 import { PointsRail } from "@/components/social/PointsRail";
 import { PresenceRow } from "@/components/social/PresenceRow";
@@ -52,6 +58,12 @@ import { UploadQueue } from "@/components/states/UploadQueue";
 import type { CatalogSlug } from "@/lib/catalog";
 
 export const demos: Record<CatalogSlug, () => ReactNode> = {
+  "vessel-watch": () => <VesselWatch />,
+  "gps-jamming": () => <GpsJamming />,
+  "threat-meter": () => <ThreatMeter />,
+  "radar-sweep": () => <RadarSweep />,
+  "signal-spectrum": () => <SignalSpectrum />,
+  "corridor-status": () => <CorridorStatus />,
   "token-budget": () => <TokenBudget />,
   "endpoint-pulse": () => <EndpointPulse />,
   "log-ribbon": () => <LogRibbon />,
