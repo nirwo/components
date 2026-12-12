@@ -64,6 +64,7 @@ Open any instrument in the gallery and use **Copy code** to put the full file on
 
 ```
 app/                     gallery routes
+components/maritime/     maritime & telemetry
 components/ai/           AI & developer
 components/analytics/    analytics
 components/charts/       charts & progress
@@ -75,6 +76,17 @@ lib/catalog.ts           names, slugs, and file paths
 ```
 
 ## Instruments
+
+### Maritime & Telemetry
+
+| Component | File |
+| --- | --- |
+| Vessel watch | `components/maritime/VesselWatch.tsx` |
+| GPS jamming | `components/maritime/GpsJamming.tsx` |
+| Threat meter | `components/maritime/ThreatMeter.tsx` |
+| Radar sweep | `components/maritime/RadarSweep.tsx` |
+| Signal spectrum | `components/maritime/SignalSpectrum.tsx` |
+| Corridor status | `components/maritime/CorridorStatus.tsx` |
 
 ### AI & Developer
 
