@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -82,20 +83,66 @@ export function Gallery() {
   return (
     <div className="cs-page">
       <header className="cs-hero">
-        <p className="cs-eyebrow">Cairn · React and Tailwind</p>
-        <h1 className="cs-h1">
-          A shelf of <em>quiet</em> tools for busy dashboards.
-        </h1>
-        <p className="cs-lede">
-          Gauges, controls and status panels drawn in one visual language. Every card below is live: drag it, toggle it,
-          then open its source and copy the file.
-        </p>
+        <div className="cs-hero__grid">
+          <div className="cs-hero__copy">
+            <p className="cs-eyebrow">
+              <span className="cs-eyebrow__dot" aria-hidden="true" />
+              Cairn · {catalog.length} live instruments · React &amp; Tailwind
+            </p>
+            <h1 className="cs-h1">
+              A shelf of <em>quiet</em> tools for busy dashboards.
+            </h1>
+            <p className="cs-lede">
+              Gauges, maritime telemetry, controls, and status panels drawn in one tactile visual language. Every card
+              below is live: drag it, toggle it, then open its source and copy the file.
+            </p>
+            <div className="cs-hero__actions">
+              <button type="button" className="cs-hero__pill" onClick={() => selectCategory("maritime")}>
+                <Image
+                  src="/icons/cat-maritime.jpg"
+                  alt=""
+                  width={22}
+                  height={22}
+                  sizes="22px"
+                  className="cs-chip__icon"
+                  aria-hidden="true"
+                />
+                <span>New: Maritime &amp; Telemetry</span>
+                <span className="cs-hero__pill-arrow" aria-hidden="true">
+                  →
+                </span>
+              </button>
+            </div>
+          </div>
+          <figure className="cs-hero__visual">
+            <Image
+              src="/icons/cairn-emblem.jpg"
+              alt="Sculpted copper, slate, and limestone cairn stones resting on a calibrated stone dial"
+              width={260}
+              height={260}
+              sizes="(max-width: 780px) 220px, 260px"
+              priority
+              fetchPriority="high"
+              className="cs-hero__img"
+            />
+            <figcaption className="cs-hero__caption">
+              <span>{categories.length} shelves</span>
+              <span aria-hidden="true">·</span>
+              <span>Copper &amp; stoneware</span>
+            </figcaption>
+          </figure>
+        </div>
         <StatBand stats={STATS} className="cs-stats" />
       </header>
 
       <div className="cs-toolbar">
         <div ref={chipsRef} role="group" aria-label="Categories" className="cs-chips">
-          <Chip isPressed={category === "all"} count={catalog.length} onClick={() => selectCategory("all")}>
+          <Chip
+            isPressed={category === "all"}
+            count={catalog.length}
+            icon="/icons/cairn-emblem.jpg"
+            onClick={() => selectCategory("all")}
+          >
             All
           </Chip>
           {categories.map((item) => (
@@ -103,6 +150,7 @@ export function Gallery() {
               key={item.id}
               isPressed={category === item.id}
               count={countIn(item.id)}
+              icon={item.icon}
               onClick={() => selectCategory(item.id)}
             >
               {item.label}
@@ -129,6 +177,16 @@ export function Gallery() {
         <EmptyState
           className="cs-empty"
           headingLevel={2}
+          illustration={
+            <Image
+              src="/icons/empty-shelf.jpg"
+              alt=""
+              width={112}
+              height={112}
+              sizes="112px"
+              className="cs-empty__art"
+            />
+          }
           title="Nothing on the shelf matches"
           action={<Button onClick={clearFilters}>Clear the filter</Button>}
         >
@@ -147,14 +205,26 @@ export function Gallery() {
 function ShelfByCategory({ onSelect }: { onSelect: (id: CategoryId) => void }) {
   return (
     <div className="cs-shelves">
-      {categories.map((item) => (
+      {categories.map((item, index) => (
         <section key={item.id} className="cs-shelf" aria-labelledby={`shelf-${item.id}`}>
           <div className="cs-shelf__head">
-            <div>
-              <h2 id={`shelf-${item.id}`} className="cs-h2">
-                {item.label}
-              </h2>
-              <p className="cs-shelf__blurb">{item.blurb}</p>
+            <div className="cs-shelf__title-group">
+              <span className="cs-shelf__icon" aria-hidden="true">
+                <Image
+                  src={item.icon}
+                  alt=""
+                  width={52}
+                  height={52}
+                  sizes="52px"
+                  loading={index === 0 ? "eager" : "lazy"}
+                />
+              </span>
+              <div>
+                <h2 id={`shelf-${item.id}`} className="cs-h2">
+                  {item.label}
+                </h2>
+                <p className="cs-shelf__blurb">{item.blurb}</p>
+              </div>
             </div>
             <Button variant="quiet" size="sm" onClick={() => onSelect(item.id)}>
               Only {item.label.toLowerCase()}
@@ -172,11 +242,18 @@ function FilteredShelf({ entries, categoryId }: { entries: CatalogEntry[]; categ
   return (
     <section className="cs-shelf" aria-labelledby="shelf-results">
       <div className="cs-shelf__head">
-        <div>
-          <h2 id="shelf-results" className="cs-h2">
-            {active ? active.label : "Matching instruments"}
-          </h2>
-          <p className="cs-shelf__blurb">{active ? active.blurb : `${entries.length} found across the shelf.`}</p>
+        <div className="cs-shelf__title-group">
+          {active ? (
+            <span className="cs-shelf__icon" aria-hidden="true">
+              <Image src={active.icon} alt="" width={52} height={52} sizes="52px" />
+            </span>
+          ) : null}
+          <div>
+            <h2 id="shelf-results" className="cs-h2">
+              {active ? active.label : "Matching instruments"}
+            </h2>
+            <p className="cs-shelf__blurb">{active ? active.blurb : `${entries.length} found across the shelf.`}</p>
+          </div>
         </div>
         <Link href="/" className="pz-btn" data-variant="quiet" data-size="sm">
           Back to every shelf
@@ -202,16 +279,19 @@ function CardGrid({ entries, showCategory = false }: { entries: CatalogEntry[]; 
 function Chip({
   isPressed,
   count,
+  icon,
   onClick,
   children,
 }: {
   isPressed: boolean;
   count: number;
+  icon: string;
   onClick: () => void;
   children: React.ReactNode;
 }) {
   return (
     <button type="button" aria-pressed={isPressed} onClick={onClick} className="cs-chip">
+      <Image src={icon} alt="" width={24} height={24} sizes="24px" className="cs-chip__icon" aria-hidden="true" />
       {children}
       <span className="cs-chip__count">{count}</span>
     </button>
