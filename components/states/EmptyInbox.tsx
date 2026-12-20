@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
 const shell =
@@ -40,21 +41,16 @@ export function EmptyInbox({ title = "Empty inbox" }: EmptyInboxProps) {
   return (
     <section className={shell} aria-label={title}>
       <div className="flex flex-col items-center px-2 py-3 text-center">
-        <svg viewBox="0 0 80 56" className="h-14 w-20" aria-hidden="true">
-          <path
-            d="M6 16 h68 v30 h-68 z"
-            fill="none"
-            strokeWidth="1.7"
-            className="stroke-[#1d1a16] dark:stroke-[#f4efe6]"
+        <span className="h-16 w-16 overflow-hidden rounded-2xl border border-[#e4dcd0] shadow-sm dark:border-[#3c3730]">
+          <Image
+            src="/icons/empty-inbox.jpg"
+            alt=""
+            width={64}
+            height={64}
+            sizes="64px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
           />
-          <path
-            d="M6 16 l34 22 l34 -22"
-            fill="none"
-            strokeWidth="1.7"
-            className="stroke-[#b5522a] dark:stroke-[#e7a36f]"
-          />
-          <path d="M6 46 l22 -16 M74 46 l-22 -16" fill="none" strokeWidth="1.4" className="stroke-[#1d1a16] dark:stroke-[#f4efe6]" />
-        </svg>
+        </span>
         <h3 className="mt-3 text-sm font-medium">{title}</h3>
         <p className={`mt-1 max-w-xs text-sm ${quiet}`}>Nothing is waiting. The lane is clear for a new note.</p>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 type Phase = "error" | "loading" | "done";
@@ -40,13 +41,27 @@ export function RetryPanel({
 
   return (
     <section className={shell} aria-label="Retry panel">
-      <h3 className="text-sm font-medium tracking-tight">Retry panel</h3>
-      <div role="status" aria-live="polite" className="mt-3">
-        {phase === "done" ? (
-          <p className="text-sm text-[#1f6a4e] dark:text-[#8fd0b4]">The lane answered. Build 208 is intact.</p>
-        ) : (
-          <p className="text-sm">{phase === "loading" ? "Checking the cedar lane…" : message}</p>
-        )}
+      <div className="flex items-start gap-3">
+        <span className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/retry-panel.jpg"
+            alt=""
+            width={40}
+            height={40}
+            sizes="40px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm font-medium tracking-tight">Retry panel</h3>
+          <div role="status" aria-live="polite" className="mt-1.5">
+            {phase === "done" ? (
+              <p className="text-sm text-[#1f6a4e] dark:text-[#8fd0b4]">The lane answered. Build 208 is intact.</p>
+            ) : (
+              <p className="text-sm">{phase === "loading" ? "Checking the cedar lane…" : message}</p>
+            )}
+          </div>
+        </div>
       </div>
       <div className="mt-4 flex gap-2">
         {phase === "done" ? (

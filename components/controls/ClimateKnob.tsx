@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState } from "react";
 
 const modes = ["Heat", "Cool", "Off"] as const;
@@ -40,8 +41,20 @@ export function ClimateKnob({ initial = 21, initialMode = "Heat" }: ClimateKnobP
 
   return (
     <section className={shell} aria-label="Climate knob">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Climate knob</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/climate-knob.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Climate knob</h3>
+        </div>
         <p className="font-serif text-2xl tabular-nums leading-none">
           {temp.toFixed(1)}°
           <span className={`ml-2 font-sans text-xs ${quiet}`}>{off ? "Idle" : mode}</span>

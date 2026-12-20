@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const shell =
@@ -47,8 +48,20 @@ export function CountdownBlock({
 
   return (
     <section className={shell} aria-label="Countdown block">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Countdown block</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/countdown-block.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Countdown block</h3>
+        </div>
         <p className={`text-xs ${quiet}`}>{label}</p>
       </div>
       <div className="mt-3 grid grid-cols-4 gap-2" aria-live="polite">

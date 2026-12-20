@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 const ratios = [
@@ -27,8 +28,20 @@ export function RatioFrame({ initial = "landscape" }: RatioFrameProps) {
 
   return (
     <section className={shell} aria-label="Ratio frame">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Ratio frame</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/ratio-frame.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Ratio frame</h3>
+        </div>
         <p className={`text-xs ${quiet}`}>{ratio.label}</p>
       </div>
       <div className="mt-3 flex h-36 items-center justify-center rounded-xl bg-[#efeae0] dark:bg-[#2a2723]">

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 const shell =
@@ -24,17 +26,33 @@ export function PaymentSeal({ amount = 128.4 }: PaymentSealProps) {
         @media (prefers-reduced-motion: reduce) { .cairn-seal-check { stroke-dashoffset: 0; animation: none; } }
       `}</style>
       <div className="flex items-center gap-3">
-        <svg viewBox="0 0 48 48" className="h-12 w-12 shrink-0" aria-hidden="true">
-          <circle cx="24" cy="24" r="20" fill="none" strokeWidth="2" className="stroke-[#1f6a4e] dark:stroke-[#8fd0b4]" />
-          <path
-            d="M15 25 l6 6 l12 -13"
-            fill="none"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="cairn-seal-check stroke-[#1f6a4e] dark:stroke-[#8fd0b4]"
-          />
-        </svg>
+        <span className="relative h-12 w-12 shrink-0">
+          <span className="block h-full w-full overflow-hidden rounded-xl border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/payment-seal.jpg"
+              alt=""
+              width={48}
+              height={48}
+              sizes="48px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <span
+            className="absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#1f6a4e] ring-2 ring-[#fffcf6] dark:bg-[#8fd0b4] dark:ring-[#1d1b17]"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 16 16" className="h-3 w-3">
+              <path
+                d="M3.5 8.5 l3 3 l6 -6.5"
+                fill="none"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="cairn-seal-check stroke-white dark:stroke-[#1d1a16]"
+              />
+            </svg>
+          </span>
+        </span>
         <div>
           <h3 className="text-sm font-medium tracking-tight">Payment seal</h3>
           <p className="font-serif text-3xl tabular-nums leading-tight">{money.format(amount)}</p>

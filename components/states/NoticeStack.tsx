@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 type Tone = "moss" | "copper" | "sea";
@@ -36,7 +37,19 @@ export function NoticeStack({ items = seed }: NoticeStackProps) {
   return (
     <section className={shell} aria-label="Notice stack">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Notice stack</h3>
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/notice-stack.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Notice stack</h3>
+        </div>
         <button
           ref={restoreRef}
           type="button"

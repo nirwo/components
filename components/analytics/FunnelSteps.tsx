@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const number = new Intl.NumberFormat("en-US");
 
 const stages = [
@@ -21,7 +23,19 @@ export function FunnelSteps({ items = stages }: FunnelStepsProps) {
 
   return (
     <section className={shell} aria-label="Funnel steps">
-      <h3 className="text-sm font-medium tracking-tight">Funnel steps</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/funnel-steps.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Funnel steps</h3>
+      </div>
       <ol className="mt-3 space-y-1.5">
         {items.map((stage, index) => {
           const width = Math.max(6, (stage.count / top) * 100);

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 type Decision = "pending" | "accepted" | "declined";
@@ -49,7 +50,19 @@ export function RequestList({ items = seed }: RequestListProps) {
 
   return (
     <section className={shell} aria-label="Request list">
-      <h3 className="text-sm font-medium tracking-tight">Request list</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/request-list.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Request list</h3>
+      </div>
       <ul className="mt-3 space-y-3">
         {rows.map((row) => (
           <li key={row.id} className="flex items-center gap-3">

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const shell =
@@ -22,13 +23,27 @@ export function PromoBanner({
 
   return (
     <section className={shell} aria-label="Promo banner">
-      <div className="flex items-center justify-between gap-3">
-        <p className={`text-[11px] uppercase tracking-[0.16em] ${quiet}`}>{eyebrow}</p>
-        <p className="rounded-full bg-[#8d3e1e] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white dark:bg-[#e7a36f] dark:text-[#1d1a16]">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#e7cbb8] dark:border-[#4a3428]">
+            <Image
+              src="/icons/promo-banner.jpg"
+              alt=""
+              width={44}
+              height={44}
+              sizes="44px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <div>
+            <p className={`text-[11px] uppercase tracking-[0.16em] ${quiet}`}>{eyebrow}</p>
+            <h3 className="mt-1 font-serif text-2xl leading-tight">{title}</h3>
+          </div>
+        </div>
+        <p className="shrink-0 rounded-full bg-[#8d3e1e] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-white dark:bg-[#e7a36f] dark:text-[#1d1a16]">
           New
         </p>
       </div>
-      <h3 className="mt-2 font-serif text-2xl leading-tight">{title}</h3>
       <p className={`mt-2 text-sm leading-relaxed ${quiet}`}>{body}</p>
       <button
         type="button"

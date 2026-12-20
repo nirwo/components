@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type Goal = { name: string; value: number; ring: string; text: string };
 
 const goals: Goal[] = [
@@ -20,7 +22,19 @@ export function GoalRings({ items = goals }: GoalRingsProps) {
 
   return (
     <section className={shell} aria-label="Goal rings">
-      <h3 className="text-sm font-medium tracking-tight">Goal rings</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/goal-rings.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Goal rings</h3>
+      </div>
       <div className="mt-3 flex items-center gap-4">
         <svg
           viewBox="0 0 140 140"

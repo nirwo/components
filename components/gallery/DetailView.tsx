@@ -38,7 +38,7 @@ export function DetailView({ slug, source }: { slug: CatalogSlug; source: string
       <header className="cs-detail__head">
         <div className="cs-detail__top">
           <span className="cs-detail__icon" aria-hidden="true">
-            <Image src={category.icon} alt="" width={60} height={60} sizes="60px" priority />
+            <Image src={entry.icon} alt="" width={60} height={60} sizes="60px" priority />
           </span>
           <div>
             <h1 className="cs-h1 cs-h1--detail">{entry.name}</h1>

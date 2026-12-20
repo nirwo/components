@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState, type FormEvent } from "react";
 
 type Row = { id: number; kind: "in" | "out"; text: string };
@@ -57,7 +58,19 @@ export function ShellPane({ title = "Shell pane" }: ShellPaneProps) {
         @media (prefers-reduced-motion: reduce) { .cairn-caret { animation: none; } }
       `}</style>
       <div className="flex items-center justify-between border-b border-[#34302a] px-4 py-2.5">
-        <p className="text-xs font-medium tracking-tight">{title}</p>
+        <div className="flex items-center gap-2">
+          <span className="h-7 w-7 shrink-0 overflow-hidden rounded-md border border-[#3c3730]">
+            <Image
+              src="/icons/shell-pane.jpg"
+              alt=""
+              width={28}
+              height={28}
+              sizes="28px"
+              className="h-full w-full object-cover brightness-90 contrast-105"
+            />
+          </span>
+          <p className="text-xs font-medium tracking-tight">{title}</p>
+        </div>
         <p className="rounded-full bg-[#1f6a4e] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f4efe6]">
           tty
         </p>

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const events = [
   { id: "note", title: "Amina published the cedar note", time: "2 min ago", tone: "bg-[#1f6a4e] dark:bg-[#8fd0b4]" },
   { id: "join", title: "Leo joined the north lane", time: "18 min ago", tone: "bg-[#b5522a] dark:bg-[#e7a36f]" },
@@ -17,7 +19,19 @@ export type ActivityFeedProps = {
 export function ActivityFeed({ items = events }: ActivityFeedProps) {
   return (
     <section className={shell} aria-label="Activity feed">
-      <h3 className="text-sm font-medium tracking-tight">Activity feed</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/activity-feed.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Activity feed</h3>
+      </div>
       <ol className="mt-3">
         {items.map((item, index) => (
           <li key={item.id} className="relative flex gap-3 pb-4 last:pb-0">

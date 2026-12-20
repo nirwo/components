@@ -369,6 +369,9 @@
   gap: clamp(56px, 8vw, 96px);
   margin-block-start: clamp(40px, 6vw, 64px);
 }
+.cs-shelf {
+  scroll-margin-block-start: 168px;
+}
 .cs-shelf + .cs-shelf,
 .cs-toolbar + .pz-sr + .cs-shelf {
   margin-block-start: clamp(40px, 6vw, 64px);
@@ -426,6 +429,7 @@
 }
 .cs-grid__item {
   min-inline-size: 0;
+  scroll-margin-block-start: 168px;
 }
 
 /* Card: a raised surface, the live demo on a sunken stage, then the name and one line. */

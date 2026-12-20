@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const beats = [
@@ -37,7 +38,19 @@ export function VisitorPulse({ initial = 128 }: VisitorPulseProps) {
   return (
     <section className={shell} aria-label="Visitor pulse">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Visitor pulse</h3>
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/visitor-pulse.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Visitor pulse</h3>
+        </div>
         <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1f6a4e] dark:text-[#8fd0b4]">
           <span className="relative flex h-2 w-2" aria-hidden="true">
             <span className="absolute inline-flex h-full w-full rounded-full bg-[#1f6a4e] opacity-50 motion-safe:animate-ping dark:bg-[#8fd0b4]" />

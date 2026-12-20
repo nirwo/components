@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useId } from "react";
 
 const shell =
@@ -46,7 +47,19 @@ export function LiquidGauge({ value = 64, label = "Storage pool" }: LiquidGaugeP
           <circle cx="60" cy="60" r="46" fill="none" strokeWidth="2" className="stroke-[#e4dcd0] dark:stroke-[#34302a]" />
         </svg>
         <div>
-          <h3 className="text-sm font-medium tracking-tight">Liquid gauge</h3>
+          <div className="flex items-center gap-2">
+            <span className="h-7 w-7 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+              <Image
+                src="/icons/liquid-gauge.jpg"
+                alt=""
+                width={28}
+                height={28}
+                sizes="28px"
+                className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+              />
+            </span>
+            <h3 className="text-sm font-medium tracking-tight">Liquid gauge</h3>
+          </div>
           <p className="mt-1 font-serif text-4xl tabular-nums leading-none">{clamped}%</p>
           <p className={`mt-1 text-xs ${quiet}`}>{label}</p>
         </div>

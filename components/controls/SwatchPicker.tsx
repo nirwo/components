@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
 const swatches = [
@@ -50,8 +51,20 @@ export function SwatchPicker({ initial = "#b5522a" }: SwatchPickerProps) {
 
   return (
     <section className={shell} aria-label="Swatch picker">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Swatch picker</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/swatch-picker.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Swatch picker</h3>
+        </div>
         <p className="font-serif text-lg tabular-nums">{color.toUpperCase()}</p>
       </div>
       <div role="radiogroup" aria-label="Palette" className="mt-3 flex flex-wrap gap-2">

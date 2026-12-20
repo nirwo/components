@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type MarkState = "done" | "now" | "next";
 
 type Mark = { name: string; date: string; state: MarkState };
@@ -21,7 +23,19 @@ export type MilestoneRailProps = {
 export function MilestoneRail({ items = marks }: MilestoneRailProps) {
   return (
     <section className={shell} aria-label="Milestone rail">
-      <h3 className="text-sm font-medium tracking-tight">Milestone rail</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/milestone-rail.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Milestone rail</h3>
+      </div>
       <div className="relative mt-4">
         <span className="absolute top-[7px] right-6 left-6 h-px bg-[#e4dcd0] dark:bg-[#34302a]" aria-hidden="true" />
         <ol className="grid grid-cols-4 gap-2">

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type Marker = { name: string; value: number };
 
 const shell =
@@ -30,8 +32,20 @@ export function LatencySpread({
 
   return (
     <section className={shell} aria-label="Latency spread">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Latency spread</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/latency-spread.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Latency spread</h3>
+        </div>
         <p className={`text-xs ${inside ? "text-[#1f6a4e] dark:text-[#8fd0b4]" : "text-[#9d2c2c] dark:text-[#f0b0aa]"}`}>
           {inside ? "Inside the promise" : "Past the promise"}
         </p>

@@ -52,6 +52,7 @@ export const catalog = [
     category: "maritime",
     description: "Tracked cargo, tanker, and patrol vessels with AIS lock and heading.",
     file: "components/maritime/VesselWatch.tsx",
+    icon: "/icons/vessel-watch.jpg",
   },
   {
     slug: "gps-jamming",
@@ -59,6 +60,7 @@ export const catalog = [
     category: "maritime",
     description: "GNSS interference heatmap, L1/L2/L5 SNR bars, and spoofing drift.",
     file: "components/maritime/GpsJamming.tsx",
+    icon: "/icons/gps-jamming.jpg",
   },
   {
     slug: "threat-meter",
@@ -66,6 +68,7 @@ export const catalog = [
     category: "maritime",
     description: "Five-tier radial threat dial with interactive posture advisories.",
     file: "components/maritime/ThreatMeter.tsx",
+    icon: "/icons/threat-meter.jpg",
   },
   {
     slug: "radar-sweep",
@@ -73,6 +76,7 @@ export const catalog = [
     category: "maritime",
     description: "Maritime sector scope with range scaling and clickable echoes.",
     file: "components/maritime/RadarSweep.tsx",
+    icon: "/icons/radar-sweep.jpg",
   },
   {
     slug: "signal-spectrum",
@@ -80,6 +84,7 @@ export const catalog = [
     category: "maritime",
     description: "AIS, VHF, and GNSS noise floor telemetry across frequency bands.",
     file: "components/maritime/SignalSpectrum.tsx",
+    icon: "/icons/signal-spectrum.jpg",
   },
   {
     slug: "corridor-status",
@@ -87,6 +92,7 @@ export const catalog = [
     category: "maritime",
     description: "Chokepoint transit queues, sea state, and escort posture.",
     file: "components/maritime/CorridorStatus.tsx",
+    icon: "/icons/corridor-status.jpg",
   },
   {
     slug: "token-budget",
@@ -94,6 +100,7 @@ export const catalog = [
     category: "ai",
     description: "Prompt, completion, and system tokens against a daily ceiling.",
     file: "components/ai/TokenBudget.tsx",
+    icon: "/icons/token-budget.jpg",
   },
   {
     slug: "endpoint-pulse",
@@ -101,6 +108,7 @@ export const catalog = [
     category: "ai",
     description: "Health, latency, and a short uptime trace for each lane.",
     file: "components/ai/EndpointPulse.tsx",
+    icon: "/icons/endpoint-pulse.jpg",
   },
   {
     slug: "log-ribbon",
@@ -108,6 +116,7 @@ export const catalog = [
     category: "ai",
     description: "A live, pausable stream of structured service lines.",
     file: "components/ai/LogRibbon.tsx",
+    icon: "/icons/log-ribbon.jpg",
   },
   {
     slug: "shell-pane",
@@ -115,6 +124,7 @@ export const catalog = [
     category: "ai",
     description: "A small session that answers a few local commands.",
     file: "components/ai/ShellPane.tsx",
+    icon: "/icons/shell-pane.jpg",
   },
   {
     slug: "release-track",
@@ -122,6 +132,7 @@ export const catalog = [
     category: "ai",
     description: "Compile, verify, seal, and publish, with one step in motion.",
     file: "components/ai/ReleaseTrack.tsx",
+    icon: "/icons/release-track.jpg",
   },
   {
     slug: "prompt-bench",
@@ -129,6 +140,7 @@ export const catalog = [
     category: "ai",
     description: "Draft a prompt, pick a model, and preview a local sample reply.",
     file: "components/ai/PromptBench.tsx",
+    icon: "/icons/prompt-bench.jpg",
   },
   {
     slug: "throttle-dial",
@@ -136,6 +148,7 @@ export const catalog = [
     category: "ai",
     description: "Requests spent inside the current rate window.",
     file: "components/ai/ThrottleDial.tsx",
+    icon: "/icons/throttle-dial.jpg",
   },
   {
     slug: "latency-spread",
@@ -143,6 +156,7 @@ export const catalog = [
     category: "ai",
     description: "p50, p95, and p99 against a promise line.",
     file: "components/ai/LatencySpread.tsx",
+    icon: "/icons/latency-spread.jpg",
   },
   {
     slug: "revenue-spark",
@@ -150,6 +164,7 @@ export const catalog = [
     category: "analytics",
     description: "A headline total, a delta, and twelve weeks in one stroke.",
     file: "components/analytics/RevenueSpark.tsx",
+    icon: "/icons/revenue-spark.jpg",
   },
   {
     slug: "visitor-pulse",
@@ -157,6 +172,7 @@ export const catalog = [
     category: "analytics",
     description: "Who is here now, and the place that just arrived.",
     file: "components/analytics/VisitorPulse.tsx",
+    icon: "/icons/visitor-pulse.jpg",
   },
   {
     slug: "funnel-steps",
@@ -164,6 +180,7 @@ export const catalog = [
     category: "analytics",
     description: "How a cohort thins from visit to payment.",
     file: "components/analytics/FunnelSteps.tsx",
+    icon: "/icons/funnel-steps.jpg",
   },
   {
     slug: "goal-rings",
@@ -171,6 +188,7 @@ export const catalog = [
     category: "analytics",
     description: "Three targets nested in a single dial.",
     file: "components/analytics/GoalRings.tsx",
+    icon: "/icons/goal-rings.jpg",
   },
   {
     slug: "retention-grid",
@@ -178,6 +196,7 @@ export const catalog = [
     category: "analytics",
     description: "Weekly cohorts and how many came back.",
     file: "components/analytics/RetentionGrid.tsx",
+    icon: "/icons/retention-grid.jpg",
   },
   {
     slug: "source-split",
@@ -185,6 +204,7 @@ export const catalog = [
     category: "analytics",
     description: "Search, typed, shared, and mail, in one bar.",
     file: "components/analytics/SourceSplit.tsx",
+    icon: "/icons/source-split.jpg",
   },
   {
     slug: "page-rank",
@@ -192,6 +212,7 @@ export const catalog = [
     category: "analytics",
     description: "The paths people actually open.",
     file: "components/analytics/PageRank.tsx",
+    icon: "/icons/page-rank.jpg",
   },
   {
     slug: "nps-arc",
@@ -199,6 +220,7 @@ export const catalog = [
     category: "analytics",
     description: "A loyalty score with the mix underneath.",
     file: "components/analytics/NpsArc.tsx",
+    icon: "/icons/nps-arc.jpg",
   },
   {
     slug: "usage-stack",
@@ -206,6 +228,7 @@ export const catalog = [
     category: "charts",
     description: "Storage, seats, and webhooks against their caps.",
     file: "components/charts/UsageStack.tsx",
+    icon: "/icons/usage-stack.jpg",
   },
   {
     slug: "petal-chart",
@@ -213,6 +236,7 @@ export const catalog = [
     category: "charts",
     description: "Six shares arranged as a bloom, with a legend.",
     file: "components/charts/PetalChart.tsx",
+    icon: "/icons/petal-chart.jpg",
   },
   {
     slug: "liquid-gauge",
@@ -220,6 +244,7 @@ export const catalog = [
     category: "charts",
     description: "A filling well for a single percentage.",
     file: "components/charts/LiquidGauge.tsx",
+    icon: "/icons/liquid-gauge.jpg",
   },
   {
     slug: "countdown-block",
@@ -227,6 +252,7 @@ export const catalog = [
     category: "charts",
     description: "Days, hours, minutes, and seconds to a window.",
     file: "components/charts/CountdownBlock.tsx",
+    icon: "/icons/countdown-block.jpg",
   },
   {
     slug: "day-ring",
@@ -234,6 +260,7 @@ export const catalog = [
     category: "charts",
     description: "A focus span drawn around the clock.",
     file: "components/charts/DayRing.tsx",
+    icon: "/icons/day-ring.jpg",
   },
   {
     slug: "cell-battery",
@@ -241,6 +268,7 @@ export const catalog = [
     category: "charts",
     description: "Charge as a row of cells.",
     file: "components/charts/CellBattery.tsx",
+    icon: "/icons/cell-battery.jpg",
   },
   {
     slug: "milestone-rail",
@@ -248,6 +276,7 @@ export const catalog = [
     category: "charts",
     description: "A project told as four dated marks.",
     file: "components/charts/MilestoneRail.tsx",
+    icon: "/icons/milestone-rail.jpg",
   },
   {
     slug: "tick-gauge",
@@ -255,6 +284,7 @@ export const catalog = [
     category: "charts",
     description: "A needle on a ticked semicircle.",
     file: "components/charts/TickGauge.tsx",
+    icon: "/icons/tick-gauge.jpg",
   },
   {
     slug: "field-sliders",
@@ -262,6 +292,7 @@ export const catalog = [
     category: "controls",
     description: "Two labeled ranges with live values.",
     file: "components/controls/FieldSliders.tsx",
+    icon: "/icons/field-sliders.jpg",
   },
   {
     slug: "rotation-dial",
@@ -269,6 +300,7 @@ export const catalog = [
     category: "controls",
     description: "Drag or use the arrow keys to set an angle.",
     file: "components/controls/RotationDial.tsx",
+    icon: "/icons/rotation-dial.jpg",
   },
   {
     slug: "ratio-frame",
@@ -276,6 +308,7 @@ export const catalog = [
     category: "controls",
     description: "Pick a frame and watch the stage reshape.",
     file: "components/controls/RatioFrame.tsx",
+    icon: "/icons/ratio-frame.jpg",
   },
   {
     slug: "pill-switch",
@@ -283,6 +316,7 @@ export const catalog = [
     category: "controls",
     description: "Independent on and off switches.",
     file: "components/controls/PillSwitch.tsx",
+    icon: "/icons/pill-switch.jpg",
   },
   {
     slug: "dual-range",
@@ -290,6 +324,7 @@ export const catalog = [
     category: "controls",
     description: "A low and a high thumb on one track.",
     file: "components/controls/DualRange.tsx",
+    icon: "/icons/dual-range.jpg",
   },
   {
     slug: "climate-knob",
@@ -297,6 +332,7 @@ export const catalog = [
     category: "controls",
     description: "A room setpoint with heat, cool, and off.",
     file: "components/controls/ClimateKnob.tsx",
+    icon: "/icons/climate-knob.jpg",
   },
   {
     slug: "segmented-bar",
@@ -304,6 +340,7 @@ export const catalog = [
     category: "controls",
     description: "One choice among day, week, month, and year.",
     file: "components/controls/SegmentedBar.tsx",
+    icon: "/icons/segmented-bar.jpg",
   },
   {
     slug: "swatch-picker",
@@ -311,6 +348,7 @@ export const catalog = [
     category: "controls",
     description: "A short palette plus a custom color.",
     file: "components/controls/SwatchPicker.tsx",
+    icon: "/icons/swatch-picker.jpg",
   },
   {
     slug: "notice-stack",
@@ -318,6 +356,7 @@ export const catalog = [
     category: "states",
     description: "Dismissible notes that stack and restore.",
     file: "components/states/NoticeStack.tsx",
+    icon: "/icons/notice-stack.jpg",
   },
   {
     slug: "status-toast",
@@ -325,6 +364,7 @@ export const catalog = [
     category: "states",
     description: "A single message with a timed progress bar.",
     file: "components/states/StatusToast.tsx",
+    icon: "/icons/status-toast.jpg",
   },
   {
     slug: "promo-banner",
@@ -332,6 +372,7 @@ export const catalog = [
     category: "states",
     description: "A short offer with a claim action.",
     file: "components/states/PromoBanner.tsx",
+    icon: "/icons/promo-banner.jpg",
   },
   {
     slug: "upload-queue",
@@ -339,6 +380,7 @@ export const catalog = [
     category: "states",
     description: "Files moving, finished, or waiting for a retry.",
     file: "components/states/UploadQueue.tsx",
+    icon: "/icons/upload-queue.jpg",
   },
   {
     slug: "payment-seal",
@@ -346,6 +388,7 @@ export const catalog = [
     category: "states",
     description: "A receipt with a drawn confirmation.",
     file: "components/states/PaymentSeal.tsx",
+    icon: "/icons/payment-seal.jpg",
   },
   {
     slug: "retry-panel",
@@ -353,6 +396,7 @@ export const catalog = [
     category: "states",
     description: "An error that can be tried again.",
     file: "components/states/RetryPanel.tsx",
+    icon: "/icons/retry-panel.jpg",
   },
   {
     slug: "empty-inbox",
@@ -360,6 +404,7 @@ export const catalog = [
     category: "states",
     description: "A quiet inbox with room to write.",
     file: "components/states/EmptyInbox.tsx",
+    icon: "/icons/empty-inbox.jpg",
   },
   {
     slug: "delete-dialog",
@@ -367,6 +412,7 @@ export const catalog = [
     category: "states",
     description: "Confirm a removal, then undo it.",
     file: "components/states/DeleteDialog.tsx",
+    icon: "/icons/delete-dialog.jpg",
   },
   {
     slug: "rank-board",
@@ -374,6 +420,7 @@ export const catalog = [
     category: "social",
     description: "A short ladder with your row marked.",
     file: "components/social/RankBoard.tsx",
+    icon: "/icons/rank-board.jpg",
   },
   {
     slug: "request-list",
@@ -381,6 +428,7 @@ export const catalog = [
     category: "social",
     description: "Accept or decline people waiting to join.",
     file: "components/social/RequestList.tsx",
+    icon: "/icons/request-list.jpg",
   },
   {
     slug: "profile-plaque",
@@ -388,6 +436,7 @@ export const catalog = [
     category: "social",
     description: "A person, three counts, and a follow control.",
     file: "components/social/ProfilePlaque.tsx",
+    icon: "/icons/profile-plaque.jpg",
   },
   {
     slug: "points-rail",
@@ -395,6 +444,7 @@ export const catalog = [
     category: "social",
     description: "Progress toward the next reward.",
     file: "components/social/PointsRail.tsx",
+    icon: "/icons/points-rail.jpg",
   },
   {
     slug: "activity-feed",
@@ -402,6 +452,7 @@ export const catalog = [
     category: "social",
     description: "Recent team events on a vertical line.",
     file: "components/social/ActivityFeed.tsx",
+    icon: "/icons/activity-feed.jpg",
   },
   {
     slug: "streak-calendar",
@@ -409,6 +460,7 @@ export const catalog = [
     category: "social",
     description: "Two weeks of showing up.",
     file: "components/social/StreakCalendar.tsx",
+    icon: "/icons/streak-calendar.jpg",
   },
   {
     slug: "presence-row",
@@ -416,6 +468,7 @@ export const catalog = [
     category: "social",
     description: "Who is online, away, or offline.",
     file: "components/social/PresenceRow.tsx",
+    icon: "/icons/presence-row.jpg",
   },
   {
     slug: "reaction-strip",
@@ -423,6 +476,7 @@ export const catalog = [
     category: "social",
     description: "Lightweight responses with counts.",
     file: "components/social/ReactionStrip.tsx",
+    icon: "/icons/reaction-strip.jpg",
   },
 ] as const;
 

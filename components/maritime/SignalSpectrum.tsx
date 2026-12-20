@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type Band = {
@@ -28,10 +29,22 @@ export function SignalSpectrum() {
 
   return (
     <section className={shell} aria-label="Signal spectrum">
-      <div className="flex items-baseline justify-between gap-2">
-        <div>
-          <h3 className="text-sm font-medium tracking-tight">Signal spectrum</h3>
-          <p className={`font-mono text-[11px] ${quiet}`}>{band.freq}</p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/signal-spectrum.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <div>
+            <h3 className="text-sm font-medium tracking-tight">Signal spectrum</h3>
+            <p className={`font-mono text-[11px] ${quiet}`}>{band.freq}</p>
+          </div>
         </div>
         <p className="font-serif text-xl tabular-nums leading-none">
           {band.floorDbm} <span className={`font-sans text-[11px] ${quiet}`}>dBm</span>

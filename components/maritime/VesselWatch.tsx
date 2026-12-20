@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type VesselKind = "cargo" | "tanker" | "patrol";
@@ -90,9 +91,21 @@ export function VesselWatch({ vessels = FLEET }: VesselWatchProps) {
   return (
     <section className={shell} aria-label="Vessel watch">
       <div className="flex items-center justify-between gap-2">
-        <div>
-          <h3 className="text-sm font-medium tracking-tight">Vessel watch</h3>
-          <p className={`text-xs ${quiet}`}>{visible.length} tracked contacts</p>
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/vessel-watch.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <div>
+            <h3 className="text-sm font-medium tracking-tight">Vessel watch</h3>
+            <p className={`text-xs ${quiet}`}>{visible.length} tracked contacts</p>
+          </div>
         </div>
         <div className="flex gap-1 rounded-full bg-[#f2ece2] p-0.5 dark:bg-[#282520]" role="group" aria-label="Vessel class">
           {(["all", "cargo", "tanker", "patrol"] as const).map((kind) => {

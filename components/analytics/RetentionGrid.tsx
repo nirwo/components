@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"];
 
 type Cohort = { name: string; values: Array<number | null> };
@@ -30,7 +32,19 @@ export type RetentionGridProps = {
 export function RetentionGrid({ rows = cohorts }: RetentionGridProps) {
   return (
     <section className={shell} aria-label="Retention grid">
-      <h3 className="text-sm font-medium tracking-tight">Retention grid</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/retention-grid.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Retention grid</h3>
+      </div>
       <div className="mt-3">
         <table className="w-full table-fixed border-separate border-spacing-0.5 text-center text-[10px] tabular-nums">
           <caption className="sr-only">Weekly cohort retention, percent returning</caption>

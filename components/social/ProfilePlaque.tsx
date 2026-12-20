@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const shell =
@@ -34,11 +35,20 @@ export function ProfilePlaque({
   return (
     <section className={shell} aria-label="Profile plaque">
       <div className="flex items-start gap-3">
-        <span
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1d1a16] font-serif text-lg text-[#f4efe6] dark:bg-[#f4efe6] dark:text-[#1d1a16]"
-          aria-hidden="true"
-        >
-          {initials}
+        <span className="relative h-12 w-12 shrink-0" aria-hidden="true">
+          <span className="block h-full w-full overflow-hidden rounded-2xl border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/profile-plaque.jpg"
+              alt=""
+              width={48}
+              height={48}
+              sizes="48px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <span className="absolute -right-1 -bottom-1 rounded-md bg-[#1d1a16] px-1 py-0.5 text-[9px] font-semibold leading-none text-[#f4efe6] ring-2 ring-[#fffcf6] dark:bg-[#f4efe6] dark:text-[#1d1a16] dark:ring-[#1d1b17]">
+            {initials}
+          </span>
         </span>
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-medium">{name}</h3>

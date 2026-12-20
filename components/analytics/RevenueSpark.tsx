@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const money = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD",
@@ -45,7 +47,19 @@ export function RevenueSpark({
     <section className={shell} aria-label="Revenue spark">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-medium tracking-tight">Revenue spark</h3>
+          <div className="flex items-center gap-2.5">
+            <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+              <Image
+                src="/icons/revenue-spark.jpg"
+                alt=""
+                width={36}
+                height={36}
+                sizes="36px"
+                className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+              />
+            </span>
+            <h3 className="text-sm font-medium tracking-tight">Revenue spark</h3>
+          </div>
           <p className="mt-2 font-serif text-3xl tabular-nums leading-none">{money.format(amount)}</p>
         </div>
         <p

@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const shell =
   "w-full rounded-2xl border border-[#e4dcd0] bg-[#fffcf6] p-4 text-[#1d1a16] shadow-[0_12px_32px_-20px_rgba(70,42,20,0.5)] dark:border-[#34302a] dark:bg-[#1d1b17] dark:text-[#f4efe6]";
 const quiet = "text-[#4f4940] dark:text-[#c4baad]";
@@ -23,8 +25,20 @@ export function CellBattery({
 
   return (
     <section className={shell} aria-label="Cell battery">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Cell battery</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/cell-battery.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Cell battery</h3>
+        </div>
         <p className="font-serif text-2xl tabular-nums leading-none">{pct}%</p>
       </div>
       <div className="mt-4 flex items-center gap-1" role="img" aria-label={`${pct} percent charge, about ${hoursLeft} hours left`}>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 
 const shell =
@@ -57,7 +58,19 @@ export function FieldSliders({ brightness = 62, grain = 18 }: FieldSlidersProps)
 
   return (
     <section className={`${shell} space-y-4`} aria-label="Field sliders">
-      <h3 className="text-sm font-medium tracking-tight">Field sliders</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/field-sliders.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Field sliders</h3>
+      </div>
       <LabeledRange id={`${base}-light`} label="Brightness" value={light} min={0} max={100} unit="%" onChange={setLight} />
       <LabeledRange id={`${base}-grain`} label="Grain" value={texture} min={0} max={40} unit="px" onChange={setTexture} />
     </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 const defaults = [
@@ -22,7 +23,19 @@ export function PillSwitch({ items = defaults }: PillSwitchProps) {
 
   return (
     <section className={shell} aria-label="Pill switches">
-      <h3 className="text-sm font-medium tracking-tight">Pill switch</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/pill-switch.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Pill switch</h3>
+      </div>
       <ul className="mt-2 divide-y divide-[#e4dcd0] dark:divide-[#34302a]">
         {state.map((item) => (
           <li key={item.id} className="py-2">

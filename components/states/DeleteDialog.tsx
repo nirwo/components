@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 
 const shell =
@@ -35,14 +36,28 @@ export function DeleteDialog({ itemName = "Cedar report" }: DeleteDialogProps) {
 
   return (
     <section className={shell} role="alertdialog" aria-labelledby={titleId} aria-describedby={bodyId}>
-      <h3 id={titleId} className="text-sm font-medium tracking-tight">
-        {removed ? "Removed" : "Delete dialog"}
-      </h3>
-      <p id={bodyId} className="mt-2 text-sm">
-        {removed
-          ? `${itemName} is gone from this preview.`
-          : `Remove ${itemName}? The file stays in the archive for 30 days.`}
-      </p>
+      <div className="flex items-start gap-3">
+        <span className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/delete-dialog.jpg"
+            alt=""
+            width={40}
+            height={40}
+            sizes="40px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 id={titleId} className="text-sm font-medium tracking-tight">
+            {removed ? "Removed" : "Delete dialog"}
+          </h3>
+          <p id={bodyId} className="mt-1.5 text-sm">
+            {removed
+              ? `${itemName} is gone from this preview.`
+              : `Remove ${itemName}? The file stays in the archive for 30 days.`}
+          </p>
+        </div>
+      </div>
       <div className="mt-4 flex justify-end gap-2">
         {removed ? (
           <button

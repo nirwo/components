@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useState } from "react";
 
 const shell =
@@ -39,8 +40,20 @@ export function DualRange({
 
   return (
     <section className={shell} aria-label="Dual range">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Dual range</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/dual-range.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Dual range</h3>
+        </div>
         <p className="font-serif text-lg tabular-nums">
           {low}–{high}
           <span className={`ml-1 font-sans text-xs ${quiet}`}>{unit}</span>

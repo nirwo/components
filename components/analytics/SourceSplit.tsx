@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const sources = [
   { name: "Search", value: 42, bar: "bg-[#b5522a] dark:bg-[#e7a36f]" },
   { name: "Typed", value: 28, bar: "bg-[#1f6a4e] dark:bg-[#8fd0b4]" },
@@ -19,8 +21,20 @@ export function SourceSplit({ items = sources }: SourceSplitProps) {
 
   return (
     <section className={shell} aria-label="Source split">
-      <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-medium tracking-tight">Source split</h3>
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+            <Image
+              src="/icons/source-split.jpg"
+              alt=""
+              width={36}
+              height={36}
+              sizes="36px"
+              className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+            />
+          </span>
+          <h3 className="text-sm font-medium tracking-tight">Source split</h3>
+        </div>
         <p className={`text-xs ${quiet}`}>This week</p>
       </div>
       <div className="mt-4 flex h-3 overflow-hidden rounded-full" role="img" aria-label="Traffic sources">

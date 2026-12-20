@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 const options = [
@@ -34,7 +35,19 @@ export function SegmentedBar({ initial = "week" }: SegmentedBarProps) {
 
   return (
     <section className={shell} aria-label="Segmented bar">
-      <h3 className="text-sm font-medium tracking-tight">Segmented bar</h3>
+      <div className="flex items-center gap-2.5">
+        <span className="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[#e4dcd0] dark:border-[#3c3730]">
+          <Image
+            src="/icons/segmented-bar.jpg"
+            alt=""
+            width={36}
+            height={36}
+            sizes="36px"
+            className="h-full w-full object-cover dark:brightness-90 dark:contrast-105"
+          />
+        </span>
+        <h3 className="text-sm font-medium tracking-tight">Segmented bar</h3>
+      </div>
       <div role="radiogroup" aria-label="Time range" className="relative mt-3 grid grid-cols-4 rounded-full bg-[#efeae0] p-1 dark:bg-[#2a2723]">
         <span
           aria-hidden="true"
