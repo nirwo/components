@@ -1,6 +1,15 @@
 /* Extensions: Sidebar, Combobox, DatePicker, TreeView, KanbanBoard.
    Built strictly on Prism tokens (--pz-*) so hue and light/dark follow automatically. */
 
+/* The display rules below would otherwise beat the hidden attribute, which the plain HTML
+   behaviours use to filter options, collapse branches and hide empty states. */
+.pz-combobox [hidden],
+.pz-datepicker [hidden],
+.pz-tree [hidden],
+.pz-kanban [hidden] {
+  display: none;
+}
+
 /* Sidebar */
 .pz-sidebar {
   display: flex;
@@ -318,7 +327,7 @@
 .pz-datepicker__trigger[data-empty] .pz-datepicker__value {
   color: var(--pz-ink-soft);
 }
-.pz-datepicker__trigger[aria-invalid="true"] {
+.pz-datepicker__trigger[data-invalid] {
   border-color: var(--pz-danger);
 }
 .pz-datepicker__trigger:disabled {
@@ -368,6 +377,10 @@
 .pz-datepicker__nav:hover {
   background: color-mix(in oklch, var(--pz-primary) 16%, var(--pz-sunken));
 }
+.pz-datepicker__nav[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
 .pz-datepicker__nav:active {
   scale: 0.94;
 }
@@ -377,6 +390,9 @@
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
   text-align: center;
+}
+.pz-datepicker__week {
+  display: contents;
 }
 .pz-datepicker__weekdays {
   margin-block-end: 4px;
@@ -410,7 +426,7 @@
   box-shadow: inset 0 0 0 1.5px var(--pz-primary);
   font-weight: 700;
 }
-.pz-datepicker__day[aria-pressed="true"] {
+.pz-datepicker__day[aria-selected="true"] {
   background: var(--pz-primary);
   color: var(--pz-on-primary);
   font-weight: 700;
@@ -582,19 +598,19 @@
   font: 600 11px/1.3 var(--pz-font-body);
 }
 .pz-kanban__tag[data-tone="primary"] {
-  background: color-mix(in oklch, var(--pz-primary) 16%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-primary) 16%, var(--pz-surface));
   color: var(--pz-primary);
 }
 .pz-kanban__tag[data-tone="ok"] {
-  background: color-mix(in oklch, var(--pz-ok) 18%, var(--pz-surface));
-  color: var(--pz-ok);
+  background: color-mix(in oklab, var(--pz-ok) 18%, var(--pz-surface));
+  color: color-mix(in oklab, var(--pz-ok) 60%, var(--pz-ink));
 }
 .pz-kanban__tag[data-tone="warn"] {
-  background: color-mix(in oklch, var(--pz-warn) 22%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-warn) 22%, var(--pz-surface));
   color: var(--pz-ink);
 }
 .pz-kanban__tag[data-tone="danger"] {
-  background: color-mix(in oklch, var(--pz-danger) 18%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-danger) 18%, var(--pz-surface));
   color: var(--pz-danger);
 }
 .pz-kanban__assignee {

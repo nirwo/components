@@ -57,7 +57,7 @@ export function ComparisonTable({
       <HeadingTag id={titleId} className="pz-section__title">
         {heading}
       </HeadingTag>
-      <div className="pz-plancompare__scroll" role="region" aria-labelledby={titleId} tabIndex={0}>
+      <div className="pz-plancompare__scroll" role="group" aria-labelledby={titleId} tabIndex={0}>
         <table className="pz-plancompare__table" aria-labelledby={titleId}>
           <thead>
             <tr>

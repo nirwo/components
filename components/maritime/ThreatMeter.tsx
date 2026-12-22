@@ -27,7 +27,7 @@ const TIERS: ThreatTier[] = [
     advisory: "Minor AIS drift noted near outer anchorage.",
     color: "#557a46",
     darkColor: "#a8cf91",
-    badge: "bg-[#557a46]/12 text-[#557a46] dark:bg-[#a8cf91]/15 dark:text-[#a8cf91]",
+    badge: "bg-[#557a46]/12 text-[#476a39] dark:bg-[#a8cf91]/15 dark:text-[#a8cf91]",
   },
   {
     level: 3,
@@ -35,7 +35,7 @@ const TIERS: ThreatTier[] = [
     advisory: "Intermittent GNSS interference; verify radar fixes.",
     color: "#b87a2e",
     darkColor: "#e5b870",
-    badge: "bg-[#b87a2e]/15 text-[#9a6320] dark:bg-[#e5b870]/15 dark:text-[#e5b870]",
+    badge: "bg-[#b87a2e]/15 text-[#85541a] dark:bg-[#e5b870]/15 dark:text-[#e5b870]",
   },
   {
     level: 4,
@@ -43,7 +43,7 @@ const TIERS: ThreatTier[] = [
     advisory: "Active spoofing corridor; escort routing recommended.",
     color: "#b5522a",
     darkColor: "#e7a36f",
-    badge: "bg-[#b5522a]/15 text-[#b5522a] dark:bg-[#e7a36f]/15 dark:text-[#e7a36f]",
+    badge: "bg-[#b5522a]/15 text-[#99421f] dark:bg-[#e7a36f]/15 dark:text-[#e7a36f]",
   },
   {
     level: 5,

@@ -154,7 +154,6 @@
   background: var(--pz-sunken);
   animation: pz-alert-in var(--pz-duration) var(--pz-spring) both;
   animation-delay: calc(var(--pz-index, 0) * var(--pz-stagger));
-  transition: opacity var(--pz-duration) var(--pz-ease-out);
 }
 .pz-alerts__item[data-severity="critical"] {
   --pz-tone: var(--pz-danger);
@@ -174,10 +173,13 @@
 .pz-alerts__item[data-severity="critical"]:not([data-acknowledged])::before {
   animation: pz-alert-edge 1.4s ease-in-out 3;
 }
-.pz-alerts__item[data-acknowledged] {
+/* The marks fade, the words do not: faded text falls below a readable contrast. */
+.pz-alerts__item[data-acknowledged] .pz-glyph,
+.pz-alerts__item[data-acknowledged]::before {
   opacity: 0.6;
 }
 .pz-alerts__item[data-acknowledged] .pz-alerts__title {
+  color: var(--pz-ink-soft);
   text-decoration: line-through;
   text-decoration-thickness: 1.5px;
 }

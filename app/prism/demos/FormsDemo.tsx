@@ -23,6 +23,7 @@ const HOSTS = [
   { value: "jonas", label: "Jonas Lindqvist", detail: "Sound engineer · Stockholm" },
   { value: "nadia", label: "Nadia Haddad", detail: "Editor · Toronto" },
   { value: "ren", label: "Ren Takahashi", detail: "Guest booker · Tokyo" },
+  { value: "tomas", label: "Tomás Rivera", detail: "Producer · On leave until March", isDisabled: true },
 ];
 const SHOW_NOTES = "Amara explains how she priced her first product by asking ten customers what they would stop paying for.";
 const SHOW_NOTES_LIMIT = 280;
@@ -97,6 +98,8 @@ export function FormsDemo() {
         <DatePicker
           label="Publish date"
           defaultValue="2026-12-10"
+          min="2026-12-03"
+          max="2027-01-20"
           hint="Listeners receive the episode at 07:00 UTC."
         />
       </DemoBlock>

@@ -75,6 +75,9 @@ function focusById(id: string) {
 
 function onKeyDown(event: KeyboardEvent, entry: FlatEntry, index: number) {
   const list = visible.value;
+  const isRtl = getComputedStyle(event.currentTarget as HTMLElement).direction === "rtl";
+  const openKey = isRtl ? "ArrowLeft" : "ArrowRight";
+  const closeKey = isRtl ? "ArrowRight" : "ArrowLeft";
   if (event.key === "ArrowDown" && list[index + 1]) {
     event.preventDefault();
     focusById(list[index + 1]!.node.id);
@@ -87,11 +90,11 @@ function onKeyDown(event: KeyboardEvent, entry: FlatEntry, index: number) {
   } else if (event.key === "End" && list[list.length - 1]) {
     event.preventDefault();
     focusById(list[list.length - 1]!.node.id);
-  } else if (event.key === "ArrowRight" && entry.hasChildren) {
+  } else if (event.key === openKey && entry.hasChildren) {
     event.preventDefault();
     if (!entry.isExpanded) toggleExpand(entry.node.id);
     else if (entry.node.children?.[0]) focusById(entry.node.children[0].id);
-  } else if (event.key === "ArrowLeft") {
+  } else if (event.key === closeKey) {
     event.preventDefault();
     if (entry.hasChildren && entry.isExpanded) toggleExpand(entry.node.id);
     else if (entry.parentId) focusById(entry.parentId);

@@ -51,7 +51,7 @@ const SECTORS: Record<SectorKey, JammingSector> = {
 
 const SEV_STYLE: Record<JammingSector["severity"], string> = {
   Clear: "bg-[#1f6a4e]/12 text-[#1f6a4e] dark:bg-[#8fd0b4]/15 dark:text-[#8fd0b4]",
-  Elevated: "bg-[#8a6a3b]/15 text-[#8a6a3b] dark:bg-[#e0c48a]/15 dark:text-[#e0c48a]",
+  Elevated: "bg-[#8a6a3b]/15 text-[#735628] dark:bg-[#e0c48a]/15 dark:text-[#e0c48a]",
   Severe: "bg-[#9d2c2c]/15 text-[#9d2c2c] dark:bg-[#f0b0aa]/15 dark:text-[#f0b0aa]",
 };
 

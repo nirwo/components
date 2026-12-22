@@ -44,7 +44,7 @@ export function DayRing({ startHour = 9, endHour = 17, nowHour = 14 }: DayRingPr
         </span>
         <h3 className="text-sm font-medium tracking-tight">Day ring</h3>
       </div>
-      <div className="mt-2 flex items-center gap-3">
+      <div className="mt-2 flex flex-wrap items-center gap-3">
         <svg viewBox="0 0 200 200" className="h-36 w-36 shrink-0" role="img" aria-label={`Focus from ${clock(start)} to ${clock(end)}, now ${clock(nowHour % 24)}`}>
           <circle cx="100" cy="100" r={radius} fill="none" strokeWidth="12" className="stroke-[#efeae0] dark:stroke-[#2a2723]" />
           <circle

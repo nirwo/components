@@ -20,8 +20,8 @@ const CORRIDORS: Corridor[] = [
 
 const POSTURE_TONE: Record<Corridor["posture"], string> = {
   Open: "bg-[#1f6a4e]/12 text-[#1f6a4e] dark:bg-[#8fd0b4]/15 dark:text-[#8fd0b4]",
-  Caution: "bg-[#8a6a3b]/15 text-[#8a6a3b] dark:bg-[#e0c48a]/15 dark:text-[#e0c48a]",
-  Escort: "bg-[#b5522a]/15 text-[#b5522a] dark:bg-[#e7a36f]/15 dark:text-[#e7a36f]",
+  Caution: "bg-[#8a6a3b]/15 text-[#735628] dark:bg-[#e0c48a]/15 dark:text-[#e0c48a]",
+  Escort: "bg-[#b5522a]/15 text-[#99421f] dark:bg-[#e7a36f]/15 dark:text-[#e7a36f]",
 };
 
 const shell =

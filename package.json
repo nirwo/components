@@ -7,13 +7,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint app components lib tools tests packages/react packages/mui packages/html packages/elements",
     "typecheck": "tsc --noEmit",
     "build:css": "node tools/build-css.mjs",
     "check:css": "node tools/build-css.mjs --check",
     "build:plugin": "node tools/build-plugin.mjs",
     "check:plugin": "node tools/build-plugin.mjs --check",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git config core.hooksPath .githooks",
+    "build:demos": "npm run build -w @prism/vue -w @prism/mui -w @prism/astro",
+    "test": "node --test tests/*.test.mjs",
+    "check:generated": "node tools/build-css.mjs --check && node tools/build-plugin.mjs --check && node tools/build-mui.mjs --check && node tools/build-go.mjs --check"
   },
   "dependencies": {
     "@prism/react": "*",
@@ -28,8 +31,10 @@
     "@types/node": "^22.19.0",
     "@types/react": "^19.1.16",
     "@types/react-dom": "^19.1.9",
+    "axe-core": "4.14.1",
     "eslint": "^9.39.1",
     "eslint-config-next": "^15.5.6",
+    "playwright": "1.63.0",
     "tailwindcss": "^4.1.16",
     "typescript": "^5.9.3"
   },

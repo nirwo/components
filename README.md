@@ -19,8 +19,10 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- |
 | `npm run dev` | Gallery with live previews |
 | `npm run build` | Production build |
-| `npm run lint` | ESLint (`next lint`) |
+| `npm run lint` | ESLint |
 | `npm run typecheck` | `tsc --noEmit` |
+| `npm run check:generated` | Fails when a generated copy no longer matches its source |
+| `npm test` | Browser tests. Run `npm run build` and `npm run build:demos` first |
 
 Use the category chips to filter the shelf, the search field to match a name, and the round button in the header to switch light and dark. The choice is stored in `localStorage` under `cairn.theme.v1`.
 

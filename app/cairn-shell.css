@@ -355,7 +355,7 @@
   text-align: center;
 }
 .cs-chip[aria-pressed="true"] .cs-chip__count {
-  background: color-mix(in oklch, var(--pz-on-primary) 22%, transparent);
+  background: color-mix(in oklch, var(--pz-on-primary) 12%, transparent);
   color: var(--pz-on-primary);
 }
 .cs-search {
@@ -570,6 +570,7 @@
 }
 .cs-detail__stage {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-block-size: 320px;
   padding: clamp(20px, 5vw, 56px) clamp(12px, 4vw, 48px);

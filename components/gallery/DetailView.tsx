@@ -52,11 +52,14 @@ export function DetailView({ slug, source }: { slug: CatalogSlug; source: string
         </div>
       </header>
 
-      <div className="cs-detail__stage">
+      <section className="cs-detail__stage" aria-labelledby="demo-title">
+        <h2 id="demo-title" className="pz-sr">
+          Live demo
+        </h2>
         <div className="cs-detail__demo">
           <Demo />
         </div>
-      </div>
+      </section>
 
       <section className="cs-detail__source" aria-labelledby="source-title">
         <div className="cs-detail__source-head">

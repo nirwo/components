@@ -37,7 +37,7 @@ const cellValue = (row: ComparisonRow, plan: ComparisonPlan) => row.values[plan.
 <template>
   <section class="pz-section pz-plancompare" :aria-labelledby="titleId">
     <component :is="tag" :id="titleId" class="pz-section__title">{{ heading }}</component>
-    <div class="pz-plancompare__scroll" role="region" :aria-labelledby="titleId" tabindex="0">
+    <div class="pz-plancompare__scroll" role="group" :aria-labelledby="titleId" tabindex="0">
       <table class="pz-plancompare__table" :aria-labelledby="titleId">
         <thead>
           <tr>

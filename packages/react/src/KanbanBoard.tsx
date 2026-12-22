@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { cx } from "./cx";
 
@@ -36,6 +36,21 @@ export function KanbanBoard({ columns, onMove, label = "Task board", className }
     columns.map((col) => ({ ...col, cards: [...col.cards] })),
   );
   const [announcement, setAnnouncement] = useState("");
+  const boardRef = useRef<HTMLElement>(null);
+  const movedRef = useRef<{ cardId: string; delta: -1 | 1 } | null>(null);
+
+  // A moved card is drawn again in its new column, which drops keyboard focus. Put it back on the
+  // same arrow, or on the other one when the card has reached the last column that way.
+  useEffect(() => {
+    const moved = movedRef.current;
+    if (!moved) return;
+    movedRef.current = null;
+    const cards = boardRef.current?.querySelectorAll<HTMLElement>(".pz-kanban__card") ?? [];
+    const card = [...cards].find((item) => item.dataset.id === moved.cardId);
+    const [left, right] = card?.querySelectorAll<HTMLButtonElement>(".pz-kanban__move") ?? [];
+    const [same, other] = moved.delta < 0 ? [left, right] : [right, left];
+    (same?.disabled ? other : same)?.focus();
+  }, [board]);
 
   const moveCard = (cardId: string, fromIndex: number, delta: -1 | 1) => {
     const toIndex = fromIndex + delta;
@@ -45,6 +60,7 @@ export function KanbanBoard({ columns, onMove, label = "Task board", className }
     const card = fromCol.cards.find((item) => item.id === cardId);
     if (!card) return;
 
+    movedRef.current = { cardId, delta };
     setBoard((prev) =>
       prev.map((col, idx) => {
         if (idx === fromIndex) return { ...col, cards: col.cards.filter((item) => item.id !== cardId) };
@@ -57,23 +73,28 @@ export function KanbanBoard({ columns, onMove, label = "Task board", className }
   };
 
   return (
-    <section className={cx("pz-kanban", className)} aria-label={label}>
+    <section ref={boardRef} className={cx("pz-kanban", className)} aria-label={label}>
       <p className="pz-sr" aria-live="polite">
         {announcement}
       </p>
       <div className="pz-kanban__cols">
         {board.map((col, colIndex) => (
-          <div key={col.id} className="pz-kanban__col" aria-label={`${col.title}, ${col.cards.length} items`}>
+          <div
+            key={col.id}
+            className="pz-kanban__col"
+            role="group"
+            aria-label={`${col.title}, ${col.cards.length} ${col.cards.length === 1 ? "card" : "cards"}`}
+          >
             <header className="pz-kanban__head">
               <h4 className="pz-kanban__title">{col.title}</h4>
               <span className="pz-kanban__count">{col.cards.length}</span>
             </header>
             <ul className="pz-kanban__list">
               {col.cards.length === 0 ? (
-                <li className="pz-kanban__empty">Nothing in {col.title.toLowerCase()}</li>
+                <li className="pz-kanban__empty">No cards</li>
               ) : (
                 col.cards.map((card) => (
-                  <li key={card.id} className="pz-kanban__card">
+                  <li key={card.id} className="pz-kanban__card" data-id={card.id}>
                     <div className="pz-kanban__card-top">
                       {card.tag ? (
                         <span className="pz-kanban__tag" data-tone={card.tone ?? "neutral"}>

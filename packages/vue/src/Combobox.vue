@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useId } from "vue";
+import { computed, nextTick, ref, useId } from "vue";
 
 export interface ComboboxOption {
   value: string;
@@ -45,9 +45,11 @@ const selectedOption = computed(() => props.options.find((opt) => opt.value === 
 
 const isOpen = ref(false);
 const query = ref(selectedOption.value?.label ?? "");
-const activeIndex = ref(0);
+// null means "not moved yet": the chosen option when it is listed, otherwise the first that can be chosen.
+const movedIndex = ref<number | null>(null);
 const wrapRef = ref<HTMLDivElement | null>(null);
 const inputRef = ref<HTMLInputElement | null>(null);
+const listRef = ref<HTMLUListElement | null>(null);
 
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase();
@@ -57,7 +59,45 @@ const filtered = computed(() => {
   );
 });
 
-const safeActive = computed(() => (filtered.value.length > 0 ? Math.min(activeIndex.value, filtered.value.length - 1) : -1));
+/** The next option that can be chosen, wrapping at the ends, or -1 when there is none. */
+function nextEnabled(from: number, step: -1 | 1): number {
+  const opts = filtered.value;
+  for (let tried = 0, index = from; tried < opts.length; tried += 1) {
+    index = (index + step + opts.length) % opts.length;
+    if (!opts[index]!.isDisabled) return index;
+  }
+  return -1;
+}
+
+const activeIndex = computed(() => {
+  if (movedIndex.value !== null && movedIndex.value < filtered.value.length) return movedIndex.value;
+  const selected = filtered.value.findIndex((opt) => opt.value === selectedValue.value && !opt.isDisabled);
+  return selected >= 0 ? selected : nextEnabled(-1, 1);
+});
+
+/** The list scrolls, so an option reached with the keyboard has to be brought into view. */
+async function revealActive() {
+  await nextTick();
+  listRef.value?.querySelector("[data-active]")?.scrollIntoView({ block: "nearest" });
+}
+
+function open() {
+  if (isOpen.value) return;
+  movedIndex.value = null;
+  isOpen.value = true;
+  void revealActive();
+}
+
+function moveTo(index: number) {
+  movedIndex.value = index;
+  void revealActive();
+}
+
+function onInput(event: Event) {
+  query.value = (event.target as HTMLInputElement).value;
+  movedIndex.value = null;
+  isOpen.value = true;
+}
 
 function commit(option: ComboboxOption) {
   if (option.isDisabled) return;
@@ -70,7 +110,7 @@ function commit(option: ComboboxOption) {
 function clear() {
   innerValue.value = "";
   query.value = "";
-  activeIndex.value = 0;
+  movedIndex.value = null;
   emit("update:modelValue", "");
   inputRef.value?.focus();
 }
@@ -79,29 +119,21 @@ function onKeyDown(event: KeyboardEvent) {
   const opts = filtered.value;
   if (event.key === "ArrowDown") {
     event.preventDefault();
-    if (!isOpen.value) {
-      isOpen.value = true;
-      activeIndex.value = 0;
-    } else if (opts.length > 0) {
-      activeIndex.value = (activeIndex.value + 1) % opts.length;
-    }
+    if (isOpen.value) moveTo(nextEnabled(activeIndex.value, 1));
+    else open();
   } else if (event.key === "ArrowUp") {
     event.preventDefault();
-    if (!isOpen.value) {
-      isOpen.value = true;
-      activeIndex.value = Math.max(0, opts.length - 1);
-    } else if (opts.length > 0) {
-      activeIndex.value = (activeIndex.value - 1 + opts.length) % opts.length;
-    }
+    if (isOpen.value) moveTo(nextEnabled(activeIndex.value, -1));
+    else open();
   } else if (event.key === "Home" && isOpen.value && opts.length > 0) {
     event.preventDefault();
-    activeIndex.value = 0;
+    moveTo(nextEnabled(-1, 1));
   } else if (event.key === "End" && isOpen.value && opts.length > 0) {
     event.preventDefault();
-    activeIndex.value = opts.length - 1;
-  } else if (event.key === "Enter" && isOpen.value && safeActive.value >= 0) {
+    moveTo(nextEnabled(0, -1));
+  } else if (event.key === "Enter" && isOpen.value && activeIndex.value >= 0) {
     event.preventDefault();
-    commit(opts[safeActive.value]!);
+    commit(opts[activeIndex.value]!);
   } else if (event.key === "Escape" && isOpen.value) {
     event.preventDefault();
     isOpen.value = false;
@@ -131,18 +163,15 @@ function onFocusOut(event: FocusEvent) {
         :aria-expanded="isOpen"
         :aria-controls="listId"
         aria-autocomplete="list"
-        :aria-activedescendant="isOpen && safeActive >= 0 ? `${listId}-opt-${safeActive}` : undefined"
+        :aria-activedescendant="isOpen && activeIndex >= 0 ? `${listId}-opt-${activeIndex}` : undefined"
         :aria-invalid="error ? true : undefined"
         :aria-describedby="noteId"
         :placeholder="placeholder"
         :value="isOpen ? query : (selectedOption?.label ?? query)"
         class="pz-combobox__input"
-        @focus="isOpen = true"
-        @input="
-          query = ($event.target as HTMLInputElement).value;
-          isOpen = true;
-          activeIndex = 0;
-        "
+        @focus="open"
+        @click="open"
+        @input="onInput"
         @keydown="onKeyDown"
       />
       <button
@@ -159,7 +188,7 @@ function onFocusOut(event: FocusEvent) {
       <span class="pz-combobox__chevron" aria-hidden="true" :data-open="isOpen ? '' : undefined" />
     </div>
 
-    <ul v-if="isOpen" :id="listId" role="listbox" :aria-label="label" class="pz-combobox__list">
+    <ul v-if="isOpen" ref="listRef" :id="listId" role="listbox" :aria-label="label" class="pz-combobox__list">
       <li v-if="filtered.length === 0" class="pz-combobox__empty" role="presentation">{{ emptyMessage }}</li>
       <li
         v-for="(option, index) in filtered"
@@ -169,9 +198,9 @@ function onFocusOut(event: FocusEvent) {
         role="option"
         :aria-selected="option.value === selectedValue"
         :aria-disabled="option.isDisabled || undefined"
-        :data-active="index === safeActive ? '' : undefined"
+        :data-active="index === activeIndex ? '' : undefined"
         class="pz-combobox__option"
-        @mouseenter="activeIndex = index"
+        @mouseenter="if (!option.isDisabled) movedIndex = index;"
         @mousedown.prevent="commit(option)"
       >
         <span class="pz-combobox__opt-main">
@@ -183,6 +212,8 @@ function onFocusOut(event: FocusEvent) {
         </svg>
       </li>
     </ul>
+
+    <p class="pz-sr" role="status">{{ isOpen && filtered.length === 0 ? emptyMessage : "" }}</p>
 
     <p v-if="note" :id="noteId" class="pz-hint" :data-error="error ? '' : undefined">{{ note }}</p>
   </div>

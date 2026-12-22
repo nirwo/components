@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { nextTick, ref } from "vue";
 
 export type KanbanTone = "neutral" | "primary" | "ok" | "warn" | "danger";
 
@@ -32,6 +32,20 @@ const emit = defineEmits<{
 
 const board = ref<KanbanColumn[]>(props.columns.map((col) => ({ ...col, cards: [...col.cards] })));
 const announcement = ref("");
+const boardRef = ref<HTMLElement | null>(null);
+
+/**
+ * A moved card is drawn again in its new column, which drops keyboard focus. Put it back on the
+ * same arrow, or on the other one when the card has reached the last column that way.
+ */
+async function focusMovedCard(cardId: string, delta: -1 | 1) {
+  await nextTick();
+  const cards = boardRef.value?.querySelectorAll<HTMLElement>(".pz-kanban__card") ?? [];
+  const card = [...cards].find((item) => item.dataset.id === cardId);
+  const [left, right] = card?.querySelectorAll<HTMLButtonElement>(".pz-kanban__move") ?? [];
+  const [same, other] = delta < 0 ? [left, right] : [right, left];
+  (same?.disabled ? other : same)?.focus();
+}
 
 function moveCard(cardId: string, fromIndex: number, delta: -1 | 1) {
   const toIndex = fromIndex + delta;
@@ -48,26 +62,28 @@ function moveCard(cardId: string, fromIndex: number, delta: -1 | 1) {
   });
   announcement.value = `Moved ${card.title} to ${toCol.title}`;
   emit("move", { cardId, fromColumnId: fromCol.id, toColumnId: toCol.id });
+  void focusMovedCard(cardId, delta);
 }
 </script>
 
 <template>
-  <section class="pz-kanban" :aria-label="label">
+  <section ref="boardRef" class="pz-kanban" :aria-label="label">
     <p class="pz-sr" aria-live="polite">{{ announcement }}</p>
     <div class="pz-kanban__cols">
       <div
         v-for="(col, colIndex) in board"
         :key="col.id"
         class="pz-kanban__col"
-        :aria-label="`${col.title}, ${col.cards.length} items`"
+        role="group"
+        :aria-label="`${col.title}, ${col.cards.length} ${col.cards.length === 1 ? 'card' : 'cards'}`"
       >
         <header class="pz-kanban__head">
           <h4 class="pz-kanban__title">{{ col.title }}</h4>
           <span class="pz-kanban__count">{{ col.cards.length }}</span>
         </header>
         <ul class="pz-kanban__list">
-          <li v-if="col.cards.length === 0" class="pz-kanban__empty">Nothing in {{ col.title.toLowerCase() }}</li>
-          <li v-for="card in col.cards" v-else :key="card.id" class="pz-kanban__card">
+          <li v-if="col.cards.length === 0" class="pz-kanban__empty">No cards</li>
+          <li v-for="card in col.cards" v-else :key="card.id" class="pz-kanban__card" :data-id="card.id">
             <div class="pz-kanban__card-top">
               <span v-if="card.tag" class="pz-kanban__tag" :data-tone="card.tone ?? 'neutral'">{{ card.tag }}</span>
               <span v-if="card.assignee" class="pz-kanban__assignee">{{ card.assignee }}</span>

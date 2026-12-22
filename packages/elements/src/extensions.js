@@ -171,6 +171,8 @@ class PrismDatePicker extends PrismElement {
 
   render() {
     const triggerId = uid("pz-date");
+    const labelId = `${triggerId}-label`;
+    const valueId = `${triggerId}-value`;
     const dialogId = `${triggerId}-cal`;
     const note = this.error ?? this.hint;
     const noteId = note ? `${triggerId}-note` : undefined;
@@ -185,7 +187,7 @@ class PrismDatePicker extends PrismElement {
         "data-max": this.max,
         "data-placeholder": placeholder,
       },
-      el("label", { class: "pz-label", for: triggerId }, this.label ?? ""),
+      el("label", { id: labelId, class: "pz-label", for: triggerId }, this.label ?? ""),
       el(
         "button",
         {
@@ -195,12 +197,13 @@ class PrismDatePicker extends PrismElement {
           "aria-expanded": "false",
           "aria-haspopup": "dialog",
           "aria-controls": dialogId,
-          "aria-invalid": this.error ? "true" : undefined,
+          "aria-labelledby": `${labelId} ${valueId}`,
           "aria-describedby": noteId,
           class: "pz-datepicker__trigger",
+          "data-invalid": this.error ? "" : undefined,
           "data-empty": !this.value ? "" : undefined,
         },
-        el("span", { class: "pz-datepicker__value" }, this.value || placeholder),
+        el("span", { id: valueId, class: "pz-datepicker__value" }, this.value || placeholder),
         svg(
           "svg",
           { viewBox: "0 0 20 20", width: "16", height: "16", "aria-hidden": "true", class: "pz-datepicker__icon" },
@@ -215,7 +218,7 @@ class PrismDatePicker extends PrismElement {
           "div",
           { class: "pz-datepicker__head" },
           el("button", { type: "button", class: "pz-datepicker__nav", "data-dir": "prev", "aria-label": "Previous month" }, "‹"),
-          el("span", { class: "pz-datepicker__month" }),
+          el("span", { class: "pz-datepicker__month", "aria-live": "polite" }),
           el("button", { type: "button", class: "pz-datepicker__nav", "data-dir": "next", "aria-label": "Next month" }, "›"),
         ),
         el("div", { class: "pz-datepicker__weekdays", "aria-hidden": "true" }),
@@ -343,7 +346,7 @@ class PrismKanban extends PrismElement {
                   ),
                 ),
               ),
-              el("li", { class: "pz-kanban__empty", hidden: cards.length > 0 || undefined }, `Nothing in ${String(col.title).toLowerCase()}`),
+              el("li", { class: "pz-kanban__empty", hidden: cards.length > 0 || undefined }, "No cards"),
             ),
           );
         }),

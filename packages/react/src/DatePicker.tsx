@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import { cx } from "./cx";
@@ -31,7 +31,8 @@ function parseIso(iso: string | undefined): Date | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (!match) return null;
   const d = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-  return Number.isNaN(d.getTime()) ? null : d;
+  // new Date() rolls 2026-02-31 over to March, so a date that does not read back the same is not a date.
+  return toIso(d) === iso ? d : null;
 }
 
 function toIso(date: Date): string {
@@ -45,11 +46,50 @@ function formatReadable(date: Date): string {
   return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
+function addDays(date: Date, days: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+/** Moves by whole months and keeps the day where it can: January 31 goes to February 28. */
+function addMonths(date: Date, months: number): Date {
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + months + 1, 0).getDate();
+  return new Date(date.getFullYear(), date.getMonth() + months, Math.min(date.getDate(), lastDay));
+}
+
+/** The day a key moves to, or null when the key is not a calendar key. */
+function dayForKey(event: KeyboardEvent<HTMLElement>, from: Date): Date | null {
+  const forward = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+  switch (event.key) {
+    case "ArrowRight":
+      return addDays(from, forward);
+    case "ArrowLeft":
+      return addDays(from, -forward);
+    case "ArrowDown":
+      return addDays(from, 7);
+    case "ArrowUp":
+      return addDays(from, -7);
+    case "Home":
+      return addDays(from, -from.getDay());
+    case "End":
+      return addDays(from, 6 - from.getDay());
+    case "PageUp":
+      return addMonths(from, event.shiftKey ? -12 : -1);
+    case "PageDown":
+      return addMonths(from, event.shiftKey ? 12 : 1);
+    default:
+      return null;
+  }
+}
+
 function monthLabel(year: number, month: number): string {
   return new Date(year, month, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
-/** Calendar date picker with month stepping, keyboard navigation, and min/max bounds. */
+/**
+ * Calendar date picker with month stepping, keyboard navigation, and min/max bounds.
+ * In the calendar, arrow keys move by day and week, Home and End go to the ends of the week, and
+ * Page Up and Page Down move by month, or by year with Shift.
+ */
 export function DatePicker({
   label,
   value,
@@ -66,6 +106,8 @@ export function DatePicker({
 }: DatePickerProps) {
   const autoId = useId();
   const triggerId = id ?? autoId;
+  const labelId = `${triggerId}-label`;
+  const valueId = `${triggerId}-value`;
   const dialogId = `${triggerId}-cal`;
   const note = error ?? hint;
   const noteId = note ? `${triggerId}-note` : undefined;
@@ -80,15 +122,33 @@ export function DatePicker({
   const currentIso = value ?? innerValue;
   const selectedDate = parseIso(currentIso);
 
-  const initialAnchor = selectedDate ?? today;
-  const [viewYear, setViewYear] = useState(initialAnchor.getFullYear());
-  const [viewMonth, setViewMonth] = useState(initialAnchor.getMonth());
+  const isOutOfBounds = (iso: string) => Boolean((min && iso < min) || (max && iso > max));
+  const clampToBounds = (iso: string) => {
+    if (min && iso < min) return min;
+    if (max && iso > max) return max;
+    return iso;
+  };
+
+  // The one day in the tab order. The calendar shows the month it is in.
+  const [activeIso, setActiveIso] = useState(() => clampToBounds(toIso(selectedDate ?? today)));
+  const activeDate = parseIso(activeIso) ?? today;
+  const viewYear = activeDate.getFullYear();
+  const viewMonth = activeDate.getMonth();
   const [isOpen, setIsOpen] = useState(false);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const movesFocusRef = useRef(false);
 
-  const days = useMemo(() => {
+  // Opening and the arrow keys move focus to the active day. The month buttons keep focus on themselves.
+  useEffect(() => {
+    if (!isOpen || !movesFocusRef.current) return;
+    movesFocusRef.current = false;
+    gridRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus();
+  }, [isOpen, activeIso]);
+
+  const weeks = useMemo(() => {
     const firstDay = new Date(viewYear, viewMonth, 1).getDay();
     const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
     const cells: Array<{ iso: string; day: number; inMonth: boolean }> = [];
@@ -107,15 +167,13 @@ export function DatePicker({
       const d = new Date(viewYear, viewMonth + 1, day);
       cells.push({ iso: toIso(d), day, inMonth: false });
     }
-    return cells;
+    return Array.from({ length: cells.length / 7 }, (_, week) => cells.slice(week * 7, week * 7 + 7));
   }, [viewYear, viewMonth]);
 
-  const isOutOfBounds = (iso: string) => Boolean((min && iso < min) || (max && iso > max));
-
-  const stepMonth = (delta: number) => {
-    const next = new Date(viewYear, viewMonth + delta, 1);
-    setViewYear(next.getFullYear());
-    setViewMonth(next.getMonth());
+  const canGoBack = !min || toIso(new Date(viewYear, viewMonth, 0)) >= min;
+  const canGoForward = !max || toIso(new Date(viewYear, viewMonth + 1, 1)) <= max;
+  const stepMonth = (delta: -1 | 1) => {
+    if (delta < 0 ? canGoBack : canGoForward) setActiveIso(clampToBounds(toIso(addMonths(activeDate, delta))));
   };
 
   const selectIso = (iso: string) => {
@@ -126,31 +184,45 @@ export function DatePicker({
     triggerRef.current?.focus();
   };
 
-  const onPanelKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setIsOpen(false);
-      triggerRef.current?.focus();
-    } else if (event.key === "PageUp") {
-      event.preventDefault();
-      stepMonth(-1);
-    } else if (event.key === "PageDown") {
-      event.preventDefault();
-      stepMonth(1);
+  const toggle = () => {
+    if (!isOpen) {
+      movesFocusRef.current = true;
+      setActiveIso(clampToBounds(toIso(selectedDate ?? today)));
     }
+    setIsOpen(!isOpen);
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Escape" || !isOpen) return;
+    event.preventDefault();
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const onGridKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const next = dayForKey(event, activeDate);
+    if (!next) return;
+    event.preventDefault();
+    const nextIso = clampToBounds(toIso(next));
+    if (nextIso === activeIso) return;
+    movesFocusRef.current = true;
+    setActiveIso(nextIso);
   };
 
   return (
     <div
       ref={wrapRef}
       className={cx("pz-datepicker", className)}
+      // Safari does not focus a clicked button. Focus lands here instead of leaving, so the panel stays open.
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
       onBlur={(event) => {
         if (!wrapRef.current?.contains(event.relatedTarget as Node | null)) {
           setIsOpen(false);
         }
       }}
     >
-      <label className="pz-label" htmlFor={triggerId}>
+      <label id={labelId} className="pz-label" htmlFor={triggerId}>
         {label}
       </label>
       <button
@@ -160,20 +232,15 @@ export function DatePicker({
         disabled={isDisabled}
         aria-expanded={isOpen}
         aria-haspopup="dialog"
-        aria-controls={dialogId}
-        aria-invalid={error ? true : undefined}
+        aria-controls={isOpen ? dialogId : undefined}
+        aria-labelledby={`${labelId} ${valueId}`}
         aria-describedby={noteId}
         className="pz-datepicker__trigger"
         data-empty={!selectedDate ? "" : undefined}
-        onClick={() => {
-          if (!isOpen && selectedDate) {
-            setViewYear(selectedDate.getFullYear());
-            setViewMonth(selectedDate.getMonth());
-          }
-          setIsOpen((open) => !open);
-        }}
+        data-invalid={error ? "" : undefined}
+        onClick={toggle}
       >
-        <span className="pz-datepicker__value">
+        <span id={valueId} className="pz-datepicker__value">
           {selectedDate ? formatReadable(selectedDate) : placeholder}
         </span>
         <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" className="pz-datepicker__icon">
@@ -188,22 +255,23 @@ export function DatePicker({
           role="dialog"
           aria-label={`Choose ${label}`}
           className="pz-datepicker__panel"
-          onKeyDown={onPanelKeyDown}
         >
           <div className="pz-datepicker__head">
             <button
               type="button"
               className="pz-datepicker__nav"
               aria-label="Previous month"
+              aria-disabled={canGoBack ? undefined : true}
               onClick={() => stepMonth(-1)}
             >
               ‹
             </button>
-            <span className="pz-datepicker__month">{monthLabel(viewYear, viewMonth)}</span>
+            <span className="pz-datepicker__month" aria-live="polite">{monthLabel(viewYear, viewMonth)}</span>
             <button
               type="button"
               className="pz-datepicker__nav"
               aria-label="Next month"
+              aria-disabled={canGoForward ? undefined : true}
               onClick={() => stepMonth(1)}
             >
               ›
@@ -214,28 +282,38 @@ export function DatePicker({
               <span key={day}>{day}</span>
             ))}
           </div>
-          <div className="pz-datepicker__grid" role="grid" aria-label={monthLabel(viewYear, viewMonth)}>
-            {days.map((cell) => {
-              const disabled = isOutOfBounds(cell.iso);
-              const isSelected = cell.iso === currentIso;
-              const isToday = cell.iso === todayIso;
-              return (
-                <button
-                  key={cell.iso}
-                  type="button"
-                  disabled={disabled}
-                  aria-pressed={isSelected}
-                  aria-current={isToday ? "date" : undefined}
-                  aria-label={formatReadable(parseIso(cell.iso)!)}
-                  data-outside={!cell.inMonth ? "" : undefined}
-                  data-today={isToday ? "" : undefined}
-                  className="pz-datepicker__day"
-                  onClick={() => selectIso(cell.iso)}
-                >
-                  {cell.day}
-                </button>
-              );
-            })}
+          <div
+            ref={gridRef}
+            className="pz-datepicker__grid"
+            role="grid"
+            aria-label={monthLabel(viewYear, viewMonth)}
+            onKeyDown={onGridKeyDown}
+          >
+            {weeks.map((week) => (
+              <div key={week[0]!.iso} role="row" className="pz-datepicker__week">
+                {week.map((cell) => {
+                  const isToday = cell.iso === todayIso;
+                  return (
+                    <button
+                      key={cell.iso}
+                      type="button"
+                      role="gridcell"
+                      tabIndex={cell.iso === activeIso ? 0 : -1}
+                      disabled={isOutOfBounds(cell.iso)}
+                      aria-selected={cell.iso === currentIso}
+                      aria-current={isToday ? "date" : undefined}
+                      aria-label={formatReadable(parseIso(cell.iso)!)}
+                      data-outside={!cell.inMonth ? "" : undefined}
+                      data-today={isToday ? "" : undefined}
+                      className="pz-datepicker__day"
+                      onClick={() => selectIso(cell.iso)}
+                    >
+                      {cell.day}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
           </div>
           <div className="pz-datepicker__foot">
             <button
