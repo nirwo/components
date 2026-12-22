@@ -1,0 +1,29 @@
+---
+import data from "../../../../../tests/extensions-demo.json";
+import { Combobox, DatePicker, KanbanBoard, Sidebar, TreeView } from "../../../src";
+import type { KanbanColumn } from "../../../src/KanbanBoard.astro";
+import Page from "../layouts/Page.astro";
+---
+
+<Page title="Extensions">
+  <section>
+    <h2>Combobox</h2>
+    <Combobox label="Episode producer" options={data.hosts} defaultValue="amara" hint="Type a name or city to filter." />
+  </section>
+  <section>
+    <h2>DatePicker</h2>
+    <DatePicker label="Publish date" defaultValue="2026-12-10" min="2026-12-03" max="2027-01-20" />
+  </section>
+  <section>
+    <h2>TreeView</h2>
+    <TreeView label="Studio files" nodes={data.files} defaultSelectedId="master-48" defaultExpandedIds={["season-3"]} />
+  </section>
+  <section>
+    <h2>KanbanBoard</h2>
+    <KanbanBoard label="Episode production board" columns={data.board as KanbanColumn[]} />
+  </section>
+  <section>
+    <h2>Sidebar</h2>
+    <Sidebar label="Studio navigation" sections={data.navigation} />
+  </section>
+</Page>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism elements: extensions</title>
+<link rel="stylesheet" href="../../html/prism.css">
+<script type="module" src="../src/extensions.js"></script></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main style="max-inline-size: 760px; margin-inline: auto">
+  <h1>extensions</h1>
+  <section style="margin-block-end: 48px">
+    <h2>Combobox</h2>
+    <pz-combobox label="Episode producer" value="amara" hint="Type a name or city to filter.">
+      <script type="application/json" data-prop="options">[{"value": "amara", "label": "Amara Okafor", "detail": "Producer · Lisbon"}, {"value": "jonas", "label": "Jonas Lindqvist", "detail": "Sound engineer · Stockholm"}, {"value": "nadia", "label": "Nadia Haddad", "detail": "Editor · Toronto"}, {"value": "ren", "label": "Ren Takahashi", "detail": "Guest booker · Tokyo"}, {"value": "tomas", "label": "Tomás Rivera", "detail": "Producer · On leave until March", "isDisabled": true}]</script>
+    </pz-combobox>
+  </section>
+  <section style="margin-block-end: 48px">
+    <h2>DatePicker</h2>
+    <pz-datepicker label="Publish date" value="2026-12-10" min="2026-12-03" max="2027-01-20"></pz-datepicker>
+  </section>
+  <section style="margin-block-end: 48px">
+    <h2>TreeView</h2>
+    <pz-treeview label="Studio files" selected-id="master-48" expanded-ids='["season-3"]'>
+      <script type="application/json" data-prop="nodes">[{"id": "season-3", "label": "Season 3", "meta": "2 files", "children": [{"id": "master-48", "label": "master-48.mp3", "meta": "58 MB"}, {"id": "notes-48", "label": "show-notes.md", "meta": "4 KB"}]}, {"id": "artwork", "label": "Artwork", "children": [{"id": "cover", "label": "cover.png", "meta": "1 MB"}]}]</script>
+    </pz-treeview>
+  </section>
+  <section style="margin-block-end: 48px">
+    <h2>KanbanBoard</h2>
+    <pz-kanban label="Episode production board">
+      <script type="application/json" data-prop="columns">[{"id": "edit", "title": "In edit", "cards": [{"id": "ep-49", "title": "Level guest track for Ep 49", "tag": "Audio", "tone": "primary", "assignee": "Jonas"}]}, {"id": "review", "title": "In review", "cards": [{"id": "ep-48", "title": "Approve sponsor read for Ep 48", "tag": "Urgent", "tone": "warn", "assignee": "Amara"}]}, {"id": "ready", "title": "Scheduled", "cards": [{"id": "ep-47", "title": "Publish Ep 47 to RSS", "tag": "Live", "tone": "ok", "assignee": "Amara"}]}]</script>
+    </pz-kanban>
+  </section>
+  <section style="margin-block-end: 48px">
+    <h2>Sidebar</h2>
+    <pz-sidebar label="Studio navigation">
+      <script type="application/json" data-prop="sections">[{"label": "Studio", "items": [{"id": "episodes", "label": "Episodes", "href": "#episodes", "isCurrent": true}, {"id": "guests", "label": "Guests", "href": "#guests", "badge": "3"}]}]</script>
+    </pz-sidebar>
+  </section>
+</main>
+</body>
+</html>

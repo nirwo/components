@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" style="color-scheme: light dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism HTML: extensions</title>
+<link rel="stylesheet" href="../prism.css">
+<script type="module" src="../src/index.js"></script>
+<style>
+  main { display: grid; gap: 40px; max-inline-size: 760px; margin-inline: auto; }
+  section { display: grid; gap: 16px; min-inline-size: 0; }
+  h1, h2 { margin: 0; color: var(--pz-ink); }
+</style></head>
+<body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px; background: var(--pz-ground)">
+<main>
+<h1>Prism HTML: extensions</h1>
+<section><h2>Combobox</h2>
+<div class="pz-combobox" data-value="amara"><label class="pz-label" for="pz-combo-13">Episode producer</label>
+<div class="pz-combobox__control"><input id="pz-combo-13" type="text" role="combobox" autocomplete="off" aria-expanded="false" aria-controls="pz-combo-13-list" aria-autocomplete="list" aria-describedby="pz-combo-13-note" placeholder="Search or choose…" value="Amara Okafor" class="pz-combobox__input">
+<button type="button" class="pz-combobox__clear" aria-label="Clear selection" tabindex="-1">×</button><span class="pz-combobox__chevron" aria-hidden="true"></span>
+</div>
+<ul id="pz-combo-13-list" role="listbox" aria-label="Episode producer" class="pz-combobox__list" hidden>
+<li id="pz-combo-13-list-opt-0" role="option" data-value="amara" aria-selected="true" class="pz-combobox__option"><span class="pz-combobox__opt-main"><span class="pz-combobox__opt-label">Amara Okafor</span><span class="pz-combobox__opt-detail">Producer · Lisbon</span></span></li>
+<li id="pz-combo-13-list-opt-1" role="option" data-value="jonas" aria-selected="false" class="pz-combobox__option"><span class="pz-combobox__opt-main"><span class="pz-combobox__opt-label">Jonas Lindqvist</span><span class="pz-combobox__opt-detail">Sound engineer · Stockholm</span></span></li>
+<li id="pz-combo-13-list-opt-2" role="option" data-value="nadia" aria-selected="false" class="pz-combobox__option"><span class="pz-combobox__opt-main"><span class="pz-combobox__opt-label">Nadia Haddad</span><span class="pz-combobox__opt-detail">Editor · Toronto</span></span></li>
+<li id="pz-combo-13-list-opt-3" role="option" data-value="ren" aria-selected="false" class="pz-combobox__option"><span class="pz-combobox__opt-main"><span class="pz-combobox__opt-label">Ren Takahashi</span><span class="pz-combobox__opt-detail">Guest booker · Tokyo</span></span></li>
+<li id="pz-combo-13-list-opt-4" role="option" data-value="tomas" aria-selected="false" aria-disabled="true" class="pz-combobox__option"><span class="pz-combobox__opt-main"><span class="pz-combobox__opt-label">Tomás Rivera</span><span class="pz-combobox__opt-detail">Producer · On leave until March</span></span></li>
+<li class="pz-combobox__empty" role="presentation" hidden>No matching options</li>
+</ul>
+<p id="pz-combo-13-note" class="pz-hint">Type a name or city to filter.</p>
+</div>
+</section>
+<section><h2>DatePicker</h2>
+<div class="pz-datepicker" data-value="2026-12-10" data-min="2026-12-03" data-max="2027-01-20" data-placeholder="Choose a date"><label id="pz-date-14-label" class="pz-label" for="pz-date-14">Publish date</label>
+<button id="pz-date-14" type="button" aria-expanded="false" aria-haspopup="dialog" aria-controls="pz-date-14-cal" aria-labelledby="pz-date-14-label pz-date-14-value" class="pz-datepicker__trigger"><span id="pz-date-14-value" class="pz-datepicker__value">2026-12-10</span><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" class="pz-datepicker__icon"><rect x="3" y="4.5" width="14" height="12.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"></rect><path d="M3 8.5h14M7 2.5v3M13 2.5v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+<div id="pz-date-14-cal" role="dialog" aria-label="Choose Publish date" class="pz-datepicker__panel" hidden>
+<div class="pz-datepicker__head">
+<button type="button" class="pz-datepicker__nav" data-dir="prev" aria-label="Previous month">‹</button><span class="pz-datepicker__month" aria-live="polite"></span>
+<button type="button" class="pz-datepicker__nav" data-dir="next" aria-label="Next month">›</button>
+</div>
+<div class="pz-datepicker__weekdays" aria-hidden="true">
+</div>
+<div class="pz-datepicker__grid" role="grid">
+</div>
+<div class="pz-datepicker__foot">
+<button type="button" class="pz-datepicker__today">Today</button>
+<button type="button" class="pz-datepicker__clear">Clear</button>
+</div>
+</div>
+</div>
+</section>
+<section><h2>TreeView</h2>
+<div class="pz-tree" role="tree" aria-label="Studio files">
+<button type="button" role="treeitem" data-id="season-3" aria-level="1" aria-selected="false" aria-expanded="true" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 10px"><span class="pz-tree__caret" data-open aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M4 2.5L8 6l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="pz-tree__label">Season 3</span><span class="pz-tree__meta">2 files</span></button>
+<button type="button" role="treeitem" data-id="master-48" aria-level="2" aria-selected="true" tabindex="0" class="pz-tree__item" style="padding-inline-start: 30px"><span class="pz-tree__caret" aria-hidden="true"></span><span class="pz-tree__label">master-48.mp3</span><span class="pz-tree__meta">58 MB</span></button>
+<button type="button" role="treeitem" data-id="notes-48" aria-level="2" aria-selected="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 30px"><span class="pz-tree__caret" aria-hidden="true"></span><span class="pz-tree__label">show-notes.md</span><span class="pz-tree__meta">4 KB</span></button>
+<button type="button" role="treeitem" data-id="artwork" aria-level="1" aria-selected="false" aria-expanded="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 10px"><span class="pz-tree__caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M4 2.5L8 6l-4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><span class="pz-tree__label">Artwork</span></button>
+<button type="button" role="treeitem" data-id="cover" aria-level="2" aria-selected="false" tabindex="-1" class="pz-tree__item" style="padding-inline-start: 30px"><span class="pz-tree__caret" aria-hidden="true"></span><span class="pz-tree__label">cover.png</span><span class="pz-tree__meta">1 MB</span></button>
+</div>
+</section>
+<section><h2>KanbanBoard</h2>
+<section class="pz-kanban" aria-label="Episode production board">
+<p class="pz-sr" aria-live="polite"></p>
+<div class="pz-kanban__cols">
+<div class="pz-kanban__col" data-id="edit" role="group" aria-label="In edit, 1 card">
+<header class="pz-kanban__head"><h4 class="pz-kanban__title">In edit</h4><span class="pz-kanban__count">1</span></header>
+<ul class="pz-kanban__list">
+<li class="pz-kanban__card" data-id="ep-49">
+<div class="pz-kanban__card-top"><span class="pz-kanban__tag" data-tone="primary">Audio</span><span class="pz-kanban__assignee">Jonas</span>
+</div>
+<p class="pz-kanban__card-title">Level guest track for Ep 49</p>
+<div class="pz-kanban__actions">
+<button type="button" class="pz-kanban__move" data-move="left" disabled aria-label="Move Level guest track for Ep 49 left">←</button>
+<button type="button" class="pz-kanban__move" data-move="right" aria-label="Move Level guest track for Ep 49 right">→</button>
+</div></li>
+<li class="pz-kanban__empty" hidden>No cards</li>
+</ul>
+</div>
+<div class="pz-kanban__col" data-id="review" role="group" aria-label="In review, 1 card">
+<header class="pz-kanban__head"><h4 class="pz-kanban__title">In review</h4><span class="pz-kanban__count">1</span></header>
+<ul class="pz-kanban__list">
+<li class="pz-kanban__card" data-id="ep-48">
+<div class="pz-kanban__card-top"><span class="pz-kanban__tag" data-tone="warn">Urgent</span><span class="pz-kanban__assignee">Amara</span>
+</div>
+<p class="pz-kanban__card-title">Approve sponsor read for Ep 48</p>
+<div class="pz-kanban__actions">
+<button type="button" class="pz-kanban__move" data-move="left" aria-label="Move Approve sponsor read for Ep 48 left">←</button>
+<button type="button" class="pz-kanban__move" data-move="right" aria-label="Move Approve sponsor read for Ep 48 right">→</button>
+</div></li>
+<li class="pz-kanban__empty" hidden>No cards</li>
+</ul>
+</div>
+<div class="pz-kanban__col" data-id="ready" role="group" aria-label="Scheduled, 1 card">
+<header class="pz-kanban__head"><h4 class="pz-kanban__title">Scheduled</h4><span class="pz-kanban__count">1</span></header>
+<ul class="pz-kanban__list">
+<li class="pz-kanban__card" data-id="ep-47">
+<div class="pz-kanban__card-top"><span class="pz-kanban__tag" data-tone="ok">Live</span><span class="pz-kanban__assignee">Amara</span>
+</div>
+<p class="pz-kanban__card-title">Publish Ep 47 to RSS</p>
+<div class="pz-kanban__actions">
+<button type="button" class="pz-kanban__move" data-move="left" aria-label="Move Publish Ep 47 to RSS left">←</button>
+<button type="button" class="pz-kanban__move" data-move="right" disabled aria-label="Move Publish Ep 47 to RSS right">→</button>
+</div></li>
+<li class="pz-kanban__empty" hidden>No cards</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section><h2>Sidebar</h2>
+<aside class="pz-sidebar">
+<div class="pz-sidebar__head">
+<button type="button" class="pz-sidebar__toggle" aria-expanded="true" aria-label="Collapse sidebar"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<nav class="pz-sidebar__nav" aria-label="Studio navigation">
+<div class="pz-sidebar__section">
+<p class="pz-sidebar__label">Studio</p>
+<ul class="pz-sidebar__list">
+<li><a href="#episodes" class="pz-sidebar__item" aria-current="page"><span class="pz-sidebar__dot" aria-hidden="true"></span><span class="pz-sidebar__text">Episodes</span></a></li>
+<li><a href="#guests" class="pz-sidebar__item"><span class="pz-sidebar__dot" aria-hidden="true"></span><span class="pz-sidebar__text">Guests</span><span class="pz-sidebar__badge">3</span></a></li>
+</ul>
+</div></nav></aside>
+</section>
+</main>
+</body>
+</html>

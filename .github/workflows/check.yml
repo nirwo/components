@@ -1,0 +1,49 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check:generated
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm run check -w @prism/vue -w @prism/mui -w @prism/astro
+      - run: npm run ssr -w @prism/vue -w @prism/mui
+      - run: npm run build:demos
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: packages/go/go.mod
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...

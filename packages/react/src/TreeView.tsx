@@ -93,6 +93,9 @@ export function TreeView({
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, entry: FlatEntry, index: number) => {
+    const isRtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const openKey = isRtl ? "ArrowLeft" : "ArrowRight";
+    const closeKey = isRtl ? "ArrowRight" : "ArrowLeft";
     if (event.key === "ArrowDown") {
       event.preventDefault();
       const next = visible[index + 1];
@@ -108,7 +111,7 @@ export function TreeView({
       event.preventDefault();
       const last = visible[visible.length - 1];
       if (last) focusById(last.node.id);
-    } else if (event.key === "ArrowRight") {
+    } else if (event.key === openKey) {
       event.preventDefault();
       if (entry.hasChildren) {
         if (!entry.isExpanded) {
@@ -117,7 +120,7 @@ export function TreeView({
           focusById(entry.node.children[0].id);
         }
       }
-    } else if (event.key === "ArrowLeft") {
+    } else if (event.key === closeKey) {
       event.preventDefault();
       if (entry.hasChildren && entry.isExpanded) {
         toggleExpand(entry.node.id);

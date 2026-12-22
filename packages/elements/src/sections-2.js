@@ -181,7 +181,7 @@ class ComparisonTable extends SectionElement {
       el("tbody", {}, listOf(this, "rows").map((row) => this.#row(row, plans))),
     );
     // The scroll region is focusable so keyboard users can scroll it sideways.
-    const scroll = el("div", { class: "pz-plancompare__scroll", role: "region", "aria-labelledby": titleId, tabindex: "0" }, table);
+    const scroll = el("div", { class: "pz-plancompare__scroll", role: "group", "aria-labelledby": titleId, tabindex: "0" }, table);
     return el(
       "section",
       { class: "pz-section pz-plancompare", "aria-labelledby": titleId },

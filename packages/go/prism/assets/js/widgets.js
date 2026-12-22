@@ -8,7 +8,8 @@ export { areaChartPaths, goalRingGeometry, heatmapLayout, numberFormatOf } from 
 export { selectRevenueRange } from "./widgets-4.js";
 
 const DEFAULT_ANNOUNCE_MS = 10_000;
-const LIVE_REGION_SELECTOR = ".pz-widget > .pz-sr[aria-atomic]";
+// AlertFeed is a widget with an atomic live line too, and monitoring.js looks after that one.
+const LIVE_REGION_SELECTOR = ".pz-widget:not(.pz-alerts) > .pz-sr[aria-atomic]";
 const LIVE_BADGE_CLASS = "pz-live__badge";
 
 /**

@@ -44,7 +44,7 @@ const {
           <button
             type="button"
             class="pz-sidebar__toggle"
-            aria-expanded={String(!defaultCollapsed)}
+            aria-expanded={defaultCollapsed ? "false" : "true"}
             aria-label={defaultCollapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">

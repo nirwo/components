@@ -42,6 +42,11 @@
 .pz-tabs__tab[aria-selected="true"] {
   color: var(--pz-on-spark);
 }
+/* The indicator is measured in the browser. Until it exists, in server-rendered markup, the tab
+   carries the colour itself, or its label would be dark on dark. */
+.pz-tabs__list:not(:has(.pz-tabs__indicator)) > .pz-tabs__tab[aria-selected="true"] {
+  background: var(--pz-spark);
+}
 .pz-tabs__tab:disabled {
   opacity: 0.5;
   cursor: not-allowed;

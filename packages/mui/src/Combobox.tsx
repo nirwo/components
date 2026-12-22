@@ -1,7 +1,7 @@
 // Copied from packages/react/src/Combobox.tsx by tools/build-mui.mjs. Edit the React file, then run the tool.
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import { cx } from "./cx";
@@ -27,6 +27,15 @@ export type ComboboxProps = {
   className?: string;
   id?: string;
 };
+
+/** The next option that can be chosen, wrapping at the ends, or -1 when there is none. */
+function nextEnabled(options: ReadonlyArray<ComboboxOption>, from: number, step: -1 | 1): number {
+  for (let tried = 0, index = from; tried < options.length; tried += 1) {
+    index = (index + step + options.length) % options.length;
+    if (!options[index]!.isDisabled) return index;
+  }
+  return -1;
+}
 
 /** Searchable autocomplete select with keyboard navigation and live filtering. */
 export function Combobox({
@@ -55,9 +64,12 @@ export function Combobox({
 
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState(selectedOption?.label ?? "");
-  const [activeIndex, setActiveIndex] = useState(0);
+  // null means "not moved yet": the chosen option when it is listed, otherwise the first that can be chosen.
+  const [movedIndex, setMovedIndex] = useState<number | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const movedByKeyRef = useRef(false);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -67,7 +79,28 @@ export function Combobox({
     );
   }, [options, query, selectedOption]);
 
-  const safeActive = filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : -1;
+  const selectedIndex = filtered.findIndex((opt) => opt.value === selectedValue && !opt.isDisabled);
+  const restingIndex = selectedIndex >= 0 ? selectedIndex : nextEnabled(filtered, -1, 1);
+  const activeIndex = movedIndex !== null && movedIndex < filtered.length ? movedIndex : restingIndex;
+
+  // The list scrolls, so an option reached with the keyboard has to be brought into view.
+  useEffect(() => {
+    if (!isOpen || !movedByKeyRef.current) return;
+    movedByKeyRef.current = false;
+    listRef.current?.querySelector("[data-active]")?.scrollIntoView({ block: "nearest" });
+  }, [isOpen, activeIndex]);
+
+  const open = () => {
+    if (isOpen) return;
+    movedByKeyRef.current = true;
+    setMovedIndex(null);
+    setIsOpen(true);
+  };
+
+  const moveTo = (index: number) => {
+    movedByKeyRef.current = true;
+    setMovedIndex(index);
+  };
 
   const commit = (option: ComboboxOption) => {
     if (option.isDisabled) return;
@@ -80,7 +113,7 @@ export function Combobox({
   const clear = () => {
     setInnerValue("");
     setQuery("");
-    setActiveIndex(0);
+    setMovedIndex(null);
     onValueChange?.("");
     inputRef.current?.focus();
   };
@@ -88,29 +121,21 @@ export function Combobox({
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      if (!isOpen) {
-        setIsOpen(true);
-        setActiveIndex(0);
-      } else if (filtered.length > 0) {
-        setActiveIndex((i) => (i + 1) % filtered.length);
-      }
+      if (isOpen) moveTo(nextEnabled(filtered, activeIndex, 1));
+      else open();
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      if (!isOpen) {
-        setIsOpen(true);
-        setActiveIndex(Math.max(0, filtered.length - 1));
-      } else if (filtered.length > 0) {
-        setActiveIndex((i) => (i - 1 + filtered.length) % filtered.length);
-      }
+      if (isOpen) moveTo(nextEnabled(filtered, activeIndex, -1));
+      else open();
     } else if (event.key === "Home" && isOpen && filtered.length > 0) {
       event.preventDefault();
-      setActiveIndex(0);
+      moveTo(nextEnabled(filtered, -1, 1));
     } else if (event.key === "End" && isOpen && filtered.length > 0) {
       event.preventDefault();
-      setActiveIndex(filtered.length - 1);
-    } else if (event.key === "Enter" && isOpen && safeActive >= 0) {
+      moveTo(nextEnabled(filtered, 0, -1));
+    } else if (event.key === "Enter" && isOpen && activeIndex >= 0) {
       event.preventDefault();
-      commit(filtered[safeActive]!);
+      commit(filtered[activeIndex]!);
     } else if (event.key === "Escape") {
       if (isOpen) {
         event.preventDefault();
@@ -145,16 +170,17 @@ export function Combobox({
           aria-expanded={isOpen}
           aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={isOpen && safeActive >= 0 ? `${listId}-opt-${safeActive}` : undefined}
+          aria-activedescendant={isOpen && activeIndex >= 0 ? `${listId}-opt-${activeIndex}` : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={noteId}
           placeholder={placeholder}
           value={isOpen ? query : (selectedOption?.label ?? query)}
-          onFocus={() => setIsOpen(true)}
+          onFocus={open}
+          onClick={open}
           onChange={(event) => {
             setQuery(event.target.value);
             setIsOpen(true);
-            setActiveIndex(0);
+            setMovedIndex(null);
           }}
           onKeyDown={onKeyDown}
           className="pz-combobox__input"
@@ -175,7 +201,7 @@ export function Combobox({
       </div>
 
       {isOpen ? (
-        <ul id={listId} role="listbox" aria-label={label} className="pz-combobox__list">
+        <ul ref={listRef} id={listId} role="listbox" aria-label={label} className="pz-combobox__list">
           {filtered.length === 0 ? (
             <li className="pz-combobox__empty" role="presentation">
               {emptyMessage}
@@ -183,7 +209,7 @@ export function Combobox({
           ) : (
             filtered.map((option, index) => {
               const isSelected = option.value === selectedValue;
-              const isActive = index === safeActive;
+              const isActive = index === activeIndex;
               return (
                 <li
                   key={option.value}
@@ -193,7 +219,7 @@ export function Combobox({
                   aria-disabled={option.isDisabled || undefined}
                   data-active={isActive ? "" : undefined}
                   className="pz-combobox__option"
-                  onMouseEnter={() => setActiveIndex(index)}
+                  onMouseEnter={option.isDisabled ? undefined : () => setMovedIndex(index)}
                   onMouseDown={(event) => {
                     event.preventDefault();
                     commit(option);
@@ -221,6 +247,10 @@ export function Combobox({
           )}
         </ul>
       ) : null}
+
+      <p className="pz-sr" role="status">
+        {isOpen && filtered.length === 0 ? emptyMessage : ""}
+      </p>
 
       {note ? (
         <p id={noteId} className="pz-hint" data-error={error ? "" : undefined}>

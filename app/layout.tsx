@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Bricolage_Grotesque, Fraunces, Hanken_Grotesk, Outfit } from "next/font/google";
 
 import "@prism/tokens/tokens.css";
@@ -44,6 +43,8 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
+/* Runs while the page is parsed, before the first paint. next/script would hold it until the
+   framework has loaded, and a dark-mode reader would see the light page flash first. */
 const themeBoot = `try{var k="cairn.theme.v1";var s=localStorage.getItem(k);var d=s==="dark"||(s!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -52,9 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`pz cs-root ${fontVariables}`} suppressHydrationWarning>
       <body>
-        <Script id="cairn-theme" strategy="beforeInteractive">
-          {themeBoot}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
         <ThemeProvider>
           <PrismScope hue={CAIRN_HUE} className="cs-shell" style={SHELL_FONTS}>
             <a href="#content" className="cs-skip">

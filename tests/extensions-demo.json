@@ -1,0 +1,47 @@
+{
+  "hosts": [
+    { "value": "amara", "label": "Amara Okafor", "detail": "Producer · Lisbon" },
+    { "value": "jonas", "label": "Jonas Lindqvist", "detail": "Sound engineer · Stockholm" },
+    { "value": "nadia", "label": "Nadia Haddad", "detail": "Editor · Toronto" },
+    { "value": "ren", "label": "Ren Takahashi", "detail": "Guest booker · Tokyo" },
+    { "value": "tomas", "label": "Tomás Rivera", "detail": "Producer · On leave until March", "isDisabled": true }
+  ],
+  "files": [
+    {
+      "id": "season-3",
+      "label": "Season 3",
+      "meta": "2 files",
+      "children": [
+        { "id": "master-48", "label": "master-48.mp3", "meta": "58 MB" },
+        { "id": "notes-48", "label": "show-notes.md", "meta": "4 KB" }
+      ]
+    },
+    { "id": "artwork", "label": "Artwork", "children": [{ "id": "cover", "label": "cover.png", "meta": "1 MB" }] }
+  ],
+  "board": [
+    {
+      "id": "edit",
+      "title": "In edit",
+      "cards": [{ "id": "ep-49", "title": "Level guest track for Ep 49", "tag": "Audio", "tone": "primary", "assignee": "Jonas" }]
+    },
+    {
+      "id": "review",
+      "title": "In review",
+      "cards": [{ "id": "ep-48", "title": "Approve sponsor read for Ep 48", "tag": "Urgent", "tone": "warn", "assignee": "Amara" }]
+    },
+    {
+      "id": "ready",
+      "title": "Scheduled",
+      "cards": [{ "id": "ep-47", "title": "Publish Ep 47 to RSS", "tag": "Live", "tone": "ok", "assignee": "Amara" }]
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Studio",
+      "items": [
+        { "id": "episodes", "label": "Episodes", "href": "#episodes", "isCurrent": true },
+        { "id": "guests", "label": "Guests", "href": "#guests", "badge": "3" }
+      ]
+    }
+  ]
+}

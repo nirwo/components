@@ -223,7 +223,7 @@ Searchable autocomplete select with live filtering, clear button, and keyboard n
 
 ## DatePicker
 
-Calendar date picker with month stepping, `PageUp`/`PageDown`/`Escape` navigation, `min`/`max` bounds, and Today/Clear actions.
+Calendar date picker with month stepping, arrow-key navigation by day and week (`Home`/`End` for the ends of the week, `PageUp`/`PageDown` for months, with `Shift` for years, `Escape` to close), `min`/`max` bounds, and Today/Clear actions.
 
 - **Props:** `label: string`, `modelValue?: string` (`YYYY-MM-DD`), `defaultValue?: string`, `min?: string`, `max?: string`, `placeholder?: string`, `hint?: string`, `error?: string`, `isDisabled?: boolean`
 - **Emits:** `update:modelValue(value: string)`

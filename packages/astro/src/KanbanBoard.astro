@@ -29,7 +29,7 @@ const { columns, label = "Task board", class: className } = Astro.props;
   <div class="pz-kanban__cols">
     {
       columns.map((col, colIndex) => (
-        <div class="pz-kanban__col" data-id={col.id} aria-label={`${col.title}, ${col.cards.length} items`}>
+        <div class="pz-kanban__col" data-id={col.id} role="group" aria-label={`${col.title}, ${col.cards.length} ${col.cards.length === 1 ? "card" : "cards"}`}>
           <header class="pz-kanban__head">
             <h4 class="pz-kanban__title">{col.title}</h4>
             <span class="pz-kanban__count">{col.cards.length}</span>
@@ -69,7 +69,7 @@ const { columns, label = "Task board", class: className } = Astro.props;
               </li>
             ))}
             <li class="pz-kanban__empty" hidden={col.cards.length > 0}>
-              Nothing in {col.title.toLowerCase()}
+              No cards
             </li>
           </ul>
         </div>

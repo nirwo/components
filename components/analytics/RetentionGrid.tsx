@@ -15,7 +15,7 @@ const cohorts: Cohort[] = [
 
 function shade(value: number) {
   if (value >= 80) return "bg-[#1f6a4e] text-white dark:bg-[#8fd0b4] dark:text-[#10241c]";
-  if (value >= 55) return "bg-[#3e8f6e] text-white dark:bg-[#3e9a78] dark:text-[#10241c]";
+  if (value >= 55) return "bg-[#2f7a5c] text-white dark:bg-[#3e9a78] dark:text-[#10241c]";
   if (value >= 40) return "bg-[#9dcfb8] text-[#1d1a16] dark:bg-[#24614c] dark:text-[#f4efe6]";
   return "bg-[#d7eee4] text-[#1d1a16] dark:bg-[#1c3d32] dark:text-[#f4efe6]";
 }

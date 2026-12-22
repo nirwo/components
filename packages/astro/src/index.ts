@@ -41,11 +41,8 @@ export { default as GoalRings } from "./GoalRings.astro";
 export { default as HealthTile } from "./HealthTile.astro";
 export { default as Heatmap } from "./Heatmap.astro";
 export { default as Hero } from "./Hero.astro";
-<<<<<<< HEAD
 export { default as IncidentTimeline } from "./IncidentTimeline.astro";
-=======
 export { default as KanbanBoard } from "./KanbanBoard.astro";
->>>>>>> 3a850d1 (feat(prism,cairn): polish components & add Sidebar, Combobox, DatePicker, TreeView, KanbanBoard across all engines)
 export { default as Kbd } from "./Kbd.astro";
 export { default as KeyValueList } from "./KeyValueList.astro";
 export { default as Leaderboard } from "./Leaderboard.astro";

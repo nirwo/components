@@ -23,9 +23,12 @@ function wireCombobox(root) {
   const chevron = root.querySelector(".pz-combobox__chevron");
   if (!(input instanceof HTMLInputElement) || !(list instanceof HTMLElement)) return;
 
+  /** What the field says when nobody is typing in it. */
+  let chosenLabel = input.value;
+
   const allOptions = () => [...list.querySelectorAll('[role="option"]')].filter((el) => el instanceof HTMLElement);
-  const visibleOptions = () => allOptions().filter((opt) => !opt.hidden);
-  let activeIndex = 0;
+  const choices = () => allOptions().filter((opt) => !opt.hidden && opt.getAttribute("aria-disabled") !== "true");
+  let activeIndex = -1;
 
   const setOpen = (open) => {
     list.hidden = !open;
@@ -35,18 +38,20 @@ function wireCombobox(root) {
   };
 
   const highlight = (index) => {
-    const opts = visibleOptions();
+    const opts = choices();
     for (const opt of allOptions()) opt.removeAttribute("data-active");
     if (opts.length === 0) {
       activeIndex = -1;
       input.removeAttribute("aria-activedescendant");
       return;
     }
-    activeIndex = Math.max(0, Math.min(index, opts.length - 1));
+    activeIndex = (index + opts.length) % opts.length;
     const current = opts[activeIndex];
     current.setAttribute("data-active", "");
     if (current.id) input.setAttribute("aria-activedescendant", current.id);
   };
+
+  const reveal = () => list.querySelector("[data-active]")?.scrollIntoView({ block: "nearest" });
 
   const filter = (query) => {
     const q = query.trim().toLowerCase();
@@ -59,7 +64,22 @@ function wireCombobox(root) {
     }
     const empty = list.querySelector(".pz-combobox__empty");
     if (empty instanceof HTMLElement) empty.hidden = shown > 0;
-    highlight(0);
+    highlight(Math.max(0, choices().findIndex((opt) => opt.getAttribute("aria-selected") === "true")));
+  };
+
+  /** Shows every option, starting on the chosen one. */
+  const open = () => {
+    if (!list.hidden) return;
+    filter("");
+    setOpen(true);
+    reveal();
+  };
+
+  /** Closes and drops text that was typed but not chosen. */
+  const cancel = () => {
+    setOpen(false);
+    input.value = chosenLabel;
+    if (clearBtn instanceof HTMLElement) clearBtn.hidden = !chosenLabel;
   };
 
   const commit = (option) => {
@@ -68,6 +88,7 @@ function wireCombobox(root) {
     const label = option.querySelector(".pz-combobox__opt-label")?.textContent?.trim() ?? option.textContent?.trim() ?? "";
     const value = option.getAttribute("data-value") ?? label;
     input.value = label;
+    chosenLabel = label;
     root.setAttribute("data-value", value);
     if (clearBtn instanceof HTMLElement) clearBtn.hidden = false;
     setOpen(false);
@@ -77,37 +98,30 @@ function wireCombobox(root) {
   setOpen(false);
   if (clearBtn instanceof HTMLElement) clearBtn.hidden = !input.value;
 
-  input.addEventListener("focus", () => {
-    filter("");
-    setOpen(true);
-  });
+  input.addEventListener("focus", open);
+  input.addEventListener("click", open);
   input.addEventListener("input", () => {
     if (clearBtn instanceof HTMLElement) clearBtn.hidden = !input.value;
     filter(input.value);
     setOpen(true);
   });
   input.addEventListener("keydown", (event) => {
-    const opts = visibleOptions();
-    if (event.key === "ArrowDown") {
+    const opts = choices();
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
-      if (list.hidden) setOpen(true);
-      highlight((activeIndex + 1) % Math.max(1, opts.length));
-    } else if (event.key === "ArrowUp") {
+      if (list.hidden) open();
+      else highlight(activeIndex + (event.key === "ArrowDown" ? 1 : -1));
+      reveal();
+    } else if ((event.key === "Home" || event.key === "End") && !list.hidden) {
       event.preventDefault();
-      if (list.hidden) setOpen(true);
-      highlight((activeIndex - 1 + opts.length) % Math.max(1, opts.length));
-    } else if (event.key === "Home" && !list.hidden) {
-      event.preventDefault();
-      highlight(0);
-    } else if (event.key === "End" && !list.hidden) {
-      event.preventDefault();
-      highlight(opts.length - 1);
+      highlight(event.key === "Home" ? 0 : -1);
+      reveal();
     } else if (event.key === "Enter" && !list.hidden && activeIndex >= 0 && opts[activeIndex]) {
       event.preventDefault();
       commit(opts[activeIndex]);
     } else if (event.key === "Escape" && !list.hidden) {
       event.preventDefault();
-      setOpen(false);
+      cancel();
     }
   });
 
@@ -123,6 +137,7 @@ function wireCombobox(root) {
     clearBtn.addEventListener("mousedown", (event) => event.preventDefault());
     clearBtn.addEventListener("click", () => {
       input.value = "";
+      chosenLabel = "";
       root.removeAttribute("data-value");
       for (const opt of allOptions()) opt.setAttribute("aria-selected", "false");
       clearBtn.hidden = true;
@@ -133,7 +148,7 @@ function wireCombobox(root) {
   }
 
   root.addEventListener("focusout", (event) => {
-    if (!root.contains(event.relatedTarget)) setOpen(false);
+    if (!root.contains(event.relatedTarget)) cancel();
   });
 }
 
@@ -141,7 +156,8 @@ function parseIso(iso) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? "");
   if (!m) return null;
   const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  return Number.isNaN(d.getTime()) ? null : d;
+  // new Date() rolls 2026-02-31 over to March, so a date that does not read back the same is not a date.
+  return toIso(d) === iso ? d : null;
 }
 
 function toIso(d) {
@@ -150,6 +166,41 @@ function toIso(d) {
 
 function formatReadable(d) {
   return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function addDays(date, days) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+/** Moves by whole months and keeps the day where it can: January 31 goes to February 28. */
+function addMonths(date, months) {
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + months + 1, 0).getDate();
+  return new Date(date.getFullYear(), date.getMonth() + months, Math.min(date.getDate(), lastDay));
+}
+
+/** The day a key moves to, or null when the key is not a calendar key. */
+function dayForKey(event, from, isRtl) {
+  const forward = isRtl ? -1 : 1;
+  switch (event.key) {
+    case "ArrowRight":
+      return addDays(from, forward);
+    case "ArrowLeft":
+      return addDays(from, -forward);
+    case "ArrowDown":
+      return addDays(from, 7);
+    case "ArrowUp":
+      return addDays(from, -7);
+    case "Home":
+      return addDays(from, -from.getDay());
+    case "End":
+      return addDays(from, 6 - from.getDay());
+    case "PageUp":
+      return addMonths(from, event.shiftKey ? -12 : -1);
+    case "PageDown":
+      return addMonths(from, event.shiftKey ? 12 : 1);
+    default:
+      return null;
+  }
 }
 
 function wireDatePicker(root) {
@@ -172,22 +223,41 @@ function wireDatePicker(root) {
   const todayIso = toIso(today);
 
   let selectedIso = root.getAttribute("data-value") ?? "";
-  const anchor = parseIso(selectedIso) ?? today;
-  let viewYear = anchor.getFullYear();
-  let viewMonth = anchor.getMonth();
 
   const outOfBounds = (iso) => Boolean((min && iso < min) || (max && iso > max));
+  const clamped = (date) => {
+    const iso = toIso(date);
+    if (min && iso < min) return parseIso(min) ?? date;
+    if (max && iso > max) return parseIso(max) ?? date;
+    return date;
+  };
+
+  /** The one day in the tab order. The calendar shows the month it is in. */
+  let activeDate = clamped(parseIso(selectedIso) ?? today);
+
+  // Safari does not focus a clicked button. Focus lands here instead of leaving, so the panel stays open.
+  if (!root.hasAttribute("tabindex")) root.tabIndex = -1;
 
   const setOpen = (open) => {
     panel.hidden = !open;
     trigger.setAttribute("aria-expanded", String(open));
   };
 
+  const canStep = (delta) => {
+    const [year, month] = [activeDate.getFullYear(), activeDate.getMonth()];
+    if (delta < 0) return !min || toIso(new Date(year, month, 0)) >= min;
+    return !max || toIso(new Date(year, month + 1, 1)) <= max;
+  };
+
   const render = () => {
+    const viewYear = activeDate.getFullYear();
+    const viewMonth = activeDate.getMonth();
+    prevBtn?.setAttribute("aria-disabled", String(!canStep(-1)));
+    nextBtn?.setAttribute("aria-disabled", String(!canStep(1)));
     const label = new Date(viewYear, viewMonth, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
-    if (monthEl) monthEl.textContent = label;
+    if (monthEl && monthEl.textContent !== label) monthEl.textContent = label;
     grid.setAttribute("aria-label", label);
-    grid.innerHTML = "";
+    grid.replaceChildren();
 
     const firstDay = new Date(viewYear, viewMonth, 1).getDay();
     const totalDays = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -205,14 +275,23 @@ function wireDatePicker(root) {
       cells.push({ date: new Date(viewYear, viewMonth + 1, day), inMonth: false });
     }
 
-    for (const cell of cells) {
+    let week;
+    for (const [index, cell] of cells.entries()) {
+      if (index % 7 === 0) {
+        week = document.createElement("div");
+        week.className = "pz-datepicker__week";
+        week.setAttribute("role", "row");
+        grid.append(week);
+      }
       const iso = toIso(cell.date);
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "pz-datepicker__day";
       btn.textContent = String(cell.date.getDate());
       btn.disabled = outOfBounds(iso);
-      btn.setAttribute("aria-pressed", String(iso === selectedIso));
+      btn.tabIndex = iso === toIso(activeDate) ? 0 : -1;
+      btn.setAttribute("role", "gridcell");
+      btn.setAttribute("aria-selected", String(iso === selectedIso));
       btn.setAttribute("aria-label", formatReadable(cell.date));
       if (!cell.inMonth) btn.setAttribute("data-outside", "");
       if (iso === todayIso) {
@@ -220,7 +299,7 @@ function wireDatePicker(root) {
         btn.setAttribute("aria-current", "date");
       }
       btn.addEventListener("click", () => select(iso));
-      grid.append(btn);
+      week.append(btn);
     }
     if (clearBtn instanceof HTMLElement) clearBtn.hidden = !selectedIso;
   };
@@ -239,10 +318,14 @@ function wireDatePicker(root) {
   };
 
   const stepMonth = (delta) => {
-    const next = new Date(viewYear, viewMonth + delta, 1);
-    viewYear = next.getFullYear();
-    viewMonth = next.getMonth();
+    if (!canStep(delta)) return;
+    activeDate = clamped(addMonths(activeDate, delta));
     render();
+  };
+
+  const focusActiveDay = () => {
+    const day = grid.querySelector('[tabindex="0"]');
+    if (day instanceof HTMLElement) day.focus();
   };
 
   const weekdaysEl = root.querySelector(".pz-datepicker__weekdays");
@@ -254,19 +337,21 @@ function wireDatePicker(root) {
     }
   }
 
+  const initial = parseIso(selectedIso);
+  if (valueEl && initial) valueEl.textContent = formatReadable(initial);
+  if (todayBtn instanceof HTMLButtonElement) todayBtn.disabled = outOfBounds(todayIso);
   setOpen(false);
   render();
 
   trigger.addEventListener("click", () => {
-    if (panel.hidden) {
-      const parsed = parseIso(selectedIso);
-      if (parsed) {
-        viewYear = parsed.getFullYear();
-        viewMonth = parsed.getMonth();
-        render();
-      }
+    if (!panel.hidden) {
+      setOpen(false);
+      return;
     }
-    setOpen(panel.hidden);
+    activeDate = clamped(parseIso(selectedIso) ?? today);
+    render();
+    setOpen(true);
+    focusActiveDay();
   });
 
   prevBtn?.addEventListener("click", () => stepMonth(-1));
@@ -274,22 +359,28 @@ function wireDatePicker(root) {
   todayBtn?.addEventListener("click", () => select(todayIso));
   clearBtn?.addEventListener("click", () => select(""));
 
-  panel.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      setOpen(false);
-      trigger.focus();
-    } else if (event.key === "PageUp") {
-      event.preventDefault();
-      stepMonth(-1);
-    } else if (event.key === "PageDown") {
-      event.preventDefault();
-      stepMonth(1);
-    }
+  root.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || panel.hidden) return;
+    event.preventDefault();
+    setOpen(false);
+    trigger.focus();
+  });
+
+  let isRendering = false;
+  grid.addEventListener("keydown", (event) => {
+    const next = dayForKey(event, activeDate, getComputedStyle(grid).direction === "rtl");
+    if (!next) return;
+    event.preventDefault();
+    activeDate = clamped(next);
+    // Redrawing removes the focused day, which looks like focus leaving the picker.
+    isRendering = true;
+    render();
+    focusActiveDay();
+    isRendering = false;
   });
 
   root.addEventListener("focusout", (event) => {
-    if (!root.contains(event.relatedTarget)) setOpen(false);
+    if (!isRendering && !root.contains(event.relatedTarget)) setOpen(false);
   });
 }
 
@@ -313,6 +404,10 @@ function wireTreeView(root) {
       const caret = item.querySelector(".pz-tree__caret");
       if (caret) caret.toggleAttribute("data-open", expanded === "true");
     }
+    // The selected item holds the tab stop. When a closed branch hides it, the first item takes over.
+    const shown = items.filter((item) => !item.hidden);
+    const stop = shown.find((item) => item.getAttribute("aria-selected") === "true") ?? shown[0];
+    for (const item of items) item.tabIndex = item === stop ? 0 : -1;
   };
 
   const visibleItems = () => allItems().filter((item) => !item.hidden);
@@ -347,6 +442,9 @@ function wireTreeView(root) {
     if (!(item instanceof HTMLElement)) return;
     const list = visibleItems();
     const index = list.indexOf(item);
+    const isRtl = getComputedStyle(root).direction === "rtl";
+    const openKey = isRtl ? "ArrowLeft" : "ArrowRight";
+    const closeKey = isRtl ? "ArrowRight" : "ArrowLeft";
     if (event.key === "ArrowDown" && list[index + 1]) {
       event.preventDefault();
       list[index + 1].focus();
@@ -359,14 +457,14 @@ function wireTreeView(root) {
     } else if (event.key === "End" && list[list.length - 1]) {
       event.preventDefault();
       list[list.length - 1].focus();
-    } else if (event.key === "ArrowRight") {
+    } else if (event.key === openKey) {
       event.preventDefault();
       if (item.getAttribute("aria-expanded") === "false") {
         toggle(item);
       } else if (list[index + 1] && Number(list[index + 1].getAttribute("aria-level")) > Number(item.getAttribute("aria-level"))) {
         list[index + 1].focus();
       }
-    } else if (event.key === "ArrowLeft") {
+    } else if (event.key === closeKey) {
       event.preventDefault();
       if (item.getAttribute("aria-expanded") === "true") {
         toggle(item);
@@ -394,6 +492,9 @@ function wireKanban(root) {
       const cards = list ? [...list.querySelectorAll(".pz-kanban__card")] : [];
       const countEl = col.querySelector(".pz-kanban__count");
       if (countEl) countEl.textContent = String(cards.length);
+      const title = col.querySelector(".pz-kanban__title")?.textContent?.trim() ?? "";
+      col.setAttribute("role", "group");
+      col.setAttribute("aria-label", `${title}, ${cards.length} ${cards.length === 1 ? "card" : "cards"}`);
       const emptyEl = col.querySelector(".pz-kanban__empty");
       if (emptyEl instanceof HTMLElement) emptyEl.hidden = cards.length > 0;
       for (const card of cards) {
@@ -422,6 +523,11 @@ function wireKanban(root) {
 
     targetList.prepend(card);
     sync();
+    // Moving the card drops keyboard focus. Put it back on the same arrow, or on the other one when
+    // the card has reached the last column that way.
+    const other = card.querySelector(`[data-move="${delta < 0 ? "right" : "left"}"]`);
+    const next = btn.disabled ? other : btn;
+    if (next instanceof HTMLElement) next.focus();
     const title = card.querySelector(".pz-kanban__card-title")?.textContent?.trim() ?? "Card";
     const colTitle = targetCol.querySelector(".pz-kanban__title")?.textContent?.trim() ?? "column";
     if (status) status.textContent = `Moved ${title} to ${colTitle}`;
