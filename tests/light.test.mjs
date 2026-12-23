@@ -17,8 +17,24 @@ const BUILDS = [
   { name: "HTML", serve: () => serveStatic(repoRoot), path: "/packages/html/demo/motion-light.html" },
   { name: "Custom elements", serve: () => serveStatic(repoRoot), path: "/packages/elements/demo/motion-light.html" },
 ];
-// The runners have no graphics card, so WebGL is drawn in software.
+// The runners have no graphics card, so WebGL is drawn in software. The kit leaves the light off
+// there, so the tests that need it say there is a card.
 const WEBGL = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+
+const claimGraphicsCard = () => {
+  const { getParameter } = WebGL2RenderingContext.prototype;
+  const UNMASKED_RENDERER = 0x9246;
+  WebGL2RenderingContext.prototype.getParameter = function (name) {
+    return name === UNMASKED_RENDERER ? "Test graphics card" : getParameter.call(this, name);
+  };
+};
+const noteRendererCheck = () => {
+  const { getParameter } = WebGL2RenderingContext.prototype;
+  WebGL2RenderingContext.prototype.getParameter = function (name) {
+    window.rendererChecked = true;
+    return getParameter.call(this, name);
+  };
+};
 
 let browser;
 before(async () => (browser = await chromium.launch({ args: WEBGL })));
@@ -30,13 +46,13 @@ for (const build of BUILDS) {
     before(async () => (server = await build.serve()));
     after(() => server.close());
 
-    async function open(options = {}, prepare) {
+    async function open(options = {}, prepare = claimGraphicsCard) {
       const page = await browser.newPage({ viewport: { width: 1000, height: 700 }, ...options });
       page.setDefaultTimeout(15_000);
       const problems = [];
       page.on("pageerror", (error) => problems.push(error.message));
       page.on("console", (message) => message.type() === "error" && problems.push(message.text()));
-      if (prepare) await page.addInitScript(prepare);
+      await page.addInitScript(prepare);
       await page.goto(server.url + build.path, { waitUntil: "load" });
       return { page, problems };
     }
@@ -90,6 +106,19 @@ for (const build of BUILDS) {
       await refraction.getByRole("button", { name: "Pause light" }).click();
       await refraction.getByRole("button", { name: "Play light" }).click();
       await refraction.getByRole("button", { name: "Pause light" }).waitFor();
+      assert.deepEqual(problems, []);
+      await page.close();
+    });
+
+    test("Refraction keeps the still drawing when WebGL has no graphics card", async () => {
+      const { page, problems } = await open({}, noteRendererCheck);
+      const refraction = page.getByRole("figure", { name: "What one recording turns into" });
+      await refraction.scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => window.rendererChecked);
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      assert.equal(await page.locator(".pz-refraction[data-live]").count(), 0);
+      assert.ok(await refraction.locator(".pz-refraction__prism").isVisible());
+      assert.equal(await refraction.getByRole("button").count(), 0, "nothing moves, so there is nothing to pause");
       assert.deepEqual(problems, []);
       await page.close();
     });

@@ -144,7 +144,7 @@ On its style: `--pz-refraction-height` (the picture never gets lower than 50px a
 an opaque ground; and `--pz-refraction-reach`, a percentage that lets the light run out to the left,
 behind a headline (then give it `z-index: -1` inside an ancestor with `isolation: isolate`).
 The light follows the pointer over the component, or over the nearest ancestor with
-`data-pz-light-stage`. It needs WebGL 2; without it a still drawing shows. It stops off-screen and
+`data-pz-light-stage`. It needs WebGL 2 and a graphics card; without them a still drawing shows. It stops off-screen and
 stands still under reduced motion. Use it once, as a page's opening picture.
 Set those on `.pz-refraction`. No children, no events. A changed prop renders it again, and the
 light starts over. `setRefractionPaused(refractionElement, isPaused)` pauses it from script.

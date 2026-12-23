@@ -9,6 +9,8 @@ const PULSE_SECONDS = 1.1;
 const STILL_TIME = 4;
 const REST = { angle: 2.86, yaw: 0.42, pitch: 0.1 };
 const MAX_SWING = 0.95;
+/** Renderers that draw WebGL on the processor. Browsers don't report these as slow in every case. */
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 /** An ancestor with this attribute is the area whose pointer aims the light; otherwise the component is. */
@@ -21,6 +23,12 @@ export type PrismLight = {
   setPaused: (isPaused: boolean) => void;
   destroy: () => void;
 };
+
+/** Without a graphics card the light would keep a processor core busy for as long as it shows. */
+function isDrawnInSoftware(gl: WebGL2RenderingContext) {
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  return SOFTWARE_RENDERER.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+}
 
 function compile(gl: WebGL2RenderingContext) {
   const program = gl.createProgram();
@@ -67,7 +75,8 @@ const spectrumStop = (turn: number) =>
 
 /**
  * Draws the moving light of a Refraction on its canvas with WebGL and marks the root `data-live`
- * once there is a picture. Where WebGL is missing it does nothing: the drawing in the markup stays.
+ * once there is a picture. Where WebGL is missing, or drawn without a graphics card, it does nothing:
+ * the drawing in the markup stays.
  */
 export function createPrismLight(root: HTMLElement): PrismLight | null {
   const canvas = root.querySelector<HTMLCanvasElement>(".pz-refraction__light");
@@ -76,7 +85,7 @@ export function createPrismLight(root: HTMLElement): PrismLight | null {
   if (!canvas || !glass || !rows) return null;
   const stage = root.closest<HTMLElement>(STAGE_SELECTOR) ?? root;
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
-  const program = gl && compile(gl);
+  const program = gl && !isDrawnInSoftware(gl) && compile(gl);
   if (!gl || !program) return null;
 
   const names = ["size", "ratio", "centre", "radius", "rows", "count", "source", "turn", "exitShift", "time", "intro", "pulse", "focus", "isDark", "ground", "cols", "spec"] as const;
