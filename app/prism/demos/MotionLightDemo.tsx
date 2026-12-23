@@ -8,13 +8,17 @@ import {
   Button,
   ConfettiBurst,
   FlipCard,
+  HuePicker,
   Magnetic,
+  PrismScope,
+  Refraction,
+  SchemeToggle,
   TiltCard,
 } from "@prism/react";
 
 import { DemoBlock } from "./DemoBlock";
 
-import type { ConfettiBurstHandle } from "@prism/react";
+import type { ConfettiBurstHandle, Scheme } from "@prism/react";
 
 import "./motion-light.css";
 
@@ -28,6 +32,21 @@ const EPISODE_STATS = [
   { label: "Finished the episode", value: "71%" },
   { label: "Silence removed", value: "6 min 12 s" },
 ] as const;
+
+const FORMATS = [
+  { id: "audio", label: "Audio", detail: "WAV and MP3", tone: "sunken" },
+  { id: "transcript", label: "Transcript", detail: "Searchable text", tone: "ink" },
+  { id: "chapters", label: "Chapters", detail: "With titles", tone: "selected" },
+  { id: "clips", label: "Clips", detail: "Six, ready to post", tone: "primary" },
+  { id: "notes", label: "Show notes", detail: "Drafted for you", tone: "spark" },
+] as const;
+
+const SHOW_HUES = [
+  { label: "Cobalt", hue: 265 },
+  { label: "Rose", hue: 5 },
+  { label: "Fern", hue: 150 },
+  { label: "Lagoon", hue: 215 },
+];
 
 function AuroraDemo() {
   const [isPaused, setIsPaused] = useState(false);
@@ -161,6 +180,19 @@ function ConfettiBurstDemo() {
   );
 }
 
+/** One panel with its own hue and scheme, so the two controls can be tried without changing the page. */
+function ShowColourDemo() {
+  const [hue, setHue] = useState(265);
+  const [scheme, setScheme] = useState<Scheme>("light");
+
+  return (
+    <PrismScope hue={hue} scheme={scheme} className="pzp-light-show">
+      <HuePicker label="Show colour" options={SHOW_HUES} value={hue} onValueChange={setHue} />
+      <SchemeToggle scheme={scheme} onSchemeChange={setScheme} />
+    </PrismScope>
+  );
+}
+
 /** Every component of the "light" motion family, with Tideline content. */
 export function MotionLightDemo() {
   return (
@@ -182,6 +214,12 @@ export function MotionLightDemo() {
       </DemoBlock>
       <DemoBlock title="ConfettiBurst" note="Fired from a ref when something is worth celebrating. Nothing appears under reduced motion." isWide>
         <ConfettiBurstDemo />
+      </DemoBlock>
+      <DemoBlock title="Refraction" note="One recording goes in, everything a show needs comes out. The light follows the pointer." isWide>
+        <Refraction className="pzp-light-refraction" label="What one recording turns into" bands={FORMATS} />
+      </DemoBlock>
+      <DemoBlock title="HuePicker and SchemeToggle" note="The new colours open as a circle out of the swatch you choose. Light and dark open the same way." isWide>
+        <ShowColourDemo />
       </DemoBlock>
     </div>
   );

@@ -2,7 +2,7 @@
 
 Import each component from `packages/vue/src/<Name>.vue` and the types from
 `packages/vue/src/types/motion-light.ts`. Everything must sit inside a `PrismScope`. `class`,
-`style`, native attributes and listeners fall through to the root element. All six render their
+`style`, native attributes and listeners fall through to the root element. All of them render their
 content in full on the server and without script; every effect is added after mount, and none of
 them moves under `prefers-reduced-motion: reduce`.
 
@@ -105,3 +105,56 @@ const confetti = useTemplateRef<ConfettiBurstHandle>("confetti");
 Exposes: `burst()`, which fires one burst and does nothing under reduced motion. No slots, no
 emits. The element is `aria-hidden`, so announce the success in text as well.
 Differs from React: the handle comes from a template ref (`defineExpose`) instead of a `ref` prop.
+
+## `Refraction`
+
+```vue
+<Refraction label="What one recording turns into" :bands="formats" />
+```
+
+| Prop | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | required | Describes the picture to assistive tech. |
+| `bands` | `RefractionBand[]` | required | Two to eight of `{ id, label, detail?, tone }`, top to bottom. `tone` is `ground`, `surface`, `sunken`, `ink`, `line-strong`, `selected`, `primary` or `spark`. |
+| `pauseLabel` | `string` | `"Pause light"` | Text of its pause button. |
+| `playLabel` | `string` | `"Play light"` | Text of the same button while paused. |
+
+On its style: `--pz-refraction-height` (the picture never gets lower than 50px a band);
+`--pz-refraction-ground`, the colour behind it when that is not the page's, because the light paints
+an opaque ground; and `--pz-refraction-reach`, a percentage that lets the light run out to the left,
+behind a headline (then give it `z-index: -1` inside an ancestor with `isolation: isolate`).
+The light follows the pointer over the component, or over the nearest ancestor with
+`data-pz-light-stage`. It needs WebGL 2; without it a still drawing shows. It stops off-screen and
+stands still under reduced motion. Use it once, as a page's opening picture.
+No events, no slots. Same as React.
+
+## `HuePicker`
+
+```vue
+<PrismScope :hue="hue">
+  <HuePicker v-model="hue" label="Show colour" :options="[{ label: 'Rose', hue: 5 }, { label: 'Fern', hue: 150 }]" />
+</PrismScope>
+```
+
+| Prop | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | required | The legend. |
+| `options` | `HueOption[]` | required | `{ label, hue }` for each swatch. |
+| `defaultValue` | `number` | | Hue marked at first when `v-model` is not bound. |
+
+v-model: `number`, optional. The new colours open as a circle out of the chosen swatch; for any
+other change of look, call `irisFrom(element, update)` from `packages/vue/src/lib/iris-from.ts`.
+Differs from React: `value` + `onValueChange` are the model.
+
+## `SchemeToggle`
+
+```vue
+<PrismScope :scheme="scheme"><SchemeToggle v-model:scheme="scheme" /></PrismScope>
+```
+
+| Prop | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Dark mode"` | Names the button, which reads as pressed while dark. |
+
+v-model: `v-model:scheme` (`"light" | "dark"`), required. Remembering the choice is up to the page.
+Differs from React: `scheme` + `onSchemeChange` are the model.

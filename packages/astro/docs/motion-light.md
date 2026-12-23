@@ -125,3 +125,62 @@ Runtime: a click on any element with `data-pz-confetti-burst="<id>"` fires a bur
 `burst(confettiElement)`. Nothing appears without script or under reduced motion, so announce
 the success in text as well.
 Differs from React: no `ref` handle; `id` is added for triggers.
+
+## `<Refraction>`
+
+```astro
+<Refraction label="What one recording turns into" bands={formats} />
+```
+
+| Prop | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | required | Describes the picture to assistive tech. |
+| `bands` | `RefractionBand[]` | required | Two to eight of `{ label, detail?, tone }`, top to bottom. `tone` is `ground`, `surface`, `sunken`, `ink`, `line-strong`, `selected`, `primary` or `spark`. |
+| `pauseLabel` | `string` | `"Pause light"` | Text of its pause button. |
+| `playLabel` | `string` | `"Play light"` | Text of the same button while paused. |
+| `class` | `string` | | Extra class on the root. |
+
+On its style: `--pz-refraction-height` (the picture never gets lower than 50px a band);
+`--pz-refraction-ground`, the colour behind it when that is not the page's, because the light paints
+an opaque ground; and `--pz-refraction-reach`, a percentage that lets the light run out to the left,
+behind a headline (then give it `z-index: -1` inside an ancestor with `isolation: isolate`).
+The light follows the pointer over the component, or over the nearest ancestor with
+`data-pz-light-stage`. It needs WebGL 2; without it a still drawing shows. It stops off-screen and
+stands still under reduced motion. Use it once, as a page's opening picture.
+Events: none. Runtime: `setRefractionPaused(refractionElement, isPaused)`.
+Differs from React: bands need no `id`.
+
+## `<HuePicker>`
+
+```astro
+<PrismScope hue={265}>
+  <HuePicker label="Show colour" options={[{ label: "Rose", hue: 5 }, { label: "Fern", hue: 150 }]} />
+</PrismScope>
+```
+
+| Prop | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | required | The legend. |
+| `options` | `HueOption[]` | required | `{ label, hue }` for each swatch. |
+| `defaultValue` | `number` | the scope's hue | Hue marked at first. |
+| `scope` | `string` | | Id of the scope to recolour, when it is not the one around the picker. |
+| `class` | `string` | | Extra class on the root. |
+
+Events: `pz:valuechange` with `{ value }`, a number. For any other change of look, call
+`irisFrom(controlElement, update)` from `motion-light.js`.
+Differs from React: it sets the scope's hue itself.
+
+## `<SchemeToggle>`
+
+```astro
+<SchemeToggle />
+```
+
+| Prop | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | `string` | `"Dark mode"` | Names the button, which reads as pressed while dark. |
+| `scope` | `string` | | Id of the scope to switch, when it is not the one around the button. |
+| `class` | `string` | | Extra class on the root. |
+
+Events: `pz:schemechange` with `{ scheme }`; remember the choice there.
+Differs from React: it reads and sets the scope's scheme itself.

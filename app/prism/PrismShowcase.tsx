@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import {
   Badge,
@@ -8,31 +8,42 @@ import {
   BentoCell,
   Button,
   Dock,
+  HuePicker,
   PrismScope,
   PromptBox,
+  Refraction,
   Slider,
   SplitText,
   SpotlightSurface,
   Surface,
 } from "@prism/react";
 
-import { openFrom } from "../../lib/iris";
 import { ComponentGroups } from "./ComponentGroups";
 import { DOCK_ITEMS } from "./icons";
-import { Refraction } from "./Refraction";
 import { StudioCells } from "./StudioCells";
 import { StudioScreen } from "./StudioScreen";
 
 const DEFAULT_HUE = 265;
 const HUE_RAMP = "linear-gradient(to right in oklch longer hue, oklch(62% 0.2 0), oklch(62% 0.2 360))";
 const PRESETS = [
-  { name: "Cobalt", hue: 265 },
-  { name: "Violet", hue: 300 },
-  { name: "Rose", hue: 5 },
-  { name: "Copper", hue: 50 },
-  { name: "Fern", hue: 150 },
-  { name: "Lagoon", hue: 215 },
+  { label: "Cobalt", hue: 265 },
+  { label: "Violet", hue: 300 },
+  { label: "Rose", hue: 5 },
+  { label: "Copper", hue: 50 },
+  { label: "Fern", hue: 150 },
+  { label: "Lagoon", hue: 215 },
 ];
+/** The tokens a hue turns into, top to bottom in the order the beam fans them out. */
+const TOKENS = [
+  { id: "ground", label: "ground", detail: "The page", tone: "ground" },
+  { id: "surface", label: "surface", detail: "Panels", tone: "surface" },
+  { id: "sunken", label: "sunken", detail: "Wells and tracks", tone: "sunken" },
+  { id: "ink", label: "ink", detail: "Text", tone: "ink" },
+  { id: "line-strong", label: "line-strong", detail: "Control outlines", tone: "line-strong" },
+  { id: "selected", label: "selected", detail: "Where you are", tone: "selected" },
+  { id: "primary", label: "primary", detail: "What to press", tone: "primary" },
+  { id: "spark", label: "spark", detail: "Happening now", tone: "spark" },
+] as const;
 const FONTS = {
   "--pz-font-display": "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
   "--pz-font-body": "var(--font-hanken), ui-sans-serif, system-ui, sans-serif",
@@ -47,7 +58,6 @@ import { Button, PrismScope } from "@prism/react";
 </PrismScope>`;
 
 export function PrismShowcase() {
-  const heroRef = useRef<HTMLElement>(null);
   const [hue, setHue] = useState(DEFAULT_HUE);
   const [activeDock, setActiveDock] = useState("episodes");
   const [lastPrompt, setLastPrompt] = useState("");
@@ -55,7 +65,7 @@ export function PrismShowcase() {
   return (
     <PrismScope hue={hue} className="pzp" style={FONTS}>
       <div className="pzp-inner">
-        <section ref={heroRef} className="pzp-hero">
+        <section className="pzp-hero" data-pz-light-stage="">
           <div>
             <SplitText as="h1" className="pzp-h1" by="char" stagger={22} text="One hue in. A whole interface out." />
             <p className="pzp-lede">
@@ -72,21 +82,9 @@ export function PrismShowcase() {
               format={(value) => `${value}°`}
               track={HUE_RAMP}
             />
-            <div className="pzp-presets" role="group" aria-label="Try a hue">
-              {PRESETS.map((preset) => (
-                <button
-                  key={preset.hue}
-                  type="button"
-                  aria-pressed={preset.hue === hue}
-                  style={{ "--preset": preset.hue } as React.CSSProperties}
-                  onClick={(event) => openFrom(event.currentTarget, () => setHue(preset.hue))}
-                >
-                  {preset.name}
-                </button>
-              ))}
-            </div>
+            <HuePicker className="pzp-presets" label="Or start from one of these" options={PRESETS} value={hue} onValueChange={setHue} />
           </div>
-          <Refraction stageRef={heroRef} />
+          <Refraction className="pzp-refraction" label="Colours generated from this hue" bands={TOKENS} />
         </section>
 
         <StudioScreen />

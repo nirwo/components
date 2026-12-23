@@ -6,10 +6,14 @@ import BeamBorder from "../../../src/BeamBorder.vue";
 import Button from "../../../src/Button.vue";
 import ConfettiBurst from "../../../src/ConfettiBurst.vue";
 import FlipCard from "../../../src/FlipCard.vue";
+import HuePicker from "../../../src/HuePicker.vue";
 import Magnetic from "../../../src/Magnetic.vue";
+import PrismScope from "../../../src/PrismScope.vue";
+import Refraction from "../../../src/Refraction.vue";
+import SchemeToggle from "../../../src/SchemeToggle.vue";
 import TiltCard from "../../../src/TiltCard.vue";
 
-import type { ConfettiBurstHandle } from "../../../src/types/motion-light";
+import type { ConfettiBurstHandle, Scheme } from "../../../src/types/motion-light";
 
 const HOSTILE = "<img src=x onerror=alert(1)>";
 const FULL_INTENSITY = 0.7;
@@ -34,6 +38,23 @@ const EPISODE_STATS = [
   { label: `Silence removed ${HOSTILE}`, value: "6 min 12 s" },
 ] as const;
 
+const FORMATS = [
+  { id: "audio", label: "Audio", detail: "WAV and MP3", tone: "sunken" },
+  { id: "transcript", label: "Transcript", detail: "Searchable text", tone: "ink" },
+  { id: "chapters", label: "Chapters", detail: "With titles", tone: "selected" },
+  { id: "clips", label: "Clips", detail: "Six, ready to post", tone: "primary" },
+  { id: "notes", label: "Show notes", detail: "Drafted for you", tone: "spark" },
+] as const;
+
+const SHOW_HUES = [
+  { label: "Cobalt", hue: 265 },
+  { label: "Rose", hue: 5 },
+  { label: "Fern", hue: 150 },
+  { label: "Lagoon", hue: 215 },
+];
+
+const showHue = ref(265);
+const showScheme = ref<Scheme>("light");
 const isLightPaused = ref(false);
 const intensity = ref(FULL_INTENSITY);
 const isExporting = ref(true);
@@ -166,6 +187,19 @@ function publish() {
       <p class="ml-meta">burst() called {{ publishCount }} times</p>
     </div>
   </section>
+
+  <section>
+    <h2>Refraction</h2>
+    <Refraction class="ml-refraction" label="What one recording turns into" :bands="FORMATS" />
+  </section>
+
+  <section>
+    <h2>HuePicker and SchemeToggle</h2>
+    <PrismScope class="ml-show" :hue="showHue" :scheme="showScheme">
+      <HuePicker v-model="showHue" label="Show colour" :options="SHOW_HUES" />
+      <SchemeToggle v-model:scheme="showScheme" />
+    </PrismScope>
+  </section>
 </template>
 
 <style>
@@ -195,5 +229,7 @@ function publish() {
 .ml-stats__row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-block-end: 10px; border-block-end: 1.5px solid var(--pz-line); }
 .ml-stats__row dt { font-size: 0.9375rem; color: var(--pz-ink-soft); }
 .ml-stats__row dd { margin: 0; font: 700 1.0625rem/1.2 var(--pz-font-display); font-variant-numeric: tabular-nums; color: var(--pz-ink); }
+.ml-refraction { --pz-refraction-height: 360px; }
+.ml-show { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-surface); color: var(--pz-ink); box-shadow: inset 0 0 0 1px var(--pz-line); }
 .ml-eyebrow + .ml-title { margin-block-start: 8px; }
 </style>

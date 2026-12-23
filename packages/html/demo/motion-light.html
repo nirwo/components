@@ -10,6 +10,7 @@
   .demo-note { color: var(--pz-ink-soft); font: 400 15px/1.5 var(--pz-font-body); }
   .demo-field { display: flex; flex-direction: column; align-items: center; justify-content: center; min-block-size: 180px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken); }
   .pz-tilt, .pz-flip { inline-size: 100%; margin-inline: auto; }
+  .demo-show { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-surface); color: var(--pz-ink); box-shadow: inset 0 0 0 1px var(--pz-line); }
 </style></head>
 <body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px 16px; background: var(--pz-ground)">
 <main>
@@ -125,6 +126,56 @@
   <span class="pz-confetti" id="publish-confetti" data-pz-count="28" data-pz-spread="120" style="--pz-confetti-reach:240px" aria-hidden="true"></span>
 </span>
 <p role="status" id="publish-status" style="margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Ready when you are.</p>
+</div>
+</section>
+<section>
+<h2>Refraction</h2>
+<p class="demo-note">One recording goes in, everything a show needs comes out. The light follows the pointer.</p>
+<figure class="pz-refraction" aria-label="What one recording turns into" style="--pz-n:5; --pz-refraction-height:360px">
+  <canvas class="pz-refraction__light" aria-hidden="true"></canvas>
+  <div class="pz-refraction__glass" aria-hidden="true">
+    <div class="pz-refraction__mark"></div>
+    <svg class="pz-refraction__prism" viewBox="0 0 200 180">
+      <line class="pz-refraction__ray" x1="-60" y1="112" x2="52" y2="96"></line>
+      <path class="pz-refraction__body" d="M100 8 L192 168 H8 Z"></path>
+      <path class="pz-refraction__inside" d="M52 96 L142 82 L152 100 Z"></path>
+      <path class="pz-refraction__edge" d="M100 8 L8 168"></path>
+    </svg>
+  </div>
+  <ul class="pz-refraction__bands">
+    <li class="pz-refraction__band" data-tone="sunken" style="--pz-i:0"><span>Audio</span><small>WAV and MP3</small></li>
+    <li class="pz-refraction__band" data-tone="ink" style="--pz-i:1"><span>Transcript</span><small>Searchable text</small></li>
+    <li class="pz-refraction__band" data-tone="selected" style="--pz-i:2"><span>Chapters</span><small>With titles</small></li>
+    <li class="pz-refraction__band" data-tone="primary" style="--pz-i:3"><span>Clips</span><small>Six, ready to post</small></li>
+    <li class="pz-refraction__band" data-tone="spark" style="--pz-i:4"><span>Show notes</span><small>Drafted for you</small></li>
+  </ul>
+  <div class="pz-refraction__pause">
+    <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" data-pz-play-label="Play light">Pause light</button>
+  </div>
+</figure>
+</section>
+<section>
+<h2>HuePicker and SchemeToggle</h2>
+<p class="demo-note">The new colours open as a circle out of the swatch you choose. Light and dark open the same way.</p>
+<div class="pz demo-show" data-scheme="light" style="--pz-hue: 265">
+<fieldset class="pz-hues">
+  <legend class="pz-label">Show colour</legend>
+  <div class="pz-hues__list">
+    <label class="pz-hues__option" style="--pz-swatch:265"><input type="radio" name="hue" value="265" checked>Cobalt</label>
+    <label class="pz-hues__option" style="--pz-swatch:5"><input type="radio" name="hue" value="5">Rose</label>
+    <label class="pz-hues__option" style="--pz-swatch:150"><input type="radio" name="hue" value="150">Fern</label>
+    <label class="pz-hues__option" style="--pz-swatch:215"><input type="radio" name="hue" value="215">Lagoon</label>
+  </div>
+</fieldset>
+<button type="button" class="pz-scheme" aria-label="Dark mode" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g class="pz-scheme__sun">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"></path>
+    </g>
+    <path class="pz-scheme__moon" d="M15.5 14.5A6.2 6.2 0 0 1 9.2 5.2 6.4 6.4 0 1 0 15.5 14.5Z"></path>
+  </svg>
+</button>
 </div>
 </section>
 </main>

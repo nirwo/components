@@ -46,6 +46,7 @@ Add `?hue=150&scheme=dark` to re-theme either page.
 | Forms | `Select`, `Textarea`, `SearchField` |
 | Navigation | `Tabs`, `Accordion`, `Breadcrumbs`, `Pagination` |
 | Feedback | `Alert`, `Banner`, `Skeleton`, `ProgressRing`, `EmptyState`, `Kbd` |
+| Light | `Refraction`, `HuePicker`, `SchemeToggle` |
 | Monitoring | `StatusGlyph`, `HealthTile`, `UptimeBars`, plus `StatusFor`, `WorstStatus` |
 | Everything else | `Recipe(name)` returns the markup of any of the kit's ~100 components, `RecipeNotes(name)` its usage notes |
 

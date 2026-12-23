@@ -1,0 +1,279 @@
+/* Motion family "light", part 3: Refraction, HuePicker and SchemeToggle. */
+
+/* Refraction. The light always travels left to right, so the layout does too in every language. */
+.pz-refraction {
+  --pz-refraction-rows: clamp(148px, 35%, 216px);
+  --pz-refraction-size: clamp(calc(var(--pz-n, 8) * 50px), var(--pz-refraction-height, 46vw), 580px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--pz-refraction-rows);
+  position: relative;
+  /* Keeps the light, which is painted behind the bands, inside this component. */
+  isolation: isolate;
+  direction: ltr;
+  block-size: var(--pz-refraction-size);
+  margin: 0;
+}
+/* Opaque, in the colour of --pz-refraction-ground. --pz-refraction-reach lets it out to the left. */
+.pz-refraction__light {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: calc(var(--pz-refraction-reach, 0%) * -1);
+  inline-size: calc(100% + var(--pz-refraction-reach, 0%));
+  block-size: 100%;
+  opacity: 0;
+}
+.pz-refraction[data-live] .pz-refraction__light {
+  opacity: 1;
+}
+.pz-refraction__glass {
+  position: relative;
+}
+/* The circle the glass turns in. In a wide, low box the height limits it. */
+.pz-refraction__mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 36%;
+  inline-size: 72%;
+  max-inline-size: calc(var(--pz-refraction-size) * 0.84);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+/* The still drawing, for no script and no WebGL. */
+.pz-refraction__prism {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 50%;
+  inset-inline-start: 30%;
+  inline-size: 60%;
+  max-inline-size: calc(var(--pz-refraction-size) * 0.84);
+  overflow: visible;
+  translate: -50% -50%;
+}
+.pz-refraction__ray {
+  fill: none;
+  stroke: var(--pz-primary);
+  stroke-width: 3;
+}
+.pz-refraction__inside {
+  fill: color-mix(in oklab, var(--pz-primary) 55%, transparent);
+}
+.pz-refraction__body {
+  fill: light-dark(oklch(94% 0.03 var(--pz-hue) / 0.88), oklch(27% 0.05 var(--pz-hue) / 0.88));
+  stroke: var(--pz-line-strong);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.pz-refraction__edge {
+  fill: none;
+  stroke: light-dark(oklch(100% 0 0), oklch(88% 0.06 var(--pz-hue)));
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.pz-refraction[data-live] .pz-refraction__prism,
+.pz-refraction[data-live] .pz-refraction__band::before {
+  visibility: hidden;
+}
+
+.pz-refraction__bands {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 15px/1.2 var(--pz-font-body);
+}
+.pz-refraction__band {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-inline-size: 0;
+  padding-inline: 16px 8px;
+  background: var(--pz-band, var(--pz-surface));
+  color: var(--pz-on-band, var(--pz-ink));
+}
+/* Its ribbon in the still fan: from its share of the light leaving the glass to its own row. */
+.pz-refraction__band::before {
+  --pz-row: calc(100% / var(--pz-n, 8));
+  --pz-exit: calc(13% / var(--pz-n, 8));
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc((100% - var(--pz-refraction-rows)) * 0.42) calc(var(--pz-refraction-rows) - 1px);
+  background: inherit;
+  clip-path: polygon(
+    0 calc(45% + var(--pz-i, 0) * var(--pz-exit)),
+    100% calc(var(--pz-i, 0) * var(--pz-row)),
+    100% calc((var(--pz-i, 0) + 1) * var(--pz-row)),
+    0 calc(45% + (var(--pz-i, 0) + 1) * var(--pz-exit))
+  );
+}
+.pz-refraction__band small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.pz-refraction__band[data-tone="ground"] {
+  --pz-band: var(--pz-ground);
+}
+.pz-refraction__band[data-tone="sunken"] {
+  --pz-band: var(--pz-sunken);
+}
+.pz-refraction__band[data-tone="ink"] {
+  --pz-band: var(--pz-ink);
+  --pz-on-band: var(--pz-surface);
+}
+.pz-refraction__band[data-tone="line-strong"] {
+  --pz-band: var(--pz-line-strong);
+  --pz-on-band: light-dark(black, white);
+}
+.pz-refraction__band[data-tone="selected"] {
+  --pz-band: var(--pz-selected);
+  --pz-on-band: var(--pz-on-selected);
+}
+.pz-refraction__band[data-tone="primary"] {
+  --pz-band: var(--pz-primary);
+  --pz-on-band: var(--pz-on-primary);
+}
+.pz-refraction__band[data-tone="spark"] {
+  --pz-band: var(--pz-spark);
+  --pz-on-band: var(--pz-on-spark);
+}
+
+/* Only a moving picture needs a way to stop it. */
+.pz-refraction__pause {
+  display: none;
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .pz-refraction[data-live] .pz-refraction__pause {
+    display: block;
+  }
+  .pz-refraction {
+    timeline-trigger: --pz-lit view() entry 25% exit 100%;
+    trigger-scope: --pz-lit;
+  }
+  /* The rows light up as the fan reaches them. */
+  .pz-refraction__band {
+    animation: pz-refraction-row 0.7s var(--pz-ease-out) backwards;
+    animation-delay: calc(1.8s + var(--pz-i, 0) * 60ms);
+    animation-trigger: --pz-lit play-once;
+  }
+  .pz-refraction__band > * {
+    transition: translate 0.35s var(--pz-spring);
+  }
+  .pz-refraction__band:hover > * {
+    translate: 8px 0;
+  }
+}
+/* Wipes the row alone: the ribbon beside it stays in view. */
+@keyframes pz-refraction-row {
+  from {
+    clip-path: inset(-600px 100% -600px -100vw);
+  }
+  to {
+    clip-path: inset(-600px 0 -600px -100vw);
+  }
+}
+
+/* HuePicker. */
+.pz-hues {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pz-hues legend {
+  padding: 0;
+  margin-block-end: 8px;
+}
+.pz-hues__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pz-hues__option {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding-inline: 10px 14px;
+  border-radius: var(--pz-radius-pill);
+  color: var(--pz-ink-soft);
+  font: 600 14px/1 var(--pz-font-body);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
+  cursor: pointer;
+  transition: box-shadow var(--pz-duration-fast) ease;
+}
+.pz-hues__option::before {
+  content: "";
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: light-dark(oklch(50% 0.21 var(--pz-swatch)), oklch(74% 0.15 var(--pz-swatch)));
+}
+.pz-hues__option input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.pz-hues__option:hover {
+  box-shadow: inset 0 0 0 1px var(--pz-line-strong);
+  color: var(--pz-ink);
+}
+.pz-hues__option:has(:checked) {
+  background: var(--pz-selected);
+  color: var(--pz-on-selected);
+  box-shadow: none;
+}
+.pz-hues__option:has(:focus-visible) {
+  outline: 2px solid var(--pz-focus);
+  outline-offset: 2px;
+}
+
+/* SchemeToggle. The colour scheme itself decides which icon shows, so it is right before script. */
+.pz-scheme {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pz-radius-control);
+  background: var(--pz-raised);
+  color: var(--pz-ink);
+  box-shadow: inset 0 0 0 1px var(--pz-line), var(--pz-shadow-sm);
+  cursor: pointer;
+}
+.pz-scheme:hover {
+  box-shadow: inset 0 0 0 1px var(--pz-line-strong), var(--pz-shadow-sm);
+}
+.pz-scheme svg {
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pz-scheme__sun {
+  stroke: light-dark(transparent, currentColor);
+}
+.pz-scheme__moon {
+  stroke: light-dark(currentColor, transparent);
+}
+
+/* While an iris opens, the new page is clipped to a growing circle over the old one. */
+[data-pz-iris]::view-transition-old(root),
+[data-pz-iris]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

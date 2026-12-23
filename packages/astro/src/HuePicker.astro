@@ -1,0 +1,46 @@
+---
+import { finite } from "./lib/guard";
+import { uid } from "./lib/uid";
+
+/**
+ * Named hues to recolour a scope with (a native radio group). It sets the hue of the `PrismScope`
+ * around it, or of the element whose id is `scope`; the new colours open as a circle out of the
+ * chosen swatch. Fires `pz:valuechange` on the fieldset with `{ value }`, a number.
+ */
+export interface HueOption {
+  label: string;
+  /** Hue in degrees (0-360), as `PrismScope` takes it. */
+  hue: number;
+}
+
+interface Props {
+  label: string;
+  options: ReadonlyArray<HueOption>;
+  /** Hue marked at first. Left out, script marks the one the scope has. */
+  defaultValue?: number;
+  /** Id of the scope to recolour, when it is not the one around the picker. */
+  scope?: string;
+  class?: string;
+}
+
+const { label, options, defaultValue, scope, class: className } = Astro.props;
+const name = uid("pz-hues");
+---
+
+<fieldset class:list={["pz-hues", className]} data-pz-scope={scope}>
+  <legend class="pz-label">{label}</legend>
+  <div class="pz-hues__list">
+    {
+      options.map((option) => (
+        <label class="pz-hues__option" style={`--pz-swatch:${finite("HuePicker hue", option.hue)}`}>
+          <input type="radio" name={name} value={option.hue} checked={option.hue === defaultValue} />
+          {option.label}
+        </label>
+      ))
+    }
+  </div>
+</fieldset>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

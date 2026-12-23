@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-import { openFrom } from "@/lib/iris";
+import { irisFrom } from "@prism/react";
 
 type Theme = "light" | "dark";
 
@@ -37,7 +37,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const toggle = (origin: Element) => {
     const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
     window.localStorage.setItem(STORAGE_KEY, next);
-    openFrom(origin, () => {
+    irisFrom(origin, () => {
       document.documentElement.classList.toggle("dark", next === "dark");
       setTheme(next);
       setReady(true);

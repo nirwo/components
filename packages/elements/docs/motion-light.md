@@ -8,7 +8,7 @@
 Every element must sit inside an element with class `pz`. Attributes are kebab-case, properties
 camelCase. React's `className` has no counterpart: the host has no box (`display: contents`), so
 size and style the rendered root class (`.pz-aurora`, `.pz-tilt`, `.pz-flip`, ...) from your CSS.
-No element here re-renders when a prop changes: every change is applied in place, so a running
+Except for `<pz-refraction>`, no element re-renders when a prop changes: every change is applied in place, so a running
 loop or pointer effect is never restarted. Reduced motion is handled by the stylesheet and the
 behaviours. If the script never runs, each tag simply shows its children.
 
@@ -125,3 +125,56 @@ the inner `.pz-confetti`; reach the host with `document.querySelector("pz-confet
 pass the inner element to the exported `burst(confettiElement)`. Wiring a trigger also wires any
 other plain light-family markup inside that trigger's parent. Nothing appears without script or
 under reduced motion, so announce the success in text as well.
+
+## `<pz-refraction>`
+
+```html
+<pz-refraction label="What one recording turns into" bands='[{"label":"Audio","tone":"ink"},{"label":"Clips","detail":"Six","tone":"spark"}]'></pz-refraction>
+```
+
+| Attribute / property | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | string | required | Describes the picture to assistive tech. |
+| `bands` | JSON | required | Two to eight of `{ label, detail?, tone }`, top to bottom. `tone` is `ground`, `surface`, `sunken`, `ink`, `line-strong`, `selected`, `primary` or `spark`. |
+| `pause-label` / `pauseLabel` | string | `"Pause light"` | Text of its pause button. |
+| `play-label` / `playLabel` | string | `"Play light"` | Text of the same button while paused. |
+
+On its style: `--pz-refraction-height` (the picture never gets lower than 50px a band);
+`--pz-refraction-ground`, the colour behind it when that is not the page's, because the light paints
+an opaque ground; and `--pz-refraction-reach`, a percentage that lets the light run out to the left,
+behind a headline (then give it `z-index: -1` inside an ancestor with `isolation: isolate`).
+The light follows the pointer over the component, or over the nearest ancestor with
+`data-pz-light-stage`. It needs WebGL 2; without it a still drawing shows. It stops off-screen and
+stands still under reduced motion. Use it once, as a page's opening picture.
+Set those on `.pz-refraction`. No children, no events. A changed prop renders it again, and the
+light starts over. `setRefractionPaused(refractionElement, isPaused)` pauses it from script.
+
+## `<pz-hue-picker>`
+
+```html
+<pz-hue-picker label="Show colour" options='[{"label":"Rose","hue":5},{"label":"Fern","hue":150}]'></pz-hue-picker>
+```
+
+| Attribute / property | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | string | required | The legend. |
+| `options` | JSON | required | `{ label, hue }` for each swatch. |
+| `value` | number | the scope's hue | The marked swatch. Setting it does not recolour the scope. |
+| `scope` | string | | Id of the scope to recolour, when it is not the one around the element. |
+
+Events: `pz:valuechange` with `{ value }`, a number. For any other change of look, call the exported
+`irisFrom(controlElement, update)`. Differs from React: it sets the scope's hue itself.
+
+## `<pz-scheme-toggle>`
+
+```html
+<pz-scheme-toggle></pz-scheme-toggle>
+```
+
+| Attribute / property | Type | Default | Meaning |
+| --- | --- | --- | --- |
+| `label` | string | `"Dark mode"` | Names the button, which reads as pressed while dark. |
+| `scope` | string | | Id of the scope to switch, when it is not the one around the element. |
+
+Events: `pz:schemechange` with `{ scheme }`; remember the choice there.
+Differs from React: it reads and sets the scope's scheme itself.

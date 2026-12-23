@@ -160,3 +160,79 @@ role="status" line here, which your own code fills in). No events.
 </span>
 <p role="status" id="publish-status" style="margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Ready when you are.</p>
 <!-- /pz:ConfettiBurst -->
+
+<!-- pz:Refraction
+A beam goes into a glass prism and leaves as labelled bands: one thing in, two to eight things
+out. Use it once, as a page's opening picture. Set --pz-n on the root to the number of bands and
+--pz-i on each band to its place, from 0. data-tone on a band is the token that colours it: ground,
+surface, sunken, ink, line-strong, selected, primary or spark. The <small> is optional.
+On the root's style: --pz-refraction-height; --pz-refraction-ground, the colour behind the
+component when it is not the page's, because the light paints an opaque ground; and
+--pz-refraction-reach, a percentage that lets the light run out to the left, behind a headline
+(give the root z-index:-1 inside an ancestor with isolation:isolate).
+JS draws the light with WebGL and sets data-live on the root; without either, the drawing shows.
+The light follows the pointer over the component, or over the nearest ancestor with
+data-pz-light-stage. It stops off-screen, stands still under reduced motion, and its own button
+pauses it (data-pz-play-label is that button's text while paused). From code:
+setRefractionPaused(refractionElement, isPaused). No events.
+-->
+<figure class="pz-refraction" aria-label="What one recording turns into" style="--pz-n:5; --pz-refraction-height:360px">
+  <canvas class="pz-refraction__light" aria-hidden="true"></canvas>
+  <div class="pz-refraction__glass" aria-hidden="true">
+    <div class="pz-refraction__mark"></div>
+    <svg class="pz-refraction__prism" viewBox="0 0 200 180">
+      <line class="pz-refraction__ray" x1="-60" y1="112" x2="52" y2="96"></line>
+      <path class="pz-refraction__body" d="M100 8 L192 168 H8 Z"></path>
+      <path class="pz-refraction__inside" d="M52 96 L142 82 L152 100 Z"></path>
+      <path class="pz-refraction__edge" d="M100 8 L8 168"></path>
+    </svg>
+  </div>
+  <ul class="pz-refraction__bands">
+    <li class="pz-refraction__band" data-tone="sunken" style="--pz-i:0"><span>Audio</span><small>WAV and MP3</small></li>
+    <li class="pz-refraction__band" data-tone="ink" style="--pz-i:1"><span>Transcript</span><small>Searchable text</small></li>
+    <li class="pz-refraction__band" data-tone="selected" style="--pz-i:2"><span>Chapters</span><small>With titles</small></li>
+    <li class="pz-refraction__band" data-tone="primary" style="--pz-i:3"><span>Clips</span><small>Six, ready to post</small></li>
+    <li class="pz-refraction__band" data-tone="spark" style="--pz-i:4"><span>Show notes</span><small>Drafted for you</small></li>
+  </ul>
+  <div class="pz-refraction__pause">
+    <button type="button" class="pz-btn" data-variant="quiet" data-size="sm" data-pz-play-label="Play light">Pause light</button>
+  </div>
+</figure>
+<!-- /pz:Refraction -->
+
+<!-- pz:HuePicker
+Named hues to recolour a scope with; a native radio group. Each option carries its hue twice: as
+the radio's value and as --pz-swatch. JS sets --pz-hue on the .pz element around the picker, or on
+the one whose id is in data-pz-scope on the fieldset, and the new colours open as a circle out of
+the chosen swatch. Give each picker its own radio name. With none checked, the one matching the
+scope's hue is. Event on the fieldset: pz:valuechange with detail { value }, a number.
+For any other change of look, call irisFrom(controlElement, () => { ...change the page... }).
+-->
+<fieldset class="pz-hues">
+  <legend class="pz-label">Show colour</legend>
+  <div class="pz-hues__list">
+    <label class="pz-hues__option" style="--pz-swatch:265"><input type="radio" name="hue" value="265" checked>Cobalt</label>
+    <label class="pz-hues__option" style="--pz-swatch:5"><input type="radio" name="hue" value="5">Rose</label>
+    <label class="pz-hues__option" style="--pz-swatch:150"><input type="radio" name="hue" value="150">Fern</label>
+    <label class="pz-hues__option" style="--pz-swatch:215"><input type="radio" name="hue" value="215">Lagoon</label>
+  </div>
+</fieldset>
+<!-- /pz:HuePicker -->
+
+<!-- pz:SchemeToggle
+Switches a scope between light and dark. JS keeps aria-pressed true while the scope is dark, sets
+data-scheme on the .pz element around the button, or on the one whose id is in data-pz-scope, and
+opens the new look as a circle out of the button. Event on the button: pz:schemechange with detail
+{ scheme }, "light" or "dark"; remember the choice there and write data-scheme on the scope when
+the page is served.
+-->
+<button type="button" class="pz-scheme" aria-label="Dark mode" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g class="pz-scheme__sun">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"></path>
+    </g>
+    <path class="pz-scheme__moon" d="M15.5 14.5A6.2 6.2 0 0 1 9.2 5.2 6.4 6.4 0 1 0 15.5 14.5Z"></path>
+  </svg>
+</button>
+<!-- /pz:SchemeToggle -->

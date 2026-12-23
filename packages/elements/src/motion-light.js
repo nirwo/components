@@ -1,11 +1,20 @@
 // Motion group, "light" family, as custom elements. Entry for the family: Aurora, BeamBorder,
-// Magnetic and TiltCard are here, FlipCard and ConfettiBurst in motion-light-2.js. Every prop is
+// Magnetic and TiltCard are here, FlipCard and ConfettiBurst in motion-light-2.js, Refraction,
+// HuePicker and SchemeToggle in motion-light-3.js. Every prop is
 // applied in place, so no element here re-renders while its loop or pointer effect is running.
 import { setAuroraPaused, setBeamActive } from "../../html/src/motion-light.js";
 import { define, el } from "./base.js";
 import { MotionLightElement, clamp, numberOr } from "./motion-light-2.js";
+import "./motion-light-3.js";
 
-export { burst, setAuroraPaused, setBeamActive, setFlipped } from "../../html/src/motion-light.js";
+export {
+  burst,
+  irisFrom,
+  setAuroraPaused,
+  setBeamActive,
+  setFlipped,
+  setRefractionPaused,
+} from "../../html/src/motion-light.js";
 
 const AURORA_RAYS = ["hue", "warm", "cool", "spark"];
 const DEFAULT_INTENSITY = 0.7;

@@ -109,6 +109,17 @@ func gallery() prism.HTML {
 					{prism.C("48"), prism.C("Pricing a show nobody asked for"), prism.C("Amara Okafor"), {Text: "4,210", SortValue: "4210"}, {Text: "71%", SortValue: "71"}},
 				}},
 		),
+		section("Light", "stack",
+			prism.Refraction{Label: "What one recording turns into", Style: "--pz-refraction-height: 360px", Bands: []prism.Band{
+				{Label: "Audio", Detail: "WAV and MP3", Tone: prism.BandSunken},
+				{Label: "Transcript", Detail: "Searchable text", Tone: prism.BandInk},
+				{Label: "Chapters", Detail: "With titles", Tone: prism.BandSelected},
+				{Label: "Clips", Detail: "Six, ready to post", Tone: prism.BandPrimary},
+				{Label: "Show notes", Detail: "Drafted for you", Tone: prism.BandSpark},
+			}},
+			prism.HuePicker{Label: "Page colour", Name: "page-hue", Options: []prism.HueOption{{Label: "Cobalt", Hue: 265}, {Label: "Rose", Hue: 5}, {Label: "Fern", Hue: 150}, {Label: "Lagoon", Hue: 215}}},
+			prism.SchemeToggle{},
+		),
 		section("Details", "grid",
 			prism.Surface{Children: prism.Timeline{Label: "Episode 48 history", Events: []prism.Event{
 				{When: "Today, 09:12", DateTime: "2026-11-27T09:12", Title: "Sent to the guest for review", Description: "Amara has until Monday to ask for changes.", IsCurrent: true},

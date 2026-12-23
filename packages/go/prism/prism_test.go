@@ -46,6 +46,9 @@ func gallery() []Component {
 		Kbd{Keys: []string{"Ctrl", "K"}},
 		StatusGlyph{Status: StatusCritical, ShowLabel: true},
 		HealthTile{ID: "h", Name: "Checkout", Value: Reading(21.4), Unit: "% errors", History: []float64{1, 2, 3}, Thresholds: &Thresholds{Warn: 5, Critical: 10}},
+		Refraction{Label: "Formats", Bands: []Band{{Label: "Audio", Detail: "WAV", Tone: BandInk}, {Label: "Clips", Tone: BandSpark}}},
+		HuePicker{Label: "Colour", Name: "hue", Value: Hue(5), Options: []HueOption{{Label: "Rose", Hue: 5}, {Label: "Fern", Hue: 150}}},
+		SchemeToggle{},
 		UptimeBars{ID: "u", Title: "Status", Uptime: 99.82, Services: []Service{{Name: "Player", Days: []DayState{DayOK, DayDown}}}},
 	}
 }
