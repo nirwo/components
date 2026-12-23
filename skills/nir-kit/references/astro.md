@@ -15,7 +15,7 @@ cp -R <kit>/packages/html/src <project>/src/prism/html/src
 cp -R <kit>/packages/astro/src <project>/src/prism/astro/src
 ```
 
-These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+These create a folder in the project and copy files into it; nothing from the kit is run. To refresh a copy after the kit changes,
 delete the folder and copy again.
 
 This writes one flattened `prism.css` plus `astro/src/` (the components) and `html/src/` (the
