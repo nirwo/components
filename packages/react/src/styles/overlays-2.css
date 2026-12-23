@@ -37,7 +37,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in oklch, var(--pz-surface) 75%, transparent),
+    color-mix(in oklab, var(--pz-surface) 75%, transparent),
     transparent
   );
   translate: -100% 0;
@@ -72,7 +72,7 @@
 .pz-ring__fill {
   fill: none;
   stroke: var(--pz-sunken);
-  stroke-width: 10;
+  stroke-width: 8;
 }
 .pz-ring__fill {
   stroke: var(--pz-primary);
@@ -94,7 +94,7 @@
   display: grid;
   justify-items: center;
   padding: 40px 24px;
-  border: 1.5px dashed var(--pz-line);
+  border: 1px dashed var(--pz-line);
   border-radius: var(--pz-radius-container);
   text-align: center;
 }
@@ -105,7 +105,7 @@
   block-size: 72px;
   margin-block-end: 16px;
   border-radius: 50%;
-  background: color-mix(in oklch, var(--pz-primary) 12%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-primary) 12%, var(--pz-surface));
   color: var(--pz-primary);
 }
 .pz-empty__title {
@@ -137,7 +137,7 @@
   background: var(--pz-surface);
   color: var(--pz-ink);
   font: 600 12px/1 var(--pz-font-body);
-  box-shadow: inset 0 0 0 1.5px var(--pz-line), inset 0 -3px 0 var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line), inset 0 -2px 0 var(--pz-line);
 }
 .pz-kbd-combo {
   position: relative;
@@ -173,7 +173,7 @@
   padding-block: 4px;
   padding-inline: 20px 6px;
   border-radius: var(--pz-radius-control);
-  background: color-mix(in oklch, var(--pz-primary) 14%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-primary) 14%, var(--pz-surface));
   color: var(--pz-ink);
   font: 500 15px/1.45 var(--pz-font-body);
 }

@@ -92,7 +92,7 @@ function PlanColumn({ plan, amount, period, isAfterRecommended, labels, NameTag 
   );
 }
 
-/** Plans side by side with a monthly or yearly billing choice. The recommended plan carries the spark colour. */
+/** Plans side by side with a monthly or yearly billing choice. The recommended plan has a spectrum edge. */
 export function PricingTable({
   heading,
   lede,

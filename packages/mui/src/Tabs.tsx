@@ -42,7 +42,7 @@ export function Tabs({ label, items, value, defaultValue, onValueChange, classNa
           setInner(id);
           onValueChange?.(id);
         }}
-        sx={{ borderBottom: `1.5px solid ${pz.line}` }}
+        sx={{ borderBottom: `1px solid ${pz.line}` }}
       >
         {items.map((item) => (
           <MuiTab

@@ -9,13 +9,20 @@ export const pz = {
   ground: "var(--pz-ground)",
   surface: "var(--pz-surface)",
   sunken: "var(--pz-sunken)",
+  raised: "var(--pz-raised)",
   line: "var(--pz-line)",
+  lineStrong: "var(--pz-line-strong)",
   ink: "var(--pz-ink)",
   inkSoft: "var(--pz-ink-soft)",
   primary: "var(--pz-primary)",
   onPrimary: "var(--pz-on-primary)",
+  selected: "var(--pz-selected)",
+  onSelected: "var(--pz-on-selected)",
   spark: "var(--pz-spark)",
   onSpark: "var(--pz-on-spark)",
+  sparkDeep: "var(--pz-spark-deep)",
+  focus: "var(--pz-focus)",
+  knob: "var(--pz-knob)",
   danger: "var(--pz-danger)",
   onDanger: "var(--pz-on-danger)",
   ok: "var(--pz-ok)",
@@ -25,6 +32,7 @@ export const pz = {
   radiusPill: "var(--pz-radius-pill)",
   shadowSm: "var(--pz-shadow-sm)",
   shadow: "var(--pz-shadow)",
+  shadowLift: "var(--pz-shadow-lift)",
   fontDisplay: "var(--pz-font-display)",
   fontBody: "var(--pz-font-body)",
   spring: "var(--pz-spring)",
@@ -36,8 +44,11 @@ export const pz = {
 
 /** `color-mix` of a token with another colour, the way the kit's stylesheet tints things. */
 export function mix(color: string, percent: number, other = "transparent"): string {
-  return `color-mix(in oklch, ${color} ${percent}%, ${other})`;
+  return `color-mix(in oklab, ${color} ${percent}%, ${other})`;
 }
+
+/** Light on a filled button's top edge, and a darker rim that holds its shape on any ground. */
+const buttonEdge = "inset 0 1px 0 oklch(100% 0 0 / 0.28), inset 0 0 0 1px oklch(0% 0 0 / 0.12)";
 
 const palette = {
   primary: { main: pz.primary, contrastText: pz.onPrimary },
@@ -52,10 +63,10 @@ const palette = {
   action: {
     active: pz.inkSoft,
     hover: mix(pz.ink, 6),
-    selected: mix(pz.primary, 14),
+    selected: pz.selected,
     disabled: mix(pz.inkSoft, 55),
     disabledBackground: mix(pz.line, 60),
-    focus: mix(pz.spark, 40),
+    focus: mix(pz.primary, 20),
   },
 };
 
@@ -64,7 +75,8 @@ const shadows = [
   pz.shadowSm,
   pz.shadowSm,
   pz.shadowSm,
-  ...Array.from({ length: 21 }, () => pz.shadow),
+  ...Array.from({ length: 4 }, () => pz.shadow),
+  ...Array.from({ length: 17 }, () => pz.shadowLift),
 ] as Theme["shadows"];
 
 const display = { fontFamily: pz.fontDisplay, fontWeight: 700, letterSpacing: "-0.02em" };
@@ -86,7 +98,7 @@ export const prismThemeOptions: ThemeOptions = {
     light: { palette: { ...palette, mode: "light" } },
     dark: { palette: { ...palette, mode: "dark" } },
   },
-  shape: { borderRadius: 14 },
+  shape: { borderRadius: 12 },
   shadows,
   motion: { reducedMotion: "system" },
   typography: {
@@ -110,22 +122,27 @@ export const prismThemeOptions: ThemeOptions = {
           padding: "0 20px",
           borderRadius: pz.radiusControl,
           lineHeight: 1,
-          transition: "translate 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.15s",
-          "&:active:not(.Mui-disabled)": { translate: "0 2px" },
+          transition: "scale 0.15s ease-out, box-shadow 0.15s ease-out, background-color 0.15s",
+          "&:active:not(.Mui-disabled)": { scale: "0.975" },
           "&.Mui-disabled": { opacity: 0.5 },
         },
         sizeSmall: { minHeight: 36, padding: "0 14px", fontSize: 14 },
         contained: {
-          boxShadow: `inset 0 -3px 0 oklch(0% 0 0 / 0.2), ${pz.shadowSm}`,
-          "&:hover": { boxShadow: `inset 0 -3px 0 oklch(0% 0 0 / 0.2), ${pz.shadowSm}` },
-          "&:active": { boxShadow: "inset 0 0 0 oklch(0% 0 0 / 0.2)" },
+          // Shading goes away from the label's colour in both schemes, so it only adds contrast.
+          backgroundImage: "linear-gradient(light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)), light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0)))",
+          boxShadow: `${buttonEdge}, ${pz.shadowSm}`,
+          "&:hover": { boxShadow: `${buttonEdge}, ${pz.shadowSm}` },
+          "&:active": { boxShadow: buttonEdge },
+          // The spark's label is dark in both schemes, and black would muddy it.
+          "&.MuiButton-colorSecondary": { backgroundImage: "linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0))" },
           "&.Mui-disabled": { background: "var(--variant-containedBg)", color: "var(--variant-containedColor)" },
         },
         outlined: {
           color: pz.ink,
           border: 0,
-          boxShadow: `inset 0 0 0 1.5px ${pz.line}`,
-          "&:hover": { border: 0, background: pz.sunken },
+          background: mix(pz.raised, 70),
+          boxShadow: `inset 0 0 0 1px ${pz.line}`,
+          "&:hover": { border: 0, background: pz.raised, boxShadow: `inset 0 0 0 1px ${pz.lineStrong}` },
         },
         text: { color: pz.ink, "&:hover": { background: pz.sunken } },
       },
@@ -146,7 +163,7 @@ export const prismThemeOptions: ThemeOptions = {
         root: { borderRadius: pz.radiusPill, fontWeight: 600 },
         filled: {
           variants: [
-            { props: { color: "default" }, style: { background: pz.sunken, color: pz.ink } },
+            { props: { color: "default" }, style: { background: mix(pz.ink, 8), color: pz.ink } },
             { props: { color: "primary" }, style: { background: mix(pz.primary, 16, pz.surface), color: pz.ink } },
             { props: { color: "secondary" }, style: { background: pz.spark, color: pz.onSpark } },
             { props: { color: "error" }, style: { background: mix(pz.danger, 16, pz.surface), color: pz.ink } },
@@ -160,9 +177,9 @@ export const prismThemeOptions: ThemeOptions = {
         root: {
           borderRadius: pz.radiusControl,
           background: pz.surface,
-          "& .MuiOutlinedInput-notchedOutline": { borderColor: pz.line, borderWidth: 1.5 },
+          "& .MuiOutlinedInput-notchedOutline": { borderColor: pz.lineStrong, borderWidth: 1 },
           "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: pz.inkSoft },
-          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: pz.primary, borderWidth: 1.5 },
+          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: pz.primary, borderWidth: 2 },
           "&.Mui-error .MuiOutlinedInput-notchedOutline": { borderColor: pz.danger },
         },
       },
@@ -177,27 +194,28 @@ export const prismThemeOptions: ThemeOptions = {
           padding: 4,
           "&.Mui-checked": { transform: "translateX(20px)" },
           "&.Mui-checked + .MuiSwitch-track": { background: pz.primary, opacity: 1, boxShadow: "none" },
-          "&.Mui-checked .MuiSwitch-thumb": { background: pz.spark, boxShadow: "none" },
-          "&.Mui-focusVisible + .MuiSwitch-track": { outline: `2px solid ${pz.ink}`, outlineOffset: 2 },
+          "&.Mui-checked .MuiSwitch-thumb": { background: pz.onPrimary, boxShadow: pz.shadowSm },
+          "&.Mui-focusVisible + .MuiSwitch-track": { outline: `2px solid ${pz.focus}`, outlineOffset: 2 },
         },
-        thumb: { width: 24, height: 24, background: pz.surface, boxShadow: `0 0 0 1.5px ${pz.line}, ${pz.shadowSm}` },
-        track: { borderRadius: pz.radiusPill, background: pz.sunken, opacity: 1, boxShadow: `inset 0 0 0 1.5px ${pz.line}` },
+        thumb: { width: 24, height: 24, background: pz.raised, boxShadow: `0 0 0 1px ${pz.lineStrong}, ${pz.shadowSm}` },
+        track: { borderRadius: pz.radiusPill, background: pz.sunken, opacity: 1, boxShadow: `inset 0 0 0 1px ${pz.lineStrong}` },
       },
     },
-    MuiCheckbox: { styleOverrides: { root: { color: pz.line, "&.Mui-checked": { color: pz.primary } } } },
-    MuiRadio: { styleOverrides: { root: { color: pz.line, "&.Mui-checked": { color: pz.primary } } } },
+    MuiCheckbox: { styleOverrides: { root: { color: pz.lineStrong, "&.Mui-checked": { color: pz.primary } } } },
+    MuiRadio: { styleOverrides: { root: { color: pz.lineStrong, "&.Mui-checked": { color: pz.primary } } } },
     MuiSlider: {
       styleOverrides: {
-        root: { height: 10 },
+        root: { height: 8 },
         rail: { background: pz.sunken, opacity: 1 },
         track: { border: 0 },
         thumb: {
-          width: 26,
-          height: 26,
-          background: pz.spark,
-          border: `4px solid ${pz.ink}`,
-          boxShadow: pz.shadowSm,
-          "&:hover, &.Mui-focusVisible, &.Mui-active": { boxShadow: `0 0 0 6px ${mix(pz.spark, 45)}` },
+          width: 24,
+          height: 24,
+          background: `radial-gradient(circle, ${pz.primary} 0 5px, ${pz.knob} 6px)`,
+          boxShadow: `0 0 0 1px ${pz.lineStrong}, ${pz.shadowSm}`,
+          "&::before": { boxShadow: "none" },
+          "&:hover, &.Mui-active": { boxShadow: `0 0 0 1px ${pz.lineStrong}, 0 0 0 6px ${mix(pz.primary, 16)}` },
+          "&.Mui-focusVisible": { boxShadow: `0 0 0 2px ${pz.surface}, 0 0 0 4px ${pz.focus}` },
         },
       },
     },
@@ -211,7 +229,7 @@ export const prismThemeOptions: ThemeOptions = {
     MuiTabs: {
       styleOverrides: {
         root: { minHeight: 44 },
-        indicator: { height: 3, borderRadius: 3, background: pz.spark },
+        indicator: { height: 2, borderRadius: 2, background: pz.primary },
       },
     },
     MuiTab: {
@@ -220,18 +238,22 @@ export const prismThemeOptions: ThemeOptions = {
       },
     },
     MuiToggleButtonGroup: {
-      styleOverrides: { root: { padding: 4, gap: 4, borderRadius: 16, background: pz.sunken } },
+      styleOverrides: { root: { padding: 3, borderRadius: pz.radiusControl, background: pz.sunken, boxShadow: `inset 0 0 0 1px ${pz.line}` } },
     },
     MuiToggleButton: {
       styleOverrides: {
         root: {
           border: 0,
-          borderRadius: "12px !important",
+          borderRadius: "9px !important",
           minHeight: 40,
           textTransform: "none",
           fontWeight: 600,
           color: pz.inkSoft,
-          "&.Mui-selected, &.Mui-selected:hover": { background: pz.spark, color: pz.onSpark, boxShadow: pz.shadowSm },
+          "&.Mui-selected, &.Mui-selected:hover": {
+            background: pz.raised,
+            color: pz.ink,
+            boxShadow: `0 0 0 1px ${pz.line}, ${pz.shadowSm}`,
+          },
         },
       },
     },
@@ -243,7 +265,7 @@ export const prismThemeOptions: ThemeOptions = {
     },
     MuiDialog: {
       styleOverrides: {
-        paper: { borderRadius: pz.radiusContainer, background: pz.surface, boxShadow: pz.shadow, padding: 8 },
+        paper: { borderRadius: pz.radiusContainer, background: pz.surface, boxShadow: pz.shadowLift, padding: 8 },
       },
     },
     MuiDialogTitle: { styleOverrides: { root: { fontFamily: pz.fontDisplay, fontWeight: 700 } } },
@@ -257,7 +279,7 @@ export const prismThemeOptions: ThemeOptions = {
     MuiFormControlLabel: { styleOverrides: { root: { "& > .MuiSwitch-root": { marginInline: "11px 12px" } } } },
     MuiDrawer: { styleOverrides: { paper: { background: pz.surface, borderColor: pz.line } } },
     MuiPopover: {
-      styleOverrides: { paper: { borderRadius: 16, boxShadow: pz.shadow, border: `1px solid ${pz.line}` } },
+      styleOverrides: { paper: { borderRadius: 14, boxShadow: pz.shadowLift } },
     },
     MuiMenuItem: {
       styleOverrides: {
@@ -298,13 +320,17 @@ export const prismThemeOptions: ThemeOptions = {
         root: {
           borderRadius: 12,
           fontWeight: 600,
-          "&.Mui-selected, &.Mui-selected:hover": { background: pz.spark, color: pz.onSpark },
+          "&.Mui-selected, &.Mui-selected:hover": { background: pz.selected, color: pz.onSelected },
         },
       },
     },
     MuiStepIcon: {
       styleOverrides: {
-        root: { color: pz.sunken, "&.Mui-active": { color: pz.spark }, "&.Mui-completed": { color: pz.primary } },
+        root: {
+          color: pz.sunken,
+          borderRadius: "50%",
+          "&.Mui-active": { color: pz.spark, boxShadow: `0 0 0 5px ${mix(pz.sparkDeep, 24)}` }, "&.Mui-completed": { color: pz.primary },
+        },
         text: { fill: pz.ink, fontWeight: 700 },
       },
     },

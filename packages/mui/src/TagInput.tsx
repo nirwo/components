@@ -93,8 +93,8 @@ export function TagInput({ label, value, defaultValue, onValueChange, placeholde
           minHeight: 48,
           borderRadius: pz.radiusControl,
           background: pz.surface,
-          boxShadow: `inset 0 0 0 1.5px ${error ? pz.danger : pz.line}`,
-          "&:focus-within": { boxShadow: `inset 0 0 0 1.5px ${pz.primary}` },
+          boxShadow: `inset 0 0 0 1px ${error ? pz.danger : pz.lineStrong}`,
+          "&:focus-within": { boxShadow: `inset 0 0 0 2px ${pz.primary}` },
         }}
       >
         {tags.length > 0 ? (

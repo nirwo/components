@@ -79,7 +79,7 @@ function ToastItem({ toast, isPaused, dismissLabel, onDismiss, onRemove }: Toast
           elevation={8}
           role={tone === "danger" ? "alert" : undefined}
           data-tone={tone}
-          sx={{ display: "flex", alignItems: "flex-start", gap: 1.5, p: "14px 8px 14px 16px", borderRadius: pz.radiusControl, boxShadow: `inset 0 0 0 1px ${pz.line}, ${pz.shadow}` }}
+          sx={{ display: "flex", alignItems: "flex-start", gap: 1.5, p: "14px 8px 14px 16px", borderRadius: pz.radiusControl, boxShadow: pz.shadowLift }}
         >
           <Box component="span" sx={{ display: "flex", mt: "1px", color: TONE_COLOUR[tone], "& svg": glyph }}>
             <OverlayIcon glyph={TONE_GLYPHS[tone]} />

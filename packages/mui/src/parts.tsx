@@ -45,7 +45,7 @@ export function RemoveButton({ label, onClick, className }: { label: string; onC
       aria-label={label}
       onClick={onClick}
       className={className}
-      sx={{ display: "grid", placeItems: "center", inlineSize: 22, blockSize: 22, p: 0, border: 0, borderRadius: "50%", background: "transparent", color: "inherit", cursor: "pointer", "&:hover": { background: "color-mix(in oklch, currentColor 14%, transparent)" } }}
+      sx={{ display: "grid", placeItems: "center", inlineSize: 22, blockSize: 22, p: 0, border: 0, borderRadius: "50%", background: "transparent", color: "inherit", cursor: "pointer", "&:hover": { background: "color-mix(in oklab, currentColor 14%, transparent)" } }}
     >
       <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" style={{ stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" }}>
         <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" />

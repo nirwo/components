@@ -28,7 +28,7 @@
   backface-visibility: hidden;
 }
 .pz-flip__face[data-side="back"] {
-  background: color-mix(in oklch, var(--pz-primary) 9%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-primary) 9%, var(--pz-surface));
   transform: rotateY(180deg);
 }
 .pz-flip__content {
@@ -48,7 +48,7 @@
   color: var(--pz-ink);
   font: 600 15px/1 var(--pz-font-body);
   cursor: pointer;
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
 }
 .pz-flip__button:hover {
   background: var(--pz-sunken);
@@ -75,7 +75,6 @@
 /* ConfettiBurst. Each bit flies out on the ease while a second animation pulls it down. */
 .pz-confetti {
   --pz-confetti-time: 1.1s;
-  --pz-spark-deep: light-dark(oklch(76% 0.17 var(--pz-spark-hue)), var(--pz-spark));
   --pz-hue-warm: light-dark(oklch(60% 0.2 calc(var(--pz-hue) + 40)), oklch(78% 0.15 calc(var(--pz-hue) + 40)));
   --pz-hue-cool: light-dark(oklch(60% 0.2 calc(var(--pz-hue) - 40)), oklch(78% 0.15 calc(var(--pz-hue) - 40)));
   position: absolute;

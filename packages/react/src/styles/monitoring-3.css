@@ -44,8 +44,8 @@
   background: linear-gradient(
     to right,
     var(--pz-sunken) 0 var(--pz-meter-warn),
-    color-mix(in oklch, var(--pz-warn) 18%, var(--pz-sunken)) var(--pz-meter-warn) var(--pz-meter-critical),
-    color-mix(in oklch, var(--pz-danger) 18%, var(--pz-sunken)) var(--pz-meter-critical)
+    color-mix(in oklab, var(--pz-warn) 18%, var(--pz-sunken)) var(--pz-meter-warn) var(--pz-meter-critical),
+    color-mix(in oklab, var(--pz-danger) 18%, var(--pz-sunken)) var(--pz-meter-critical)
   );
 }
 .pz-meters__fill {
@@ -128,7 +128,7 @@
   overflow: visible;
 }
 .pz-series__breach {
-  fill: color-mix(in oklch, var(--pz-danger) 13%, transparent);
+  fill: color-mix(in oklab, var(--pz-danger) 13%, transparent);
   animation: pz-monitor-fade var(--pz-duration) var(--pz-ease-out) var(--pz-duration-slow) both;
 }
 .pz-series__ink {
@@ -167,7 +167,7 @@
   translate: 0 calc(-100% - 3px);
   padding: 1px 6px;
   border-radius: 6px;
-  background: color-mix(in oklch, var(--pz-surface) 85%, transparent);
+  background: color-mix(in oklab, var(--pz-surface) 85%, transparent);
   color: var(--pz-danger);
   font: 600 12px/1.3 var(--pz-font-body);
   pointer-events: none;
@@ -211,7 +211,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-block-start: 8px;
-  border-block-start: 1.5px solid var(--pz-line);
+  border-block-start: 1px solid var(--pz-line);
   color: var(--pz-ink-soft);
   font: 500 12px/1.2 var(--pz-font-body);
   font-variant-numeric: tabular-nums;
@@ -244,7 +244,7 @@
 .pz-series__legend li[data-key="breach"]::before {
   block-size: 10px;
   inline-size: 12px;
-  background: color-mix(in oklch, var(--pz-danger) 25%, transparent);
+  background: color-mix(in oklab, var(--pz-danger) 25%, transparent);
 }
 @keyframes pz-monitor-fade {
   from {

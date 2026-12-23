@@ -6,13 +6,13 @@
   min-inline-size: 0;
   padding: 20px 20px 0;
   overflow: hidden;
-  box-shadow: inset 0 3px 0 var(--pz-tone), var(--pz-shadow);
+  box-shadow: var(--pz-shadow);
   transition: box-shadow var(--pz-duration) var(--pz-ease-out);
   animation: pz-monitor-rise var(--pz-duration) var(--pz-spring) both;
 }
 .pz-tile[data-status="critical"] {
-  background: color-mix(in oklch, var(--pz-danger) 7%, var(--pz-surface));
-  box-shadow: inset 0 3px 0 var(--pz-tone), inset 0 0 0 1.5px color-mix(in oklch, var(--pz-tone) 50%, transparent),
+  background: color-mix(in oklab, var(--pz-danger) 7%, var(--pz-surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pz-tone) 50%, transparent),
     var(--pz-shadow);
 }
 .pz-tile__head {
@@ -78,7 +78,7 @@
 }
 @keyframes pz-monitor-beat {
   0% {
-    box-shadow: 0 0 0 3px var(--pz-surface), 0 0 0 3px color-mix(in oklch, var(--pz-tone) 60%, transparent);
+    box-shadow: 0 0 0 3px var(--pz-surface), 0 0 0 3px color-mix(in oklab, var(--pz-tone) 60%, transparent);
   }
   100% {
     box-shadow: 0 0 0 3px var(--pz-surface), 0 0 0 12px transparent;
@@ -105,7 +105,7 @@
 .pz-gauge__track,
 .pz-gauge__fill {
   fill: none;
-  stroke-width: 9;
+  stroke-width: 7;
   stroke-linecap: round;
 }
 .pz-gauge__track {

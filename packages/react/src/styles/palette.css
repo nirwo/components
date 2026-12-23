@@ -11,7 +11,7 @@
   block-size: 58px;
   padding: 0 20px;
   border: 0;
-  border-block-end: 1.5px solid var(--pz-line);
+  border-block-end: 1px solid var(--pz-line);
   outline: 0;
   background: transparent;
   color: var(--pz-ink);
@@ -42,8 +42,8 @@
   cursor: pointer;
 }
 .pz-palette__option[aria-selected="true"] {
-  background: var(--pz-spark);
-  color: var(--pz-on-spark);
+  background: var(--pz-selected);
+  color: var(--pz-on-selected);
 }
 .pz-palette__hint {
   font-size: 13px;

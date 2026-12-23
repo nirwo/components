@@ -62,8 +62,8 @@
   color: var(--pz-ink);
 }
 .pz-sitenav__link[aria-current] {
-  background: var(--pz-spark);
-  color: var(--pz-on-spark);
+  background: var(--pz-selected);
+  color: var(--pz-on-selected);
 }
 .pz-sitenav__actions {
   display: flex;
@@ -84,7 +84,7 @@
     display: grid;
     gap: 12px;
     padding-block: 8px 6px;
-    border-block-start: 1.5px solid var(--pz-line);
+    border-block-start: 1px solid var(--pz-line);
   }
   .pz-sitenav__links {
     flex-direction: column;
@@ -137,7 +137,7 @@ button.pz-stepper__item {
   block-size: 32px;
   border-radius: 50%;
   background: var(--pz-sunken);
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
   color: var(--pz-ink-soft);
   font: 700 14px/1 var(--pz-font-body);
   font-variant-numeric: tabular-nums;
@@ -149,9 +149,9 @@ button.pz-stepper__item {
 }
 .pz-stepper__step[data-status="current"] .pz-stepper__marker {
   background: var(--pz-spark);
-  box-shadow: inset 0 0 0 2px var(--pz-on-spark), var(--pz-shadow-sm);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--pz-spark-deep) 24%, transparent);
   color: var(--pz-on-spark);
-  scale: 1.12;
+  scale: 1;
 }
 .pz-stepper__check {
   inline-size: 6px;
@@ -233,11 +233,11 @@ button.pz-stepper__item {
   max-inline-size: min(320px, calc(100vw - 32px));
   margin: 6px 0 0;
   padding: 6px;
-  border: 1.5px solid var(--pz-line);
-  border-radius: 18px;
+  border: 0;
+  border-radius: 16px;
   background: var(--pz-surface);
   color: var(--pz-ink);
-  box-shadow: var(--pz-shadow);
+  box-shadow: var(--pz-shadow-lift);
   transform-origin: top;
   transition: opacity 0.12s ease-out, scale 0.3s var(--pz-spring);
 }
@@ -251,10 +251,10 @@ button.pz-stepper__item {
   display: flex;
   align-items: center;
   inline-size: 100%;
-  min-block-size: 44px;
+  min-block-size: 42px;
   padding: 0 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
   color: var(--pz-ink);
   font: 500 15px/1.3 var(--pz-font-body);

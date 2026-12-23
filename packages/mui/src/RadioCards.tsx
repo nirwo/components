@@ -89,10 +89,10 @@ export function RadioCards<T extends string>({ label, options, value, defaultVal
                 p: 2,
                 borderRadius: pz.radiusControl,
                 background: isOn ? mix(pz.primary, 10, pz.surface) : pz.surface,
-                boxShadow: `inset 0 0 0 ${isOn ? 2 : 1.5}px ${isOn ? pz.primary : pz.line}`,
+                boxShadow: `inset 0 0 0 ${isOn ? 2 : 1}px ${isOn ? pz.primary : pz.lineStrong}`,
                 transition: "box-shadow 0.15s, background 0.15s",
                 "& .MuiFormControlLabel-label": { flex: 1 },
-                "&:has(.Mui-focusVisible)": { outline: `2px solid ${pz.ink}`, outlineOffset: 2 },
+                "&:has(.Mui-focusVisible)": { outline: `2px solid ${pz.focus}`, outlineOffset: 2 },
               }}
             />
           );

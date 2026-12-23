@@ -4,30 +4,59 @@
   --pz-hue: 265;
   --pz-spark-hue: calc(var(--pz-hue) + 180);
 
-  --pz-ground: light-dark(oklch(96.5% 0.014 var(--pz-hue)), oklch(17% 0.03 var(--pz-hue)));
-  --pz-surface: light-dark(oklch(99.3% 0.005 var(--pz-hue)), oklch(22% 0.035 var(--pz-hue)));
-  --pz-sunken: light-dark(oklch(92.5% 0.022 var(--pz-hue)), oklch(13.5% 0.03 var(--pz-hue)));
-  --pz-line: light-dark(oklch(85% 0.035 var(--pz-hue)), oklch(33% 0.045 var(--pz-hue)));
-  --pz-ink: light-dark(oklch(22% 0.06 var(--pz-hue)), oklch(95% 0.015 var(--pz-hue)));
-  --pz-ink-soft: light-dark(oklch(44% 0.05 var(--pz-hue)), oklch(76% 0.04 var(--pz-hue)));
+  /* Four levels, back to front: sunken, ground, surface, raised. Dark mode lifts by getting lighter. */
+  --pz-sunken: light-dark(oklch(93.8% 0.014 var(--pz-hue)), oklch(13% 0.018 var(--pz-hue)));
+  --pz-ground: light-dark(oklch(97.2% 0.008 var(--pz-hue)), oklch(16% 0.02 var(--pz-hue)));
+  --pz-surface: light-dark(oklch(99.7% 0.002 var(--pz-hue)), oklch(20.5% 0.024 var(--pz-hue)));
+  --pz-raised: light-dark(oklch(100% 0 0), oklch(29% 0.032 var(--pz-hue)));
+  /* Hairlines divide. The strong line outlines controls and keeps 3:1 against the surface. */
+  --pz-line: light-dark(oklch(90% 0.016 var(--pz-hue)), oklch(30.5% 0.028 var(--pz-hue)));
+  --pz-line-strong: light-dark(oklch(64% 0.045 var(--pz-hue)), oklch(54% 0.045 var(--pz-hue)));
+  --pz-ink: light-dark(oklch(21% 0.045 var(--pz-hue)), oklch(96% 0.01 var(--pz-hue)));
+  --pz-ink-soft: light-dark(oklch(46% 0.04 var(--pz-hue)), oklch(75% 0.03 var(--pz-hue)));
 
   --pz-primary: light-dark(oklch(50% 0.21 var(--pz-hue)), oklch(74% 0.15 var(--pz-hue)));
   --pz-on-primary: light-dark(oklch(99% 0.01 var(--pz-hue)), oklch(17% 0.05 var(--pz-hue)));
+  /* Selected: where you are. A tint of the hue, so the spark stays free. */
+  --pz-selected: light-dark(oklch(93% 0.045 var(--pz-hue)), oklch(31% 0.08 var(--pz-hue)));
+  --pz-on-selected: light-dark(oklch(39% 0.17 var(--pz-hue)), oklch(91% 0.06 var(--pz-hue)));
+  /* Spark: happening now, or the one loudest thing on the page. Use it as a point of light. */
   --pz-spark: light-dark(oklch(88% 0.16 var(--pz-spark-hue)), oklch(80% 0.14 var(--pz-spark-hue)));
   --pz-on-spark: light-dark(oklch(24% 0.07 var(--pz-spark-hue)), oklch(18% 0.06 var(--pz-spark-hue)));
+  /* The spark is pale by design. A dot or a thin line of it on a light surface needs more depth. */
+  --pz-spark-deep: light-dark(oklch(74% 0.17 var(--pz-spark-hue)), var(--pz-spark));
+  --pz-focus: var(--pz-primary);
+  --pz-knob: light-dark(oklch(100% 0 0), oklch(96% 0.01 var(--pz-hue)));
+  /* The hue split into its neighbours, as a prism does. For the edge of one featured thing. */
+  --pz-dispersion: linear-gradient(
+    100deg in oklch,
+    light-dark(oklch(68% 0.16 calc(var(--pz-hue) - 65)), oklch(80% 0.13 calc(var(--pz-hue) - 65))),
+    light-dark(oklch(56% 0.22 var(--pz-hue)), oklch(74% 0.16 var(--pz-hue))),
+    light-dark(oklch(64% 0.22 calc(var(--pz-hue) + 65)), oklch(76% 0.16 calc(var(--pz-hue) + 65)))
+  );
   --pz-danger: light-dark(oklch(51% 0.2 25), oklch(74% 0.16 25));
   --pz-on-danger: light-dark(oklch(99% 0.01 25), oklch(17% 0.05 25));
   /* Health states for monitoring. Fixed hues, so "healthy" and "degraded" read the same under any theme. */
   --pz-ok: light-dark(oklch(54% 0.15 152), oklch(78% 0.16 152));
   --pz-warn: light-dark(oklch(63% 0.16 68), oklch(83% 0.15 80));
 
-  --pz-radius-container: 22px;
-  --pz-radius-control: 14px;
+  --pz-radius-container: 20px;
+  --pz-radius-control: 12px;
   --pz-radius-pill: 999px;
 
-  --pz-highlight: light-dark(oklch(100% 0 0 / 0.72), oklch(100% 0 0 / 0.07));
-  --pz-shadow-sm: 0 6px 14px -8px light-dark(oklch(35% 0.18 var(--pz-hue) / 0.5), oklch(4% 0.04 var(--pz-hue) / 0.7));
-  --pz-shadow: 0 1px 0 var(--pz-line), 0 28px 48px -30px light-dark(oklch(35% 0.18 var(--pz-hue) / 0.6), oklch(4% 0.04 var(--pz-hue) / 0.85));
+  /* One light, straight above: a bright top edge, a contact shadow, then a soft wide one. */
+  --pz-highlight: light-dark(oklch(100% 0 0 / 0.9), oklch(100% 0 0 / 0.06));
+  --pz-shadow-sm:
+    0 1px 2px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.1), oklch(0% 0 0 / 0.35)),
+    0 4px 8px -4px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.14), oklch(0% 0 0 / 0.4));
+  --pz-shadow:
+    0 0 0 1px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.07), oklch(100% 0 0 / 0.06)),
+    0 1px 2px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.06), oklch(0% 0 0 / 0.3)),
+    0 14px 28px -16px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.2), oklch(0% 0 0 / 0.55));
+  --pz-shadow-lift:
+    0 0 0 1px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.09), oklch(100% 0 0 / 0.1)),
+    0 6px 12px -6px light-dark(oklch(28% 0.07 var(--pz-hue) / 0.14), oklch(0% 0 0 / 0.5)),
+    0 36px 64px -28px light-dark(oklch(28% 0.1 var(--pz-hue) / 0.36), oklch(0% 0 0 / 0.75));
 
   --pz-font-display: ui-sans-serif, system-ui, sans-serif;
   --pz-font-body: ui-sans-serif, system-ui, sans-serif;

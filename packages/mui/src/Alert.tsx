@@ -38,7 +38,7 @@ export function Alert({ tone = "neutral", title, children, icon, actions, classN
       className={className}
       sx={[
         tone === "neutral" && { background: pz.sunken, "& .MuiAlert-icon": { color: pz.inkSoft } },
-        tone === "primary" && { background: `color-mix(in oklch, ${pz.primary} 12%, ${pz.surface})`, "& .MuiAlert-icon": { color: pz.primary } },
+        tone === "primary" && { background: `color-mix(in oklab, ${pz.primary} 12%, ${pz.surface})`, "& .MuiAlert-icon": { color: pz.primary } },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >

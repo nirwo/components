@@ -1,6 +1,6 @@
 /* forms group, shared rules first (so later rules can refine them), then rating, file drop, search, password */
 
-/* Text-like controls share the Field look: 48px tall, 1.5px line, control radius. */
+/* Text-like controls share the Field look: 48px tall, 1px line, control radius. */
 .pz-select__input,
 .pz-textarea__input,
 .pz-search__input,
@@ -11,7 +11,7 @@
   block-size: 48px;
   margin: 0;
   padding: 0 14px;
-  border: 1.5px solid var(--pz-line);
+  border: 1px solid var(--pz-line-strong);
   border-radius: var(--pz-radius-control);
   background: var(--pz-surface);
   color: var(--pz-ink);
@@ -83,12 +83,11 @@
 }
 .pz-rating__star[data-filled] {
   --pz-star-fill: var(--pz-spark);
-  --pz-star-line: var(--pz-ink);
+  --pz-star-line: var(--pz-spark-deep);
 }
 .pz-rating__star:has(:focus-visible) {
-  outline: 2px solid var(--pz-ink);
+  outline: 2px solid var(--pz-focus);
   outline-offset: 0;
-  box-shadow: 0 0 0 5px color-mix(in oklch, var(--pz-spark) 75%, transparent);
 }
 .pz-rating__input {
   position: absolute;
@@ -128,7 +127,7 @@
 }
 .pz-rating__fill {
   --pz-star-fill: var(--pz-spark);
-  --pz-star-line: var(--pz-ink);
+  --pz-star-line: var(--pz-spark-deep);
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
@@ -143,26 +142,25 @@
   justify-items: center;
   gap: 6px;
   padding: 28px 20px;
-  border: 1.5px dashed var(--pz-ink-soft);
+  border: 1.5px dashed var(--pz-line-strong);
   border-radius: var(--pz-radius-container);
-  background: var(--pz-sunken);
+  background: color-mix(in oklab, var(--pz-sunken) 55%, var(--pz-surface));
   color: var(--pz-ink);
   text-align: center;
   cursor: pointer;
   transition: background 0.15s, scale 0.3s var(--pz-spring);
 }
 .pz-filedrop__zone:hover {
-  background: color-mix(in oklch, var(--pz-primary) 8%, var(--pz-sunken));
+  background: color-mix(in oklab, var(--pz-primary) 8%, var(--pz-sunken));
 }
 .pz-filedrop__zone:has(:focus-visible) {
-  outline: 2px solid var(--pz-ink);
+  outline: 2px solid var(--pz-focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 6px color-mix(in oklch, var(--pz-spark) 75%, transparent);
 }
 .pz-filedrop__zone[data-dragging] {
   border-style: solid;
-  border-color: var(--pz-ink);
-  background: color-mix(in oklch, var(--pz-spark) 30%, var(--pz-surface));
+  border-color: var(--pz-primary);
+  background: var(--pz-selected);
   scale: 1.01;
 }
 .pz-filedrop__zone[data-disabled] {
@@ -209,7 +207,7 @@
   padding: 10px 14px;
   border-radius: var(--pz-radius-control);
   background: var(--pz-surface);
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
 }
 .pz-filedrop__name {
   min-inline-size: 0;
@@ -276,8 +274,8 @@
   color: var(--pz-ink);
 }
 .pz-password__toggle[aria-pressed="true"] {
-  background: var(--pz-spark);
-  color: var(--pz-on-spark);
+  background: transparent;
+  color: var(--pz-primary);
 }
 .pz-search__shortcut {
   position: absolute;
@@ -287,7 +285,7 @@
   padding: 4px 8px;
   border-radius: 8px;
   background: var(--pz-sunken);
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
   color: var(--pz-ink-soft);
   font: 600 12px/1 var(--pz-font-body);
   pointer-events: none;

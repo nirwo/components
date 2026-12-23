@@ -22,7 +22,7 @@ export type SegmentedProps<T extends string> = {
   sx?: SxProps<Theme>;
 };
 
-const hiddenRadio = { position: "absolute", inset: 0, m: 0, p: 0, opacity: 0, borderRadius: "12px" } as const;
+const hiddenRadio = { position: "absolute", inset: 0, m: 0, p: 0, opacity: 0, borderRadius: "9px" } as const;
 
 /** Pick one of a few options: an MUI RadioGroup drawn as a track, so arrow keys move the selection. */
 export function Segmented<T extends string>({ label, options, value, defaultValue, onValueChange, className, sx }: SegmentedProps<T>) {
@@ -45,10 +45,10 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
         sx={{
           display: "grid",
           gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
-          gap: "4px",
-          p: "4px",
-          borderRadius: "16px",
+          p: "3px",
+          borderRadius: pz.radiusControl,
           background: pz.sunken,
+          boxShadow: `inset 0 0 0 1px ${pz.line}`,
         }}
       >
         {options.map((option) => {
@@ -65,12 +65,12 @@ export function Segmented<T extends string>({ label, options, value, defaultValu
                 minHeight: 40,
                 px: 1,
                 justifyContent: "center",
-                borderRadius: "12px",
-                background: isOn ? pz.spark : "transparent",
-                boxShadow: isOn ? pz.shadowSm : "none",
+                borderRadius: "9px",
+                background: isOn ? pz.raised : "transparent",
+                boxShadow: isOn ? `0 0 0 1px ${pz.line}, ${pz.shadowSm}` : "none",
                 transition: "background 0.2s, color 0.15s",
-                "& .MuiFormControlLabel-label": { font: `600 14px/1 ${pz.fontBody}`, color: isOn ? pz.onSpark : pz.inkSoft },
-                "&:has(.Mui-focusVisible)": { outline: `2px solid ${pz.ink}`, outlineOffset: 2 },
+                "& .MuiFormControlLabel-label": { font: `600 14px/1 ${pz.fontBody}`, color: isOn ? pz.ink : pz.inkSoft },
+                "&:has(.Mui-focusVisible)": { outline: `2px solid ${pz.focus}`, outlineOffset: 2 },
               }}
             />
           );

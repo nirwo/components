@@ -4,7 +4,7 @@
   block-size: 30px;
   margin-block-start: 30px;
   border-radius: 8px;
-  background: color-mix(in oklch, var(--pz-ok) 55%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-ok) 55%, var(--pz-surface));
   animation: pz-monitor-fade var(--pz-duration) var(--pz-ease-out) both;
 }
 .pz-incidents__span {
@@ -16,7 +16,7 @@
   animation-delay: calc(var(--pz-duration-slow) * 0.6 + var(--pz-index, 0) * 120ms);
 }
 .pz-incidents__span[data-status="warn"] {
-  background: repeating-linear-gradient(135deg, var(--pz-warn) 0 4px, color-mix(in oklch, var(--pz-warn) 60%, var(--pz-surface)) 4px 8px);
+  background: repeating-linear-gradient(135deg, var(--pz-warn) 0 4px, color-mix(in oklab, var(--pz-warn) 60%, var(--pz-surface)) 4px 8px);
 }
 .pz-incidents__span[data-ongoing] {
   animation: pz-incident-grow var(--pz-duration) var(--pz-spring) both, pz-incident-glow 1.6s ease-in-out 1.4s 2;
@@ -82,7 +82,7 @@
   inline-size: 26px;
   block-size: 26px;
   border-radius: 50%;
-  background: color-mix(in oklch, var(--pz-tone) 22%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-tone) 22%, var(--pz-surface));
   box-shadow: inset 0 0 0 2px var(--pz-tone);
   font: 700 12px/1 var(--pz-font-body);
 }
@@ -101,7 +101,7 @@
 }
 @keyframes pz-incident-glow {
   50% {
-    box-shadow: 0 0 0 4px color-mix(in oklch, var(--pz-tone) 35%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--pz-tone) 35%, transparent);
   }
 }
 
@@ -157,7 +157,7 @@
 }
 .pz-alerts__item[data-severity="critical"] {
   --pz-tone: var(--pz-danger);
-  background: color-mix(in oklch, var(--pz-danger) 10%, var(--pz-sunken));
+  background: color-mix(in oklab, var(--pz-danger) 10%, var(--pz-sunken));
 }
 .pz-alerts__item[data-severity="warn"] {
   --pz-tone: var(--pz-warn);
@@ -181,7 +181,7 @@
 .pz-alerts__item[data-acknowledged] .pz-alerts__title {
   color: var(--pz-ink-soft);
   text-decoration: line-through;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 1px;
 }
 .pz-alerts__body {
   min-inline-size: 0;

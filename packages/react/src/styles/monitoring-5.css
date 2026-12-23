@@ -21,7 +21,7 @@
   vector-effect: non-scaling-stroke;
 }
 .pz-map__wire {
-  stroke: color-mix(in oklch, var(--pz-tone) 35%, var(--pz-line));
+  stroke: color-mix(in oklab, var(--pz-tone) 35%, var(--pz-line));
   stroke-width: 2;
   transition: stroke var(--pz-duration) var(--pz-ease-out), opacity var(--pz-duration) var(--pz-ease-out);
 }
@@ -76,7 +76,7 @@
   padding: 8px 12px;
   border-radius: var(--pz-radius-control);
   background: var(--pz-surface);
-  box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--pz-tone) 55%, var(--pz-line)), var(--pz-shadow-sm);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--pz-tone) 55%, var(--pz-line)), var(--pz-shadow-sm);
   translate: -50% -50%;
   cursor: default;
   outline: none;
@@ -91,7 +91,7 @@
   box-shadow: 0 0 0 2.5px var(--pz-primary), var(--pz-shadow-sm);
 }
 .pz-map__node[data-status="critical"] {
-  background: color-mix(in oklch, var(--pz-danger) 12%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-danger) 12%, var(--pz-surface));
   animation: pz-map-node-in var(--pz-duration) var(--pz-spring) both, pz-map-alarm 1.8s var(--pz-ease-out) 0.6s 2;
 }
 .pz-map[data-focus] .pz-map__node:not([data-near]) {
@@ -126,10 +126,10 @@
 }
 @keyframes pz-map-alarm {
   from {
-    box-shadow: inset 0 0 0 1.5px var(--pz-danger), 0 0 0 0 color-mix(in oklch, var(--pz-danger) 55%, transparent);
+    box-shadow: inset 0 0 0 1px var(--pz-danger), 0 0 0 0 color-mix(in oklab, var(--pz-danger) 55%, transparent);
   }
   to {
-    box-shadow: inset 0 0 0 1.5px var(--pz-danger), 0 0 0 14px transparent;
+    box-shadow: inset 0 0 0 1px var(--pz-danger), 0 0 0 14px transparent;
   }
 }
 

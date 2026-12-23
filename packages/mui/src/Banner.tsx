@@ -64,7 +64,7 @@ export function Banner({ children, action, label = "Announcement", isDismissible
             setIsDismissed(true);
             onDismiss?.();
           }}
-          sx={{ marginInlineStart: "auto", color: "inherit", inlineSize: 44, blockSize: 44, "&:hover": { background: "color-mix(in oklch, currentColor 14%, transparent)" }, "& svg": { inlineSize: 20, blockSize: 20, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" } }}
+          sx={{ marginInlineStart: "auto", color: "inherit", inlineSize: 44, blockSize: 44, "&:hover": { background: "color-mix(in oklab, currentColor 14%, transparent)" }, "& svg": { inlineSize: 20, blockSize: 20, fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" } }}
         >
           <OverlayIcon glyph="close" />
         </IconButton>

@@ -79,7 +79,7 @@ const PLANS_WITH_ACTIONS = PLANS.map((plan) => ({
 export function SectionsDemo() {
   return (
     <>
-      <DemoBlock title="Hero" note="Opens a page. The media sits in a keycap frame and drops under the text when narrow." isWide>
+      <DemoBlock title="Hero" note="Opens a page. The media sits in a lifted frame and drops under the text when narrow." isWide>
         <Hero
           headline="Your podcast, from first take to published"
           lede="Tideline records every voice on its own track, lets you edit by deleting words, and sends the finished episode to every directory on schedule."
@@ -104,7 +104,7 @@ export function SectionsDemo() {
       <DemoBlock title="StatBand" note="Key numbers as a description list, divided by rules." isWide>
         <StatBand stats={STATS} />
       </DemoBlock>
-      <DemoBlock title="PricingTable" note="Switch billing to change every price. The recommended plan is the one in spark." isWide>
+      <DemoBlock title="PricingTable" note="Switch billing to change every price. The recommended plan is the one with the spectrum edge." isWide>
         <PricingTable
           heading="Pick the plan that fits your show"
           lede="Every plan includes recording, editing and hosting."

@@ -40,7 +40,7 @@
   inline-size: 52px;
   block-size: 52px;
   border-radius: 50%;
-  background: color-mix(in oklch, var(--pz-primary) 16%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-primary) 16%, var(--pz-surface));
   font: 700 1rem/1 var(--pz-font-display);
 }
 .pzd-ov-guest__name {
@@ -75,7 +75,7 @@
   justify-content: space-between;
   gap: 16px;
   min-block-size: 40px;
-  border-block-end: 1.5px solid var(--pz-line);
+  border-block-end: 1px solid var(--pz-line);
 }
 .pzd-ov-keys__row:last-child {
   border-block-end: 0;

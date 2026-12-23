@@ -7,7 +7,7 @@ import MuiDialog from "@mui/material/Dialog";
 import InputBase from "@mui/material/InputBase";
 import type { SxProps, Theme } from "@mui/material/styles";
 
-import { mix, pz } from "./theme";
+import { pz } from "./theme";
 
 export type Command = { id: string; label: string; hint?: string };
 
@@ -120,12 +120,13 @@ export function CommandPalette({ open, onClose, label, commands, onRun, placehol
               borderRadius: "12px",
               cursor: "pointer",
               font: `500 15px/1.3 ${pz.fontBody}`,
-              background: index === activeIndex ? mix(pz.primary, 14, pz.surface) : "transparent",
+              color: index === activeIndex ? pz.onSelected : pz.ink,
+              background: index === activeIndex ? pz.selected : "transparent",
             }}
           >
             {command.label}
             {command.hint ? (
-              <Box component="span" sx={{ color: pz.inkSoft, fontSize: 13 }}>
+              <Box component="span" sx={{ color: index === activeIndex ? "inherit" : pz.inkSoft, fontSize: 13 }}>
                 {command.hint}
               </Box>
             ) : null}

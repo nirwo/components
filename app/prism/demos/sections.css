@@ -23,7 +23,7 @@
   flex: 1;
   block-size: var(--pzd-level);
   border-radius: var(--pz-radius-pill);
-  background: color-mix(in oklch, var(--pz-ink-soft) 45%, transparent);
+  background: color-mix(in oklab, var(--pz-ink-soft) 45%, transparent);
 }
 .pzd-sections-wave span[data-played] {
   background: var(--pz-primary);
