@@ -906,7 +906,10 @@ function Set-PzSweep($s, [double]$Fraction, [double]$Shown, [string]$Format) {
   $arc = $s.Arc
   $prop = [System.Windows.Shapes.Shape]::StrokeDashOffsetProperty
   $now = [double]$arc.GetValue($prop)
-  $s.From = $now; $s.To = $to; $s.ShownFrom = $s.Shown; $s.ShownTo = $Shown; $s.Shown = $Shown
+  # Start the label from the number on screen, not the last target, so a change made mid-sweep
+  # carries on smoothly from where the arc actually is.
+  $s.ShownFrom = Get-PzSweepShown $s $now
+  $s.From = $now; $s.To = $to; $s.ShownTo = $Shown; $s.Shown = $Shown
   $s.Label.Text = $Format -f $Shown
   if ($f -gt 0) { $arc.Visibility = 'Visible' }
   if (-not (Test-PzMotion)) {
@@ -933,16 +936,25 @@ function Set-PzSweep($s, [double]$Fraction, [double]$Shown, [string]$Format) {
   }
 }
 
+function Get-PzSweepShown($s, [double]$Offset) {
+  # The number that belongs on screen when the arc's dash offset is $Offset: interpolated between
+  # the old and new values by how far the offset has travelled.
+  if ([math]::Abs($s.To - $s.From) -lt 1e-9) { return [double]$s.ShownTo }
+  $p = [math]::Min(1, [math]::Max(0, ($s.From - $Offset) / ($s.From - $s.To)))
+  return $s.ShownFrom + ($s.ShownTo - $s.ShownFrom) * $p
+}
+
 function Watch-PzSweepLabel($s, [string]$Format) {
-  # Keeps the label in step with the arc while it moves: the shown number is interpolated between
-  # the old and new values by how far the dash offset has travelled.
+  # Keeps the label in step with the arc while it moves. A property descriptor holds what it
+  # watches strongly, so the watch is attached only while the control is loaded; a closed window
+  # can then be collected.
   $desc = [System.ComponentModel.DependencyPropertyDescriptor]::FromProperty([System.Windows.Shapes.Shape]::StrokeDashOffsetProperty, [System.Windows.Shapes.Path])
-  $desc.AddValueChanged($s.Arc, [System.EventHandler]{
-      $d = [double]$s.Arc.StrokeDashOffset
-      if ([math]::Abs($s.To - $s.From) -lt 1e-9) { $p = 1 } else { $p = ($s.From - $d) / ($s.From - $s.To) }
-      $p = [math]::Min(1, [math]::Max(0, $p))
-      $s.Label.Text = $Format -f ($s.ShownFrom + ($s.ShownTo - $s.ShownFrom) * $p)
-    }.GetNewClosure())
+  $shown = ${function:Get-PzSweepShown}
+  $onChange = [System.EventHandler]{
+    $s.Label.Text = $Format -f (& $shown $s ([double]$s.Arc.StrokeDashOffset))
+  }.GetNewClosure()
+  $s.Host.Add_Loaded({ $desc.AddValueChanged($s.Arc, $onChange) }.GetNewClosure())
+  $s.Host.Add_Unloaded({ $desc.RemoveValueChanged($s.Arc, $onChange) }.GetNewClosure())
 }
 
 function New-PzProgressRing {
