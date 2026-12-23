@@ -102,7 +102,12 @@ for (const build of BUILDS) {
       assert.equal(await still.getByRole("button").count(), 0, "nothing moves, so there is nothing to pause");
       const ribbon = (figure) =>
         figure.locator(".pz-refraction__band").first().evaluate((band) => getComputedStyle(band, "::before").visibility);
-      assert.equal(await ribbon(still), "hidden", "the drawing makes way for the light");
+      // The kit shortens transitions under reduced motion rather than removing them, so the drawing
+      // goes a frame after the light arrives.
+      await calm.page.waitForFunction(
+        (band) => getComputedStyle(band, "::before").visibility === "hidden",
+        await still.locator(".pz-refraction__band").first().elementHandle(),
+      );
       await calm.page.close();
 
       const bare = await open({ reducedMotion: "reduce" }, () => {
