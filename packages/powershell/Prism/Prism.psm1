@@ -231,17 +231,31 @@ function Set-PzTheme {
     PzShadow and PzShadowSm. Prism styles read them through DynamicResource, so the change shows
     at once. Theming an inner element gives that part of the window its own hue, the way a nested
     PrismScope does on the web.
+  .PARAMETER Transition
+    On a window made by New-PzWindow, opens the new theme as a growing circle over the old one,
+    as the web showcase does. Skipped when motion is off (see Set-PzMotion).
+  .PARAMETER From
+    Where the circle starts: the control that was pressed, or a point in the window. Defaults to
+    the centre.
   .EXAMPLE
     Set-PzTheme -Target $window -Hue 200 -Scheme Dark
+  .EXAMPLE
+    $ui.DarkButton.Add_Click({ Set-PzTheme -Target $window -Scheme Dark -Transition -From $ui.DarkButton })
   #>
   [CmdletBinding()]
   param(
     [Parameter(Mandatory)][System.Windows.FrameworkElement]$Target,
     [ValidateRange(0, 360)][double]$Hue = 265,
-    [ValidateSet('Light', 'Dark', 'System')][string]$Scheme = 'System'
+    [ValidateSet('Light', 'Dark', 'System')][string]$Scheme = 'System',
+    [switch]$Transition,
+    [object]$From
   )
   Initialize-PzWpf
   $p = Get-PzPalette -Hue $Hue -Scheme $Scheme
+  $iris = $null
+  if ($Transition -and $Target -is [System.Windows.Window] -and (Test-PzMotion)) {
+    $iris = Start-PzThemeTransition $Target $From
+  }
   $r = $Target.Resources
   foreach ($k in @($p.Keys)) {
     if ($k -eq 'Scheme' -or $k -eq 'Hue') { continue }
@@ -269,6 +283,7 @@ function Set-PzTheme {
   if ($Target -is [System.Windows.Window]) {
     Set-PzTitleBar -Window $Target -Dark:($p['Scheme'] -eq 'Dark')
   }
+  Complete-PzThemeTransition $iris
 }
 
 function Get-PzTheme {
@@ -442,17 +457,22 @@ function Show-PzToast {
   $t.Opacity = 0
   $t.RenderTransform = New-Object System.Windows.Media.TranslateTransform 0, 16
   [void]$toastHost.Children.Add($t)
+  $motion = Test-PzMotion
+  if (-not $motion) { $t.Opacity = 1; $t.RenderTransform.Y = 0 }
   # In on the spring, out on the ease: the kit's motion rule.
-  $spring = New-Object System.Windows.Media.Animation.BackEase
-  $spring.Amplitude = 0.4; $spring.EasingMode = 'EaseOut'
-  $in = New-Object System.Windows.Media.Animation.DoubleAnimation 16, 0, ([TimeSpan]::FromMilliseconds(450))
-  $in.EasingFunction = $spring
-  $t.RenderTransform.BeginAnimation([System.Windows.Media.TranslateTransform]::YProperty, $in)
-  $t.BeginAnimation([System.Windows.UIElement]::OpacityProperty, (New-Object System.Windows.Media.Animation.DoubleAnimation 0, 1, ([TimeSpan]::FromMilliseconds(150))))
+  if ($motion) {
+    $spring = New-Object System.Windows.Media.Animation.BackEase
+    $spring.Amplitude = 0.4; $spring.EasingMode = 'EaseOut'
+    $in = New-Object System.Windows.Media.Animation.DoubleAnimation 16, 0, ([TimeSpan]::FromMilliseconds(450))
+    $in.EasingFunction = $spring
+    $t.RenderTransform.BeginAnimation([System.Windows.Media.TranslateTransform]::YProperty, $in)
+    $t.BeginAnimation([System.Windows.UIElement]::OpacityProperty, (New-Object System.Windows.Media.Animation.DoubleAnimation 0, 1, ([TimeSpan]::FromMilliseconds(150))))
+  }
   $timer = New-Object System.Windows.Threading.DispatcherTimer
   $timer.Interval = [TimeSpan]::FromSeconds($Seconds)
   $timer.Add_Tick({
       $timer.Stop()
+      if (-not $motion) { $toastHost.Children.Remove($t); return }
       $out = New-Object System.Windows.Media.Animation.DoubleAnimation 1, 0, ([TimeSpan]::FromMilliseconds(150))
       $out.Add_Completed({ $toastHost.Children.Remove($t) }.GetNewClosure())
       $t.BeginAnimation([System.Windows.UIElement]::OpacityProperty, $out)
@@ -505,6 +525,186 @@ function Show-PzDialog {
 }
 
 # ---------------------------------------------------------------------------------------------
+# Motion. The web kit's motion-live.css makes charts draw themselves, meters fill and lists
+# arrive the first time they are seen, always playing *into* the finished state. These helpers do
+# the same in WPF. Motion follows the Windows "Animation effects" setting unless Set-PzMotion
+# overrides it, and with motion off every component simply appears finished.
+# ---------------------------------------------------------------------------------------------
+
+$script:MotionMode = 'System'
+
+# A closure made with GetNewClosure() runs in a new dynamic module linked to the global scope, so it
+# can't see this module's private functions. Closures that need one capture it first, like
+# `$anim = ${function:New-PzAnimation}`, and call it with `& $anim`.
+
+function Set-PzMotion {
+  <#
+  .SYNOPSIS
+    Turns Prism's motion on or off for this session, or back to following Windows.
+  .DESCRIPTION
+    System (the default) follows Settings > Accessibility > Visual effects > Animation effects.
+    On and Off override it for the helpers (charts, rings, gauges, entrances, theme changes). The
+    control styles' own motion (meter fill, button glint, rows arriving) always follows Windows.
+  #>
+  [CmdletBinding()]
+  param([Parameter(Mandatory)][ValidateSet('System', 'On', 'Off')][string]$Mode)
+  $script:MotionMode = $Mode
+}
+
+function Test-PzMotion {
+  <#
+  .SYNOPSIS
+    True when Prism animates: Set-PzMotion On, or System with Windows animations turned on.
+  #>
+  [CmdletBinding()]
+  [OutputType([bool])]
+  param()
+  if ($script:MotionMode -eq 'On') { return $true }
+  if ($script:MotionMode -eq 'Off') { return $false }
+  try { Initialize-PzWpf; return [bool][System.Windows.SystemParameters]::ClientAreaAnimation } catch { return $false }
+}
+
+function New-PzEase([ValidateSet('Out', 'Spring')][string]$Kind = 'Out') {
+  if ($Kind -eq 'Spring') {
+    $e = New-Object System.Windows.Media.Animation.BackEase
+    $e.Amplitude = 0.4
+  } else {
+    $e = New-Object System.Windows.Media.Animation.QuarticEase
+  }
+  $e.EasingMode = 'EaseOut'
+  $e.Freeze()
+  return $e
+}
+
+function New-PzAnimation([double]$From = [double]::NaN, [double]$To, [double]$Seconds, [double]$DelaySeconds = 0, [string]$Ease = 'Out') {
+  $a = New-Object System.Windows.Media.Animation.DoubleAnimation
+  if (-not [double]::IsNaN($From)) { $a.From = $From }
+  $a.To = $To
+  $a.Duration = New-Object System.Windows.Duration ([TimeSpan]::FromSeconds($Seconds))
+  $a.BeginTime = [TimeSpan]::FromSeconds($DelaySeconds)
+  $a.EasingFunction = New-PzEase $Ease
+  return $a
+}
+
+function Register-PzFirstShow([System.Windows.FrameworkElement]$Element, [scriptblock]$Action) {
+  # Runs $Action once, the first time the element is loaded into a visible window. Loaded fires
+  # again whenever a tab brings it back; the flag keeps the entrance to the first time, as on the web.
+  $state = @{ Done = $false }
+  $handler = {
+    if ($state.Done) { return }
+    $state.Done = $true
+    & $Action
+  }.GetNewClosure()
+  if ($Element.IsLoaded) { & $handler } else { $Element.Add_Loaded($handler) }
+}
+
+function Add-PzEntrance {
+  <#
+  .SYNOPSIS
+    Makes the children of a panel (or the items of a list) rise into place one after another the
+    first time they are shown. The WPF counterpart of the kit's list arrivals.
+  .PARAMETER Element
+    A Panel (StackPanel, WrapPanel, UniformGrid, Grid) or an ItemsControl (ListBox, ItemsControl).
+  .PARAMETER Stagger
+    Milliseconds between one child and the next. 60 matches the web kit.
+  .EXAMPLE
+    Add-PzEntrance $ui.ServiceList
+  #>
+  [CmdletBinding()]
+  param(
+    [Parameter(Mandatory, Position = 0)][System.Windows.FrameworkElement]$Element,
+    [int]$Stagger = 60,
+    [double]$Distance = 14
+  )
+  Initialize-PzWpf
+  if (-not (Test-PzMotion)) { return }
+  # Hide the children now, so they don't flash finished before the entrance starts.
+  $children = { param($e)
+    if ($e -is [System.Windows.Controls.Panel]) { return @($e.Children) }
+    if ($e -is [System.Windows.Controls.ItemsControl]) {
+      $out = @()
+      for ($i = 0; $i -lt $e.Items.Count; $i++) {
+        $c = $e.ItemContainerGenerator.ContainerFromIndex($i)
+        if ($c) { $out += $c }
+      }
+      return $out
+    }
+    return @()
+  }
+  $Element.Opacity = 0
+  $anim = ${function:New-PzAnimation}
+  $play = {
+    $Element.Opacity = 1
+    $i = 0
+    foreach ($child in (& $children $Element)) {
+      if ($child -isnot [System.Windows.UIElement]) { continue }
+      $move = New-Object System.Windows.Media.TranslateTransform 0, $Distance
+      if ($child.RenderTransform -eq $null -or $child.RenderTransform.Value.IsIdentity) { $child.RenderTransform = $move } else { $move = $null }
+      $delay = [math]::Min($i, 12) * $Stagger / 1000
+      $child.Opacity = 0
+      $child.BeginAnimation([System.Windows.UIElement]::OpacityProperty, (& $anim -From 0 -To 1 -Seconds 0.6 -DelaySeconds $delay))
+      if ($move) { $move.BeginAnimation([System.Windows.Media.TranslateTransform]::YProperty, (& $anim -From $Distance -To 0 -Seconds 0.6 -DelaySeconds $delay)) }
+      $i++
+    }
+  }.GetNewClosure()
+  # Items controls make their containers during layout, so wait for that before playing.
+  $start = {
+    $null = $Element.Dispatcher.BeginInvoke([System.Windows.Threading.DispatcherPriority]::Loaded, [Action]$play)
+  }.GetNewClosure()
+  Register-PzFirstShow $Element $start
+}
+
+function Start-PzThemeTransition([System.Windows.Window]$Window, $From) {
+  # Freezes a picture of the window in its old colours, lays it on top, and opens a growing circle
+  # in it from $From (an element or a point), so the new theme spreads out from the control that was
+  # pressed. The web kit does the same with a view transition (lib/iris.ts).
+  $root = $Window.Content
+  if ($root -isnot [System.Windows.Controls.Grid] -or $root.ActualWidth -le 0) { return $null }
+  $w = $root.ActualWidth; $h = $root.ActualHeight
+  $dpiX = 96; $dpiY = 96
+  try { $d = [System.Windows.Media.VisualTreeHelper]::GetDpi($root); $dpiX = $d.PixelsPerInchX; $dpiY = $d.PixelsPerInchY } catch { }
+  $bmp = New-Object System.Windows.Media.Imaging.RenderTargetBitmap ([int][math]::Ceiling($w * $dpiX / 96)), ([int][math]::Ceiling($h * $dpiY / 96)), $dpiX, $dpiY, ([System.Windows.Media.PixelFormats]::Pbgra32)
+  $dv = New-Object System.Windows.Media.DrawingVisual
+  $ctx = $dv.RenderOpen()
+  $rect = New-Object System.Windows.Rect 0, 0, $w, $h
+  $ctx.DrawRectangle($Window.Background, $null, $rect)
+  $ctx.DrawRectangle((New-Object System.Windows.Media.VisualBrush $root), $null, $rect)
+  $ctx.Close()
+  $bmp.Render($dv)
+  $bmp.Freeze()
+
+  $center = New-Object System.Windows.Point ($w / 2), ($h / 2)
+  if ($From -is [System.Windows.Point]) { $center = $From }
+  elseif ($From -is [System.Windows.UIElement] -and $From.IsVisible) {
+    $center = $From.TranslatePoint((New-Object System.Windows.Point ($From.RenderSize.Width / 2), ($From.RenderSize.Height / 2)), $root)
+  }
+  $reach = 0
+  foreach ($corner in @(@(0, 0), @($w, 0), @(0, $h), @($w, $h))) {
+    $reach = [math]::Max($reach, [math]::Sqrt([math]::Pow($corner[0] - $center.X, 2) + [math]::Pow($corner[1] - $center.Y, 2)))
+  }
+  $hole = New-Object System.Windows.Media.EllipseGeometry $center, 0, 0
+  $clip = New-Object System.Windows.Media.CombinedGeometry ([System.Windows.Media.GeometryCombineMode]::Exclude), (New-Object System.Windows.Media.RectangleGeometry $rect), $hole
+  $img = New-Object System.Windows.Controls.Image
+  $img.Source = $bmp
+  $img.Stretch = 'Fill'
+  $img.IsHitTestVisible = $false
+  $img.Clip = $clip
+  if ($root.RowDefinitions.Count) { [System.Windows.Controls.Grid]::SetRowSpan($img, $root.RowDefinitions.Count) }
+  if ($root.ColumnDefinitions.Count) { [System.Windows.Controls.Grid]::SetColumnSpan($img, $root.ColumnDefinitions.Count) }
+  [System.Windows.Controls.Panel]::SetZIndex($img, 1000)
+  [void]$root.Children.Add($img)
+  return @{ Image = $img; Hole = $hole; Reach = $reach; Root = $root }
+}
+
+function Complete-PzThemeTransition($t) {
+  if (-not $t) { return }
+  $grow = New-PzAnimation -From 0 -To $t.Reach -Seconds 0.65
+  $grow.Add_Completed({ $t.Root.Children.Remove($t.Image) }.GetNewClosure())
+  $t.Hole.BeginAnimation([System.Windows.Media.EllipseGeometry]::RadiusXProperty, $grow)
+  $t.Hole.BeginAnimation([System.Windows.Media.EllipseGeometry]::RadiusYProperty, (New-PzAnimation -From 0 -To $t.Reach -Seconds 0.65))
+}
+
+# ---------------------------------------------------------------------------------------------
 # Drawn components: charts and gauges are built in code so they can take data. Their brushes are
 # resource references, so they follow Set-PzTheme like everything else.
 # ---------------------------------------------------------------------------------------------
@@ -516,7 +716,8 @@ function Set-PzBrushRef($Element, $Property, [string]$Token) {
 function New-PzSparkline {
   <#
   .SYNOPSIS
-    A small line chart of recent values, drawn in --pz-primary with a soft fill.
+    A small line chart of recent values, drawn in --pz-primary with a soft fill and a dot on the
+    latest value. With motion on, the line draws itself left to right and the dot pops in.
   #>
   [CmdletBinding()]
   param(
@@ -529,20 +730,24 @@ function New-PzSparkline {
   $min = ($Values | Measure-Object -Minimum).Minimum
   $max = ($Values | Measure-Object -Maximum).Maximum
   $span = [math]::Max($max - $min, 1e-9)
-  $pad = 3
+  $pad = 5
   $pts = New-Object System.Windows.Media.PointCollection
   for ($i = 0; $i -lt $Values.Count; $i++) {
-    $x = if ($Values.Count -gt 1) { $i * $Width / ($Values.Count - 1) } else { $Width / 2 }
+    $x = if ($Values.Count -gt 1) { $pad + $i * ($Width - 2 * $pad) / ($Values.Count - 1) } else { $Width / 2 }
     $y = $pad + ($Height - 2 * $pad) * (1 - ($Values[$i] - $min) / $span)
     $pts.Add((New-Object System.Windows.Point $x, $y))
   }
   $c = New-Object System.Windows.Controls.Canvas
   $c.Width = $Width; $c.Height = $Height
+  $plot = New-Object System.Windows.Controls.Canvas
+  $plot.Width = $Width; $plot.Height = $Height
   $fill = New-Object System.Windows.Shapes.Polygon
   $fp = New-Object System.Windows.Media.PointCollection
-  $fp.Add((New-Object System.Windows.Point 0, $Height))
+  $firstPt = $pts[0]
+  $last = $pts[$pts.Count - 1]
+  $fp.Add((New-Object System.Windows.Point $firstPt.X, $Height))
   foreach ($p in $pts) { $fp.Add($p) }
-  $fp.Add((New-Object System.Windows.Point $Width, $Height))
+  $fp.Add((New-Object System.Windows.Point $last.X, $Height))
   $fill.Points = $fp
   $fill.Opacity = 0.16
   Set-PzBrushRef $fill ([System.Windows.Shapes.Shape]::FillProperty) $Tone
@@ -552,8 +757,41 @@ function New-PzSparkline {
   $line.StrokeLineJoin = 'Round'
   $line.StrokeStartLineCap = 'Round'; $line.StrokeEndLineCap = 'Round'
   Set-PzBrushRef $line ([System.Windows.Shapes.Shape]::StrokeProperty) $Tone
-  [void]$c.Children.Add($fill)
-  [void]$c.Children.Add($line)
+  [void]$plot.Children.Add($fill)
+  [void]$plot.Children.Add($line)
+  [void]$c.Children.Add($plot)
+
+  $dot = New-Object System.Windows.Shapes.Ellipse
+  $dot.Width = 9; $dot.Height = 9
+  $dot.StrokeThickness = 2
+  Set-PzBrushRef $dot ([System.Windows.Shapes.Shape]::FillProperty) $Tone
+  Set-PzBrushRef $dot ([System.Windows.Shapes.Shape]::StrokeProperty) 'Surface'
+  [System.Windows.Controls.Canvas]::SetLeft($dot, $last.X - 4.5)
+  [System.Windows.Controls.Canvas]::SetTop($dot, $last.Y - 4.5)
+  $dot.RenderTransformOrigin = '0.5,0.5'
+  [void]$c.Children.Add($dot)
+
+  if (Test-PzMotion) {
+    # pz-draw-across: a clip opens from the left. The margins leave room for the stroke and caps.
+    $reveal = New-Object System.Windows.Media.RectangleGeometry (New-Object System.Windows.Rect -4, -4, 0, ($Height + 8))
+    $plot.Clip = $reveal
+    $pop = New-Object System.Windows.Media.ScaleTransform 0, 0
+    $dot.RenderTransform = $pop
+    $anim = ${function:New-PzAnimation}
+    $ease = ${function:New-PzEase}
+    Register-PzFirstShow $c {
+      $open = New-Object System.Windows.Media.Animation.RectAnimation
+      $open.From = New-Object System.Windows.Rect -4, -4, 0, ($Height + 8)
+      $open.To = New-Object System.Windows.Rect -4, -4, ($Width + 8), ($Height + 8)
+      $open.Duration = New-Object System.Windows.Duration ([TimeSpan]::FromSeconds(1.3))
+      $open.EasingFunction = & $ease Out
+      $open.Add_Completed({ $plot.Clip = $null }.GetNewClosure())
+      $reveal.BeginAnimation([System.Windows.Media.RectangleGeometry]::RectProperty, $open)
+      # pz-pop-in: the latest value lands as the line reaches it.
+      $pop.BeginAnimation([System.Windows.Media.ScaleTransform]::ScaleXProperty, (& $anim -From 0 -To 1 -Seconds 0.5 -DelaySeconds 0.9 -Ease Spring))
+      $pop.BeginAnimation([System.Windows.Media.ScaleTransform]::ScaleYProperty, (& $anim -From 0 -To 1 -Seconds 0.5 -DelaySeconds 0.9 -Ease Spring))
+    }.GetNewClosure()
+  }
   return $c
 }
 
@@ -561,6 +799,7 @@ function New-PzBarChart {
   <#
   .SYNOPSIS
     A vertical bar chart with labels. The highlighted bar (one at most) takes the spark colour.
+    With motion on, the bars grow up from the baseline one after another.
   #>
   [CmdletBinding()]
   param(
@@ -579,6 +818,8 @@ function New-PzBarChart {
   $r1.Height = [System.Windows.GridLength]::Auto
   $g.RowDefinitions.Add($r0)
   $g.RowDefinitions.Add($r1)
+  $motion = Test-PzMotion
+  $grows = @()
   for ($i = 0; $i -lt $Values.Count; $i++) {
     $g.ColumnDefinitions.Add((New-Object System.Windows.Controls.ColumnDefinition))
     $bar = New-Object System.Windows.Controls.Border
@@ -589,6 +830,12 @@ function New-PzBarChart {
     $bar.ToolTip = if ($Labels) { "$($Labels[$i]): $($Values[$i])" } else { "$($Values[$i])" }
     if ($i -eq $Highlight) { Set-PzBrushRef $bar ([System.Windows.Controls.Border]::BackgroundProperty) 'Spark' }
     else { Set-PzBrushRef $bar ([System.Windows.Controls.Border]::BackgroundProperty) 'Primary' }
+    if ($motion) {
+      $bar.RenderTransformOrigin = '0.5,1'
+      $grow = New-Object System.Windows.Media.ScaleTransform 1, 0
+      $bar.RenderTransform = $grow
+      $grows += $grow
+    }
     [System.Windows.Controls.Grid]::SetColumn($bar, $i)
     [void]$g.Children.Add($bar)
     if ($Labels) {
@@ -602,6 +849,15 @@ function New-PzBarChart {
       [System.Windows.Controls.Grid]::SetRow($t, 1)
       [void]$g.Children.Add($t)
     }
+  }
+  if ($motion) {
+    # pz-grow-up on the spring, 60 ms apart and never more than 360 ms behind the first.
+    $anim = ${function:New-PzAnimation}
+    Register-PzFirstShow $g {
+      for ($i = 0; $i -lt $grows.Count; $i++) {
+        $grows[$i].BeginAnimation([System.Windows.Media.ScaleTransform]::ScaleYProperty, (& $anim -From 0 -To 1 -Seconds 0.8 -DelaySeconds ([math]::Min($i, 6) * 0.06) -Ease Spring))
+      }
+    }.GetNewClosure()
   }
   return $g
 }
@@ -623,10 +879,77 @@ function New-PzArcGeometry([double]$Size, [double]$Thickness, [double]$StartDeg,
   return $geo
 }
 
+function New-PzSweepArc([double]$Size, [double]$Thickness, [double]$StartDeg, [double]$SweepDeg) {
+  # An arc drawn the whole way round its track, shown only up to the value by its dash pattern:
+  # one dash as long as the arc, then a longer gap. StrokeDashOffset slides the dash back, so one
+  # animatable number sweeps the arc, the way the web kit animates stroke-dasharray (pz-sweep).
+  # WPF measures dashes in stroke widths.
+  $arc = New-Object System.Windows.Shapes.Path
+  $arc.Data = New-PzArcGeometry $Size $Thickness $StartDeg $SweepDeg
+  $arc.StrokeThickness = $Thickness
+  $arc.StrokeStartLineCap = 'Round'; $arc.StrokeEndLineCap = 'Round'; $arc.StrokeDashCap = 'Round'
+  $len = (($Size - $Thickness) / 2) * [math]::Min($SweepDeg, 359.99) * [math]::PI / 180 / $Thickness
+  $dashes = New-Object System.Windows.Media.DoubleCollection
+  $dashes.Add($len); $dashes.Add($len * 2 + 1)
+  $arc.StrokeDashArray = $dashes
+  $arc.StrokeDashOffset = $len
+  $arc.Visibility = 'Hidden'
+  return @{ Arc = $arc; Len = $len }
+}
+
+function Set-PzSweep($s, [double]$Fraction, [double]$Shown, [string]$Format) {
+  # Moves an arc made by New-PzSweepArc to $Fraction (0 to 1) and its label to $Shown. The first
+  # time, with motion on, it sweeps in from empty over 1.2 s; after that a change glides in 0.6 s.
+  # The label counts along with the arc.
+  $f = [math]::Min(1, [math]::Max(0, $Fraction))
+  $to = $s.Len * (1 - $f)
+  $arc = $s.Arc
+  $prop = [System.Windows.Shapes.Shape]::StrokeDashOffsetProperty
+  $now = [double]$arc.GetValue($prop)
+  $s.From = $now; $s.To = $to; $s.ShownFrom = $s.Shown; $s.ShownTo = $Shown; $s.Shown = $Shown
+  $s.Label.Text = $Format -f $Shown
+  if ($f -gt 0) { $arc.Visibility = 'Visible' }
+  if (-not (Test-PzMotion)) {
+    $arc.BeginAnimation($prop, $null)
+    $arc.StrokeDashOffset = $to
+    if ($f -le 0) { $arc.Visibility = 'Hidden' }
+    return
+  }
+  $first = -not $s.Started
+  $s.Started = $true
+  if ($first) { $s.From = $s.Len; $s.ShownFrom = 0 }
+  $anim = ${function:New-PzAnimation}
+  $sweep = { param($seconds)
+    $a = & $anim -From $s.From -To $s.To -Seconds $seconds
+    $a.Add_Completed({ if ($s.To -ge $s.Len - 1e-6) { $s.Arc.Visibility = 'Hidden' } }.GetNewClosure())
+    $s.Arc.BeginAnimation([System.Windows.Shapes.Shape]::StrokeDashOffsetProperty, $a)
+  }.GetNewClosure()
+  if ($first) {
+    $arc.StrokeDashOffset = $s.Len
+    $s.Label.Text = $Format -f 0
+    Register-PzFirstShow $s.Host { & $sweep 1.2 }.GetNewClosure()
+  } else {
+    & $sweep 0.6
+  }
+}
+
+function Watch-PzSweepLabel($s, [string]$Format) {
+  # Keeps the label in step with the arc while it moves: the shown number is interpolated between
+  # the old and new values by how far the dash offset has travelled.
+  $desc = [System.ComponentModel.DependencyPropertyDescriptor]::FromProperty([System.Windows.Shapes.Shape]::StrokeDashOffsetProperty, [System.Windows.Shapes.Path])
+  $desc.AddValueChanged($s.Arc, [System.EventHandler]{
+      $d = [double]$s.Arc.StrokeDashOffset
+      if ([math]::Abs($s.To - $s.From) -lt 1e-9) { $p = 1 } else { $p = ($s.From - $d) / ($s.From - $s.To) }
+      $p = [math]::Min(1, [math]::Max(0, $p))
+      $s.Label.Text = $Format -f ($s.ShownFrom + ($s.ShownTo - $s.ShownFrom) * $p)
+    }.GetNewClosure())
+}
+
 function New-PzProgressRing {
   <#
   .SYNOPSIS
-    A ring showing known progress (0 to 100) with the percentage in the middle.
+    A ring showing known progress (0 to 100) with the percentage in the middle. With motion on it
+    sweeps in from empty the first time it is shown, and later values glide to their place.
   .OUTPUTS
     A Grid. Call Set-PzProgressRing on it to change the value.
   #>
@@ -644,16 +967,16 @@ function New-PzProgressRing {
   $track.Margin = New-Object System.Windows.Thickness ($Thickness / 2)
   $track.StrokeThickness = $Thickness
   Set-PzBrushRef $track ([System.Windows.Shapes.Shape]::StrokeProperty) 'Sunken'
-  $arc = New-Object System.Windows.Shapes.Path
-  $arc.StrokeThickness = $Thickness
-  $arc.StrokeStartLineCap = 'Round'; $arc.StrokeEndLineCap = 'Round'
-  Set-PzBrushRef $arc ([System.Windows.Shapes.Shape]::StrokeProperty) $Tone
+  $s = New-PzSweepArc $Size $Thickness 0 360
+  Set-PzBrushRef $s.Arc ([System.Windows.Shapes.Shape]::StrokeProperty) $Tone
   $label = New-Object System.Windows.Controls.TextBlock
   $label.HorizontalAlignment = 'Center'; $label.VerticalAlignment = 'Center'
   $label.FontWeight = 'Bold'; $label.FontSize = [math]::Round($Size / 4.5)
   $label.SetResourceReference([System.Windows.Controls.TextBlock]::FontFamilyProperty, 'PzFontDisplay')
-  [void]$g.Children.Add($track); [void]$g.Children.Add($arc); [void]$g.Children.Add($label)
-  $g.Tag = @{ Size = $Size; Thickness = $Thickness; Arc = $arc; Label = $label }
+  [void]$g.Children.Add($track); [void]$g.Children.Add($s.Arc); [void]$g.Children.Add($label)
+  $s.Label = $label; $s.Host = $g; $s.Shown = 0; $s.Started = $false; $s.From = $s.Len; $s.To = $s.Len; $s.ShownFrom = 0; $s.ShownTo = 0
+  Watch-PzSweepLabel $s '{0:0}%'
+  $g.Tag = $s
   Set-PzProgressRing -Ring $g -Value $Value
   return $g
 }
@@ -661,9 +984,7 @@ function New-PzProgressRing {
 function Set-PzProgressRing {
   [CmdletBinding()]
   param([Parameter(Mandatory)]$Ring, [ValidateRange(0, 100)][double]$Value)
-  $s = $Ring.Tag
-  $s.Arc.Data = if ($Value -gt 0) { New-PzArcGeometry $s.Size $s.Thickness 0 (3.6 * $Value) } else { $null }
-  $s.Label.Text = '{0:0}%' -f $Value
+  Set-PzSweep $Ring.Tag ($Value / 100) $Value '{0:0}%'
   [System.Windows.Automation.AutomationProperties]::SetName($Ring, ('{0:0} percent' -f $Value))
 }
 
@@ -671,6 +992,8 @@ function New-PzGauge {
   <#
   .SYNOPSIS
     A 240-degree dial for a live metric (CPU, latency). Warn and critical thresholds recolour it.
+    With motion on it sweeps in the first time it is shown, and new readings glide to their place
+    with the number counting along.
   #>
   [CmdletBinding()]
   param(
@@ -690,8 +1013,7 @@ function New-PzGauge {
   $track.Data = New-PzArcGeometry $Size $t -120 240
   $track.StrokeThickness = $t; $track.StrokeStartLineCap = 'Round'; $track.StrokeEndLineCap = 'Round'
   Set-PzBrushRef $track ([System.Windows.Shapes.Shape]::StrokeProperty) 'Sunken'
-  $arc = New-Object System.Windows.Shapes.Path
-  $arc.StrokeThickness = $t; $arc.StrokeStartLineCap = 'Round'; $arc.StrokeEndLineCap = 'Round'
+  $s = New-PzSweepArc $Size $t -120 240
   $stack = New-Object System.Windows.Controls.StackPanel
   $stack.HorizontalAlignment = 'Center'; $stack.VerticalAlignment = 'Center'
   $num = New-Object System.Windows.Controls.TextBlock
@@ -701,8 +1023,12 @@ function New-PzGauge {
   $cap.Text = $Label; $cap.FontSize = 12; $cap.FontWeight = 'SemiBold'; $cap.HorizontalAlignment = 'Center'
   Set-PzBrushRef $cap ([System.Windows.Controls.TextBlock]::ForegroundProperty) 'InkSoft'
   [void]$stack.Children.Add($num); [void]$stack.Children.Add($cap)
-  [void]$g.Children.Add($track); [void]$g.Children.Add($arc); [void]$g.Children.Add($stack)
-  $g.Tag = @{ Size = $Size; T = $t; Arc = $arc; Num = $num; Max = $Max; Warn = $Warn; Critical = $Critical; Unit = $Unit; Label = $Label }
+  [void]$g.Children.Add($track); [void]$g.Children.Add($s.Arc); [void]$g.Children.Add($stack)
+  $format = '{0:0}' + $Unit.Replace('{', '{{').Replace('}', '}}')
+  $s.Label = $num; $s.Num = $num; $s.Host = $g; $s.Shown = 0; $s.Started = $false; $s.From = $s.Len; $s.To = $s.Len; $s.ShownFrom = 0; $s.ShownTo = 0
+  $s.Max = $Max; $s.Warn = $Warn; $s.Critical = $Critical; $s.Unit = $Unit; $s.Name = $Label; $s.Format = $format
+  Watch-PzSweepLabel $s $format
+  $g.Tag = $s
   Set-PzGauge -Gauge $g -Value $Value
   return $g
 }
@@ -711,18 +1037,17 @@ function Set-PzGauge {
   [CmdletBinding()]
   param([Parameter(Mandatory)]$Gauge, [Parameter(Mandatory)][double]$Value)
   $s = $Gauge.Tag
-  $f = [math]::Min(1, [math]::Max(0, $Value / $s.Max))
-  $s.Arc.Data = if ($f -gt 0) { New-PzArcGeometry $s.Size $s.T -120 (240 * $f) } else { $null }
   $tone = 'Ok'
   if ($Value -ge $s.Critical) { $tone = 'Danger' } elseif ($Value -ge $s.Warn) { $tone = 'Warn' }
   Set-PzBrushRef $s.Arc ([System.Windows.Shapes.Shape]::StrokeProperty) $tone
-  $s.Num.Text = '{0:0}{1}' -f $Value, $s.Unit
-  [System.Windows.Automation.AutomationProperties]::SetName($Gauge, ('{0} {1:0}{2}' -f $s.Label, $Value, $s.Unit))
+  Set-PzSweep $s ($Value / $s.Max) $Value $s.Format
+  [System.Windows.Automation.AutomationProperties]::SetName($Gauge, ('{0} {1:0}{2}' -f $s.Name, $Value, $s.Unit))
 }
 
 Export-ModuleMember -Function @(
   'ConvertFrom-PzOklch', 'Get-PzPalette',
   'New-PzWindow', 'ConvertFrom-PzXaml', 'Get-PzElement', 'Set-PzTheme', 'Get-PzTheme',
   'Show-PzToast', 'Show-PzDialog',
+  'Set-PzMotion', 'Test-PzMotion', 'Add-PzEntrance',
   'New-PzSparkline', 'New-PzBarChart', 'New-PzProgressRing', 'Set-PzProgressRing', 'New-PzGauge', 'Set-PzGauge'
 )

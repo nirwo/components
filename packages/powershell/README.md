@@ -85,18 +85,43 @@ Lists, scroll bars, separators and hyperlinks are styled too.
 | `New-PzWindow -Title -Content -Hue -Scheme -Width -Height -FontFamily` | A themed window. `Content` is a XAML string or an element. |
 | `Get-PzElement $root` | Every `x:Name` in the window as a hashtable: `$ui.SaveButton`. |
 | `ConvertFrom-PzXaml $xaml` | Parses a fragment; the WPF namespaces are added for you. |
-| `Set-PzTheme -Target -Hue -Scheme` | Re-themes a window, or one element and what is inside it. `Scheme` is Light, Dark or System. |
+| `Set-PzTheme -Target -Hue -Scheme [-Transition -From]` | Re-themes a window, or one element and what is inside it. `Scheme` is Light, Dark or System. `-Transition` opens the new theme on a window as a growing circle from `-From` (the control pressed). |
 | `Get-PzTheme $element` | The hue and scheme in effect. |
 | `Get-PzPalette -Hue -Scheme` | The palette as hex, by token name. Works on any OS. |
 | `ConvertFrom-PzOklch L C H [alpha]` | One OKLCH colour to hex. Works on any OS. |
 | `Show-PzToast -Window -Message -Tone` | A confirmation in the corner that leaves by itself. |
 | `Show-PzDialog -Owner -Title -Message -ConfirmText -CancelText -Tone` | A modal decision; returns `$true` for confirm. Use `-Tone danger` for something that can't be undone. |
-| `New-PzSparkline -Values -Width -Height -Tone` | A small line chart. |
+| `Set-PzMotion System\|On\|Off`, `Test-PzMotion` | Turns motion on or off for the session; System follows Windows. |
+| `Add-PzEntrance $panel -Stagger` | The panel's children (or a list's items) rise into place one after another the first time they are shown. |
+| `New-PzSparkline -Values -Width -Height -Tone` | A small line chart with a dot on the latest value. |
 | `New-PzBarChart -Values -Labels -Highlight -Height` | Bars with labels; the highlighted one takes the spark. |
 | `New-PzProgressRing -Value -Size`, `Set-PzProgressRing` | Known progress as a ring. |
 | `New-PzGauge -Label -Value -Max -Warn -Critical -Unit`, `Set-PzGauge` | A dial that turns warn and critical colours past its thresholds. |
 
 Charts and gauges reference the theme's brushes, so they follow `Set-PzTheme` like everything else.
+
+## Motion
+
+The kit's motion comes across as far as WPF allows. Like the web build's `motion-live.css`, each
+piece plays once, the first time it is shown (for a tab, when the tab is first opened), and only
+plays *into* the finished state, so a component with motion off is simply there.
+
+| Component | Motion |
+| --- | --- |
+| Bar chart | Bars grow up from the baseline on the spring, 60 ms apart |
+| Sparkline | The line draws itself left to right, then the latest-value dot pops in |
+| Progress ring, gauge | The arc sweeps in from empty and the number counts up with it; later values glide (0.6 s) |
+| Meter (`ProgressBar`) | The fill grows across |
+| Data table rows | Rows rise and fade into place |
+| Filled button | A glint crosses it as the pointer arrives |
+| Lists and cards | `Add-PzEntrance` staggers them in |
+| Theme | `Set-PzTheme -Transition -From $button` opens the new colours as a circle from the button |
+| Switch, checkbox, accordion, toast | Spring on the thumb, tick, chevron and toast entrance |
+
+Motion follows the Windows animation setting (Settings > Accessibility > Visual effects >
+Animation effects), which is WPF's counterpart of `prefers-reduced-motion`. `Set-PzMotion On` or
+`Off` overrides it for the helpers; the control styles (meter, table rows, button glint) always
+follow Windows. The demo takes `-Motion On|Off|System`.
 
 ## Rules that keep it looking like Prism
 
@@ -120,12 +145,12 @@ Windows only.
 
 ## Known gaps
 
-- Not every kit component has a WPF version. The website sections, motion components and most
+- Not every kit component has a WPF version. The website sections, the web motion components and most
   dashboard widgets are web patterns with no desktop counterpart here; build those from `PzSurface`,
   the type styles and the chart helpers.
 - Menus and context menus keep the Windows look.
 - `--pz-shadow` uses a negative spread, which WPF can't draw; the drop shadows are tuned to read
   the same but are not identical.
-- WPF has no `prefers-reduced-motion` hook; the only motion is the switch, checkbox, accordion
-  chevron and toast entrance, each under half a second.
+- The web kit's pricing-card edge and call-to-action drift have no WPF component to move, and
+  data table rows arrive together rather than one after another.
 - The WPF tests need Windows, so CI does not run them. The palette maths is checked against Chromium.
