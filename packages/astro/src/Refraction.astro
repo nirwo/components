@@ -1,0 +1,67 @@
+---
+import Button from "./Button.astro";
+
+/**
+ * A beam goes into a glass prism and leaves as labelled bands: one thing in, several things out.
+ * Use it once, as a page's opening picture. The light follows the pointer over the component, or
+ * over the nearest ancestor with `data-pz-light-stage`. It is WebGL, stops off-screen, comes with
+ * its own pause button and stands still under reduced motion; without script or WebGL a drawing
+ * takes its place. It paints an opaque ground: on anything but the page, set
+ * `--pz-refraction-ground` to the colour behind it. `--pz-refraction-height` sets its height and
+ * `--pz-refraction-reach` (a percentage) lets the light run out to the left, behind a headline.
+ * To pause it from script, call `setRefractionPaused(element, isPaused)` from `motion-light.js`.
+ */
+export interface RefractionBand {
+  label: string;
+  /** A few words under the label. */
+  detail?: string;
+  /** The token that colours the band. Its text colour follows. */
+  tone: "ground" | "surface" | "sunken" | "ink" | "line-strong" | "selected" | "primary" | "spark";
+}
+
+interface Props {
+  /** Describes the picture to assistive tech, such as "Formats made from one recording". */
+  label: string;
+  /** What the light splits into, top to bottom. Two to eight; more are left out. */
+  bands: ReadonlyArray<RefractionBand>;
+  /** Text of the button that stops the light. */
+  pauseLabel?: string;
+  /** Text of the same button while the light is stopped. */
+  playLabel?: string;
+  class?: string;
+}
+
+const MAX_BANDS = 8;
+const { label, bands, pauseLabel = "Pause light", playLabel = "Play light", class: className } = Astro.props;
+const shown = bands.slice(0, MAX_BANDS);
+---
+
+<figure class:list={["pz-refraction", className]} aria-label={label} style={`--pz-n:${shown.length}`}>
+  <canvas class="pz-refraction__light" aria-hidden="true"></canvas>
+  <div class="pz-refraction__glass" aria-hidden="true">
+    <div class="pz-refraction__mark"></div>
+    <svg class="pz-refraction__prism" viewBox="0 0 200 180">
+      <line class="pz-refraction__ray" x1="-60" y1="112" x2="52" y2="96"></line>
+      <path class="pz-refraction__body" d="M100 8 L192 168 H8 Z"></path>
+      <path class="pz-refraction__inside" d="M52 96 L142 82 L152 100 Z"></path>
+      <path class="pz-refraction__edge" d="M100 8 L8 168"></path>
+    </svg>
+  </div>
+  <ul class="pz-refraction__bands">
+    {
+      shown.map((band, index) => (
+        <li class="pz-refraction__band" data-tone={band.tone} style={`--pz-i:${index}`}>
+          <span>{band.label}</span>
+          {band.detail && <small>{band.detail}</small>}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="pz-refraction__pause">
+    <Button variant="quiet" size="sm" data-pz-play-label={playLabel}>{pauseLabel}</Button>
+  </div>
+</figure>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

@@ -11,6 +11,8 @@
   .demo-field { display: flex; flex-direction: column; align-items: center; justify-content: center; min-block-size: 180px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-sunken); }
   .pz-tilt, .pz-flip { inline-size: 100%; max-inline-size: 340px; margin-inline: auto; }
   .pz-aurora { padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 56px); border-radius: var(--pz-radius-container); background: var(--pz-ground); box-shadow: inset 0 0 0 1.5px var(--pz-line); }
+  .pz-refraction { --pz-refraction-height: 360px; }
+  .demo-show { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; padding: 24px; border-radius: var(--pz-radius-container); background: var(--pz-surface); color: var(--pz-ink); box-shadow: inset 0 0 0 1px var(--pz-line); }
 </style>
 <script type="module" src="../src/motion-light.js"></script></head>
 <body class="pz" style="--pz-hue: 265; margin: 0; padding: 32px 16px; background: var(--pz-ground)">
@@ -101,6 +103,19 @@
 </span>
 <p role="status" id="publish-status" style="margin: 16px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--pz-ink-soft)">Ready when you are.</p>
 </div>
+</section>
+<section>
+<h2>Refraction</h2>
+<p class="demo-note">One recording goes in, everything a show needs comes out. The light follows the pointer.</p>
+<pz-refraction label="What one recording turns into" bands='[{"id": "audio", "label": "Audio", "detail": "WAV and MP3", "tone": "sunken"}, {"id": "transcript", "label": "Transcript", "detail": "Searchable text", "tone": "ink"}, {"id": "chapters", "label": "Chapters", "detail": "With titles", "tone": "selected"}, {"id": "clips", "label": "Clips", "detail": "Six, ready to post", "tone": "primary"}, {"id": "show-notes", "label": "Show notes", "detail": "Drafted for you", "tone": "spark"}]'></pz-refraction>
+</section>
+<section>
+<h2>HuePicker and SchemeToggle</h2>
+<p class="demo-note">The new colours open as a circle out of the swatch you choose. Light and dark open the same way.</p>
+<pz-scope class="demo-show" hue="265" scheme="light">
+<pz-hue-picker label="Show colour" options='[{"label": "Cobalt", "hue": 265}, {"label": "Rose", "hue": 5}, {"label": "Fern", "hue": 150}, {"label": "Lagoon", "hue": 215}]'></pz-hue-picker>
+<pz-scheme-toggle></pz-scheme-toggle>
+</pz-scope>
 </section>
 </main>
 <script type="module">

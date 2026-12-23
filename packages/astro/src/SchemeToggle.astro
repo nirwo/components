@@ -1,0 +1,30 @@
+---
+/**
+ * Switches a scope between light and dark: the `PrismScope` around it, or the element whose id is
+ * `scope`. The new look opens as a circle out of the button. Fires `pz:schemechange` on the button
+ * with `{ scheme }`; remember the choice there.
+ */
+interface Props {
+  /** Names the button. It reads as pressed while the scheme is dark. */
+  label?: string;
+  /** Id of the scope to switch, when it is not the one around the button. */
+  scope?: string;
+  class?: string;
+}
+
+const { label = "Dark mode", scope, class: className } = Astro.props;
+---
+
+<button type="button" class:list={["pz-scheme", className]} aria-label={label} aria-pressed="false" data-pz-scope={scope}>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <g class="pz-scheme__sun">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"></path>
+    </g>
+    <path class="pz-scheme__moon" d="M15.5 14.5A6.2 6.2 0 0 1 9.2 5.2 6.4 6.4 0 1 0 15.5 14.5Z"></path>
+  </svg>
+</button>
+
+<script>
+  import "./behaviour/motion-light";
+</script>

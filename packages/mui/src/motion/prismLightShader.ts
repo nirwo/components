@@ -1,13 +1,14 @@
-/** Bands in the fan, one per token row. Has to match `cols` in the shader. */
-export const BAND_COUNT = 8;
+// Copied from packages/react/src/motion/prismLightShader.ts by tools/build-mui.mjs. Edit the React file, then run the tool.
+/** The most bands the fan can hold. Has to match `cols` in the shader. */
+export const MAX_BANDS = 8;
 
 export const VERTEX_SHADER = `#version 300 es
 in vec2 corner;
 void main() { gl_Position = vec4(corner, 0.0, 1.0); }`;
 
 /**
- * The hero picture. `light()` paints a flat scene in page pixels: a beam arrives, crosses the glass
- * and leaves as a spectrum that settles into the kit's tokens. The glass itself is a ray-marched
+ * The picture behind Refraction. `light()` paints a flat scene in page pixels: a beam arrives, crosses the glass
+ * and leaves as a spectrum that settles into the bands. The glass itself is a ray-marched
  * prism that looks at that flat scene through its own refraction, once per colour channel.
  */
 export const FRAGMENT_SHADER = `#version 300 es
@@ -17,7 +18,8 @@ uniform vec2 size;       // canvas, in CSS pixels
 uniform float ratio;     // device pixels per CSS pixel
 uniform vec2 centre;     // of the prism
 uniform float radius;    // prism centre to apex
-uniform vec3 rows;       // token rows: left edge, top, height
+uniform vec3 rows;       // the bands: left edge, top, height
+uniform float count;     // how many bands, up to 8
 uniform vec2 source;     // unit vector from the glass towards the light
 uniform vec2 turn;       // yaw and pitch of the glass
 uniform float exitShift; // how far the light leaves above or below the middle
@@ -78,7 +80,7 @@ vec3 light(vec2 p) {
     c = mix(c, mix(beamColour, spectrum(v * 0.5 + 0.5), smoothstep(0.1, 0.9, t)), inside * 0.9 * step(0.28, intro));
   }
 
-  // The fan: a spectrum that settles into the tokens, as ribbons that ease onto their rows.
+  // The fan: a spectrum that settles into the bands, as ribbons that ease onto their rows.
   if (p.x > leave.x && p.x <= rows.x + 2.0) {
     float t = clamp((p.x - leave.x) / (rows.x - leave.x), 0.0, 1.0);
     float ease = t * t * (3.0 - 2.0 * t);
@@ -96,13 +98,13 @@ vec3 light(vec2 p) {
     c = mix(c, glow, exp(-max(outside, 0.0) / (10.0 + 46.0 * t)) * step(0.0, outside) * 0.2 * shown * (1.0 - t) * (1.0 - t));
 
     if (v > -0.02 && v < 1.02) {
-      float place = clamp(v, 0.0, 0.9999) * 8.0;
+      float place = clamp(v, 0.0, 0.9999) * count;
       int index = int(place);
       float within = fract(place);
-      float edge = 8.0 / span * 0.75;
+      float edge = count / span * 0.75;
       vec3 band = cols[index];
       if (index > 0) band = mix(cols[index - 1], band, smoothstep(-edge, edge, within));
-      if (index < 7) band = mix(band, cols[index + 1], smoothstep(1.0 - edge, 1.0 + edge, within));
+      if (index < int(count) - 1) band = mix(band, cols[index + 1], smoothstep(1.0 - edge, 1.0 + edge, within));
 
       float settled = smoothstep(0.04, 0.62, t + (noise(vec2(place * 0.7, time * 0.25)) - 0.5) * 0.12 * loose);
       vec3 colour = mix(glow, band, settled);

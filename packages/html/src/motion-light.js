@@ -1,6 +1,10 @@
 import { clamp, initPointerEffects, numberAttribute } from "./motion-light-2.js";
+import { initLightControls } from "./motion-light-3.js";
 import { prefersReducedMotion, watchOnScreen } from "./motion-shared.js";
 import { each, emit } from "./ready.js";
+
+export { openIris as irisFrom } from "./iris.js";
+export { setRefractionPaused } from "./motion-light-3.js";
 
 const AURORA_SELECTOR = ".pz-aurora";
 const BEAM_SELECTOR = ".pz-beam";
@@ -192,7 +196,7 @@ function setupConfettiTrigger(trigger) {
 
 /**
  * Wires every component of the "light" motion family under `root`: Aurora, BeamBorder, Magnetic,
- * TiltCard, FlipCard and ConfettiBurst. Safe to call again after adding markup.
+ * TiltCard, FlipCard, ConfettiBurst, Refraction, HuePicker and SchemeToggle. Safe to call again after adding markup.
  * @param {ParentNode} [root]
  */
 export function init(root = document) {
@@ -201,4 +205,5 @@ export function init(root = document) {
   each(root, FLIP_SELECTOR, setupFlipCard);
   each(root, `[${CONFETTI_TRIGGER_ATTRIBUTE}]`, setupConfettiTrigger);
   initPointerEffects(root);
+  initLightControls(root);
 }

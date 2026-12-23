@@ -16,7 +16,7 @@
     "prepare": "git config core.hooksPath .githooks",
     "build:demos": "npm run build -w @prism/vue -w @prism/mui -w @prism/astro",
     "test": "node --test tests/*.test.mjs",
-    "check:generated": "node tools/build-css.mjs --check && node tools/build-plugin.mjs --check && node tools/build-mui.mjs --check && node tools/build-go.mjs --check"
+    "check:generated": "node tools/build-light.mjs --check && node tools/build-css.mjs --check && node tools/build-plugin.mjs --check && node tools/build-mui.mjs --check && node tools/build-go.mjs --check"
   },
   "dependencies": {
     "@prism/react": "*",
