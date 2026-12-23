@@ -11,7 +11,7 @@
 .pzd-display-cover {
   display: grid;
   place-items: center;
-  background: color-mix(in oklch, var(--pz-primary) 18%, var(--pz-sunken));
+  background: color-mix(in oklab, var(--pz-primary) 18%, var(--pz-sunken));
   color: var(--pz-ink);
   font: 700 2.5rem/1 var(--pz-font-display);
   font-variant-numeric: tabular-nums;

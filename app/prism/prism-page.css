@@ -3,14 +3,17 @@
   padding: clamp(32px, 6vw, 88px) clamp(16px, 4vw, 48px) 96px;
 }
 .pzp-inner {
-  max-inline-size: 1120px;
+  max-inline-size: 1200px;
   margin-inline: auto;
 }
 .pzp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(32px, 4vw, 56px);
+  align-items: center;
+  position: relative;
+  /* Keeps the light, which spreads past its own column, behind the words. */
+  isolation: isolate;
 }
 .pzp-h1 {
   margin: 0;
@@ -40,29 +43,327 @@
 }
 .pzp-hue {
   max-inline-size: 420px;
-  margin-block-start: 40px;
+  margin-block-start: 32px;
 }
-.pzp-swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 12px;
-  margin: 20px 0 0;
+.pzp-presets {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 8px;
+  margin-block-start: 20px;
+}
+.pzp-presets button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: var(--pz-radius-pill);
+  background: transparent;
+  color: var(--pz-ink-soft);
+  font: 600 14px/1 var(--pz-font-body);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
+  cursor: pointer;
+  transition: box-shadow var(--pz-duration-fast) ease;
+}
+.pzp-presets button::before {
+  content: "";
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  background: light-dark(oklch(50% 0.21 var(--preset)), oklch(74% 0.15 var(--preset)));
+}
+.pzp-presets button:hover {
+  box-shadow: inset 0 0 0 1px var(--pz-line-strong);
+  color: var(--pz-ink);
+}
+.pzp-presets button[aria-pressed="true"] {
+  background: var(--pz-selected);
+  color: var(--pz-on-selected);
+  box-shadow: none;
+}
+
+/* The refraction picture. The fan is stretched to meet the token rows exactly at its right edge. */
+.pzp-refraction {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(148px, 35%, 216px);
+  position: relative;
+  block-size: clamp(400px, 46vw, 580px);
+  margin: 0;
+}
+/* The light may travel well to the left of the glass. It is opaque ground everywhere else. */
+.pzp-refraction__light {
+  position: absolute;
+  z-index: -1;
+  inset-block: -64px;
+  inset-inline: -60% 0;
+  inline-size: 160%;
+  block-size: calc(100% + 128px);
+  opacity: 0;
+}
+[data-live] .pzp-refraction__light {
+  opacity: 1;
+}
+[data-live] :is(.pzp-refraction__fan, .pzp-refraction__prism) {
+  visibility: hidden;
+}
+/* The circle the glass turns in. */
+.pzp-refraction__mark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: 72%;
+  aspect-ratio: 1;
+  translate: 0 -50%;
+}
+.pzp-refraction__pause {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The rows light up as the fan reaches them. */
+  .pzp-refraction__tokens li {
+    animation: pzp-row 0.7s var(--pz-ease-out) backwards;
+    animation-delay: calc(1.8s + var(--at, 0) * 60ms);
+  }
+  .pzp-refraction__tokens li > * {
+    transition: translate 0.35s var(--pz-spring);
+  }
+  .pzp-refraction__tokens li:hover > * {
+    translate: 8px 0;
+  }
+}
+@keyframes pzp-row {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.pzp-refraction__glass {
+  position: relative;
+}
+.pzp-refraction__fan {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 42%;
+  /* One pixel over the edge, so no seam shows where the bands meet their rows. */
+  inline-size: calc(58% + 1px);
+  block-size: 100%;
+}
+.pzp-refraction__prism {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: 60%;
+  overflow: visible;
+  translate: 0 -50%;
+}
+.pzp-refraction__ray {
+  fill: none;
+  stroke: var(--pz-primary);
+  stroke-width: 3;
+}
+.pzp-refraction__inside {
+  fill: color-mix(in oklab, var(--pz-primary) 55%, transparent);
+}
+.pzp-refraction__body {
+  fill: light-dark(oklch(94% 0.03 var(--pz-hue) / 0.88), oklch(27% 0.05 var(--pz-hue) / 0.88));
+  stroke: var(--pz-line-strong);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.pzp-refraction__edge {
+  fill: none;
+  stroke: light-dark(oklch(100% 0 0), oklch(88% 0.06 var(--pz-hue)));
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.pzp-refraction__tokens {
+  display: grid;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 0.75rem;
+  font: 600 15px/1.2 var(--pz-font-body);
+}
+.pzp-refraction__tokens li {
+  display: grid;
+  align-content: center;
+  gap: 3px;
+  min-inline-size: 0;
+  padding-inline: 16px 8px;
+  background: var(--row, var(--pz-surface));
+  color: var(--text, var(--pz-ink));
+}
+.pzp-refraction__tokens li:nth-child(2) { --at: 1; }
+.pzp-refraction__tokens li:nth-child(3) { --at: 2; }
+.pzp-refraction__tokens li:nth-child(4) { --at: 3; }
+.pzp-refraction__tokens li:nth-child(5) { --at: 4; }
+.pzp-refraction__tokens li:nth-child(6) { --at: 5; }
+.pzp-refraction__tokens li:nth-child(7) { --at: 6; }
+.pzp-refraction__tokens li:nth-child(8) { --at: 7; }
+.pzp-refraction__tokens small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.pzp-refraction__tokens [data-token="ground"] {
+  --row: var(--pz-ground);
+}
+.pzp-refraction__tokens [data-token="sunken"] {
+  --row: var(--pz-sunken);
+}
+.pzp-refraction__tokens [data-token="ink"] {
+  --row: var(--pz-ink);
+  --text: var(--pz-surface);
+}
+.pzp-refraction__tokens [data-token="line-strong"] {
+  --row: var(--pz-line-strong);
+  --text: light-dark(black, white);
+}
+.pzp-refraction__tokens [data-token="selected"] {
+  --row: var(--pz-selected);
+  --text: var(--pz-on-selected);
+}
+.pzp-refraction__tokens [data-token="primary"] {
+  --row: var(--pz-primary);
+  --text: var(--pz-on-primary);
+}
+.pzp-refraction__tokens [data-token="spark"] {
+  --row: var(--pz-spark);
+  --text: var(--pz-on-spark);
+}
+
+/* A product screen made of kit components. It adapts to its own width, like the kit does. */
+.pzp-studio {
+  container-type: inline-size;
+  perspective: 1600px;
+  margin-block-start: clamp(48px, 6vw, 80px);
+}
+.pzp-studio__frame {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  /* Not hidden: that makes a scroll container, and the charts inside would watch it, not the page. */
+  overflow: clip;
+  border-radius: 28px;
+  background: var(--pz-ground);
+  box-shadow: var(--pz-shadow-lift);
+}
+/* The window tips up to face you as it scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pzp-studio__frame {
+      transform-origin: 50% 100%;
+      animation: pzp-face-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    .pzp-demo {
+      animation: pzp-demo-in var(--pz-ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(100%, 40vh);
+    }
+    .pzp-group__title {
+      animation: pzp-title-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes pzp-face-up {
+  from {
+    transform: rotateX(24deg) scale(0.92);
+  }
+}
+@keyframes pzp-demo-in {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+    scale: 0.96;
+  }
+}
+@keyframes pzp-title-in {
+  from {
+    letter-spacing: 0.12em;
+    opacity: 0;
+  }
+}
+.pzp-studio__live {
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+/* Here the sidebar is one side of the window, so it gives up its own panel. */
+.pzp-studio .pzp-studio__side {
+  box-sizing: border-box;
+  inline-size: auto;
+  padding: 20px 14px;
+  border-radius: 0;
+  border-inline-end: 1px solid var(--pz-line);
+  box-shadow: none;
+}
+.pzp-studio__plan {
+  font: 500 13px/1.4 var(--pz-font-body);
   color: var(--pz-ink-soft);
 }
-.pzp-swatches li {
+.pzp-studio__main {
+  padding: 20px;
+}
+.pzp-studio__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-block-end: 20px;
+}
+.pzp-studio__title {
+  margin: 0;
+  font: 700 1.5rem/1.1 var(--pz-font-display);
+  letter-spacing: -0.02em;
+}
+.pzp-studio__search {
+  flex: 1 1 180px;
+  max-inline-size: 300px;
+  margin-inline-start: auto;
+}
+.pzp-studio__grid {
   display: grid;
-  gap: 6px;
-  justify-items: start;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 16px;
 }
-.pzp-swatches span {
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 12px;
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+.pzp-studio__numbers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 16px;
 }
+.pzp-studio__wide {
+  grid-column: 1 / -1;
+}
+@container (max-width: 960px) {
+  .pzp-studio__frame,
+  .pzp-studio__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pzp-studio__side {
+    display: none;
+  }
+}
+@container (max-width: 520px) {
+  .pzp-studio__main {
+    padding: 16px 12px;
+  }
+  .pzp-studio__numbers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .pzp-panel {
   display: grid;
   gap: 22px;
@@ -93,15 +394,14 @@
 }
 .pzp-cell-dock {
   display: grid;
-  align-content: space-between;
+  grid-template-rows: auto 1fr auto;
   justify-items: start;
-  gap: 28px;
+  gap: 4px;
 }
 .pzp-cell-prompt {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto 1fr auto;
   gap: 4px;
-  padding: 24px 0;
 }
 .pzp-cell-prompt .pz-prompt {
   margin-block-start: 14px;
@@ -131,6 +431,7 @@
   flex: 1 1 160px;
 }
 .pzp-stats {
+  --pz-chart-height: 132px;
   display: grid;
   align-content: space-between;
   gap: 28px;
@@ -143,11 +444,11 @@
   gap: 16px;
   padding: 28px 24px;
   border-radius: var(--pz-radius-container);
-  background: linear-gradient(120deg in oklch, var(--pz-primary), var(--pz-spark));
+  background: var(--pz-selected);
 }
 .pzp-palette-cell .pzp-h2,
 .pzp-palette-cell .pzp-copy {
-  color: var(--pz-on-primary);
+  color: var(--pz-on-selected);
 }
 
 .pzp-group {
@@ -161,19 +462,19 @@
   letter-spacing: -0.03em;
 }
 .pzp-demos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  columns: 2;
+  column-gap: 24px;
 }
 .pzp-demo {
+  break-inside: avoid;
   min-inline-size: 0;
-  padding: 24px;
-  border-radius: var(--pz-radius-container);
-  background: var(--pz-surface);
-  box-shadow: inset 0 1px 0 var(--pz-highlight), inset 0 0 0 1.5px var(--pz-line), var(--pz-shadow-sm);
+  /* Padding, not margin: a margin is dropped where a column ends above a full-width demo. */
+  padding-block-end: 44px;
 }
-.pzp-demo[data-wide] {
-  grid-column: 1 / -1;
+.pzp-demo[data-wide],
+.pzp-demos > :not(.pzp-demo) {
+  column-span: all;
+  margin-block-end: 28px;
 }
 .pzp-h3 {
   margin: 0;
@@ -181,11 +482,32 @@
   letter-spacing: -0.015em;
 }
 .pzp-demo__stage {
-  margin-block-start: 20px;
+  --pz-plancompare-ground: var(--pz-surface);
+  margin-block-start: 16px;
+  padding: 24px;
+  border-radius: var(--pz-radius-container);
+  background: var(--pz-surface);
+  box-shadow: var(--pz-shadow);
+}
+/* A component that is a panel already stands on the page by itself. */
+.pzp-demo__stage:has(
+  > :is(.pz-surface, .pz-headline, .pz-sitenav, .pz-table, .pz-tree, .pz-code, .pz-sidebar, .pz-cta, .pz-accordion, .pz-section:has(> .pz-cta)),
+  > * > :is(.pz-surface, .pz-tile, .pz-media)
+) {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 @media (max-width: 860px) {
   .pzp-demos {
-    grid-template-columns: minmax(0, 1fr);
+    /* Not 1: a single column still counts hidden tooltips as overflow. */
+    columns: auto;
+  }
+}
+@media (max-width: 560px) {
+  .pzp-demo__stage {
+    padding: 16px;
   }
 }
 
@@ -208,8 +530,15 @@
   transition: background var(--pz-duration-fast) ease, scale var(--pz-duration-fast) ease;
 }
 .pzp-jump a:hover {
-  background: color-mix(in oklch, var(--pz-primary) 16%, var(--pz-surface));
+  background: color-mix(in oklab, var(--pz-primary) 16%, var(--pz-surface));
 }
 .pzp-jump a:active {
   scale: 0.97;
+}
+
+/* lib/iris.ts opens the new page out of the control that changed it, over the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

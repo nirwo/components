@@ -15,21 +15,20 @@
   <FontFamily x:Key="PzFontDisplay">Segoe UI Variable Display, Segoe UI, Arial</FontFamily>
   <FontFamily x:Key="PzFontBody">Segoe UI Variable Text, Segoe UI, Arial</FontFamily>
   <FontFamily x:Key="PzFontMono">Cascadia Mono, Consolas, Courier New</FontFamily>
-  <CornerRadius x:Key="PzRadiusContainer">22</CornerRadius>
-  <CornerRadius x:Key="PzRadiusControl">14</CornerRadius>
+  <CornerRadius x:Key="PzRadiusContainer">20</CornerRadius>
+  <CornerRadius x:Key="PzRadiusControl">12</CornerRadius>
   <CornerRadius x:Key="PzRadiusPill">999</CornerRadius>
   <BackEase x:Key="PzSpring" EasingMode="EaseOut" Amplitude="0.4"/>
-  <SolidColorBrush x:Key="PzInsetShade" Color="#33000000"/>
+  <SolidColorBrush x:Key="PzInsetShade" Color="#1F000000"/>
   <SolidColorBrush x:Key="PzHoverWash" Color="#14FFFFFF"/>
 
-  <!-- :focus-visible: a 2px ink outline with a spark halo. -->
+  <!-- :focus-visible: one 2px ring in the primary colour. -->
   <Style x:Key="PzFocusVisual">
     <Setter Property="Control.Template">
       <Setter.Value>
         <ControlTemplate>
           <Grid Margin="-4" SnapsToDevicePixels="True">
-            <Border CornerRadius="18" BorderThickness="4" BorderBrush="{DynamicResource PzSparkRingBrush}" Margin="-4"/>
-            <Border CornerRadius="16" BorderThickness="2" BorderBrush="{DynamicResource PzInkBrush}"/>
+            <Border CornerRadius="16" BorderThickness="2" BorderBrush="{DynamicResource PzPrimaryBrush}"/>
           </Grid>
         </ControlTemplate>
       </Setter.Value>
@@ -113,7 +112,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Separator">
-          <Border Height="1.5" Margin="0,12" Background="{DynamicResource PzLineBrush}"/>
+          <Border Height="1" Margin="0,12" Background="{DynamicResource PzLineBrush}"/>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -168,7 +167,7 @@
           <Grid x:Name="Root" RenderTransformOrigin="0.5,0.5">
             <Grid.RenderTransform><TranslateTransform x:Name="Press"/></Grid.RenderTransform>
             <Border x:Name="Bg" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" Effect="{DynamicResource PzShadowSm}"/>
-            <Border x:Name="Inset" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="0,0,0,3" BorderBrush="{StaticResource PzInsetShade}"/>
+            <Border x:Name="Inset" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="1" BorderBrush="{StaticResource PzInsetShade}"/>
             <Border x:Name="Ring" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"/>
             <Border x:Name="Wash" CornerRadius="{DynamicResource PzRadiusControl}" Background="{StaticResource PzHoverWash}" Opacity="0"/>
             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
@@ -208,7 +207,7 @@
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
-        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="BorderThickness" Value="1"/>
       </Trigger>
     </Style.Triggers>
   </Style>
@@ -278,7 +277,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ContentControl">
-          <Border MinWidth="26" Height="26" CornerRadius="8" Background="{DynamicResource PzSurfaceBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5,1.5,1.5,3.5" Padding="6,0">
+          <Border MinWidth="26" Height="26" CornerRadius="8" Background="{DynamicResource PzSurfaceBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1,1,1,2" Padding="6,0">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
           </Border>
         </ControlTemplate>
@@ -392,7 +391,7 @@
         <ControlTemplate TargetType="ContentControl">
           <Grid>
             <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" Effect="{DynamicResource PzShadow}"/>
-            <Border CornerRadius="{DynamicResource PzRadiusControl}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5"/>
+            <Border CornerRadius="{DynamicResource PzRadiusControl}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1"/>
             <StackPanel Orientation="Horizontal" Margin="16,14,20,14">
               <Ellipse Width="10" Height="10" Fill="{TemplateBinding BorderBrush}" Margin="0,0,12,0" VerticalAlignment="Center"/>
               <ContentPresenter VerticalAlignment="Center">
@@ -419,10 +418,10 @@
     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Background" Value="{DynamicResource PzSurfaceBrush}"/>
     <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineStrongBrush}"/>
     <Setter Property="CaretBrush" Value="{DynamicResource PzInkBrush}"/>
     <Setter Property="SelectionBrush" Value="{DynamicResource PzPrimaryBrush}"/>
-    <Setter Property="BorderThickness" Value="1.5"/>
+    <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
     <Setter Property="FontSize" Value="16"/>
     <Setter Property="MinHeight" Value="48"/>
@@ -467,10 +466,10 @@
     <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Background" Value="{DynamicResource PzSurfaceBrush}"/>
     <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineStrongBrush}"/>
     <Setter Property="CaretBrush" Value="{DynamicResource PzInkBrush}"/>
     <Setter Property="SelectionBrush" Value="{DynamicResource PzPrimaryBrush}"/>
-    <Setter Property="BorderThickness" Value="1.5"/>
+    <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="FontSize" Value="16"/>
     <Setter Property="MinHeight" Value="48"/>
     <Setter Property="Padding" Value="12,0"/>
@@ -511,7 +510,7 @@
         <ControlTemplate TargetType="CheckBox">
           <StackPanel Orientation="Horizontal" Background="Transparent">
             <Grid Width="24" Height="24" VerticalAlignment="Center">
-              <Border x:Name="Box" CornerRadius="8" Background="{DynamicResource PzSunkenBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5"/>
+              <Border x:Name="Box" CornerRadius="8" Background="{DynamicResource PzSunkenBrush}" BorderBrush="{DynamicResource PzLineStrongBrush}" BorderThickness="1"/>
               <Path x:Name="Tick" Data="M6.5,12.5 L10.5,16.5 L17.5,8" Stroke="{DynamicResource PzOnPrimaryBrush}" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" RenderTransformOrigin="0.5,0.5">
                 <Path.RenderTransform><ScaleTransform x:Name="TickScale" ScaleX="0" ScaleY="0"/></Path.RenderTransform>
               </Path>
@@ -564,8 +563,8 @@
         <ControlTemplate TargetType="ToggleButton">
           <StackPanel Orientation="Horizontal" Background="Transparent">
             <Grid Width="52" Height="32" VerticalAlignment="Center">
-              <Border x:Name="Track" CornerRadius="16" Background="{DynamicResource PzSunkenBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5"/>
-              <Ellipse x:Name="Thumb" Width="24" Height="24" HorizontalAlignment="Left" Margin="4,0,0,0" Fill="{DynamicResource PzSurfaceBrush}" Stroke="{DynamicResource PzLineBrush}" StrokeThickness="1.5" Effect="{DynamicResource PzShadowSm}">
+              <Border x:Name="Track" CornerRadius="16" Background="{DynamicResource PzSunkenBrush}" BorderBrush="{DynamicResource PzLineStrongBrush}" BorderThickness="1"/>
+              <Ellipse x:Name="Thumb" Width="24" Height="24" HorizontalAlignment="Left" Margin="4,0,0,0" Fill="{DynamicResource PzRaisedBrush}" Stroke="{DynamicResource PzLineStrongBrush}" StrokeThickness="1" Effect="{DynamicResource PzShadowSm}">
                 <Ellipse.RenderTransform><TranslateTransform x:Name="ThumbMove"/></Ellipse.RenderTransform>
               </Ellipse>
             </Grid>
@@ -575,7 +574,7 @@
             <Trigger Property="IsChecked" Value="True">
               <Setter TargetName="Track" Property="Background" Value="{DynamicResource PzPrimaryBrush}"/>
               <Setter TargetName="Track" Property="BorderThickness" Value="0"/>
-              <Setter TargetName="Thumb" Property="Fill" Value="{DynamicResource PzSparkBrush}"/>
+              <Setter TargetName="Thumb" Property="Fill" Value="{DynamicResource PzOnPrimaryBrush}"/>
               <Setter TargetName="Thumb" Property="StrokeThickness" Value="0"/>
               <Setter TargetName="Thumb" Property="Effect" Value="{x:Null}"/>
               <Trigger.EnterActions>
@@ -616,7 +615,7 @@
         <ControlTemplate TargetType="RadioButton">
           <StackPanel Orientation="Horizontal" Background="Transparent">
             <Grid Width="24" Height="24" VerticalAlignment="Center">
-              <Ellipse x:Name="Ring" Fill="{DynamicResource PzSunkenBrush}" Stroke="{DynamicResource PzLineBrush}" StrokeThickness="1.5"/>
+              <Ellipse x:Name="Ring" Fill="{DynamicResource PzSunkenBrush}" Stroke="{DynamicResource PzLineStrongBrush}" StrokeThickness="1"/>
               <Ellipse x:Name="Dot" Width="10" Height="10" Fill="{DynamicResource PzOnPrimaryBrush}" Visibility="Collapsed"/>
             </Grid>
             <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True"/>
@@ -638,11 +637,13 @@
 
   <!-- ============================ Segmented (.pz-seg) ============================
        Put RadioButtons with Style PzSegment (same GroupName) in a UniformGrid Rows="1", inside a
-       Border with Style PzSegmentTrack. The checked option takes the spark. -->
+       Border with Style PzSegmentTrack. The checked option is a raised thumb. -->
   <Style x:Key="PzSegmentTrack" TargetType="Border">
     <Setter Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
-    <Setter Property="CornerRadius" Value="16"/>
-    <Setter Property="Padding" Value="4"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Padding" Value="3"/>
   </Style>
   <Style x:Key="PzSegment" TargetType="RadioButton">
     <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
@@ -656,7 +657,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="RadioButton">
-          <Border x:Name="Thumb" CornerRadius="12" Background="Transparent" Padding="{TemplateBinding Padding}">
+          <Border x:Name="Thumb" CornerRadius="9" Background="Transparent" Padding="{TemplateBinding Padding}">
             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
           </Border>
           <ControlTemplate.Triggers>
@@ -664,9 +665,9 @@
               <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
             </Trigger>
             <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="Thumb" Property="Background" Value="{DynamicResource PzSparkBrush}"/>
+              <Setter TargetName="Thumb" Property="Background" Value="{DynamicResource PzRaisedBrush}"/>
               <Setter TargetName="Thumb" Property="Effect" Value="{DynamicResource PzShadowSm}"/>
-              <Setter Property="Foreground" Value="{DynamicResource PzOnSparkBrush}"/>
+              <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -717,7 +718,10 @@
               <Thumb x:Name="Thumb" Width="26" Height="26">
                 <Thumb.Template>
                   <ControlTemplate TargetType="Thumb">
-                    <Ellipse Fill="{DynamicResource PzSparkBrush}" Stroke="{DynamicResource PzInkBrush}" StrokeThickness="4"/>
+                    <Grid>
+                      <Ellipse Fill="{DynamicResource PzKnobBrush}" Stroke="{DynamicResource PzLineStrongBrush}" StrokeThickness="1" Effect="{DynamicResource PzShadowSm}"/>
+                      <Ellipse Width="10" Height="10" Fill="{DynamicResource PzPrimaryBrush}"/>
+                    </Grid>
                   </ControlTemplate>
                 </Thumb.Template>
               </Thumb>
@@ -776,7 +780,7 @@
     <Setter Property="FocusVisualStyle" Value="{StaticResource PzFocusVisual}"/>
     <Setter Property="Background" Value="{DynamicResource PzSurfaceBrush}"/>
     <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
-    <Setter Property="BorderBrush" Value="{DynamicResource PzLineBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource PzLineStrongBrush}"/>
     <Setter Property="FontFamily" Value="{DynamicResource PzFontBody}"/>
     <Setter Property="FontSize" Value="16"/>
     <Setter Property="MinHeight" Value="48"/>
@@ -785,7 +789,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="ComboBox">
           <Grid>
-            <Border x:Name="Box" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.5"/>
+            <Border x:Name="Box" CornerRadius="{DynamicResource PzRadiusControl}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1"/>
             <ContentPresenter Margin="14,0,40,0" VerticalAlignment="Center" IsHitTestVisible="False"
                               Content="{TemplateBinding SelectionBoxItem}"
                               ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
@@ -794,7 +798,7 @@
             <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
               <Grid Margin="8,4,8,16" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}">
                 <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" Effect="{DynamicResource PzShadow}"/>
-                <Border CornerRadius="{DynamicResource PzRadiusControl}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5" Padding="6">
+                <Border CornerRadius="{DynamicResource PzRadiusControl}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1" Padding="6">
                   <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}">
                     <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
                   </ScrollViewer>
@@ -884,7 +888,7 @@
       <Setter.Value>
         <ControlTemplate TargetType="TabControl">
           <DockPanel>
-            <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="0,0,0,1.5" Padding="0,0,0,8">
+            <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,8">
               <TabPanel IsItemsHost="True" KeyboardNavigation.TabIndex="1"/>
             </Border>
             <ContentPresenter ContentSource="SelectedContent" Margin="{TemplateBinding Padding}"/>
@@ -914,8 +918,8 @@
               <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="Pill" Property="Background" Value="{DynamicResource PzSparkBrush}"/>
-              <Setter Property="Foreground" Value="{DynamicResource PzOnSparkBrush}"/>
+              <Setter TargetName="Pill" Property="Background" Value="{DynamicResource PzSelectedBrush}"/>
+              <Setter Property="Foreground" Value="{DynamicResource PzOnSelectedBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.5"/>
@@ -935,7 +939,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Expander">
-          <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1.5">
+          <Border CornerRadius="{DynamicResource PzRadiusControl}" Background="{DynamicResource PzSurfaceBrush}" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="1">
             <DockPanel>
               <ToggleButton DockPanel.Dock="Top" IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" FocusVisualStyle="{StaticResource PzFocusVisual}" Cursor="Hand">
                 <ToggleButton.Template>
@@ -1009,7 +1013,7 @@
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="DataGridColumnHeader">
-          <Border Background="Transparent" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="0,0,0,1.5" Padding="12,10">
+          <Border Background="Transparent" BorderBrush="{DynamicResource PzLineBrush}" BorderThickness="0,0,0,1" Padding="12,10">
             <DockPanel>
               <Path x:Name="Sort" DockPanel.Dock="Right" Data="M0,0 L4,4 L8,0" Stroke="{DynamicResource PzInkSoftBrush}" StrokeThickness="2" Margin="6,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" RenderTransformOrigin="0.5,0.5">
                 <Path.RenderTransform><RotateTransform x:Name="SortTurn"/></Path.RenderTransform>

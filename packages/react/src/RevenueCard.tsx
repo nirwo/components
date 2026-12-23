@@ -57,7 +57,8 @@ function AreaChart({ series, summary, format }: { series: ReadonlyArray<number>;
   return (
     <figure className="pz-revenue__chart">
       <div role="img" aria-label={`${summary} Lowest ${format(low)}, highest ${format(high)}.`}>
-        <svg viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+        {/* Keyed by its line, so a new period draws itself in. */}
+        <svg key={line} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
           <path className="pz-revenue__area" d={`${line} L${VIEW_WIDTH} ${VIEW_HEIGHT} L0 ${VIEW_HEIGHT} Z`} />
           <path className="pz-revenue__line" d={line} />
         </svg>

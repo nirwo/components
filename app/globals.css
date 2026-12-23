@@ -38,3 +38,10 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* lib/iris.ts opens the new page out of the control that changed it, over the old one. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

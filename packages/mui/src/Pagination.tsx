@@ -51,7 +51,7 @@ export function Pagination({ count, value, defaultValue = FIRST_PAGE, onValueCha
           slots={{ previous: Previous, next: Next }}
           sx={
             item.type === "previous" || item.type === "next"
-              ? { px: 1.75, minHeight: 36, boxShadow: `inset 0 0 0 1.5px ${pz.line}` }
+              ? { px: 1.75, minHeight: 36, boxShadow: `inset 0 0 0 1px ${pz.lineStrong}` }
               : { minWidth: 36, minHeight: 36 }
           }
         />

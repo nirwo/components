@@ -80,7 +80,8 @@ function choose(next: string) {
     </div>
     <figure v-if="chart" class="pz-revenue__chart">
       <div role="img" :aria-label="chartLabel">
-        <svg :viewBox="VIEW_BOX" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Keyed by its line, so a new period draws itself in. -->
+        <svg :key="chart.line" :viewBox="VIEW_BOX" preserveAspectRatio="none" aria-hidden="true">
           <path class="pz-revenue__area" :d="chart.area" />
           <path class="pz-revenue__line" :d="chart.line" />
         </svg>

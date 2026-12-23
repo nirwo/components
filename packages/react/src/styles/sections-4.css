@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  border-block: 1.5px solid var(--pz-line);
+  border-block: 1px solid var(--pz-line);
 }
 .pz-stats__item {
   display: flex;
@@ -16,10 +16,10 @@
 }
 .pz-stats__item:nth-child(even) {
   padding-inline-start: 20px;
-  border-inline-start-width: 1.5px;
+  border-inline-start-width: 1px;
 }
 .pz-stats__item:nth-child(n + 3) {
-  border-block-start-width: 1.5px;
+  border-block-start-width: 1px;
 }
 .pz-stats__label {
   font-size: 0.9375rem;
@@ -41,7 +41,7 @@
   .pz-stats__item:nth-child(n + 2) {
     padding-inline-start: 24px;
     border-block-start-width: 0;
-    border-inline-start-width: 1.5px;
+    border-inline-start-width: 1px;
   }
 }
 
@@ -138,14 +138,14 @@
 .pz-plancompare__feature {
   padding: 14px 0;
   padding-inline-end: 16px;
-  border-block-end: 1.5px solid var(--pz-line);
+  border-block-end: 1px solid var(--pz-line);
   background: var(--pz-plancompare-ground, var(--pz-ground));
   font-weight: 500;
   text-align: start;
 }
 .pz-plancompare__col {
   padding: 18px 16px 14px;
-  border-block-end: 1.5px solid var(--pz-line);
+  border-block-end: 1px solid var(--pz-line);
   font: 700 1.0625rem/1.2 var(--pz-font-display);
   text-align: start;
   vertical-align: bottom;
@@ -156,16 +156,16 @@
 }
 .pz-plancompare__cell {
   padding: 14px 16px;
-  border-block-end: 1.5px solid var(--pz-line);
+  border-block-end: 1px solid var(--pz-line);
 }
 .pz-plancompare__col[data-recommended],
 .pz-plancompare__cell[data-recommended] {
-  background: color-mix(in oklch, var(--pz-spark) 22%, transparent);
+  background: color-mix(in oklab, var(--pz-primary) 8%, transparent);
 }
 .pz-plancompare__col[data-recommended] {
   border-start-start-radius: var(--pz-radius-control);
   border-start-end-radius: var(--pz-radius-control);
-  box-shadow: inset 0 5px 0 var(--pz-spark);
+  box-shadow: inset 0 2px 0 var(--pz-primary);
 }
 @container (max-width: 640px) {
   .pz-plancompare__corner,
@@ -174,6 +174,6 @@
     inset-inline-start: 0;
     z-index: 1;
     max-inline-size: 9.5rem;
-    border-inline-end: 1.5px solid var(--pz-line);
+    border-inline-end: 1px solid var(--pz-line);
   }
 }

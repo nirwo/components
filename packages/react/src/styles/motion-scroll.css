@@ -31,7 +31,7 @@
   block-size: var(--pz-scroll-progress-size, 3px);
   /* Cut the fill at the sides only, so the glow at its head can spill downwards. */
   clip-path: inset(0 0 -16px 0);
-  background: color-mix(in oklch, var(--pz-line) 60%, transparent);
+  background: color-mix(in oklab, var(--pz-line) 60%, transparent);
 }
 .pz-scroll-progress__fill {
   position: absolute;
@@ -44,7 +44,7 @@
     var(--pz-primary) calc(100% - 180px),
     var(--pz-spark)
   );
-  box-shadow: 0 0 12px color-mix(in oklch, var(--pz-spark) 70%, transparent);
+  box-shadow: 0 0 12px color-mix(in oklab, var(--pz-spark) 70%, transparent);
   opacity: calc(var(--pz-scroll-progress) * 50);
   translate: calc((var(--pz-scroll-progress) - 1) * 100% * var(--pz-scroll-progress-dir)) 0;
 }
@@ -143,7 +143,7 @@
   background: var(--pz-sunken);
   color: var(--pz-ink);
   cursor: pointer;
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
   transition: scale var(--pz-duration) var(--pz-spring);
 }
 .pz-carousel__btn:active:not([aria-disabled="true"]) {
@@ -245,7 +245,7 @@
   inline-size: 8px;
   block-size: 8px;
   border-radius: var(--pz-radius-pill);
-  background: color-mix(in oklch, var(--pz-ink-soft) 70%, transparent);
+  background: color-mix(in oklab, var(--pz-ink-soft) 70%, transparent);
 }
 .pz-carousel__dot[aria-current="true"]::before {
   opacity: 0;
@@ -277,7 +277,7 @@
   color: var(--pz-ink);
   font: 600 0.875rem/1.25 var(--pz-font-body);
   font-variant-numeric: tabular-nums;
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -8,7 +8,7 @@ import type { SxProps, Theme } from "@mui/material/styles";
 
 import { Button } from "./Button";
 import { srOnly } from "./parts";
-import { pz } from "./theme";
+import { mix, pz } from "./theme";
 
 export type PromptBoxProps = {
   /** Accessible name for the text area. */
@@ -50,8 +50,8 @@ export function PromptBox({ label, placeholder, sendLabel = "Send", onSend, clas
           p: "10px 10px 10px 18px",
           borderRadius: pz.radiusContainer,
           background: pz.surface,
-          boxShadow: `inset 0 0 0 1.5px ${pz.line}, ${pz.shadow}`,
-          "&:focus-within": { boxShadow: `inset 0 0 0 2px ${pz.primary}, ${pz.shadow}` },
+          boxShadow: pz.shadowLift,
+          "&:focus-within": { boxShadow: `inset 0 0 0 1px ${pz.primary}, 0 0 0 4px ${mix(pz.primary, 16)}, ${pz.shadow}` },
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}

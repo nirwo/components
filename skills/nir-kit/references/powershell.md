@@ -57,10 +57,11 @@ $w.ShowDialog() | Out-Null
 - **Placeholders** go in `AutomationProperties.HelpText`; give every input an
   `AutomationProperties.Name` (or a `PzLabel` it is described by) for screen readers.
 - **Colours in custom XAML** are always `{DynamicResource Pz<Token>Brush}` (PzGroundBrush,
-  PzSurfaceBrush, PzSunkenBrush, PzLineBrush, PzInkBrush, PzInkSoftBrush, PzPrimaryBrush,
+  PzSurfaceBrush, PzSunkenBrush, PzRaisedBrush, PzLineBrush, PzLineStrongBrush, PzInkBrush, PzInkSoftBrush, PzPrimaryBrush,
   PzOnPrimaryBrush, PzSparkBrush, PzOnSparkBrush, PzDangerBrush, PzOkBrush, PzWarnBrush and the
   `...SoftBrush` tints). Never literal colours, never `StaticResource`.
-- **Spark** is for the one loudest action or the selected item, at most once per view, as on the web.
+- **Spark** is for the one loudest action or something happening now, at most once per view, as on
+  the web. Selection uses PzSelectedBrush with PzOnSelectedBrush.
 - **Long work** blocks the window if it runs in a click handler. Run it in a runspace or job and
   update controls through `$w.Dispatcher.Invoke`.
 

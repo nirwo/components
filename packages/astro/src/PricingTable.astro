@@ -5,8 +5,8 @@ import { subheadingTag } from "./lib/sections-heading";
 import { uid } from "./lib/uid";
 
 /**
- * Plans side by side with a monthly or yearly billing choice. The recommended plan carries the
- * spark colour. A plan's call to action is the slot named after its `id`:
+ * Plans side by side with a monthly or yearly billing choice. The recommended plan has a
+ * spectrum edge. A plan's call to action is the slot named after its `id`:
  * `<PricingTable plans={[{ id: "solo", ... }]}><Button slot="solo">Choose Solo</Button></PricingTable>`.
  * Choosing a period fires `pz:billingchange` on the section with `{ value }` (there is no
  * `onValueChange`); to switch from script, check the other radio and dispatch `change` on it.

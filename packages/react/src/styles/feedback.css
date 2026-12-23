@@ -11,7 +11,7 @@
 }
 .pz-meter__bar {
   margin-block-start: 8px;
-  block-size: 12px;
+  block-size: 8px;
   border-radius: var(--pz-radius-pill);
   background: var(--pz-sunken);
   overflow: hidden;
@@ -39,7 +39,7 @@
   background: var(--pz-surface);
   color: var(--pz-ink);
   font-family: var(--pz-font-body);
-  box-shadow: var(--pz-shadow);
+  box-shadow: var(--pz-shadow-lift);
   opacity: 0;
   scale: 0.94;
   transition: opacity 0.2s, scale 0.4s var(--pz-spring), display 0.2s allow-discrete,

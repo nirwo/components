@@ -8,7 +8,7 @@ import { ThemeProvider, useTheme } from "@mui/material/styles";
 import type { SxProps, Theme } from "@mui/material/styles";
 
 import { cx } from "./cx";
-import { mix, prismTheme, pz } from "./theme";
+import { prismTheme, pz } from "./theme";
 
 export type PrismScopeProps = HTMLAttributes<HTMLDivElement> & {
   /** Hue in degrees (0-360). Every colour inside the scope derives from it, MUI's included. */
@@ -46,9 +46,8 @@ const scopeStyles = {
   fontFamily: pz.fontBody,
   // MUI text inputs show focus on their outline instead, so their inner <input> is left alone.
   "& :focus-visible:not(.MuiInputBase-input)": {
-    outline: `2px solid ${pz.ink}`,
+    outline: `2px solid ${pz.focus}`,
     outlineOffset: "2px",
-    boxShadow: `0 0 0 6px ${mix(pz.spark, 75)}`,
   },
   "@media (prefers-reduced-motion: reduce)": {
     "& *, & *::before, & *::after": { transitionDuration: "0.01ms !important", animationDuration: "0.01ms !important" },

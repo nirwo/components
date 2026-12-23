@@ -2,12 +2,15 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
+import { openFrom } from "@/lib/iris";
+
 type Theme = "light" | "dark";
 
 type ThemeContextValue = {
   theme: Theme;
   ready: boolean;
-  toggle: () => void;
+  /** Pass the control that was pressed and the new theme opens out of it. */
+  toggle: (origin: Element) => void;
 };
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -31,12 +34,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setReady(true);
   }, []);
 
-  const toggle = () => {
+  const toggle = (origin: Element) => {
     const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", next === "dark");
     window.localStorage.setItem(STORAGE_KEY, next);
-    setTheme(next);
-    setReady(true);
+    openFrom(origin, () => {
+      document.documentElement.classList.toggle("dark", next === "dark");
+      setTheme(next);
+      setReady(true);
+    });
   };
 
   return (

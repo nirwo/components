@@ -11,7 +11,7 @@ import type { PricingBilling, PricingPlan } from "./types/sections";
 const BILLING_PERIODS: ReadonlyArray<PricingBilling> = ["monthly", "yearly"];
 
 /**
- * Plans side by side with a monthly or yearly billing choice. The recommended plan carries the spark colour.
+ * Plans side by side with a monthly or yearly billing choice. The recommended plan has a spectrum edge.
  * Each plan's call to action is the slot named after the plan's `id`; the slot receives `{ item, billing }`.
  * Use `v-model:billing` for the billing period, or leave it unbound and pass `defaultValue`.
  */

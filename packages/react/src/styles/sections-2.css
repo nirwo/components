@@ -15,14 +15,15 @@
   font-size: 0.875rem;
   color: var(--pz-ink-soft);
 }
-/* One ruled panel, not a row of cards. Only the recommended plan lifts off it. */
+/* One ruled panel, not a row of cards. Only the recommended plan lifts off it, edged with the
+   dispersed hue. */
 .pz-pricing__plans {
   display: grid;
   margin: 40px 0 0;
   padding: 0;
   list-style: none;
   border-radius: var(--pz-radius-container);
-  box-shadow: inset 0 0 0 1.5px var(--pz-line);
+  box-shadow: inset 0 0 0 1px var(--pz-line);
 }
 .pz-pricing__plan {
   display: flex;
@@ -31,17 +32,17 @@
   min-inline-size: 0;
   padding: 28px 24px;
   border: 0 solid var(--pz-line);
-  border-block-start-width: 1.5px;
+  border-block-start-width: 1px;
 }
 .pz-pricing__plan:first-child,
 .pz-pricing__plan[data-flush] {
   border-color: transparent;
 }
 .pz-pricing__plan[data-recommended] {
-  border-color: transparent;
   border-radius: var(--pz-radius-container);
-  background: var(--pz-surface);
-  box-shadow: inset 0 6px 0 var(--pz-spark), var(--pz-shadow);
+  background: linear-gradient(var(--pz-surface) 0 0) padding-box, var(--pz-dispersion) border-box;
+  box-shadow: var(--pz-shadow-lift);
+  border: 2px solid transparent;
 }
 .pz-pricing__top {
   display: flex;
@@ -111,7 +112,7 @@
   }
   .pz-pricing__plan {
     border-block-start-width: 0;
-    border-inline-start-width: 1.5px;
+    border-inline-start-width: 1px;
   }
   .pz-pricing__plan[data-recommended] {
     margin-block: -14px;
@@ -128,7 +129,7 @@
   break-inside: avoid;
   margin: 0;
   padding-block: 24px;
-  border-block-start: 1.5px solid var(--pz-line);
+  border-block-start: 1px solid var(--pz-line);
 }
 .pz-quotes__item[data-featured] {
   --pz-quote-font: 700 clamp(1.375rem, 1rem + 1.6cqi, 1.75rem) / 1.2 var(--pz-font-display);

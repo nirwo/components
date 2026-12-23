@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   Badge,
@@ -11,18 +11,28 @@ import {
   PrismScope,
   PromptBox,
   Slider,
+  SplitText,
   SpotlightSurface,
   Surface,
 } from "@prism/react";
 
+import { openFrom } from "../../lib/iris";
 import { ComponentGroups } from "./ComponentGroups";
 import { DOCK_ITEMS } from "./icons";
-import { PublishPanel } from "./PublishPanel";
+import { Refraction } from "./Refraction";
 import { StudioCells } from "./StudioCells";
+import { StudioScreen } from "./StudioScreen";
 
 const DEFAULT_HUE = 265;
 const HUE_RAMP = "linear-gradient(to right in oklch longer hue, oklch(62% 0.2 0), oklch(62% 0.2 360))";
-const SWATCHES = ["ground", "surface", "sunken", "line", "ink-soft", "ink", "primary", "spark", "danger"];
+const PRESETS = [
+  { name: "Cobalt", hue: 265 },
+  { name: "Violet", hue: 300 },
+  { name: "Rose", hue: 5 },
+  { name: "Copper", hue: 50 },
+  { name: "Fern", hue: 150 },
+  { name: "Lagoon", hue: 215 },
+];
 const FONTS = {
   "--pz-font-display": "var(--font-bricolage), ui-sans-serif, system-ui, sans-serif",
   "--pz-font-body": "var(--font-hanken), ui-sans-serif, system-ui, sans-serif",
@@ -37,6 +47,7 @@ import { Button, PrismScope } from "@prism/react";
 </PrismScope>`;
 
 export function PrismShowcase() {
+  const heroRef = useRef<HTMLElement>(null);
   const [hue, setHue] = useState(DEFAULT_HUE);
   const [activeDock, setActiveDock] = useState("episodes");
   const [lastPrompt, setLastPrompt] = useState("");
@@ -44,12 +55,12 @@ export function PrismShowcase() {
   return (
     <PrismScope hue={hue} className="pzp" style={FONTS}>
       <div className="pzp-inner">
-        <section className="pzp-hero">
+        <section ref={heroRef} className="pzp-hero">
           <div>
-            <h1 className="pzp-h1">One hue in. A whole interface out.</h1>
+            <SplitText as="h1" className="pzp-h1" by="char" stagger={22} text="One hue in. A whole interface out." />
             <p className="pzp-lede">
-              Prism is a React kit whose colours all come from a single number. Drag the hue and every component on this
-              page follows, in light and dark.
+              Every colour in Prism comes from a single number. Drag the hue and the whole page follows, in light and
+              dark.
             </p>
             <Slider
               className="pzp-hue"
@@ -61,17 +72,24 @@ export function PrismShowcase() {
               format={(value) => `${value}°`}
               track={HUE_RAMP}
             />
-            <ul className="pzp-swatches" aria-label="Colours generated from this hue">
-              {SWATCHES.map((name) => (
-                <li key={name}>
-                  <span style={{ background: `var(--pz-${name})` }} />
-                  {name}
-                </li>
+            <div className="pzp-presets" role="group" aria-label="Try a hue">
+              {PRESETS.map((preset) => (
+                <button
+                  key={preset.hue}
+                  type="button"
+                  aria-pressed={preset.hue === hue}
+                  style={{ "--preset": preset.hue } as React.CSSProperties}
+                  onClick={(event) => openFrom(event.currentTarget, () => setHue(preset.hue))}
+                >
+                  {preset.name}
+                </button>
               ))}
-            </ul>
+            </div>
           </div>
-          <PublishPanel />
+          <Refraction stageRef={heroRef} />
         </section>
+
+        <StudioScreen />
 
         <section className="pzp-more" aria-label="More components">
           <Bento>
@@ -79,8 +97,7 @@ export function PrismShowcase() {
               <SpotlightSurface>
                 <h2 className="pzp-h2">Spotlight surface</h2>
                 <p className="pzp-copy">
-                  Move the pointer across this panel. The light uses the spark colour, so it always complements the hue
-                  you picked.
+                  Move the pointer across this panel. A soft light in your hue follows it across the surface.
                 </p>
                 <div className="pzp-actions pzp-actions-start">
                   <Button>Primary</Button>
@@ -103,12 +120,12 @@ export function PrismShowcase() {
               <Surface tone="sunken" className="pzp-cell-dock">
                 <h2 className="pzp-h2">Dock</h2>
                 <p className="pzp-copy">Items grow as the pointer gets close.</p>
-                <Dock label="Studio" items={DOCK_ITEMS} activeId={activeDock} onSelect={setActiveDock} />
+                <Dock label="Studio sections" items={DOCK_ITEMS} activeId={activeDock} onSelect={setActiveDock} />
               </Surface>
             </BentoCell>
 
             <BentoCell span={3}>
-              <div className="pzp-cell-prompt">
+              <Surface className="pzp-cell-prompt">
                 <h2 className="pzp-h2">Prompt box</h2>
                 <p className="pzp-copy" aria-live="polite">
                   {lastPrompt ? `Sent: “${lastPrompt}”` : "Grows with your text. Enter sends, Shift+Enter adds a line."}
@@ -118,7 +135,7 @@ export function PrismShowcase() {
                   placeholder="Draft show notes for episode 48"
                   onSend={setLastPrompt}
                 />
-              </div>
+              </Surface>
             </BentoCell>
 
             <BentoCell span={3}>

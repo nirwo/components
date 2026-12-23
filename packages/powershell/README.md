@@ -100,8 +100,8 @@ Charts and gauges reference the theme's brushes, so they follow `Set-PzTheme` li
 
 ## Rules that keep it looking like Prism
 
-The kit's rules carry over. Spark is for the one loudest action or the selected item, so use
-`Tag="spark"` on at most one button per view. Use the `Pz*Brush` resources in your own XAML, never
+The kit's rules carry over. Spark is for the one loudest action or something happening now, never for
+selection, so use `Tag="spark"` on at most one button per view. Use the `Pz*Brush` resources in your own XAML, never
 literal colours, or they stop following the hue and break in dark mode. Always reference them with
 `DynamicResource`: a `StaticResource` keeps the first colour and ignores `Set-PzTheme`. Fonts
 default to Segoe UI Variable; pass `-FontFamily` to `New-PzWindow` to use another.

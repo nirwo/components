@@ -24,32 +24,36 @@ $script:WpfLoaded = $false
 # (hue + 180), a number is a fixed hue. Keep this table in step with tokens.css.
 # ---------------------------------------------------------------------------------------------
 $script:Tokens = [ordered]@{
-  Ground    = @{ Light = @(96.5, 0.014, 'h'); Dark = @(17, 0.03, 'h') }
-  Surface   = @{ Light = @(99.3, 0.005, 'h'); Dark = @(22, 0.035, 'h') }
-  Sunken    = @{ Light = @(92.5, 0.022, 'h'); Dark = @(13.5, 0.03, 'h') }
-  Line      = @{ Light = @(85, 0.035, 'h'); Dark = @(33, 0.045, 'h') }
-  Ink       = @{ Light = @(22, 0.06, 'h'); Dark = @(95, 0.015, 'h') }
-  InkSoft   = @{ Light = @(44, 0.05, 'h'); Dark = @(76, 0.04, 'h') }
+  Sunken    = @{ Light = @(93.8, 0.014, 'h'); Dark = @(13, 0.018, 'h') }
+  Ground    = @{ Light = @(97.2, 0.008, 'h'); Dark = @(16, 0.02, 'h') }
+  Surface   = @{ Light = @(99.7, 0.002, 'h'); Dark = @(20.5, 0.024, 'h') }
+  Raised    = @{ Light = @(100, 0, 'h'); Dark = @(29, 0.032, 'h') }
+  Line      = @{ Light = @(90, 0.016, 'h'); Dark = @(30.5, 0.028, 'h') }
+  LineStrong = @{ Light = @(64, 0.045, 'h'); Dark = @(54, 0.045, 'h') }
+  Ink       = @{ Light = @(21, 0.045, 'h'); Dark = @(96, 0.01, 'h') }
+  InkSoft   = @{ Light = @(46, 0.04, 'h'); Dark = @(75, 0.03, 'h') }
   Primary   = @{ Light = @(50, 0.21, 'h'); Dark = @(74, 0.15, 'h') }
   OnPrimary = @{ Light = @(99, 0.01, 'h'); Dark = @(17, 0.05, 'h') }
+  Selected  = @{ Light = @(93, 0.045, 'h'); Dark = @(31, 0.08, 'h') }
+  OnSelected = @{ Light = @(39, 0.17, 'h'); Dark = @(91, 0.06, 'h') }
   Spark     = @{ Light = @(88, 0.16, 's'); Dark = @(80, 0.14, 's') }
   OnSpark   = @{ Light = @(24, 0.07, 's'); Dark = @(18, 0.06, 's') }
+  Knob      = @{ Light = @(100, 0, 'h'); Dark = @(96, 0.01, 'h') }
   Danger    = @{ Light = @(51, 0.2, 25); Dark = @(74, 0.16, 25) }
   OnDanger  = @{ Light = @(99, 0.01, 25); Dark = @(17, 0.05, 25) }
   Ok        = @{ Light = @(54, 0.15, 152); Dark = @(78, 0.16, 152) }
   Warn      = @{ Light = @(63, 0.16, 68); Dark = @(83, 0.15, 80) }
 }
 
-# Tints the stylesheet makes with color-mix(in oklch, <token> N%, <base>).
+# Tints the stylesheet makes with color-mix(in oklab, <token> N%, <base>).
 $script:Mixes = [ordered]@{
   PrimarySoft = @('Primary', 0.16, 'Surface')
   DangerSoft  = @('Danger', 0.16, 'Surface')
   OkSoft      = @('Ok', 0.16, 'Surface')
   WarnSoft    = @('Warn', 0.16, 'Surface')
-  SparkRing   = @('Spark', 0.75, $null)        # the focus ring: spark at 75% opacity
 }
 
-$script:Radii = @{ Container = 22; Control = 14; Pill = 999 }
+$script:Radii = @{ Container = 20; Control = 12; Pill = 999 }
 
 function ConvertFrom-PzOklch {
   <#
@@ -112,12 +116,16 @@ function Resolve-PzHue([object]$Source, [double]$Hue) {
 }
 
 function Merge-PzOklch([double[]]$A, [double]$Weight, [double[]]$B) {
-  # color-mix(in oklch, A Weight, B): straight lines in L and C, the shorter arc in hue.
-  $dh = (($B[2] - $A[2]) % 360 + 540) % 360 - 180
+  # color-mix(in oklab, A Weight, B): a straight line between the two colours, so a tint keeps its
+  # hue. Takes and returns lightness, chroma and hue.
+  $rad = [math]::PI / 180
+  $rest = 1 - $Weight
+  $x = $A[1] * [math]::Cos($A[2] * $rad) * $Weight + $B[1] * [math]::Cos($B[2] * $rad) * $rest
+  $y = $A[1] * [math]::Sin($A[2] * $rad) * $Weight + $B[1] * [math]::Sin($B[2] * $rad) * $rest
   return @(
-    ($A[0] * $Weight + $B[0] * (1 - $Weight)),
-    ($A[1] * $Weight + $B[1] * (1 - $Weight)),
-    ($A[2] + $dh * (1 - $Weight))
+    ($A[0] * $Weight + $B[0] * $rest),
+    [math]::Sqrt($x * $x + $y * $y),
+    ([math]::Atan2($y, $x) / $rad)
   )
 }
 
@@ -136,8 +144,9 @@ function Get-PzPalette {
     Returns the Prism palette for a hue and scheme as an ordered table of hex colours.
   .DESCRIPTION
     The same tokens as tokens.css, by name without the --pz- prefix: Ground, Surface, Sunken,
-    Line, Ink, InkSoft, Primary, OnPrimary, Spark, OnSpark, Danger, OnDanger, Ok, Warn, plus the
-    tints the stylesheet mixes (PrimarySoft, DangerSoft, OkSoft, WarnSoft, SparkRing) and the
+    Raised, Line, LineStrong, Ink, InkSoft, Primary, OnPrimary, Selected, OnSelected, Spark,
+    OnSpark, Knob, Danger, OnDanger, Ok, Warn, plus the tints the stylesheet mixes (PrimarySoft,
+    DangerSoft, OkSoft, WarnSoft) and the
     translucent Highlight, Shadow and ShadowSm colours. Translucent values are #AARRGGBB.
   .PARAMETER Hue
     OKLCH hue, 0 to 360: about 25 red, 55 orange, 90 yellow, 145 green, 195 teal, 250 blue,
@@ -163,22 +172,17 @@ function Get-PzPalette {
   }
   foreach ($name in $script:Mixes.Keys) {
     $m = $script:Mixes[$name]
-    if ($null -eq $m[2]) {
-      $c = $lch[$m[0]]
-      $out[$name] = ConvertFrom-PzOklch $c[0] $c[1] $c[2] $m[1]
-    } else {
-      $c = Merge-PzOklch $lch[$m[0]] $m[1] $lch[$m[2]]
-      $out[$name] = ConvertFrom-PzOklch $c[0] $c[1] $c[2]
-    }
+    $c = Merge-PzOklch $lch[$m[0]] $m[1] $lch[$m[2]]
+    $out[$name] = ConvertFrom-PzOklch $c[0] $c[1] $c[2]
   }
   if ($Scheme -eq 'Light') {
-    $out['Highlight'] = ConvertFrom-PzOklch 100 0 0 0.72
-    $out['Shadow'] = ConvertFrom-PzOklch 35 0.18 $Hue 0.6
-    $out['ShadowSm'] = ConvertFrom-PzOklch 35 0.18 $Hue 0.5
+    $out['Highlight'] = ConvertFrom-PzOklch 100 0 0 0.9
+    $out['Shadow'] = ConvertFrom-PzOklch 28 0.07 $Hue 0.4
+    $out['ShadowSm'] = ConvertFrom-PzOklch 28 0.07 $Hue 0.3
   } else {
-    $out['Highlight'] = ConvertFrom-PzOklch 100 0 0 0.07
-    $out['Shadow'] = ConvertFrom-PzOklch 4 0.04 $Hue 0.85
-    $out['ShadowSm'] = ConvertFrom-PzOklch 4 0.04 $Hue 0.7
+    $out['Highlight'] = ConvertFrom-PzOklch 100 0 0 0.06
+    $out['Shadow'] = ConvertFrom-PzOklch 0 0 0 0.85
+    $out['ShadowSm'] = ConvertFrom-PzOklch 0 0 0 0.7
   }
   $out['Scheme'] = $Scheme
   $out['Hue'] = $Hue

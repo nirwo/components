@@ -11,7 +11,7 @@ export type BadgeProps = Omit<HTMLAttributes<HTMLSpanElement>, "color"> & {
 };
 
 const TONE = {
-  neutral: { bg: pz.sunken, fg: pz.ink, dot: pz.inkSoft },
+  neutral: { bg: mix(pz.ink, 8), fg: pz.ink, dot: pz.inkSoft },
   primary: { bg: mix(pz.primary, 16, pz.surface), fg: pz.ink, dot: pz.primary },
   spark: { bg: pz.spark, fg: pz.onSpark, dot: pz.onSpark },
   danger: { bg: mix(pz.danger, 16, pz.surface), fg: pz.ink, dot: pz.danger },

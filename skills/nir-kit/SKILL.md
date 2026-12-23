@@ -153,16 +153,22 @@ section in an element that carries the `id`.
 
 ## 3. Rules that keep it looking like Prism
 
-- **Spark means selected or the single loudest action.** `--pz-spark` is the complementary hue
-  and is deliberately rare: the recommended pricing plan, the active item. A page with spark
-  everywhere has no emphasis left. Default buttons are `primary`; use `variant="spark"` at most
-  once per view. In a `PricingTable` the recommended plan already carries the spark, so its
-  button stays `primary`.
+- **Spark means "happening now" or the single loudest action.** `--pz-spark` is the complementary
+  hue and is deliberately rare: a live reading, the current step, one call to action. A page with
+  spark everywhere has no emphasis left. Default buttons are `primary`; use `variant="spark"` at
+  most once per view. For a dot or thin line of spark on a light surface use `--pz-spark-deep`.
+- **Selected means "where you are"** and is a tint of the hue: `--pz-selected` with
+  `--pz-on-selected` for the current page, row or option. Do not mark selection with spark.
+- **One light from above.** Surfaces go sunken, ground, surface, raised; dark mode lifts by getting
+  lighter. `--pz-line` divides, `--pz-line-strong` outlines controls (3:1 contrast).
+  `--pz-shadow-lift` is for things that float (menus, dialogs). `--pz-dispersion` is a spectrum
+  edge for one featured thing per page, such as the recommended plan. Mix tints with
+  `color-mix(in oklab, ...)`, which keeps the hue.
 - **Use tokens in any custom CSS**, never literal colours: `--pz-ground`, `--pz-surface`,
-  `--pz-sunken`, `--pz-line`, `--pz-ink`, `--pz-ink-soft`, `--pz-primary`, `--pz-on-primary`,
+  `--pz-sunken`, `--pz-raised`, `--pz-line`, `--pz-line-strong`, `--pz-ink`, `--pz-ink-soft`, `--pz-primary`, `--pz-on-primary`,
   `--pz-spark`, `--pz-on-spark`, `--pz-danger`. Literal colours stop following the hue and break
-  dark mode. Radii: `--pz-radius-container` (22px), `--pz-radius-control` (14px),
-  `--pz-radius-pill`. Motion: `--pz-spring`. Shadows: `--pz-shadow-sm`, `--pz-shadow`.
+  dark mode. Radii: `--pz-radius-container` (20px), `--pz-radius-control` (12px),
+  `--pz-radius-pill`. Motion: `--pz-spring`. Shadows: `--pz-shadow-sm`, `--pz-shadow`, `--pz-shadow-lift`.
 - **The `pz-` class prefix belongs to the kit.** Name the project's own classes differently and
   do not restyle `pz-` classes; set `className` and use tokens instead.
 - **Server and client.** Many components are interactive and carry `"use client"`; each API
@@ -281,6 +287,10 @@ anything a user must read to complete a task.
 - `SpotlightSurface` lights a panel under the pointer; `TiltCard` tilts the card itself; `Magnetic`
   moves a single control.
 - `Reveal` hides nothing from a page whose script fails; never hand-roll `opacity: 0` entrances.
+- Charts, meters, rings, leaderboards, feeds and timelines already draw themselves in when they come
+  into view, in CSS alone. Do not wrap one in `Reveal`, or it arrives twice.
+- A box that clips its corners around kit components needs `overflow: clip`. `overflow: hidden` makes
+  the box the scroller, so the charts inside play before they are seen.
 
 ## 5. Working examples
 

@@ -22,7 +22,7 @@ const glass = {
   color: pz.ink,
   background: mix(pz.surface, 45),
   backdropFilter: "blur(10px) saturate(1.8)",
-  boxShadow: `inset 0 1.5px 0 oklch(100% 0 0 / 0.55), inset 0 0 0 1.5px ${mix(pz.line, 70)}, ${pz.shadowSm}`,
+  boxShadow: `inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 0 0 1px ${mix(pz.lineStrong, 50)}, ${pz.shadowSm}`,
   "&:hover": { background: mix(pz.surface, 65) },
 };
 
