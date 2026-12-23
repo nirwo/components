@@ -34,7 +34,7 @@ where it is before anything else:
   the download, stop and tell the user; never use a copy that did not match. Do not fetch any
   other version, branch or `main`: a newer kit arrives only with a newer version of this plugin,
   which pins a new commit and checksum. This needs curl, tar and shasum. Nothing is installed
-  from npm and nothing from the kit is run: the skill only copies files out of it.
+  from npm and nothing from the kit is run: the skill copies files out of it into the project.
 
 The kit is then at `<kit>/packages/react/src`, `<kit>/packages/tokens/tokens.css`,
 `<kit>/packages/mui/src`, `<kit>/packages/vue`, `<kit>/packages/astro`, `<kit>/packages/elements`, `<kit>/packages/html` and `<kit>/packages/powershell`,
@@ -82,7 +82,7 @@ cp -R <kit>/packages/react/src/. <project>/src/prism/
 cp <kit>/packages/tokens/tokens.css <project>/src/prism/tokens.css
 ```
 
-These only copy files; nothing from the kit is run. To refresh a copy after the kit changes, delete
+These create a folder in the project and copy files into it; nothing from the kit is run. To refresh a copy after the kit changes, delete
 the folder and copy again. Then import the two stylesheets once, in the root layout or entry file,
 tokens first:
 

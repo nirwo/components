@@ -12,7 +12,7 @@ cp <kit>/prebuilt/prism.css <project>/src/prism/prism.css
 cp -R <kit>/packages/vue/src <project>/src/prism/vue
 ```
 
-These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+These create a folder in the project and copy files into it; nothing from the kit is run. To refresh a copy after the kit changes,
 delete the folder and copy again.
 
 This writes one flattened `prism.css` and a `vue/` folder with the components (`vue/*.vue`),

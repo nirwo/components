@@ -22,7 +22,7 @@ cp <kit>/prebuilt/prism.css <project>/src/prism/prism.css
 cp -R <kit>/packages/mui/src <project>/src/prism/mui
 ```
 
-These only copy files; nothing from the kit is run. To refresh a copy after the kit changes,
+These create a folder in the project and copy files into it; nothing from the kit is run. To refresh a copy after the kit changes,
 delete the `mui` folder and copy again. Import the stylesheet once, in the root layout or entry
 file. It holds the tokens and the styles of the components that render the kit's own markup:
 

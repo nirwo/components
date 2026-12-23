@@ -19,7 +19,7 @@ Copy-Item -Recurse <kit>/packages/powershell/Prism <project>/Prism
 Import-Module (Join-Path $PSScriptRoot 'Prism/Prism.psd1')
 ```
 
-These only copy files. The module is three files (`Prism.psd1`, `Prism.psm1`,
+These create a folder in the project and copy files into it. The module is three files (`Prism.psd1`, `Prism.psm1`,
 `Prism.Styles.xaml`) and needs nothing installed. To refresh it after the kit changes, delete the
 folder and copy again.
 

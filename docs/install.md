@@ -22,6 +22,10 @@ in a project, Claude tells you it will download that archive into `~/.cache/nir-
 the checksum and stops if it does not match, then copies the build your project needs (for
 example `packages/react/src` or `prebuilt/prism.css`) into the project.
 
+After that, the skill writes to your project as it builds: it creates the kit folder (such as
+`src/prism`), writes pages and components, and edits existing files, for example to add the
+stylesheet import to the root layout. You approve these edits like any other edit Claude makes.
+
 Nothing from the repository is run and nothing is installed from npm. The copies have no link
 back to the cache, so the project deploys anywhere. The requirements are curl, tar and shasum
 (or sha256sum), or a copy of the pinned commit you put in `~/.cache/nir-kit/0ee4383` yourself (see
