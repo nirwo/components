@@ -690,3 +690,6 @@
     translate: none;
   }
 }
+
+/* VibeSwap cross-promotion card (rendered by vibeswap.dev/embed.js in a Shadow DOM) */
+.cs-vibe-row { display: flex; justify-content: center; padding-block-start: 2rem; }
