@@ -29,7 +29,7 @@ function ThemeToggle() {
   const nextTheme = theme === "dark" ? "light" : "dark";
 
   return (
-    <Button variant="quiet" size="sm" onClick={toggle} aria-label={`Switch to ${nextTheme} theme`} className="cs-theme">
+    <Button variant="quiet" size="sm" onClick={(event) => toggle(event.currentTarget)} aria-label={`Switch to ${nextTheme} theme`} className="cs-theme">
       <svg viewBox="0 0 24 24" className="cs-theme__sun" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />
         <path

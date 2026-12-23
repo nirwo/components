@@ -287,6 +287,10 @@ anything a user must read to complete a task.
 - `SpotlightSurface` lights a panel under the pointer; `TiltCard` tilts the card itself; `Magnetic`
   moves a single control.
 - `Reveal` hides nothing from a page whose script fails; never hand-roll `opacity: 0` entrances.
+- Charts, meters, rings, leaderboards, feeds and timelines already draw themselves in when they come
+  into view, in CSS alone. Do not wrap one in `Reveal`, or it arrives twice.
+- A box that clips its corners around kit components needs `overflow: clip`. `overflow: hidden` makes
+  the box the scroller, so the charts inside play before they are seen.
 
 ## 5. Working examples
 

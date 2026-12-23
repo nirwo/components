@@ -123,6 +123,13 @@
 .pz-btn {
   --pz-btn-bg: var(--pz-primary);
   --pz-btn-fg: var(--pz-on-primary);
+  /* Shading goes away from the label's colour in both schemes, so it only adds contrast. */
+  --pz-btn-shade: linear-gradient(
+    light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)),
+    light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0))
+  );
+  /* A glint that waits off the end of the button and crosses it on hover. */
+  --pz-btn-glint: linear-gradient(110deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%);
   /* Light catches the top edge, and a darker rim holds the shape on any ground. */
   --pz-btn-edge: inset 0 1px 0 oklch(100% 0 0 / 0.28), inset 0 0 0 1px oklch(0% 0 0 / 0.12);
   display: inline-flex;
@@ -133,8 +140,7 @@
   padding: 0 20px;
   border: 0;
   border-radius: var(--pz-radius-control);
-  /* Shading goes away from the label's colour in both schemes, so it only adds contrast. */
-  background: linear-gradient(light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)), light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0))) var(--pz-btn-bg);
+  background: var(--pz-btn-glint) 130% 0 / 260% 100% no-repeat, var(--pz-btn-shade) var(--pz-btn-bg);
   color: var(--pz-btn-fg);
   font: 600 15px/1 var(--pz-font-body);
   text-decoration: none;
@@ -164,7 +170,7 @@
   --pz-btn-bg: var(--pz-spark);
   --pz-btn-fg: var(--pz-on-spark);
   /* Its label is dark in both schemes, and black would muddy it. */
-  background-image: linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0));
+  --pz-btn-shade: linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0));
 }
 .pz-btn[data-variant="spark"]:hover:not(:disabled, [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--pz-btn-bg), white 22%);
@@ -3630,8 +3636,8 @@ button.pz-stepper__item {
   --pz-cta-a: light-dark(oklch(48% 0.22 calc(var(--pz-hue) + 55)), oklch(78% 0.15 calc(var(--pz-hue) + 55)));
   --pz-cta-b: light-dark(oklch(50% 0.17 calc(var(--pz-hue) - 55)), oklch(80% 0.13 calc(var(--pz-hue) - 55)));
   background:
-    radial-gradient(75% 130% at 100% 0%, var(--pz-cta-a), transparent),
-    radial-gradient(70% 120% at 0% 100%, var(--pz-cta-b), transparent),
+    radial-gradient(75% 130% at calc(100% - var(--pz-cta-drift, 0%)) 0%, var(--pz-cta-a), transparent),
+    radial-gradient(70% 120% at var(--pz-cta-drift, 0%) 100%, var(--pz-cta-b), transparent),
     var(--pz-primary);
   box-shadow: inset 0 1px 0 oklch(100% 0 0 / 0.25), var(--pz-shadow);
 }
@@ -7558,5 +7564,177 @@ button.pz-stepper__item {
   .pz-datepicker__day:active,
   .pz-kanban__move:active {
     scale: none;
+  }
+}
+
+/* The kit in motion: charts draw themselves, meters fill and lists arrive the first time they are
+   seen. Nothing here needs script or extra markup, so every build of the kit gets it.
+
+   Each rule only plays *into* the finished state (`backwards`), so with reduced motion, in print, or
+   if an animation never runs, the component is simply there. Browsers with animation triggers wait
+   until the component scrolls into view; the others play when it is added to the page. */
+
+@property --pz-edge-turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --pz-cta-drift {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes pz-grow-up {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes pz-grow-across {
+  from {
+    inline-size: 0;
+  }
+}
+@keyframes pz-draw-across {
+  from {
+    clip-path: inset(-20px 100% -20px -20px);
+  }
+  to {
+    clip-path: inset(-20px);
+  }
+}
+@keyframes pz-sweep {
+  from {
+    stroke-dasharray: 0 1000;
+  }
+}
+@keyframes pz-turn-in {
+  from {
+    rotate: -230deg;
+  }
+}
+@keyframes pz-pop-in {
+  from {
+    scale: 0;
+  }
+}
+@keyframes pz-cell-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+@keyframes pz-arrive {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@keyframes pz-edge-lap {
+  from {
+    --pz-edge-turn: -360deg;
+  }
+}
+@keyframes pz-cta-drift {
+  from {
+    --pz-cta-drift: 60%;
+  }
+}
+
+/* The featured plan's spectrum edge is conic, so it can travel round the card. */
+.pz-pricing__plan[data-recommended] {
+  --pz-edge: conic-gradient(
+    from calc(210deg + var(--pz-edge-turn)) in oklch,
+    light-dark(oklch(68% 0.16 calc(var(--pz-hue) - 65)), oklch(80% 0.13 calc(var(--pz-hue) - 65))),
+    light-dark(oklch(56% 0.22 var(--pz-hue)), oklch(74% 0.16 var(--pz-hue))),
+    light-dark(oklch(64% 0.22 calc(var(--pz-hue) + 65)), oklch(76% 0.16 calc(var(--pz-hue) + 65))),
+    light-dark(oklch(68% 0.16 calc(var(--pz-hue) - 65)), oklch(80% 0.13 calc(var(--pz-hue) - 65)))
+  );
+  background: linear-gradient(var(--pz-surface) 0 0) padding-box, var(--pz-edge) border-box;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :is(.pz-bars, .pz-donut, .pz-rings__plot, .pz-ring, .pz-meter, .pz-spark-chart, .pz-revenue__chart, .pz-uptime__bars),
+  :is(.pz-heat__grid, .pz-board__list, .pz-feed__list, .pz-features__list, .pz-timeline, .pz-pricing__plan, .pz-cta) {
+    timeline-trigger: --pz-seen view() entry 25% exit 100%;
+    trigger-scope: --pz-seen;
+  }
+
+  .pz-bars__bar,
+  .pz-uptime__bar {
+    transform-origin: 50% 100%;
+    animation: pz-grow-up 0.8s var(--pz-spring) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+  .pz-bars__col:nth-child(2) .pz-bars__bar { animation-delay: 60ms; }
+  .pz-bars__col:nth-child(3) .pz-bars__bar { animation-delay: 120ms; }
+  .pz-bars__col:nth-child(4) .pz-bars__bar { animation-delay: 180ms; }
+  .pz-bars__col:nth-child(5) .pz-bars__bar { animation-delay: 240ms; }
+  .pz-bars__col:nth-child(6) .pz-bars__bar { animation-delay: 300ms; }
+  .pz-bars__col:nth-child(n + 7) .pz-bars__bar { animation-delay: 360ms; }
+
+  .pz-meter__fill {
+    animation: pz-grow-across 1s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+
+  .pz-donut__svg {
+    animation: pz-turn-in 1.2s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+  .pz-donut__arc,
+  .pz-rings__arc,
+  .pz-ring__fill {
+    animation: pz-sweep 1.2s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+  .pz-rings__arc {
+    animation-delay: calc(var(--pz-turn, 0) * 140ms);
+  }
+
+  .pz-spark-chart svg,
+  .pz-revenue__chart svg {
+    animation: pz-draw-across 1.3s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+  .pz-spark-chart__dot {
+    animation: pz-pop-in 0.5s 0.9s var(--pz-spring) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+
+  .pz-heat__grid .pz-heat__cell {
+    animation: pz-cell-in 0.45s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+
+  :is(.pz-board__row, .pz-feed__event, .pz-features__item, .pz-timeline__item) {
+    animation: pz-arrive 0.6s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+
+  .pz-pricing__plan[data-recommended] {
+    animation: pz-edge-lap 2.4s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+  .pz-cta {
+    animation: pz-cta-drift 3.6s var(--pz-ease-out) backwards;
+    animation-trigger: --pz-seen play-once;
+  }
+
+  /* Browsers that can count siblings let long rows ripple instead of moving as one. */
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .pz-uptime__bar { animation-delay: calc(sibling-index() * 14ms); }
+    .pz-heat__grid .pz-heat__cell { animation-delay: calc(sibling-index() * 5ms); }
+    :is(.pz-board__row, .pz-feed__event, .pz-features__item, .pz-timeline__item) { animation-delay: calc(sibling-index() * 60ms - 60ms); }
+  }
+
+  /* A glint crosses a filled button as the pointer arrives. It jumps back unseen on the way out. */
+  .pz-btn:hover:not(:disabled, [aria-disabled="true"], [data-variant="quiet"], [data-variant="glass"]) {
+    background-position: -30% 0, 0 0;
+    transition:
+      background-position 0.7s var(--pz-ease-out),
+      background-color var(--pz-duration-fast) ease-out,
+      scale var(--pz-duration-fast) ease-out,
+      box-shadow var(--pz-duration-fast) ease-out;
   }
 }

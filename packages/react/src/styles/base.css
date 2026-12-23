@@ -21,6 +21,13 @@
 .pz-btn {
   --pz-btn-bg: var(--pz-primary);
   --pz-btn-fg: var(--pz-on-primary);
+  /* Shading goes away from the label's colour in both schemes, so it only adds contrast. */
+  --pz-btn-shade: linear-gradient(
+    light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)),
+    light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0))
+  );
+  /* A glint that waits off the end of the button and crosses it on hover. */
+  --pz-btn-glint: linear-gradient(110deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%);
   /* Light catches the top edge, and a darker rim holds the shape on any ground. */
   --pz-btn-edge: inset 0 1px 0 oklch(100% 0 0 / 0.28), inset 0 0 0 1px oklch(0% 0 0 / 0.12);
   display: inline-flex;
@@ -31,8 +38,7 @@
   padding: 0 20px;
   border: 0;
   border-radius: var(--pz-radius-control);
-  /* Shading goes away from the label's colour in both schemes, so it only adds contrast. */
-  background: linear-gradient(light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)), light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0))) var(--pz-btn-bg);
+  background: var(--pz-btn-glint) 130% 0 / 260% 100% no-repeat, var(--pz-btn-shade) var(--pz-btn-bg);
   color: var(--pz-btn-fg);
   font: 600 15px/1 var(--pz-font-body);
   text-decoration: none;
@@ -62,7 +68,7 @@
   --pz-btn-bg: var(--pz-spark);
   --pz-btn-fg: var(--pz-on-spark);
   /* Its label is dark in both schemes, and black would muddy it. */
-  background-image: linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0));
+  --pz-btn-shade: linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0));
 }
 .pz-btn[data-variant="spark"]:hover:not(:disabled, [aria-disabled="true"]) {
   background-color: color-mix(in oklab, var(--pz-btn-bg), white 22%);

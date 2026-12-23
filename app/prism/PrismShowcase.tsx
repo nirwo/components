@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import {
   Badge,
@@ -11,10 +11,12 @@ import {
   PrismScope,
   PromptBox,
   Slider,
+  SplitText,
   SpotlightSurface,
   Surface,
 } from "@prism/react";
 
+import { openFrom } from "../../lib/iris";
 import { ComponentGroups } from "./ComponentGroups";
 import { DOCK_ITEMS } from "./icons";
 import { Refraction } from "./Refraction";
@@ -45,6 +47,7 @@ import { Button, PrismScope } from "@prism/react";
 </PrismScope>`;
 
 export function PrismShowcase() {
+  const heroRef = useRef<HTMLElement>(null);
   const [hue, setHue] = useState(DEFAULT_HUE);
   const [activeDock, setActiveDock] = useState("episodes");
   const [lastPrompt, setLastPrompt] = useState("");
@@ -52,9 +55,9 @@ export function PrismShowcase() {
   return (
     <PrismScope hue={hue} className="pzp" style={FONTS}>
       <div className="pzp-inner">
-        <section className="pzp-hero">
+        <section ref={heroRef} className="pzp-hero">
           <div>
-            <h1 className="pzp-h1">One hue in. A whole interface out.</h1>
+            <SplitText as="h1" className="pzp-h1" by="char" stagger={22} text="One hue in. A whole interface out." />
             <p className="pzp-lede">
               Every colour in Prism comes from a single number. Drag the hue and the whole page follows, in light and
               dark.
@@ -76,14 +79,14 @@ export function PrismShowcase() {
                   type="button"
                   aria-pressed={preset.hue === hue}
                   style={{ "--preset": preset.hue } as React.CSSProperties}
-                  onClick={() => setHue(preset.hue)}
+                  onClick={(event) => openFrom(event.currentTarget, () => setHue(preset.hue))}
                 >
                   {preset.name}
                 </button>
               ))}
             </div>
           </div>
-          <Refraction />
+          <Refraction stageRef={heroRef} />
         </section>
 
         <StudioScreen />

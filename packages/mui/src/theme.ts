@@ -50,6 +50,11 @@ export function mix(color: string, percent: number, other = "transparent"): stri
 /** Light on a filled button's top edge, and a darker rim that holds its shape on any ground. */
 const buttonEdge = "inset 0 1px 0 oklch(100% 0 0 / 0.28), inset 0 0 0 1px oklch(0% 0 0 / 0.12)";
 
+const buttonShade =
+  "linear-gradient(light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)), light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0)))";
+/** Waits off the end of a filled button and crosses it on hover. */
+const buttonGlint = "linear-gradient(110deg, transparent 38%, oklch(100% 0 0 / 0.34) 50%, transparent 62%)";
+
 const palette = {
   primary: { main: pz.primary, contrastText: pz.onPrimary },
   secondary: { main: pz.spark, contrastText: pz.onSpark },
@@ -129,12 +134,23 @@ export const prismThemeOptions: ThemeOptions = {
         sizeSmall: { minHeight: 36, padding: "0 14px", fontSize: 14 },
         contained: {
           // Shading goes away from the label's colour in both schemes, so it only adds contrast.
-          backgroundImage: "linear-gradient(light-dark(oklch(0% 0 0 / 0), oklch(100% 0 0 / 0.13)), light-dark(oklch(0% 0 0 / 0.1), oklch(100% 0 0 / 0)))",
+          backgroundImage: `${buttonGlint}, ${buttonShade}`,
+          backgroundRepeat: "no-repeat",
+          backgroundSize: "260% 100%, 100% 100%",
+          backgroundPosition: "130% 0, 0 0",
           boxShadow: `${buttonEdge}, ${pz.shadowSm}`,
           "&:hover": { boxShadow: `${buttonEdge}, ${pz.shadowSm}` },
+          "@media (prefers-reduced-motion: no-preference)": {
+            "&:hover": {
+              backgroundPosition: "-30% 0, 0 0",
+              transition: "background-position 0.7s cubic-bezier(0.22, 1, 0.36, 1), scale 0.15s ease-out, background-color 0.15s",
+            },
+          },
           "&:active": { boxShadow: buttonEdge },
           // The spark's label is dark in both schemes, and black would muddy it.
-          "&.MuiButton-colorSecondary": { backgroundImage: "linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0))" },
+          "&.MuiButton-colorSecondary": {
+            backgroundImage: `${buttonGlint}, linear-gradient(oklch(100% 0 0 / 0.3), oklch(100% 0 0 / 0))`,
+          },
           "&.Mui-disabled": { background: "var(--variant-containedBg)", color: "var(--variant-containedColor)" },
         },
         outlined: {
