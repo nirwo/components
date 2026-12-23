@@ -19,6 +19,8 @@
   <CornerRadius x:Key="PzRadiusControl">12</CornerRadius>
   <CornerRadius x:Key="PzRadiusPill">999</CornerRadius>
   <BackEase x:Key="PzSpring" EasingMode="EaseOut" Amplitude="0.4"/>
+  <!-- The kit ease-out, cubic-bezier(0.22, 1, 0.36, 1): fast out of the gate, long settle. -->
+  <QuarticEase x:Key="PzEaseOut" EasingMode="EaseOut"/>
   <SolidColorBrush x:Key="PzInsetShade" Color="#1F000000"/>
   <SolidColorBrush x:Key="PzHoverWash" Color="#14FFFFFF"/>
 
@@ -170,6 +172,17 @@
             <Border x:Name="Inset" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="1" BorderBrush="{StaticResource PzInsetShade}"/>
             <Border x:Name="Ring" CornerRadius="{DynamicResource PzRadiusControl}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}"/>
             <Border x:Name="Wash" CornerRadius="{DynamicResource PzRadiusControl}" Background="{StaticResource PzHoverWash}" Opacity="0"/>
+            <!-- motion-live.css: a glint crosses a filled button as the pointer arrives. -->
+            <Border x:Name="Glint" CornerRadius="{DynamicResource PzRadiusControl}" IsHitTestVisible="False">
+              <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.35">
+                  <LinearGradientBrush.RelativeTransform><TranslateTransform x:Name="GlintMove" X="-1.2"/></LinearGradientBrush.RelativeTransform>
+                  <GradientStop Color="#00FFFFFF" Offset="0.3"/>
+                  <GradientStop Color="#38FFFFFF" Offset="0.5"/>
+                  <GradientStop Color="#00FFFFFF" Offset="0.7"/>
+                </LinearGradientBrush>
+              </Border.Background>
+            </Border>
             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
           </Grid>
           <ControlTemplate.Triggers>
@@ -181,7 +194,22 @@
               <Setter TargetName="Inset" Property="Visibility" Value="Collapsed"/>
               <Setter TargetName="Bg" Property="Effect" Value="{x:Null}"/>
             </Trigger>
+            <!-- Only when Windows animations are on (Settings > Accessibility > Visual effects). -->
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/>
+                <Condition Binding="{Binding Source={x:Static SystemParameters.ClientAreaAnimation}}" Value="True"/>
+              </MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="GlintMove" Storyboard.TargetProperty="X" From="-1.2" To="1.2" Duration="0:0:0.7" EasingFunction="{StaticResource PzEaseOut}"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </MultiDataTrigger.EnterActions>
+            </MultiDataTrigger>
             <Trigger Property="Tag" Value="quiet">
+              <Setter TargetName="Glint" Property="Visibility" Value="Collapsed"/>
               <Setter TargetName="Bg" Property="Effect" Value="{x:Null}"/>
               <Setter TargetName="Inset" Property="Visibility" Value="Collapsed"/>
               <Setter TargetName="Wash" Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
@@ -743,8 +771,22 @@
         <ControlTemplate TargetType="ProgressBar">
           <Grid>
             <Border x:Name="PART_Track" CornerRadius="6" Background="{TemplateBinding Background}"/>
-            <Border x:Name="PART_Indicator" CornerRadius="6" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+            <Border x:Name="PART_Indicator" CornerRadius="6" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" RenderTransformOrigin="0,0.5">
+              <Border.RenderTransform><ScaleTransform x:Name="Fill"/></Border.RenderTransform>
+            </Border>
           </Grid>
+          <ControlTemplate.Triggers>
+            <!-- motion-live.css: a meter fills the first time it is shown. -->
+            <DataTrigger Binding="{Binding Source={x:Static SystemParameters.ClientAreaAnimation}}" Value="True">
+              <DataTrigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="Fill" Storyboard.TargetProperty="ScaleX" From="0" To="1" Duration="0:0:1" EasingFunction="{StaticResource PzEaseOut}"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </DataTrigger.EnterActions>
+            </DataTrigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -1036,7 +1078,19 @@
   </Style>
   <Style TargetType="DataGridRow">
     <Setter Property="Foreground" Value="{DynamicResource PzInkBrush}"/>
+    <Setter Property="RenderTransform"><Setter.Value><TranslateTransform/></Setter.Value></Setter>
     <Style.Triggers>
+      <!-- motion-live.css pz-arrive: rows rise into place when they are first drawn. -->
+      <DataTrigger Binding="{Binding Source={x:Static SystemParameters.ClientAreaAnimation}}" Value="True">
+        <DataTrigger.EnterActions>
+          <BeginStoryboard>
+            <Storyboard>
+              <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.6" EasingFunction="{StaticResource PzEaseOut}"/>
+              <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" From="14" To="0" Duration="0:0:0.6" EasingFunction="{StaticResource PzEaseOut}"/>
+            </Storyboard>
+          </BeginStoryboard>
+        </DataTrigger.EnterActions>
+      </DataTrigger>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter Property="Background" Value="{DynamicResource PzSunkenBrush}"/>
       </Trigger>

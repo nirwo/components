@@ -10,11 +10,14 @@
 #>
 param(
   [ValidateRange(0, 360)][double]$Hue = 265,
-  [ValidateSet('Light', 'Dark', 'System')][string]$Scheme = 'System'
+  [ValidateSet('Light', 'Dark', 'System')][string]$Scheme = 'System',
+  # System follows the Windows animation setting; On or Off overrides it for this window.
+  [ValidateSet('System', 'On', 'Off')][string]$Motion = 'System'
 )
 
 $ErrorActionPreference = 'Stop'
 Import-Module (Join-Path $PSScriptRoot '..\Prism\Prism.psd1') -Force
+Set-PzMotion $Motion
 
 $xaml = @'
 <DockPanel>
@@ -131,7 +134,7 @@ $xaml = @'
     <TabItem Header="Data">
       <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="0,8,0,32">
-          <UniformGrid Columns="3" Margin="-12,0,-12,24">
+          <UniformGrid x:Name="StatCards" Columns="3" Margin="-12,0,-12,24">
             <ContentControl Style="{DynamicResource PzSurface}" Margin="12,0">
               <StackPanel>
                 <TextBlock Style="{DynamicResource PzStatLabel}" Text="Monthly revenue"/>
@@ -196,11 +199,13 @@ $xaml = @'
             <ContentControl Grid.Column="2" Style="{DynamicResource PzSurface}">
               <StackPanel>
                 <TextBlock Style="{DynamicResource PzH3}" Text="Services" Margin="0,0,0,12"/>
+                <StackPanel x:Name="ServiceList">
                 <ContentControl Style="{DynamicResource PzStatus}" Tag="ok" Content="API gateway: operational" Margin="0,6"/>
                 <ContentControl Style="{DynamicResource PzStatus}" Tag="ok" Content="Auth: operational" Margin="0,6"/>
                 <ContentControl Style="{DynamicResource PzStatus}" Tag="warn" Content="Search: degraded" Margin="0,6"/>
                 <ContentControl Style="{DynamicResource PzStatus}" Tag="critical" Content="Webhooks: outage" Margin="0,6"/>
                 <ContentControl Style="{DynamicResource PzStatus}" Tag="unknown" Content="Billing sync: no data" Margin="0,6"/>
+                </StackPanel>
                 <Separator/>
                 <TextBlock Style="{DynamicResource PzLabel}" Text="Disk 71 of 100 GB"/>
                 <ProgressBar Value="71" Tag="warn" AutomationProperties.Name="Disk"/>
@@ -245,7 +250,7 @@ $xaml = @'
               </StackPanel>
             </ContentControl>
           </StackPanel>
-          <StackPanel Grid.Column="2">
+          <StackPanel Grid.Column="2" x:Name="FeedbackColumn">
             <HeaderedContentControl Style="{DynamicResource PzAlert}" Header="Your trial ends in 3 days" Content="Add a payment method to keep your projects and history." Margin="0,0,0,12"/>
             <HeaderedContentControl Style="{DynamicResource PzAlert}" Tag="ok" Header="Backup complete" Content="All 14 databases were copied to cold storage." Margin="0,0,0,12"/>
             <HeaderedContentControl Style="{DynamicResource PzAlert}" Tag="danger" Header="Payment failed" Content="The card ending 4242 was declined. Update it to avoid interruption." Margin="0,0,0,24"/>
@@ -277,15 +282,18 @@ $ui.HueValue.Text = '{0:0}' -f $Hue
 if ($theme.Scheme -eq 'Dark') { $ui.SchemeDark.IsChecked = $true } else { $ui.SchemeLight.IsChecked = $true }
 
 $applyTheme = {
+  param($origin)
   $s = if ($ui.SchemeDark.IsChecked) { 'Dark' } else { 'Light' }
-  Set-PzTheme -Target $window -Hue ([math]::Round($ui.HueSlider.Value)) -Scheme $s
+  # A scheme change opens as a circle from the button that was pressed; hue moves with the slider.
+  if ($origin) { Set-PzTheme -Target $window -Hue ([math]::Round($ui.HueSlider.Value)) -Scheme $s -Transition -From $origin }
+  else { Set-PzTheme -Target $window -Hue ([math]::Round($ui.HueSlider.Value)) -Scheme $s }
 }
 $ui.HueSlider.Add_ValueChanged({
     $ui.HueValue.Text = '{0:0}' -f $ui.HueSlider.Value
     & $applyTheme
   })
-$ui.SchemeLight.Add_Checked({ & $applyTheme })
-$ui.SchemeDark.Add_Checked({ & $applyTheme })
+$ui.SchemeLight.Add_Checked({ & $applyTheme $ui.SchemeLight })
+$ui.SchemeDark.Add_Checked({ & $applyTheme $ui.SchemeDark })
 
 # ---- Core -------------------------------------------------------------------------------------
 $ui.SeatsSlider.Add_ValueChanged({ $ui.SeatsValue.Text = '{0:0} seats' -f $ui.SeatsSlider.Value })
@@ -358,5 +366,12 @@ $ui.UploadButton.Add_Click({
     $ui.UploadButton.IsEnabled = $false
     $upload.Start()
   })
+
+# ---- Entrances --------------------------------------------------------------------------------
+# Charts, rings, gauges and meters already draw themselves in. These lists arrive one by one the
+# first time their tab is opened.
+Add-PzEntrance $ui.StatCards -Stagger 90
+Add-PzEntrance $ui.ServiceList
+Add-PzEntrance $ui.FeedbackColumn
 
 [void]$window.ShowDialog()
