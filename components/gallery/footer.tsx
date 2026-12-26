@@ -1,6 +1,7 @@
 import { SiteFooter as PrismFooter } from "@prism/react";
 
 import { CairnMark } from "@/components/gallery/header";
+import { VibeSwapSlot } from "@/components/gallery/vibeswap-slot";
 import { catalog, categories } from "@/lib/catalog";
 
 const columns = [
@@ -21,6 +22,9 @@ const columns = [
 export function SiteFooter() {
   return (
     <div className="cs-footer">
+      <div className="cs-vibe-row">
+        <VibeSwapSlot slot="s_cairn" />
+      </div>
       <PrismFooter
         brand={
           <span className="cs-brand">
