@@ -15,6 +15,13 @@ written by hand in `packages/elements/docs/<group>.md`, and the Astro and Vue on
 `packages/astro/docs/<group>.md` and `packages/vue/docs/<group>.md`; update the matching entries
 there too.
 
+## Page design guide
+
+`references/page-design.md` is adapted from the `gemini-frontend-design` skill in
+google-gemini/demolab (Apache 2.0). It is edited by hand and does not follow the original: when that
+changes, read the difference and bring over what suits Prism. Keep the credit at the end and
+`page-design-license.md` with it.
+
 ## Prebuilt stylesheet
 
 `prebuilt/prism.css` is the tokens and every component style in one file. The skill copies it into

@@ -218,6 +218,12 @@ exported types with comments. Optional props with a listed default (most labels)
 out. Headings are file names: `Switch` and `Checkbox` are under "Toggle", `BentoCell` under
 "Bento", `ToastProvider` and `useToast` under "Toast".
 
+### Before a whole page
+
+For a full page, a site or a redesign, read `references/page-design.md` first. It covers choosing a
+direction and hue, when to open without a hero, what to leave out, and checking the result in a
+browser. Skip it for a single component.
+
 ### Common pages
 
 - **Landing page:** SiteNav, Hero, LogoRow, FeatureGrid, StatBand, TestimonialWall, PricingTable,

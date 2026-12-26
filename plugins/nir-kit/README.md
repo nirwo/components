@@ -55,4 +55,6 @@ project.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See `LICENSE`. One reference page, `page-design.md`, is adapted from
+[google-gemini/demolab](https://github.com/google-gemini/demolab) under the Apache License 2.0; its
+licence is in `page-design-license.md` beside it.
